@@ -2,7 +2,7 @@ extends RefCounted
 ## Authored physical field shared by simulation and presentation. One unit = one metre.
 ## Grid samples are quantized to integer millimetres before entering simulation rules.
 
-const CONTENT_ID := "sounding-basin-v1"
+const CONTENT_ID := "sounding-basin-v2"
 const CELL_SIZE := 2.0
 const MIN_X := -16
 const MAX_X := 16
@@ -21,7 +21,7 @@ const POIS := {
 }
 ## Solid building footprint and two deliberately impassable outcrops.
 ## The shelter interaction cell is the porch, outside the closed building footprint.
-const BLOCKED_CELLS := [[-5,-4],[-4,-4],[-3,-4],[-5,-3],[-4,-3],[-3,-3],[-5,-2],[-4,-2],[-3,-2],[-11,-7],[-10,-7],[-10,-6],[8,-8],[8,-7],[9,-7]]
+const BLOCKED_CELLS := [[-5,-4],[-4,-4],[-3,-4],[-5,-3],[-4,-3],[-3,-3],[-5,-2],[-4,-2],[-3,-2],[-11,-7],[-10,-7],[-10,-6],[-11,-6],[8,-8],[8,-7],[9,-7],[9,-8]]
 
 static func height_m(x: float, z: float) -> float:
 	var channel_x: float = 10.0 + 2.6 * sin(z * 0.105)
@@ -32,6 +32,15 @@ static func height_m(x: float, z: float) -> float:
 	field += 0.13 * sin(x * 0.24 + z * 0.09) + 0.08 * cos(z * 0.32 - x * 0.08)
 	## Gentle terraces retain a strata rhythm without cube steps or invisible voxel walls.
 	field += sin(field * 11.0) * 0.025
+	## Two exposed northwest shelves. Continuous ramps and scarps share navigation's
+	## height samples; this is real elevation, not decorative rocks hiding flat ground.
+	var ledge_x: float = -13.7 + 0.7 * sin(z * 0.19) + 0.25 * sin(z * 0.63)
+	var edge: float = ledge_x - x
+	var gate: float = 1.0 - smoothstep(6.0, 18.0, z)
+	var first: float = 2.85 + 0.10 * sin(z * 0.25)
+	var upper: float = 4.38 + 0.12 * sin(z * 0.21)
+	field = lerpf(field, maxf(field, first), smoothstep(0.0, 1.3, edge) * gate)
+	field = lerpf(field, maxf(field, upper), smoothstep(3.8, 5.4, edge) * gate)
 	## Gauge-house pad and ramp blend continuously into the terrain.
 	var pad_distance: float = Vector2(x + 8.0, z + 6.0).length()
 	var pad_weight: float = 1.0 - smoothstep(2.7, 6.2, pad_distance)

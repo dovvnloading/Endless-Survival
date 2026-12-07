@@ -6,6 +6,10 @@
 
 This repository establishes a native game, deterministic simulation, original asset workshop and living design authority. It is an early foundation with an ambitious quality target. It is **not a completed survival game or an approved AAA art benchmark**. Known limitations and failed or pending production gates are part of the project record.
 
+![Witness Nine at the opening low tide, captured from the running game](docs/media/witness-nine-low.png)
+
+Actual native Compatibility game capture, seed 81733. [The same place at high water](docs/media/witness-nine-high.png) · [Closer asset view](docs/media/witness-nine-detail.png) · [Forward+ capture](docs/media/witness-nine-forward-plus.png) · [Measured validation and art critique](docs/VALIDATION.md).
+
 ## Play the founding scene
 
 ### Requirements
@@ -58,7 +62,8 @@ Planning and camera movement are free. Committing an action advances the world m
 | Q / E | Rotate the camera. |
 | F / Home | Center on the surveyor / restore the benchmark camera. |
 | Escape | Cancel the plan without spending time. |
-| Tab / H | Fold field notes / open the field guide. |
+| J / H | Fold field notes / open the field guide. |
+| Tab | Move keyboard focus between interface controls. |
 | F5 / F9 | Save / restore the recorded watch while the game is running. |
 | M / F10 | Mute sound / hide the interface. |
 | N after death | Begin a new watch. |
@@ -69,7 +74,7 @@ The action panel also offers waiting, drinking and dressing a wound. Actions rep
 
 The game uses one explicit watch slot, `user://sounding-watch.json`. F5 replaces that slot through a validated staging write and atomic rename; F9 validates the entire envelope before replacing live state. There is no automatic load, autosave or offline time advancement in this foundation.
 
-The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch. Save version 1 rejects incompatible future schemas and content revisions; migrations are future work.
+The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch. Save schema 1 rejects incompatible schemas and content revisions. The current `sounding-basin-v2` terrain deliberately rejects saves from the first `sounding-basin-v1` checkpoint; migrations are future work.
 
 ## What is established
 
@@ -101,7 +106,7 @@ blender --background --factory-startup --python tools/generate_assets.py
 
 All engine-facing tools accept `--godot /absolute/path/to/godot`. Machine-readable reports and logs go to `reports/local/`. `render_smoke.py` captures low and high water, injects mouse/keyboard input, exercises survey/salvage/rest, verifies integrated save/load, and records the renderer, device, resolution and frame distribution. A headless test does not substitute for viewing those images.
 
-The validation pack is `build/EndlessSurvival.pck`. Run it with the matching Standard engine:
+The validation pack is `build/EndlessSurvival.pck`. Successful [GitHub Actions runs](https://github.com/dovvnloading/Endless-Survival/actions/workflows/validate.yml) attach that pack and their validation evidence. Run the pack with the matching Standard engine:
 
 ```bash
 /absolute/path/to/godot --main-pack /absolute/path/to/EndlessSurvival.pck

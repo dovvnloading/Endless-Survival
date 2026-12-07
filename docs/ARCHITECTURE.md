@@ -1,7 +1,7 @@
 # Endless Survival — Architecture
 
 **Updated:** 2026-12-07
-**Status:** founding architecture; the local deterministic core is verified, while presentation integration and target-hardware acceptance have separate gates.
+**Status:** founding architecture; the local deterministic core and native Compatibility interaction smoke are verified. Production art and target-hardware acceptance remain separate open gates.
 **Related authority:** [AGENTS](../AGENTS.md), [Game Bible](GAME_BIBLE.md), [Art Bible](ART_BIBLE.md), [Decisions](DECISIONS.md), [Technical debt](TECHNICAL_DEBT.md).
 
 ## 1. Technical position
@@ -33,7 +33,7 @@ The supported rendering features differ between backends. Keep a useful fallback
 | `src/presentation/terrain_view.gd` | Continuous render mesh, picking surface, brine plane and material parameters derived from content/state. | A competing terrain model or survival calculations. |
 | `src/presentation/world_view.gd` | Asset placement, lights, cosmetic scatter, actors, route feedback and read-only state projection. | Authoritative position, random gameplay outcomes, time progression. |
 | `src/presentation/orbit_camera.gd` | Orthographic framing, orbit, zoom and pan. | Time or survival state changes. |
-| Presentation HUD/audio modules | Action selection, readable previews, journal/status display and audible feedback. | Hidden rule enforcement or gameplay randomness. These integration modules are reviewed with the composition root. |
+| `src/presentation/hud.gd` and `audio_controller.gd` | Action selection, readable previews, journal/status display and audible feedback. | Hidden rule enforcement or gameplay randomness. Automated rendering uses Dummy audio; listening quality remains unverified. |
 | `src/main.gd` and `scenes/main.tscn` | Composition root: create the core and views, translate input into commands, coordinate save/load and update presentation. | A second copy of simulation rules. |
 | `tools/` and `tests/` | Reproducible generation, validation, deterministic regressions, exports and measured benchmarks. | Runtime dependencies on a developer's machine-specific paths. |
 
@@ -105,7 +105,7 @@ The current wildlife model is two local actors, not a complete ecosystem. Stress
 
 ## 6. Persistence and compatibility
 
-Save version **1**, content revision **`sounding-basin-v1`**, consists of an envelope containing `version`, `content_id`, `sha256` and the complete state. The digest is calculated from sorted-key canonical JSON after numeric normalization. It detects accidental corruption; it is not encryption, a signature or an anti-cheat boundary.
+Save version **1**, current content revision **`sounding-basin-v2`**, consists of an envelope containing `version`, `content_id`, `sha256` and the complete state. The digest is calculated from sorted-key canonical JSON after numeric normalization. It detects accidental corruption; it is not encryption, a signature or an anti-cheat boundary. Revision v2 adds visible northwest terrain shelves and completes both outcrop footprints. It deliberately rejects v1 content saves; the schema itself did not change.
 
 Loading is transactional at the application boundary:
 
@@ -133,11 +133,11 @@ The terrain uses a continuous sampled mesh with irregular rock meshes and a sepa
 | --- | --- | --- |
 | `tests/test_runner.gd` | **126 checks passed locally** on Godot 4.5.1, 2026-12-07. | Behavioral transitions, replay, path rules, interruptions, causal exposure/death, finite rewards and save validation/replacement. |
 | `tests/benchmark.gd` | **1,000 accepted commands measured locally**; see the report. | CPU cost of the stated small simulation workload. |
-| Rendered interaction smoke | Presentation integration gate; use the current validation report for actual status. | Camera, input, picking, UI, scene projection and save/load as experienced by a player. |
+| Rendered interaction smoke | **24 checks passed**, no failures, at 1600 × 1000 on Compatibility / llvmpipe software OpenGL. | Native composition, camera/input, focused-button Enter/Space, J note folding, work, interrupted-route presentation and integrated save/load. This does not approve production art or real-audio output. |
 | Target-hardware Forward+ review | **Open.** | Intended art tier and GPU budget at the target resolution. |
-| Remote CI / exported platforms | **Unclaimed until a completed run/build is observed.** | Reproducibility on the named runner or platform only. |
+| Resource-pack build and remote CI | **Source-isolated PCK startup passed locally**; the observed remote Ubuntu run is recorded in [VALIDATION](VALIDATION.md). | The named core/content/pack workflow. Linux/Windows executable exports and other platform combinations remain untested. |
 
-The initial CPU measurement recorded p50 dispatch **0.197 ms**, p95 **0.631 ms** and maximum **1.124 ms**, with 1,000 accepted commands spanning 14,818 world minutes on a Linux AMD EPYC 9V74 environment. The benchmark resets every six commands and excludes rendering, assets, audio, save I/O and startup. It is not a sustained-world stress test. See `artifacts/simulation-benchmark.json` for that recorded run; a new invocation may legitimately differ.
+The current local full-validation report records p50 dispatch **0.226 ms**, p95 **0.709 ms** and maximum **1.498 ms**, with 1,000 accepted commands spanning 14,818 world minutes on a Linux AMD EPYC 9V74 environment. The benchmark resets every six commands and excludes rendering, assets, audio, save I/O and startup. It is not a sustained-world stress test. Retained evidence is summarized in [VALIDATION](VALIDATION.md); `reports/local/simulation-benchmark.json` is the generated latest-run report, and `artifacts/simulation-benchmark.json` preserves the earlier founding baseline. A new invocation may legitimately differ.
 
 The benchmark's current p95 gate is below 8 ms on its measured runner. The visual target is 1080p at a 95th-percentile frame time below 16.7 ms on a documented desktop reference machine. That GPU target remains a target until measured. Software-rendered validation is valuable for defects, but is not evidence of target-machine frame rate.
 

@@ -99,6 +99,8 @@
 
 **Consequences:** A fallback screenshot cannot pass the Forward+ hardware gate. The two tiers need direct comparison for materials, exposure, fog, UI legibility and frame distribution. See the [official renderer feature comparison](https://docs.godotengine.org/en/4.5/tutorials/rendering/renderers.html).
 
+**Observed follow-up:** Both Compatibility/OpenGL and Forward+/Vulkan subsequently produced actual native images on software graphics. An excessive Forward+ fog pass was rejected and revised. This closes the question of whether that backend can render the foundation here; it does not close target-hardware performance or production art acceptance.
+
 ## ADR-009: Measured milestones before more systems
 
 **Date:** 2026-12-07 · **Status:** accepted production policy.
@@ -106,3 +108,23 @@
 **Decision:** Complete and critique Witness Nine before adding biomes, a large recipe catalogue or a generated open world. Keep implemented features, measured acceptance and planned directions distinct. Track technical debt with a triggering need and an acceptance condition.
 
 **Consequences:** The first finite-resource scene establishes rules and tooling, not a balanced indefinite-survival loop. Character anatomy, target-hardware lighting, regional persistence and sustainable provisioning remain milestone work. A failed visual gate demands improvement or explicit provisional status, not an appeal to the word “prototype.”
+
+## ADR-010: Content v2 makes the shared terrain visibly consequential
+
+**Date:** 2026-12-07 · **Status:** implemented; content compatibility deliberately broken.
+
+**Problem:** The first native environment was too flat to establish the promised terrain direction. The shallow-water appearance also lacked a reliable connection to actual ground depth, and the two solid outcrop footprints were incompletely represented in navigation.
+
+**Decision:** Add interpolated northwest shelves to the authoritative height field, complete the outcrop footprints, and derive a render-only height texture from that same field for brine shading. Sample the continuous field during actor presentation. Keep the existing minute-based simulation and logical grid.
+
+**Consequences:** The content identifier changes from `sounding-basin-v1` to `sounding-basin-v2`; save schema version remains 1. V1 content saves are rejected because their traversable terrain no longer describes the current map. No migration is promised for this first founding revision. The water texture is a presentation cache, never a second source of gameplay truth. This is surface terrain with an authored tide, not volumetric terrain or connected fluid simulation.
+
+## ADR-011: Gameplay shortcuts own their input before focused GUI controls
+
+**Date:** 2026-12-07 · **Status:** implemented with native interaction regression coverage.
+
+**Problem:** A focusable HUD button can consume Enter or Space before `_unhandled_input`, either swallowing a selected commitment or activating the wrong control. Tab is also standard keyboard focus navigation, making an unconditional journal shortcut unreliable.
+
+**Decision:** Process Enter commitment and Space wait planning before GUI input, with help-dialog and presentation-busy guards. Fold the journal with J; retain Tab for focus traversal. Keep mouse buttons and on-screen controls available. Native smoke checks deliberately assign button focus before exercising the shortcuts.
+
+**Consequences:** A shortcut has one documented meaning regardless of which ordinary HUD button holds focus. Planning a wait never spends time by itself. Do not fix future input conflicts merely by removing keyboard accessibility from every control.

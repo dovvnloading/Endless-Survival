@@ -60,7 +60,7 @@ func _ready() -> void:
 	_actions()
 	_journal()
 	_help()
-	var footer := _label("LMB  plan route     ENTER  commit     1–4  landmarks     MMB / RMB  pan     Q E  orbit     WHEEL  zoom     F  follow     H  field guide",13,MUTED)
+	var footer := _label("LMB  plan route     ENTER  commit     1–4  landmarks     MMB / RMB  pan     Q E  orbit     WHEEL  zoom     F  follow     J  notes     H  field guide",13,MUTED)
 	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	footer.offset_left = 34
 	footer.offset_top = -34
@@ -210,7 +210,7 @@ func _journal() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation",8)
 	journal_panel.add_child(box)
-	box.add_child(_label("FIELD NOTES    /    TAB TO FOLD",11,GOLD))
+	box.add_child(_label("FIELD NOTES    /    J TO FOLD",11,GOLD))
 	journal = _label("",14,PAPER)
 	journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	journal.custom_minimum_size = Vector2(300,96)
@@ -230,7 +230,7 @@ func _help() -> void:
 	help_panel.add_child(box)
 	box.add_child(_label("A COUNTRY BORROWED IN HOURS",12,GOLD))
 	box.add_child(_label("Keep the watch",30,PAPER))
-	var guide := _label("The pressure tide is rising. The gauge-house is safe, but the stranded cargo lies below the old high-water mark.\n\nClick ground to plan a crossing; press Enter to commit. Landmark buttons plan a route when distant and offer work when you arrive. Every minute you spend changes the water, your body, and the animals.\n\nRead the sounding mast for a calibrated forecast. Recover cargo before the brine makes work impossible. A dry room restores warmth; clean water and dressings are finite. Flood exposure can leave lasting abrasions.\n\nCamera and planning cost no time. F follows you; Home restores the benchmark view. F10 hides the interface. F5 saves, F9 loads, M mutes.\n\nFoundation build: body simulation and tide are active. Social encounters, combat, crafting and a sustainable food economy are future work.",16,PAPER)
+	var guide := _label("The pressure tide is rising. The gauge-house is safe, but the stranded cargo lies below the old high-water mark.\n\nClick ground to plan a crossing; press Enter to commit. Landmark buttons plan a route when distant and offer work when you arrive. Every minute you spend changes the water, your body, and the animals.\n\nRead the sounding mast for a calibrated forecast. Recover cargo before the brine makes work impossible. A dry room restores warmth; clean water and dressings are finite. Flood exposure can leave lasting abrasions.\n\nCamera and planning cost no time. F follows you; Home restores the benchmark view. J folds field notes; Tab moves button focus. F10 hides the interface. F5 saves, F9 loads, M mutes.\n\nFoundation build: body simulation and tide are active. Social encounters, combat, crafting and a sustainable food economy are future work.",16,PAPER)
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guide.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(guide)
@@ -284,7 +284,7 @@ func set_busy(busy: bool) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
-			KEY_TAB: journal_panel.visible = not journal_panel.visible
+			KEY_J: journal_panel.visible = not journal_panel.visible
 			KEY_H: help_panel.visible = not help_panel.visible
 			KEY_F10: root.visible = not root.visible
 

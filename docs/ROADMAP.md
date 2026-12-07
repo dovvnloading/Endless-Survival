@@ -23,11 +23,11 @@ Local tests, remote CI, exported builds and rendered art review are separate evi
 | Long-turn core | Verified locally | 126 behavioral checks pass on the pinned engine, including replay, invalid commands, route constraints, interrupted rewards, exposure, death and independent ecology. |
 | Save foundation | Verified locally | Full-state round trip and subsequent RNG continuation; malformed, inconsistent, oversized and future data reject without replacing live state; staging failure retains the prior good file. |
 | CPU baseline | Measured locally | 1,000 accepted commands with stated workload, machine, timings and exclusions. It is not a GPU or open-world benchmark. |
-| Asset source and exports | Generated; provisional | Original Blender generator, GLBs, textures, provenance and manifest exist. Review actual imports and rendering before acceptance. |
-| Terrain, camera and world projection | In integration | Walk and inspect low/high ground; verify foot contact, path validity, waterline and camera controls using the real scene. |
-| HUD, input, feedback and audio | In integration | Select a site/route, read duration and risk, commit a valid action, see a rejected one, and understand an interruption without relying only on color or sound. |
-| Rendered benchmark | Open acceptance gate | Fixed gameplay, clean environment, close asset and advanced-pressure captures with renderer, resolution, seed, time and observed defects. |
-| Reproducible automation and native export | Integration gate | Fresh checkout/import, core validation and an exercised named export; record actual remote CI outcome separately. |
+| Asset source and exports | Integrity verified; art provisional | Ten original GLBs, 24 source maps, embedded compressed runtime textures and reproducible Blender source. Actual scale/material/scene views were inspected; production character and material approval remains open. |
+| Terrain, camera and world projection | Native integration verified | Low/high-water and detail captures; shared terrain shelves, depth-driven shallows, camera controls and terrain-following interpolation. Rendering uses only the route actually reached after interruption. |
+| HUD, input and feedback | Native integration verified | 24 rendered checks pass, including mouse planning, free camera movement, focused-button Enter/Space, J note folding, work, integrated save/load and zero-step interruption presentation. Acoustic listening and a complete access review remain open. |
+| Rendered benchmark | Captured and critiqued; production art gate open | Actual 1600×1000 low/high/detail evidence, software OpenGL metrics and a successful software Vulkan Forward+ capture. The scene remains foundation art; target hardware and production realism are unapproved. |
+| Reproducible automation and build | Remote CI and resource pack verified | Fresh Ubuntu bootstrap, assets/core/benchmark, PCK export and source-isolated packed startup passed. Native executable export and platform testing remain separate open gates. |
 
 ### M0 exit criteria
 

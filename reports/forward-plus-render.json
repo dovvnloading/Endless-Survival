@@ -1,0 +1,24 @@
+{
+  "engine": "Godot 4.5.1.stable.official.f62fdbde1",
+  "renderer": "Forward+",
+  "api": "Vulkan 1.4.305",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "software_renderer": true,
+  "driver_package": "mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+  "driver_source": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+  "driver_package_sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "capture": "docs/media/witness-nine-forward-plus.png",
+  "exit_code": 0,
+  "log_errors": 0,
+  "hardware_performance_claim": false,
+  "notes": "Actual native 12-frame capture after fog, reflection and grass refinements. Full Forward+ gameplay smoke and target-GPU performance were not run. No system packages installed; the software Vulkan driver was extracted inside the workspace.",
+  "content_id": "sounding-basin-v2",
+  "volumetric_fog_density": 0.0025,
+  "reflection_source": "ProceduralSkyMaterial; reflection only, 128px radiance; separate ambient/background colors",
+  "water_deep_roughness": 0.15,
+  "water_normal_depth": 0.4
+}

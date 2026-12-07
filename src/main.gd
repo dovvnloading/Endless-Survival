@@ -58,19 +58,31 @@ func _process(_delta: float) -> void:
 		get_tree().quit(2)
 
 func _input(event: InputEvent) -> void:
-	## GUI Buttons consume Enter before _unhandled_input. A selected plan owns this shortcut.
-	## Leave normal button activation alone when there is no plan or a help dialog is open.
+	## Reserve planning shortcuts before a focused Button can activate on Space/Enter.
+	## Block them while resolving or reading help; Tab remains ordinary UI navigation.
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode in [KEY_ENTER,KEY_KP_ENTER] and not selected.is_empty():
-			if hud and hud.help_panel.visible:
-				return
+		if event.physical_keycode == KEY_SPACE:
 			get_viewport().set_input_as_handled()
+			if busy or (hud and hud.help_panel.visible):
+				return
+			_select_command({"type":"wait","duration":15})
+		elif event.physical_keycode in [KEY_ENTER,KEY_KP_ENTER] and not selected.is_empty():
+			get_viewport().set_input_as_handled()
+			if busy or (hud and hud.help_panel.visible):
+				return
 			_commit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if busy:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		for id in World.POIS:
+			var point: Array = World.POIS[id].render_position
+			var anchor := Vector3(point[0],World.height_m(point[0],point[1])+1.1,point[1])
+			var radius: float = 50.0 if id == "shelter" else 26.0
+			if camera.unproject_position(anchor).distance_to(event.position) < radius:
+				_select_poi(id)
+				return
 		var origin: Vector3 = camera.project_ray_origin(event.position)
 		var direction: Vector3 = camera.project_ray_normal(event.position)
 		var query := PhysicsRayQueryParameters3D.create(origin,origin+direction*250)
@@ -89,7 +101,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: _select_poi("mast")
 			KEY_3: _select_poi("cargo")
 			KEY_4: _select_poi("reeds")
-			KEY_SPACE: _select_command({"type":"wait","duration":15})
 			KEY_F5: _save()
 			KEY_F9: _load()
 			KEY_M: _mute()
@@ -172,6 +183,13 @@ func _mute() -> void:
 	hud.show_notice("Sound muted." if sound.toggle_mute() else "Sound restored.")
 
 func _capture_and_quit(path: String) -> void:
+	if "--detail-view" in OS.get_cmdline_user_args():
+		camera.focus_point = Vector3(-5.0,1.8,-3.2)
+		camera.size = 18.0
+		camera.elevation = 0.64
+		camera.azimuth = 0.70
+		camera.refresh()
+		hud.root.hide()
 	for i in range(12):
 		await get_tree().process_frame
 	await _capture(path)
@@ -236,6 +254,22 @@ func _run_smoke() -> void:
 	await _key(KEY_E)
 	print("SMOKE_INPUT camera")
 	_check(simulation.state.minute==minute_before,"Camera consumed simulation time")
+	## Regression: Space must plan waiting, even on a focused enabled Commit button.
+	_select_command({"type":"move","target":World.POIS.mast.cell.duplicate()})
+	var before_shortcuts: Dictionary = simulation.snapshot()
+	hud.commit.grab_focus()
+	await _key(KEY_SPACE)
+	_check(hud.commit.has_focus() and selected=={"type":"wait","duration":15},"Focused Space did not select a 15-minute wait")
+	_check(simulation.snapshot()==before_shortcuts and not busy,"Focused Space committed work or changed the world")
+	var notes_were_visible: bool = hud.journal_panel.visible
+	await _key(KEY_J)
+	_check(hud.commit.has_focus() and hud.journal_panel.visible!=notes_were_visible,"J did not fold field notes with button focus")
+	await _key(KEY_J)
+	_check(hud.journal_panel.visible==notes_were_visible and simulation.snapshot()==before_shortcuts,"J did not restore notes without spending time")
+	hud.commit.release_focus()
+	selected.clear()
+	view.show_path([])
+	hud.clear_plan()
 	var screen: Vector2 = camera.unproject_position(Terrain.cell_position(World.POIS.mast.cell))
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT

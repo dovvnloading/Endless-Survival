@@ -45,19 +45,34 @@ func _lighting() -> void:
 	environment.background_color = Color("394849")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("9bb6c1")
-	environment.ambient_light_energy = 0.43
+	environment.ambient_light_energy = 0.55
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.tonemap_exposure = 1.05
 	environment.fog_enabled = true
 	environment.fog_light_color = Color("435a60")
 	environment.fog_density = 0.0015
+	## Reflections have a coherent overcast source without changing the authored
+	## background or diffuse ambient light. No screen-space reflection dependency.
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("43555d")
+	sky_material.sky_horizon_color = Color("85877a")
+	sky_material.ground_bottom_color = Color("242b25")
+	sky_material.ground_horizon_color = Color("626c61")
+	sky_material.sky_energy_multiplier = 0.7
+	sky_material.ground_energy_multiplier = 0.45
+	sky_material.sun_angle_max = 5.0
+	var reflection_sky := Sky.new()
+	reflection_sky.radiance_size = Sky.RADIANCE_SIZE_128
+	reflection_sky.sky_material = sky_material
+	environment.sky = reflection_sky
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
 		environment.ssao_enabled = true
 		environment.ssao_radius = 1.1
 		environment.ssao_intensity = 1.3
 		environment.glow_enabled = true
 		environment.volumetric_fog_enabled = true
-		environment.volumetric_fog_density = 0.009
+		environment.volumetric_fog_density = 0.0025
 		environment.volumetric_fog_albedo = Color("a1b8b4")
 	world_environment.environment = environment
 	add_child(world_environment)
@@ -69,8 +84,9 @@ func _lighting() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 100.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 0.5
+	sun.shadow_bias = 0.16
+	sun.shadow_normal_bias = 1.7
+	sun.light_angular_distance = 0.7
 	add_child(sun)
 	lantern = OmniLight3D.new()
 	lantern.position = Vector3(-8,3.6,-2.7)
@@ -88,8 +104,8 @@ func _assets() -> void:
 		if key == "cargo":
 			cargo = node
 	## Explicit solid outcrops correspond to World.BLOCKED_CELLS; other large geology is outside playable bounds.
-	_asset("rock_01",Vector3(-21,World.height_m(-21,-13),-13),0.3,Vector3(2.1,1.5,1.8))
-	_asset("rock_02",Vector3(17,World.height_m(17,-15),-15),-0.3,Vector3(1.9,1.4,1.7))
+	_asset("rock_01",Vector3(-21,World.height_m(-21,-13),-13),0.3,Vector3(1.2,1.2,1.2))
+	_asset("rock_02",Vector3(17,World.height_m(17,-15),-15),-0.3,Vector3(0.9,0.9,0.9))
 	_add_cliff()
 	for i in range(13):
 		var x: float = -35+i*5.6
@@ -98,7 +114,7 @@ func _assets() -> void:
 		_asset("rock_%02d"%(i%3+1),Vector3(x,h,z),visual_rng.randf_range(-0.25,0.25),Vector3(1.7,visual_rng.randf_range(0.6,1.4),1.5))
 	for i in range(9):
 		var z: float = -26+i*5.0
-		_asset("rock_%02d"%(i%3+1),Vector3(-35,World.height_m(-35,z)-1,z),i*0.9,Vector3(2.7,3.0,2.8))
+		_asset("rock_%02d"%(i%3+1),Vector3(-35,World.height_m(-35,z)-0.3,z),i*0.9,Vector3(2.6,1.2,1.7))
 	var reeds: Array[Transform3D] = []
 	var stones: Array[Transform3D] = []
 	for i in range(600):
@@ -135,18 +151,32 @@ func _add_grass() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j in range(5):
 		var angle: float = j*2.4
-		var bx: float = cos(angle)*0.12
-		var bz: float = sin(angle)*0.12
-		var h: float = 0.22+j*0.04
-		for v in [Vector3(bx-0.018,0,bz),Vector3(bx+0.018,0,bz),Vector3(bx+0.08,h,bz+0.03)]:
-			st.set_normal(Vector3.UP)
+		var base := Vector3(cos(angle)*0.12,0,sin(angle)*0.12)
+		var side := Vector3(cos(angle),0,sin(angle))*0.016
+		var bend := Vector3(-sin(angle),0,cos(angle))*0.055
+		var h: float = 0.18+j*0.035
+		var vertices: Array[Vector3] = [base-side,base+side,base+bend+Vector3.UP*h]
+		## Clockwise triangle winding: use the actual blade plane, not an upward
+		## terrain normal that made every upright blade glow uniformly.
+		var normal: Vector3 = (vertices[2]-vertices[0]).cross(vertices[1]-vertices[0]).normalized()
+		for v in vertices:
+			st.set_normal(normal)
 			st.add_vertex(v)
 	var grass_mesh: ArrayMesh = st.commit()
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("565b37")
+	mat.albedo_color = Color("424b32")
 	mat.roughness = 1.0
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	grass_mesh.surface_set_material(0,mat)
+	## This field is cosmetic only. It makes sheltered patches and bare ground
+	## instead of an even screen of grass; it never enters gameplay state.
+	var patches := FastNoiseLite.new()
+	patches.seed = 19303
+	patches.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	patches.frequency = 0.14
+	patches.fractal_type = FastNoiseLite.FRACTAL_FBM
+	patches.fractal_octaves = 2
+	patches.fractal_gain = 0.45
 	var positions: Array[Transform3D] = []
 	for i in range(2500):
 		var x: float = visual_rng.randf_range(-31,31)
@@ -154,7 +184,11 @@ func _add_grass() -> void:
 		var h: float = World.height_m(x,z)
 		if h < 0.7 or _near_important(x,z):
 			continue
-		var s: float = visual_rng.randf_range(0.6,1.8)
+		if patches.get_noise_2d(x,z) < -0.10:
+			continue
+		if absf(World.height_m(x+0.4,z)-h) > 0.22 or absf(World.height_m(x,z+0.4)-h) > 0.22:
+			continue
+		var s: float = visual_rng.randf_range(0.7,1.4)
 		positions.append(Transform3D(Basis(Vector3.UP,visual_rng.randf()*TAU).scaled(Vector3.ONE*s),Vector3(x,h,z)))
 	_batch_mesh(grass_mesh,positions,Transform3D.IDENTITY)
 
@@ -262,7 +296,7 @@ func sync(state: Dictionary,path: Array = []) -> void:
 			var previous: Vector3 = Terrain.cell_position(path[i-1])
 			var angle: float = atan2(-(step.x-previous.x),-(step.z-previous.z))
 			movement.tween_callback(func() -> void: player.rotation.y = angle)
-			movement.tween_property(player,"position",step,0.14)
+			movement.tween_method(_place_actor_on_ground.bind(previous,step),0.0,1.0,0.14)
 		movement.tween_callback(func() -> void:
 			player.position = destination
 			if animation_player and animation_player.has_animation("idle"):
@@ -284,6 +318,11 @@ func sync(state: Dictionary,path: Array = []) -> void:
 	## Clock drives the lighting target; real-time only animates water and rig presentation.
 	var late: float = clampf(float(state.minute)/300.0,0,1)
 	sun.light_energy = lerpf(1.35,0.50,late)
+
+func _place_actor_on_ground(weight: float,start: Vector3,end: Vector3) -> void:
+	var pos: Vector3 = start.lerp(end,weight)
+	pos.y = World.height_m(pos.x,pos.z)
+	player.position = pos
 
 func _add_cliff() -> void:
 	var st := SurfaceTool.new()

@@ -1,0 +1,260 @@
+{
+  "status": "passed",
+  "visual_approval": false,
+  "gpu_performance_measured": false,
+  "native_executable_export_tested": false,
+  "mode": "full",
+  "assets": {
+    "models": 10,
+    "textures": 24,
+    "total_bytes": 34123836,
+    "total_triangles": 66272,
+    "verified_importer_textures": 0,
+    "visual_approval": false,
+    "assets": [
+      {
+        "id": "gauge_house",
+        "quality_status": "benchmark-provisional",
+        "triangles": 35834,
+        "exported_vertices": 71575,
+        "materials": [
+          "chalk_limestone",
+          "instrument_ivory",
+          "oxidized_iron",
+          "split_heartwood",
+          "tar_and_recesses",
+          "waterlogged_ash",
+          "weathered_zinc"
+        ],
+        "bounds_min_m": [
+          -3.39250036117838,
+          -0.01239989697933197,
+          -3.580000174007639
+        ],
+        "bounds_max_m": [
+          3.428997520402331,
+          4.545000076293945,
+          2.375000293067682
+        ]
+      },
+      {
+        "id": "sounding_mast",
+        "quality_status": "benchmark-provisional",
+        "triangles": 12516,
+        "exported_vertices": 19760,
+        "materials": [
+          "chalk_limestone",
+          "instrument_ivory",
+          "oxide_red",
+          "oxidized_iron",
+          "tar_and_recesses",
+          "waterlogged_ash"
+        ],
+        "bounds_min_m": [
+          -0.9600000381469727,
+          0.0,
+          -0.9600000381469727
+        ],
+        "bounds_max_m": [
+          0.9600000381469727,
+          4.159999847412109,
+          0.9600000381469727
+        ]
+      },
+      {
+        "id": "cargo",
+        "quality_status": "benchmark-provisional",
+        "triangles": 2964,
+        "exported_vertices": 5867,
+        "materials": [
+          "instrument_ivory",
+          "oxidized_iron",
+          "split_heartwood",
+          "tanned_leather",
+          "waterlogged_ash",
+          "waxed_canvas"
+        ],
+        "bounds_min_m": [
+          -0.6450002625502613,
+          0.015774824716306757,
+          -1.8438102148638729
+        ],
+        "bounds_max_m": [
+          0.6000002628353568,
+          1.1090002434162969,
+          1.0500001510425137
+        ]
+      },
+      {
+        "id": "rock_01",
+        "quality_status": "benchmark-provisional",
+        "triangles": 400,
+        "exported_vertices": 790,
+        "materials": [
+          "basalt_lamination"
+        ],
+        "bounds_min_m": [
+          -1.3986496925354004,
+          -0.030556024983525276,
+          -1.0665102005004883
+        ],
+        "bounds_max_m": [
+          1.5322186946868896,
+          1.3824654817581177,
+          1.124758243560791
+        ]
+      },
+      {
+        "id": "rock_02",
+        "quality_status": "benchmark-provisional",
+        "triangles": 378,
+        "exported_vertices": 746,
+        "materials": [
+          "basalt_lamination"
+        ],
+        "bounds_min_m": [
+          -1.990809440612793,
+          -0.03469129279255867,
+          -1.2526934146881104
+        ],
+        "bounds_max_m": [
+          2.2498583793640137,
+          1.7140212059020996,
+          1.2979320287704468
+        ]
+      },
+      {
+        "id": "rock_03",
+        "quality_status": "benchmark-provisional",
+        "triangles": 388,
+        "exported_vertices": 766,
+        "materials": [
+          "basalt_lamination"
+        ],
+        "bounds_min_m": [
+          -0.9962211847305298,
+          -0.023964356631040573,
+          -0.6840057969093323
+        ],
+        "bounds_max_m": [
+          1.0064857006072998,
+          0.6295822858810425,
+          0.7619673013687134
+        ]
+      },
+      {
+        "id": "reed_clump",
+        "quality_status": "benchmark-provisional",
+        "triangles": 772,
+        "exported_vertices": 907,
+        "materials": [
+          "split_heartwood",
+          "winter_reed"
+        ],
+        "bounds_min_m": [
+          -0.3798910975456238,
+          -0.0008203827310353518,
+          -0.4030158221721649
+        ],
+        "bounds_max_m": [
+          0.5406526923179626,
+          1.1124436855316162,
+          0.356376975774765
+        ]
+      },
+      {
+        "id": "dead_ash",
+        "quality_status": "benchmark-provisional",
+        "triangles": 1996,
+        "exported_vertices": 3942,
+        "materials": [
+          "split_heartwood",
+          "waterlogged_ash"
+        ],
+        "bounds_min_m": [
+          -1.1137213680555775,
+          -0.04193586987794344,
+          -0.6455177127908043
+        ],
+        "bounds_max_m": [
+          1.2687786881359842,
+          4.957055040242621,
+          0.603126498244956
+        ]
+      },
+      {
+        "id": "surveyor",
+        "quality_status": "benchmark-provisional",
+        "triangles": 6520,
+        "exported_vertices": 8014,
+        "materials": [
+          "oxide_red",
+          "oxidized_iron",
+          "surveyor_skin",
+          "tanned_leather",
+          "tar_and_recesses",
+          "waxed_canvas",
+          "wool_trousers"
+        ],
+        "bounds_min_m": [
+          -0.3228738009929657,
+          0.0,
+          -0.2199999988079071
+        ],
+        "bounds_max_m": [
+          0.32288387417793274,
+          1.7828340530395508,
+          0.16398881375789642
+        ]
+      },
+      {
+        "id": "grazer",
+        "quality_status": "benchmark-provisional",
+        "triangles": 4504,
+        "exported_vertices": 5011,
+        "materials": [
+          "grazer_damp_fur",
+          "grazer_hoof",
+          "tar_and_recesses"
+        ],
+        "bounds_min_m": [
+          -0.2300001084804535,
+          0.004999995231628418,
+          -0.8350000381469727
+        ],
+        "bounds_max_m": [
+          0.23000003397464752,
+          1.2713537216186523,
+          0.7022872567176819
+        ]
+      }
+    ]
+  },
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "regression_checks": 126,
+  "benchmark": {
+    "acceptance": "All commands accepted; p95 below 8 ms on the measured machine. GPU performance is a separate gate.",
+    "accepted": 1000,
+    "benchmark": "sounding-simulation-v1",
+    "commands": 1000,
+    "dispatch_max_ms": 1.498,
+    "dispatch_p50_ms": 0.226,
+    "dispatch_p95_ms": 0.709,
+    "engine": "4.5.1-stable (official)",
+    "excludes": "Rendering, audio, assets, save I/O, startup, world streaming; resets every six commands",
+    "includes": "Command validation, A* preview, minute ticks, physiology, ecology, completion and journal",
+    "interruptions": 0,
+    "logical_processors": 9,
+    "os": "Linux",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "total_ms": 282.397,
+    "world_minutes": 14818
+  },
+  "pack": {
+    "path": "build/EndlessSurvival.pck",
+    "bytes": 16120116,
+    "sha256": "133ebb572ee7acfaf46fce987fc0896bda17bdb1ab2f2873c13c2a27a0c9f8d3",
+    "headless_startup_passed": true,
+    "isolated_resource_root": true
+  }
+}

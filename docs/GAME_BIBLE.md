@@ -185,14 +185,14 @@ The benchmark covers approximately 66 × 58 meters with a two-meter logical grid
 
 | Element | Approximate world X/Z | Purpose |
 | --- | --- | --- |
-| Gauge-house | −8 / −5 | A believable maintained building, sheltered rest and the warm visual anchor. |
-| Sounding mast | 3 / −2 | Pressure evidence, survey interaction and a distinctive silhouette. |
-| Stranded cargo | 9 / 7 | A finite salvage opportunity near increasing exposure. |
-| Reedbed | 5 / 12 | Habitat and a finite forage opportunity. |
-| Player opening position | −3 / 5 | A readable view of shelter, route and exposed work. |
+| Gauge-house | −8 / −6 | A believable maintained building, sheltered rest and the warm visual anchor. |
+| Sounding mast | 2 / −2 | Pressure evidence, survey interaction and a distinctive silhouette. |
+| Stranded cargo | 8 / 8 | A finite salvage opportunity near increasing exposure. |
+| Reedbed | 4 / 12 | Habitat and a finite forage opportunity. |
+| Player opening position | −4 / 6 | A readable view of shelter, route and exposed work. |
 | Brine channel | Around X = 10, meandering | Elevation, surface response and changing access. |
 
-These coordinates are scene composition targets, not fictional geography. Adjust them when pathfinding, slope readability or framing provides a concrete reason.
+These coordinates record the founding render positions in meters. The gauge-house interaction point is its outside approach at (−8, −2); the building footprint is solid. Adjust composition and the shared content definition together when pathfinding, slope readability or framing provides a concrete reason.
 
 ### First-session question
 

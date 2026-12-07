@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "content_id": "sounding-basin-v2",
+  "seed": 81733,
+  "resolution": [
+    1600,
+    1000
+  ],
+  "source": "Actual native game viewports; no offline asset render or image editing",
+  "production_art_approved": false,
+  "images": {
+    "witness-nine-detail.png": {
+      "bytes": 953600,
+      "sha256": "b6255300a4e5aee02494d268482d05b02799bcfd1919544e925b084f37733f91"
+    },
+    "witness-nine-forward-plus.png": {
+      "bytes": 1150153,
+      "sha256": "f62beb8705e17233d6f1d0701e47c4be3be58197982ca0ff6ac469165a6f35fe"
+    },
+    "witness-nine-high.png": {
+      "bytes": 892779,
+      "sha256": "7a92eb649f93ce195c9321588ce30a8ab60de795f9ceb0087f17b56838376982"
+    },
+    "witness-nine-low.png": {
+      "bytes": 1157153,
+      "sha256": "820bf408fe7a6f13f7c7822ea3ec57c55c5d170155e2699811cc2531e616f5a7"
+    }
+  }
+}

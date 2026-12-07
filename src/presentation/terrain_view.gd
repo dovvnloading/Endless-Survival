@@ -36,6 +36,12 @@ func build() -> void:
 	water.mesh = plane
 	var water_material := ShaderMaterial.new()
 	water_material.shader = preload("res://src/presentation/shaders/brine.gdshader")
+	## Exact sampled geography drives absorption/shallow color as the tide moves.
+	var heights := Image.create(217,193,false,Image.FORMAT_RF)
+	for iz in range(193):
+		for ix in range(217):
+			heights.set_pixel(ix,iz,Color(World.height_m(-54.0+ix*STEP,-48.0+iz*STEP),0,0))
+	water_material.set_shader_parameter("terrain_height",ImageTexture.create_from_image(heights))
 	water.material_override = water_material
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)

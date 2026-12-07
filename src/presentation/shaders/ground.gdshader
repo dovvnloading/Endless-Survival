@@ -22,8 +22,8 @@ void vertex() {
 void fragment() {
 	vec2 p = world_position.xz;
 	float broad = noise(p * 0.19) * 0.60 + noise(p * 0.73) * 0.27 + noise(p * 3.2) * 0.13;
-	float grain = noise(p * 28.0);
-	vec3 soil = mix(vec3(0.055,0.065,0.051), vec3(0.135,0.145,0.095), smoothstep(0.25,0.78,broad));
+	float grain = noise(p * 5.0);
+	vec3 soil = mix(vec3(0.073,0.082,0.066), vec3(0.158,0.165,0.121), smoothstep(0.25,0.78,broad));
 	vec3 shale = mix(vec3(0.10,0.125,0.125),vec3(0.19,0.20,0.17),broad);
 	float stone = smoothstep(0.10,0.30,1.0-world_normal.y);
 	soil = mix(soil,shale,stone * 0.85);
