@@ -1,7 +1,7 @@
 # Endless Survival — Architecture
 
 **Updated:** 2026-12-07
-**Status:** founding architecture; the local deterministic core and native Compatibility interaction smoke are verified. Production art and target-hardware acceptance remain separate open gates.
+**Status:** founding architecture with the M1 provisioning increment. Consult [VALIDATION](VALIDATION.md) for the exact exercised revision and results. Production art, human first-week playtesting and target-hardware acceptance remain open gates.
 **Related authority:** [AGENTS](../AGENTS.md), [Game Bible](GAME_BIBLE.md), [Art Bible](ART_BIBLE.md), [Decisions](DECISIONS.md), [Technical debt](TECHNICAL_DEBT.md).
 
 ## 1. Technical position
@@ -26,8 +26,9 @@ The supported rendering features differ between backends. Keep a useful fallback
 
 | Module | Responsibility | Must not own |
 | --- | --- | --- |
-| `src/content/world_definition.gd` | World revision, geographic field, grid bounds, solid cells, POIs, tide function and clock formatting. | Live player state, visual scene nodes, frame time. |
+| `src/content/world_definition.gd` | World revision, geographic field, grid bounds, solid cells, POIs, tide/rain schedules, provisioning constants and clock formatting. | Live player state, visual scene nodes, frame time. |
 | `src/simulation/simulation.gd` | Command validation, intent costs, minute updates, physiology, finite sites, seeded ecology, completion, interruption and journal. | Input, camera, animation, audio, filesystem, scene graph. |
+| `src/simulation/provisioning.gd` | Provisioning defaults, requirements, preview details, spending/completion and scheduled catchment/harvest updates. | Scene state, filesystem, independent clocks or random streams. |
 | `src/simulation/pathfinder.gd` | Stable four-neighbor A* over integer cell pairs and current traversability. | Character movement tweens, physics-engine authority, world streaming. |
 | `src/persistence/save_store.gd` | Whole-snapshot validation, canonical JSON, integrity digest, staged save replacement and safe loading. | Game rules, UI policy, partial mutation of live state. |
 | `src/presentation/terrain_view.gd` | Continuous render mesh, picking surface, brine plane and material parameters derived from content/state. | A competing terrain model or survival calculations. |
@@ -48,8 +49,8 @@ The simulation state is a JSON-compatible dictionary containing only dictionarie
 | State section | Contents |
 | --- | --- |
 | Root | Seed, saved RNG state, elapsed minute and accepted-command count. |
-| Player | Integer `[x,z]` cell, health, warmth, hydration, fatigue, stress, bleeding, inventory and life state. |
-| World | Integer brine level in millimetres, cargo/survey flags, finite reed stock and two identified animals. |
+| Player | Integer `[x,z]` cell, health, warmth, hydration, nutrition, fatigue, stress, bleeding, inventory including raw roots, and life state. |
+| World | Integer brine level in millimetres, cargo/survey flags, reed/root stock, roof repair, cistern water, accumulated collection minutes and two identified animals. |
 | Journal | At most 32 timestamped entries with bounded text and a known event kind. |
 
 Condition values use **0–1000** internal units. Their display can show percentages without losing integer resolution. Inventory quantities are integer counts. One engine unit is one metre; Y is up; the logical grid uses two-metre cells. The current domain is `x=-16…16`, `z=-14…14`—957 cells, with a center-to-center span of 64 × 56 metres. Visible terrain and background formations can extend outside the playable boundary without implying simulated neighboring regions.
@@ -71,11 +72,11 @@ if preview.ok:
     var result = simulation.dispatch(command)
 ```
 
-`preview()` is read-only and returns `ok`, `reason`, `duration`, `path`, `risk` and `action_label`. Repeated previews cannot consume RNG, journal entries, inventory or minutes. Invalid dispatches return `elapsed=0` and preserve the complete state. `snapshot()` returns a deep copy.
+`preview()` is read-only and returns `ok`, `reason`, `duration`, `path`, `risk` and `action_label`. Relevant work also returns `cost_text` and `outcome_text`; water drawing quotes a `transfer_count`. Repeated previews cannot consume RNG, journal entries, inventory or minutes. Invalid dispatches return `elapsed=0` and preserve the complete state. `snapshot()` returns a deep copy.
 
 `dispatch()` returns `ok`, `reason`, `elapsed`, `interrupted` and newly generated `events`. A valid action that is interrupted still has `ok=true`: its intent was accepted and some consequences happened. Presentation must distinguish rejection from partial completion.
 
-The founding action costs are implemented in the core: survey 10 minutes, salvage 20, forage 15, shelter rest 30, bandage 5 and drink 2. Waiting accepts 15, 30 or 60 minutes. Movement costs depend on an A* path, uphill effort and whole-minute rounding, at an approximate baseline of 12 metres per minute. Route planning is the unit of intent; deliberately splitting a journey into many commands introduces rounding costs.
+Action costs are implemented in the core: survey 10 minutes, salvage 20, forage 15, roof repair 45, water drawing 5, root harvesting 20, cooking 15, eating 4, bandage 5 and drink 2. Shelter rest accepts 30, 120 or 360 minutes; omitted duration remains 30. Waiting accepts 15, 30 or 60 minutes. Movement costs depend on an A* path, uphill effort and whole-minute rounding, at an approximate baseline of 12 metres per minute. Route planning is the unit of intent; deliberately splitting a journey into many commands introduces rounding costs.
 
 ### Minute update order
 
@@ -83,41 +84,48 @@ For each minute of an accepted action:
 
 1. Increment elapsed world time and evaluate the pressure tide.
 2. For a movement command, advance adjacent route cells within that minute's effort budget. Recheck each cell against the new brine level before entering it.
-3. Apply exposure, hydration, fatigue, stress, injury and life-state consequences.
-4. Advance scheduled ecology and pressure-cycle events.
+3. Apply exposure, hydration, nutrition, fatigue, stress, injury and life-state consequences.
+4. Advance scheduled ecology, catchment, harvest-stock and pressure-cycle events.
 5. Test interruption and death. Stop at that minute if required.
 
 For movement, exposure uses the **maximum brine depth encountered during that minute**, including the starting cell and every traversed cell. This conservative approximation prevents crossing deep water for free merely because a grouped movement finishes on a dry bank. It can charge a full minute of exposure for a shorter wet crossing; finer exposure integration is an explicit future design choice, not an undocumented physics assumption.
 
 Stationary actions interrupt above 0.18 m local brine depth. Abrasive exposure above 0.25 m adds bleeding; depth above 0.42 m blocks ordinary routes and causes severe exposure damage. A newly flooded starting cell may still attempt an escape route if a neighboring safe route exists. Health below the severe-injury threshold interrupts long work; death interrupts at the actual fatal minute.
 
-Consumables are spent when treatment/drinking begins. Completion effects are granted only if the action finishes. Interrupted salvage does not grant cargo; interrupted treatment does not retroactively remove elapsed blood loss; an interrupted drink does not restore hydration. A partial movement keeps the last reached cell. No interrupted command rewinds world time.
+Dressings, carried drinks, meals, cooking roots and cooking fuel are spent when their action begins. Repair components and harvest stock are spent on completion. Water drawing transfers the amount quoted at dispatch, up to three stored measures and the six-water draw allowance; rain arriving during the job does not change that quote. Completion effects are granted only if the action finishes. Interrupted salvage does not grant cargo; interrupted treatment does not retroactively remove elapsed blood loss; an interrupted drink does not restore hydration. A partial movement keeps the last reached cell. No interrupted command rewinds world time.
+
+Rest interrupts when hydration or nutrition crosses below 120 during that command. Beginning another rest already below the threshold does not retrigger that crossing; the warning remains visible and physiological damage continues. Below 150 health, dangerous work still interrupts, but stable sheltered rest can continue on dry ground without bleeding or health loss during the completed minute. Critical bleeding or continuing damage interrupts rest. This exception closes a repeated one-minute recovery trap; aggregate health and slow conditional healing remain a foundation, not a completed medical system.
 
 ## 5. Current independent world evolution
 
 The benchmark starts at local 16:10, elapsed minute zero. Its pressure tide rises linearly from −150 mm to 1350 mm over 120 minutes, then falls over the next 120. This is an authored test waveform, not fluid simulation or a geological model.
 
-Every committed minute affects the player and world. Wildlife updates every 15 minutes, changing reserves and moving toward dry ground or away from a nearby player. Reed stock regenerates by one patch after each 240-minute cycle, capped at four. Cargo stays depleted after recovery. These systems advance during rest and waiting as well as movement. They do not advance while the player studies a menu or closes the game.
+Every committed minute affects the player and world. Wildlife updates every 15 minutes, changing reserves and moving toward dry ground or away from a nearby player. Reed stock regenerates by one patch after each 240-minute cycle, capped at four. Accessible root stock increases by one every 1,440 minutes, capped at two; this represents newly accessible patches, not overnight plant growth. Cargo stays depleted after recovery. These systems advance during rest and waiting as well as movement. They do not advance while the player studies a menu or closes the game.
+
+Rain is an authored repeating schedule at elapsed-day intervals `[360,720)` and `[1080,1320)`. A repaired catchment collects one water per 90 completed rainy minutes, capped at six stored. Partial collection persists through dry periods; a full tank discards excess collection progress. The first rainy interval starts at minute 360, its first completed wet minute is 361 and its first yield is 450. This interval convention is shared by exposed-ground cooling. See [M1_ECONOMY](M1_ECONOMY.md) for all tuning values and the measured week policies.
+
+Presentation derives rain visibility, immediate ground wetness and an authored day/night lighting curve from saved time. It does not save a second weather flag. Rain streak motion uses shader frame time as a cosmetic effect; it cannot change collection or physiology. Neutral inspection lighting is an explicit developer capture mode and does not modify the watch. The gutter assemblies switch on repair state; the cistern pointer uses `0.95 + 0.10 * cistern_water` metres in house-local Y. A physical mounted lantern represents the station's warm local light.
 
 Ecological variation uses an explicit persisted Park–Miller generator. The presentation's scatter generator has a separate seed. Rendering a different frame, changing the camera or rebuilding a decorative grass batch cannot consume the simulation random stream.
 
-The current wildlife model is two local actors, not a complete ecosystem. Stress is recorded and can recover, but does not yet change attention or choices. There is no off-region scheduler, settlement economy, combat, NPC social system or weather simulation. Those capabilities require new designs and evidence rather than scaling claims based on this small scene.
+The current wildlife model is two local actors, not a complete ecosystem. Stress is recorded and can recover, but does not yet change attention or choices. There is no off-region scheduler, settlement economy, combat, NPC social system or dynamic weather model. Those capabilities require new designs and evidence rather than scaling claims based on this small scene.
 
 ## 6. Persistence and compatibility
 
-Save version **1**, current content revision **`sounding-basin-v2`**, consists of an envelope containing `version`, `content_id`, `sha256` and the complete state. The digest is calculated from sorted-key canonical JSON after numeric normalization. It detects accidental corruption; it is not encryption, a signature or an anti-cheat boundary. Revision v2 adds visible northwest terrain shelves and completes both outcrop footprints. It deliberately rejects v1 content saves; the schema itself did not change.
+Save version **2**, current content revision **`sounding-basin-v2`**, consists of an envelope containing `version`, `content_id`, `sha256` and the complete state. The digest is calculated from sorted-key canonical JSON after numeric normalization. It detects accidental corruption; it is not encryption, a signature or an anti-cheat boundary. Provisioning adds schema fields but does not change the current terrain, navigation or POI footprint, so content identity remains v2.
 
 Loading is transactional at the application boundary:
 
 1. Check the on-disk size before reading; reject more than 256 KiB. The string decoder applies the same byte limit before JSON parsing.
 2. Validate the complete envelope, exact schema keys, types, integer ranges, cell bounds, structural exclusions, unique wildlife identities and journal ordering.
 3. Require valid seed/RNG ranges, actual boolean flags, life state consistent with health, `turn <= minute`, and `brine_mm == water_at(minute)`.
-4. Require the known content revision and schema version; normalize JSON numbers to integers and verify the digest.
-5. Replace the live state only after all checks pass.
+4. Require the known content revision and schema 1 or 2; normalize JSON numbers to integers and verify the original version's canonical digest. Schema 2 additionally validates finite cistern/root capacity and rejects collection progress in a broken or full catchment.
+5. For a valid schema-1/content-v2 watch only, deep-copy the state, install explicit provisioning defaults and validate the complete schema-2 result. Existing fields are preserved; no retroactive rain or food is credited.
+6. Replace the live state only after all checks pass.
 
-Writing uses a sibling `.tmp` file, flushes and closes it, reads it back through the decoder, then renames it over the destination. Validation or staging-write failure leaves the previous save intact. A failed rename reports an error rather than deleting the destination first. This is a single-process save foundation; durable power-loss guarantees, concurrent writers, slot management, backups and migrations remain separate work.
+Writing uses a sibling `.tmp` file, flushes and closes it, reads it back through the decoder, then renames it over the destination. Validation or staging-write failure leaves the previous save intact. A failed rename reports an error rather than deleting the destination first. This is a single-process save foundation; durable power-loss guarantees, concurrent writers, slot management, backups and a general migration framework remain separate work.
 
-Unknown/future versions and other content revisions **reject deliberately**. There is no migration system yet. A schema or content change that invalidates saves must either add and test a migration or explicitly declare the break in the decision log and release notes.
+Unknown/future versions and other content revisions **reject deliberately**. The narrow historical migration is protected by a real schema-1 fixture and continuation tests. It initializes nutrition 800, raw roots 0, broken roof, cistern water 2, collection progress 0 and accessible root stock 1. A later schema or content change must add and test its own migration or explicitly declare the break in the decision log and release notes.
 
 ## 7. Content and asset pipeline
 
@@ -129,15 +137,16 @@ The terrain uses a continuous sampled mesh with irregular rock meshes and a sepa
 
 ## 8. Validation and budgets
 
-| Evidence | Status at founding architecture review | What it proves |
+| Gate | Contract | Evidence boundary |
 | --- | --- | --- |
-| `tests/test_runner.gd` | **126 checks passed locally** on Godot 4.5.1, 2026-12-07. | Behavioral transitions, replay, path rules, interruptions, causal exposure/death, finite rewards and save validation/replacement. |
-| `tests/benchmark.gd` | **1,000 accepted commands measured locally**; see the report. | CPU cost of the stated small simulation workload. |
-| Rendered interaction smoke | **24 checks passed**, no failures, at 1600 × 1000 on Compatibility / llvmpipe software OpenGL. | Native composition, camera/input, focused-button Enter/Space, J note folding, work, interrupted-route presentation and integrated save/load. This does not approve production art or real-audio output. |
-| Target-hardware Forward+ review | **Open.** | Intended art tier and GPU budget at the target resolution. |
-| Resource-pack build and remote CI | **Source-isolated PCK startup passed locally**; the observed remote Ubuntu run is recorded in [VALIDATION](VALIDATION.md). | The named core/content/pack workflow. Linux/Windows executable exports and other platform combinations remain untested. |
+| `tests/test_runner.gd` | Behavioral transitions, replay, path rules, interruption/death, finite rewards, provisioning and historical/current save validation. | Core checks run without rendering. |
+| `tests/first_week.gd` | Two informed public-command policies, a neglect control, resource accounting and mid-run disk-save continuation. | Repeated invariant observations are not distinct tests or human play sessions. |
+| `tests/benchmark.gd` | 1,000 accepted commands, including route queries and minute updates; reset every six commands. | CPU dispatch cost excludes rendering, assets, audio, save I/O and startup. It is not a sustained-world stress test. |
+| Native rendered smoke | Real input, camera, site-work controls, resource conversion, visible repair/gauge, rain/night, HUD bounds and save/load projection. | Requires a display. Actual captures must be inspected; Dummy audio does not establish listening quality. |
+| Target-hardware Forward+ review | Named machine, repeatable camera path, stated settings and reviewed image/performance distributions. | Still open; software-rendered images cannot pass the GPU budget. |
+| Resource-pack build and remote CI | Export a PCK and launch it from an empty resource root; run the same gates on a fresh remote runner. | Certifies only the observed pack/workflow. Native executable exports require separate exercise. |
 
-The current local full-validation report records p50 dispatch **0.226 ms**, p95 **0.709 ms** and maximum **1.498 ms**, with 1,000 accepted commands spanning 14,818 world minutes on a Linux AMD EPYC 9V74 environment. The benchmark resets every six commands and excludes rendering, assets, audio, save I/O and startup. It is not a sustained-world stress test. Retained evidence is summarized in [VALIDATION](VALIDATION.md); `reports/local/simulation-benchmark.json` is the generated latest-run report, and `artifacts/simulation-benchmark.json` preserves the earlier founding baseline. A new invocation may legitimately differ.
+The authoritative observations, hardware descriptions and retained machine-readable reports are in [VALIDATION](VALIDATION.md). Earlier M0 observations remain in [VALIDATION_M0](VALIDATION_M0.md). Generated latest-run reports live under `reports/local/`; accepted checkpoints are copied to `reports/` with milestone-specific names. New runs may legitimately have different timing distributions. Avoid copying a prior run's performance numbers into a claim about a new revision.
 
 The benchmark's current p95 gate is below 8 ms on its measured runner. The visual target is 1080p at a 95th-percentile frame time below 16.7 ms on a documented desktop reference machine. That GPU target remains a target until measured. Software-rendered validation is valuable for defects, but is not evidence of target-machine frame rate.
 
@@ -151,6 +160,6 @@ The next meaningful architecture extensions should answer measured needs:
 - Introduce region identity, persistent chunk state and scheduled distant updates when a second region must evolve without being rendered. Define conservation and catch-up semantics before implementing streaming.
 - Extract physiology, ecology or interaction rules into focused pure modules when their current functions become difficult to reason about. Do not create a framework for nonexistent systems.
 - Consider native GDExtension code only after profiling identifies a costly stable algorithm and an end-to-end test protects its contract.
-- Add versioned content data and migrations when authors actually need multiple scenarios and preserved player saves.
+- Extend versioned content data and the explicit migration path when authors need another scenario or historical schema; retain each real fixture.
 
 A new feature must preserve command validation, deterministic minute ordering, save integrity and honest rendered acceptance. Those contracts are more valuable than a speculative class hierarchy.

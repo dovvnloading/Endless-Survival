@@ -51,6 +51,9 @@ func set_water(level: float) -> void:
 	water.position.y = level
 	ground_material.set_shader_parameter("water_level",level)
 
+func set_rain(raining: bool) -> void:
+	ground_material.set_shader_parameter("rain_wetness",0.55 if raining else 0.0)
+
 static func cell_position(cell: Array) -> Vector3:
 	var x: float = float(cell[0])*World.CELL_SIZE
 	var z: float = float(cell[1])*World.CELL_SIZE

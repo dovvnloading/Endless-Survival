@@ -247,6 +247,36 @@ def main() -> int:
             summary = re.search(r"SIMULATION TESTS: (\d+) checks, 0 failures", output)
             require(summary is not None and int(summary.group(1)) > 0, "Test suite did not report completed passing checks")
             report["regression_checks"] = int(summary.group(1))
+            first_week_path = reports / "first-week.json"
+            first_week_path.unlink(missing_ok=True)
+            week_output = run_engine(engine, [*common, "--script", "tests/first_week.gd", "--",
+                                              "--output=reports/local/first-week.json"],
+                                     "Seven-day provisioning and save continuation", reports / "first-week.log")
+            week_summary = re.search(r"FIRST-WEEK TESTS: (\d+) checks, 0 failures", week_output)
+            require(week_summary is not None and int(week_summary.group(1)) > 0,
+                    "First-week scenario did not report completed passing checks")
+            first_week = json.loads(first_week_path.read_text(encoding="utf-8"))
+            require(first_week["status"] == "passed" and not first_week["failures"],
+                    "First-week scenario reported failed invariants")
+            successes = [item for item in first_week["scenarios"] if item["repair_policy"]]
+            counterfactuals = [item for item in first_week["scenarios"] if not item["repair_policy"]]
+            require(len(successes) == 2 and all(item["outcome"] == "survived"
+                    and item["elapsed_minutes"] >= first_week["target_minutes"]
+                    and item["continuation_commands"] >= 20 for item in successes),
+                    "Both first-week policies must survive and verify substantial saved continuation")
+            require(len(counterfactuals) == 1
+                    and counterfactuals[0]["outcome"] == "expected_provision_failure"
+                    and counterfactuals[0]["elapsed_minutes"] < first_week["target_minutes"],
+                    "Neglecting the repair must demonstrate finite-water failure")
+            report["first_week"] = {
+                "report": "reports/local/first-week.json", "checks": int(week_summary.group(1)),
+                "target_minutes": first_week["target_minutes"], "successful_policies": len(successes),
+                "counterfactual_policies": len(counterfactuals),
+                "human_playtest": False, "m1_quality_approval": False,
+                "scenarios": [{key: item[key] for key in ("name", "outcome", "elapsed_minutes",
+                               "commands", "maintenance_commands", "continuation_commands")}
+                              for item in first_week["scenarios"]],
+            }
             benchmark_path = reports / "simulation-benchmark.json"
             benchmark_path.unlink(missing_ok=True)
             run_engine(engine, [*common, "--script", "tests/benchmark.gd", "--",

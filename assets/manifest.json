@@ -4,45 +4,97 @@
   "generator": "tools/generate_assets.py",
   "generator_runtime": "Blender 4.3.2",
   "units": "meters",
-  "coordinates": "glTF Y-up, character forward -Z, origin at ground",
+  "coordinates": "glTF Y-up, front -Z; ground origin unless an attachment/light-center origin is documented per asset",
   "provenance": "Original procedural geometry and textures created for Endless Survival; no third-party artwork.",
   "status": "Provisional benchmark assets; requires rendered art-direction review. Not hero-asset approval.",
   "assets": [
     {
       "id": "gauge_house",
       "path": "assets/models/gauge_house.glb",
-      "sha256": "893034035d41bf201a0679a3a5ecf48880821063d1844d43dff4b52fd6bec34a",
-      "bytes": 7740556,
-      "triangles": 35834,
-      "vertices": 18584,
+      "sha256": "8974d2d500383a84c3c138154d7366e1abae29a5dfcfbddc3bdeb1ec420207f6",
+      "bytes": 8758540,
+      "triangles": 46700,
+      "vertices": 24182,
       "materials": [
         "chalk_limestone",
         "instrument_ivory",
+        "oxide_red",
         "oxidized_iron",
         "split_heartwood",
         "tar_and_recesses",
         "waterlogged_ash",
         "weathered_zinc"
       ],
-      "material_count": 7,
+      "material_count": 8,
       "bounds_min_m": [
-        -3.4219,
+        -3.4266,
         -0.0124,
-        -3.6132
+        -3.6533
       ],
       "bounds_max_m": [
-        3.455,
+        3.4553,
         4.545,
         2.419
       ],
-      "notes": "Weathered 6\u00d74m gauge house. Front faces -Z. Includes fixed closed door; decorative interior is not navigable. Roof height 3.9m, chimney 4.55m.",
+      "notes": "Weathered 6\u00d74m gauge house, front -Z; closed fixed door. Revised closed gables, correctly oriented timber grain, selective split board ends, fitted roof repair, actual half-round catchment and wall-mounted closed rainwater reservoir. Reservoir footprint local X=1.81..2.53, Z=-2.86..-2.14; tap reaches Z=-2.984. CisternLevelMarker is a retained mesh node: set local Y to 0.95 + 0.10 * measures (0..6). Companion gutter_broken/repaired assets share this house origin and transform; show exactly one. Chimney reaches 4.55m. Foundation art, not production approval.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "gutter_broken",
+      "path": "assets/models/gutter_broken.glb",
+      "sha256": "6ea1656b092826b3f82448a894d70047d4e234e252cd50165a0252ac1d760d2a",
+      "bytes": 1800824,
+      "triangles": 108,
+      "vertices": 68,
+      "materials": [
+        "oxidized_iron",
+        "tar_and_recesses",
+        "weathered_zinc"
+      ],
+      "material_count": 3,
+      "bounds_min_m": [
+        2.0486,
+        2.0672,
+        -2.7468
+      ],
+      "bounds_max_m": [
+        2.4621,
+        2.394,
+        -2.383
+      ],
+      "notes": "Broken rain-catchment connector. Identical pivot/scale/yaw to gauge_house.glb, not a standalone ground-centered prop. Dropped outlet misses the fixed screened receiver. Show only while collection is damaged. No simulation state is embedded.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "gutter_repaired",
+      "path": "assets/models/gutter_repaired.glb",
+      "sha256": "1a8637492ac83f3e7c6262a371f5645710ee0732bdf3ecfa53f01643f5485d02",
+      "bytes": 1830324,
+      "triangles": 816,
+      "vertices": 430,
+      "materials": [
+        "oxidized_iron",
+        "weathered_zinc"
+      ],
+      "material_count": 2,
+      "bounds_min_m": [
+        2.115,
+        2.0431,
+        -2.5144
+      ],
+      "bounds_max_m": [
+        2.2475,
+        2.365,
+        -2.375
+      ],
+      "notes": "Repaired rain-catchment connector. Identical pivot/scale/yaw to gauge_house.glb. Continuous sealed run from outlet to receiver, with two retaining bands. Show only after repair. No simulation state is embedded.",
       "quality_status": "benchmark-provisional"
     },
     {
       "id": "sounding_mast",
       "path": "assets/models/sounding_mast.glb",
-      "sha256": "76beab660d627b0e23ed86fdd5d0e257fcb2e12d97f551236d17b7cd5b469cca",
-      "bytes": 3840504,
+      "sha256": "2f215cfd43fb767b973ab0864e9214a027d6718fdd4f178254257bad231a5a83",
+      "bytes": 3695696,
       "triangles": 12516,
       "vertices": 6504,
       "materials": [
@@ -70,8 +122,8 @@
     {
       "id": "cargo",
       "path": "assets/models/cargo.glb",
-      "sha256": "2785474ae0592daf493a9a654abd2ee3a86e05fbcc2a8383c9842242fe4639f1",
-      "bytes": 4868068,
+      "sha256": "60d0b02db72f8c1a57f25eca87744dcc773342f0ecc252b441aee6252d09f7d0",
+      "bytes": 4868076,
       "triangles": 2964,
       "vertices": 1542,
       "materials": [
@@ -99,8 +151,8 @@
     {
       "id": "rock_01",
       "path": "assets/models/rock_01.glb",
-      "sha256": "4da95db2f4579f38d4f4710fc07c84db21eead920b5d40bf444e1a307194f265",
-      "bytes": 1081384,
+      "sha256": "336e2e3e9fd635ed9d97860fa4a9eb6050bfb7d64b03797f7953c052bda0cf26",
+      "bytes": 1081388,
       "triangles": 400,
       "vertices": 202,
       "materials": [
@@ -123,8 +175,8 @@
     {
       "id": "rock_02",
       "path": "assets/models/rock_02.glb",
-      "sha256": "b3291cce4e55baf7299a24f152806db76403bd9e9640cd5759cdad912584bc27",
-      "bytes": 1079848,
+      "sha256": "bdd2d48e1e168dca2d1192b80767fef2325d9ce19e13c774b1983a2f2ef40891",
+      "bytes": 1079844,
       "triangles": 378,
       "vertices": 191,
       "materials": [
@@ -147,7 +199,7 @@
     {
       "id": "rock_03",
       "path": "assets/models/rock_03.glb",
-      "sha256": "a8afe971fa0091bb5f91f6dd7403fa0e20e44bdb1f91898b372fb4e8355c99ab",
+      "sha256": "d124df4898e27ecd188a1a13557a86c7aae03ef4e1a66561f371d23b7a0cd6fc",
       "bytes": 1080548,
       "triangles": 388,
       "vertices": 196,
@@ -171,8 +223,8 @@
     {
       "id": "reed_clump",
       "path": "assets/models/reed_clump.glb",
-      "sha256": "b1dfaf86e76648e56f7dfc3d4118b2ddbef2327f8ffbbe326fda2653a24046d5",
-      "bytes": 1113768,
+      "sha256": "4388e93ce7c79faebc1903beaa8e2c0f2ed50918bb3111e398a9c95b4547b901",
+      "bytes": 1113784,
       "triangles": 772,
       "vertices": 678,
       "materials": [
@@ -196,8 +248,8 @@
     {
       "id": "dead_ash",
       "path": "assets/models/dead_ash.glb",
-      "sha256": "3557f07bda79dd34a6e4285f29978f83d22a5f73579ed892695c597e16e44155",
-      "bytes": 2256840,
+      "sha256": "bb5a74569fe027026df9ecff08c2b5027980416ca9abc857c946f1fc738a6700",
+      "bytes": 2256856,
       "triangles": 1996,
       "vertices": 1042,
       "materials": [
@@ -221,8 +273,8 @@
     {
       "id": "surveyor",
       "path": "assets/models/surveyor.glb",
-      "sha256": "802349fb7305872c0f530aa0ab7e48182d8c5b72eecc60c7da5109e9f2411456",
-      "bytes": 3028940,
+      "sha256": "f7be3cc3d6d5177d2cddbb05b0b6bf98a91836fa016d1c66824a54b9dc06833e",
+      "bytes": 3028944,
       "triangles": 6520,
       "vertices": 3352,
       "materials": [
@@ -251,8 +303,8 @@
     {
       "id": "grazer",
       "path": "assets/models/grazer.glb",
-      "sha256": "03ee823e89d2a003d4c442dba6ddd2d342d1fb627cb1fd8a31754aa588344600",
-      "bytes": 190540,
+      "sha256": "576b7a4c51087535074d480ad558de4056a9c5b2b4e08ad755cc10d2eb2c50cb",
+      "bytes": 190548,
       "triangles": 4504,
       "vertices": 2314,
       "materials": [
@@ -272,6 +324,32 @@
         0.7023
       ],
       "notes": "Lean shore ungulate, shoulder 0.98m including neck, body 1.15m nose-to-tail. Anatomical hocks and hooves; static provisional wildlife mesh, not a completed creature animation asset.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "watch_lantern",
+      "path": "assets/models/watch_lantern.glb",
+      "sha256": "ebddd2d62c4f9188473c12917bdb190280b583ebb5c672418926cbbb0efd5881",
+      "bytes": 1101592,
+      "triangles": 2016,
+      "vertices": 1066,
+      "materials": [
+        "oxidized_iron",
+        "watch_lantern_core",
+        "watch_lantern_glass"
+      ],
+      "material_count": 3,
+      "bounds_min_m": [
+        -0.126,
+        -0.22,
+        -0.126
+      ],
+      "bounds_max_m": [
+        0.126,
+        0.225,
+        0.4045
+      ],
+      "notes": "Original compact wall-mounted watch lantern, 0.252m wide and 0.445m tall; origin at the warm wick/native light center, front -Z. Bracket reaches +Z=0.405m toward the wall. Intended house-local mount (0,2.05,-2.35), at house yaw/scale; world mount (-8,4,-3.65) at yaw PI in Witness Nine. Weathered iron hood/cup/guard/bracket, restrained transparent glazing and a small warm emissive core. Three material surfaces, existing iron maps, no new texture pack and no exported light node. Native OmniLight remains authoritative for illumination; rendered night acceptance belongs to the integrated scene.",
       "quality_status": "benchmark-provisional"
     }
   ],
@@ -293,18 +371,18 @@
     },
     {
       "path": "assets/textures/chalk_limestone_albedo.png",
-      "bytes": 357548,
-      "sha256": "76386c3c90067693b4bcc8d798c9ec6480ea30af7da414c9dc119ae19bec6072"
+      "bytes": 321019,
+      "sha256": "34d65cf37f99a4794112c4d89ed829483ad7fd89644e8d3adb438dcbbb0272d9"
     },
     {
       "path": "assets/textures/chalk_limestone_normal.png",
-      "bytes": 524860,
-      "sha256": "d30e1ef97886b6729339b861118f44656e21a15b98cf693a37547f0b0a328474"
+      "bytes": 448717,
+      "sha256": "742e1b6c79751d70b60d6af4affefa5e0862af033680f55baa8e79b6796eb4dd"
     },
     {
       "path": "assets/textures/chalk_limestone_roughness.png",
-      "bytes": 210549,
-      "sha256": "ad060745e7688f8ae97ca7dd21fb4db8ec9af38782a85bc543d685dd7e867045"
+      "bytes": 178638,
+      "sha256": "d3b571ff0353564cc9a9be775f3d9d051ffda389722005937d4690a45e88b63b"
     },
     {
       "path": "assets/textures/oxidized_iron_albedo.png",
@@ -383,18 +461,18 @@
     },
     {
       "path": "assets/textures/weathered_zinc_albedo.png",
-      "bytes": 426686,
-      "sha256": "9bb2833e8497bcedf6fe5bb844ca839cc08e52c1791caf521dc6e3d74093b7ad"
+      "bytes": 262109,
+      "sha256": "602174649592393f57d9f84100a1877212b917b03642825baa476da2bdd84dd2"
     },
     {
       "path": "assets/textures/weathered_zinc_normal.png",
-      "bytes": 425359,
-      "sha256": "137285cfa1c021d30ef498084d508edd1a07110219c276f52f48660b987f8d33"
+      "bytes": 381186,
+      "sha256": "d927e3c6ab6d337dd7c0ce721f10bae376588cdfb62209cd9c2910c1e83f8888"
     },
     {
       "path": "assets/textures/weathered_zinc_roughness.png",
-      "bytes": 173649,
-      "sha256": "749700ceac345b21c13d3936d301dad6272f01125eef535048c31ffde6b2bc44"
+      "bytes": 152077,
+      "sha256": "08f5b3973746f6732edc706b71d3f8e26ad0302b867d1446d1331fd093a91471"
     }
   ]
 }

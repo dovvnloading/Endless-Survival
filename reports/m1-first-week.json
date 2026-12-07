@@ -1,0 +1,4553 @@
+{
+	"checkpoint_target_minute": 4320,
+	"checks": 6448,
+	"content_id": "sounding-basin-v2",
+	"counterfactual_policies": 1,
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"horizon": "Stop at the first complete command boundary at or after seven days; report the actual bounded overshoot.",
+	"limitations": "Scripted policies are not human playtests. Committed intents are not physical mouse clicks. This does not approve M1 art, hardware performance, long-term ecology or seven days of authored content.",
+	"scenario": "witness-nine-first-week-v1",
+	"scenarios": [
+		{
+			"accounting": {
+				"rain_minutes_lost_to_capacity": 900,
+				"reeds_replenished": 5,
+				"repaired_rain_minutes": 4200,
+				"roots_replenished": 6,
+				"water_captured": 36,
+				"water_drawn": 33
+			},
+			"checkpoint_minute": 4323,
+			"command_counts": {
+				"cook": 5,
+				"draw_water": 11,
+				"drink": 33,
+				"eat": 8,
+				"forage": 5,
+				"harvest": 5,
+				"move": 18,
+				"repair_roof": 1,
+				"rest": 41,
+				"salvage": 1,
+				"survey": 1
+			},
+			"commands": 129,
+			"completed_counts": {
+				"cook": 5,
+				"draw_water": 11,
+				"drink": 33,
+				"eat": 8,
+				"forage": 5,
+				"harvest": 5,
+				"move": 18,
+				"repair_roof": 1,
+				"rest": 41,
+				"salvage": 1,
+				"survey": 1
+			},
+			"continuation_commands": 72,
+			"drink_threshold": 400,
+			"elapsed_minutes": 10428,
+			"final_cistern": 5,
+			"final_player": {
+				"alive": true,
+				"bleeding": 0,
+				"cell": [
+					-4,
+					-1
+				],
+				"fatigue": 0,
+				"health": 1000,
+				"hydration": 242,
+				"inventory": {
+					"dressing": 8,
+					"ration": 3,
+					"raw_roots": 0,
+					"reed": 3,
+					"scrap": 0,
+					"water": 3
+				},
+				"nutrition": 386,
+				"stress": 0,
+				"warmth": 1000
+			},
+			"final_root_stock": 2,
+			"final_state_sha256": "5b678b84641cad3463b1034e2fa9107057735e6430d9a0b58f3a3e2b7149397f",
+			"interruptions": 0,
+			"maintenance_commands": 67,
+			"maintenance_commands_per_day": 9.25201380897583,
+			"minimum_conditions_at_command_boundaries": {
+				"health": 1000,
+				"hydration": 180,
+				"nutrition": 257,
+				"warmth": 656
+			},
+			"name": "survey-first",
+			"opening": [
+				"survey",
+				"salvage",
+				"forage",
+				"forage",
+				"harvest",
+				"repair_roof"
+			],
+			"outcome": "survived",
+			"overshoot_minutes": 348,
+			"repair_policy": true,
+			"seed": 81733,
+			"tide_delay_decisions": 6,
+			"tide_delay_minutes": 180,
+			"trace": [
+				{
+					"carried_water": 2,
+					"choice": "Travel: Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							1,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 816,
+					"interrupted": false,
+					"minute_after": 2,
+					"minute_before": 0,
+					"nutrition": 799,
+					"rations": 1
+				},
+				{
+					"carried_water": 2,
+					"choice": "Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"type": "survey"
+					},
+					"hydration": 806,
+					"interrupted": false,
+					"minute_after": 12,
+					"minute_before": 2,
+					"nutrition": 794,
+					"rations": 1
+				},
+				{
+					"carried_water": 2,
+					"choice": "Travel: Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							4,
+							4
+						],
+						"type": "move"
+					},
+					"hydration": 802,
+					"interrupted": false,
+					"minute_after": 14,
+					"minute_before": 12,
+					"nutrition": 793,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"type": "salvage"
+					},
+					"hydration": 782,
+					"interrupted": false,
+					"minute_after": 34,
+					"minute_before": 14,
+					"nutrition": 783,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 780,
+					"interrupted": false,
+					"minute_after": 35,
+					"minute_before": 34,
+					"nutrition": 783,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 765,
+					"interrupted": false,
+					"minute_after": 50,
+					"minute_before": 35,
+					"nutrition": 775,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 750,
+					"interrupted": false,
+					"minute_after": 65,
+					"minute_before": 50,
+					"nutrition": 768,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: harvest",
+					"cistern_water": 2,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 730,
+					"interrupted": false,
+					"minute_after": 85,
+					"minute_before": 65,
+					"nutrition": 758,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: repair_roof",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 724,
+					"interrupted": false,
+					"minute_after": 88,
+					"minute_before": 85,
+					"nutrition": 756,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: repair_roof",
+					"cistern_water": 2,
+					"command": {
+						"type": "repair_roof"
+					},
+					"hydration": 679,
+					"interrupted": false,
+					"minute_after": 133,
+					"minute_before": 88,
+					"nutrition": 734,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 2,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 664,
+					"interrupted": false,
+					"minute_after": 148,
+					"minute_before": 133,
+					"nutrition": 726,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 2,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 634,
+					"interrupted": false,
+					"minute_after": 178,
+					"minute_before": 148,
+					"nutrition": 711,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 628,
+					"interrupted": false,
+					"minute_after": 181,
+					"minute_before": 178,
+					"nutrition": 710,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 613,
+					"interrupted": false,
+					"minute_after": 196,
+					"minute_before": 181,
+					"nutrition": 702,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 607,
+					"interrupted": false,
+					"minute_after": 199,
+					"minute_before": 196,
+					"nutrition": 701,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 247,
+					"interrupted": false,
+					"minute_after": 559,
+					"minute_before": 199,
+					"nutrition": 521,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 545,
+					"interrupted": false,
+					"minute_after": 561,
+					"minute_before": 559,
+					"nutrition": 520,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 1,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 540,
+					"interrupted": false,
+					"minute_after": 566,
+					"minute_before": 561,
+					"nutrition": 517,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 180,
+					"interrupted": false,
+					"minute_after": 926,
+					"minute_before": 566,
+					"nutrition": 337,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 478,
+					"interrupted": false,
+					"minute_after": 928,
+					"minute_before": 926,
+					"nutrition": 336,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 3,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 474,
+					"interrupted": false,
+					"minute_after": 932,
+					"minute_before": 928,
+					"nutrition": 934,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 354,
+					"interrupted": false,
+					"minute_after": 1052,
+					"minute_before": 932,
+					"nutrition": 874,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 652,
+					"interrupted": false,
+					"minute_after": 1054,
+					"minute_before": 1052,
+					"nutrition": 873,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 292,
+					"interrupted": false,
+					"minute_after": 1414,
+					"minute_before": 1054,
+					"nutrition": 693,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 590,
+					"interrupted": false,
+					"minute_after": 1416,
+					"minute_before": 1414,
+					"nutrition": 692,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 2,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 585,
+					"interrupted": false,
+					"minute_after": 1421,
+					"minute_before": 1416,
+					"nutrition": 690,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 2,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 225,
+					"interrupted": false,
+					"minute_after": 1781,
+					"minute_before": 1421,
+					"nutrition": 510,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 2,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 523,
+					"interrupted": false,
+					"minute_after": 1783,
+					"minute_before": 1781,
+					"nutrition": 509,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 403,
+					"interrupted": false,
+					"minute_after": 1903,
+					"minute_before": 1783,
+					"nutrition": 449,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 283,
+					"interrupted": false,
+					"minute_after": 2023,
+					"minute_before": 1903,
+					"nutrition": 389,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 581,
+					"interrupted": false,
+					"minute_after": 2025,
+					"minute_before": 2023,
+					"nutrition": 388,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 5,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 577,
+					"interrupted": false,
+					"minute_after": 2029,
+					"minute_before": 2025,
+					"nutrition": 986,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 5,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 547,
+					"interrupted": false,
+					"minute_after": 2059,
+					"minute_before": 2029,
+					"nutrition": 971,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 5,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 517,
+					"interrupted": false,
+					"minute_after": 2089,
+					"minute_before": 2059,
+					"nutrition": 956,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 5,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 511,
+					"interrupted": false,
+					"minute_after": 2092,
+					"minute_before": 2089,
+					"nutrition": 954,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 6,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 491,
+					"interrupted": false,
+					"minute_after": 2112,
+					"minute_before": 2092,
+					"nutrition": 944,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 6,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 485,
+					"interrupted": false,
+					"minute_after": 2115,
+					"minute_before": 2112,
+					"nutrition": 943,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 6,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 470,
+					"interrupted": false,
+					"minute_after": 2130,
+					"minute_before": 2115,
+					"nutrition": 935,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 350,
+					"interrupted": false,
+					"minute_after": 2250,
+					"minute_before": 2130,
+					"nutrition": 875,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 648,
+					"interrupted": false,
+					"minute_after": 2252,
+					"minute_before": 2250,
+					"nutrition": 874,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 643,
+					"interrupted": false,
+					"minute_after": 2257,
+					"minute_before": 2252,
+					"nutrition": 872,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 283,
+					"interrupted": false,
+					"minute_after": 2617,
+					"minute_before": 2257,
+					"nutrition": 692,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 581,
+					"interrupted": false,
+					"minute_after": 2619,
+					"minute_before": 2617,
+					"nutrition": 691,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 221,
+					"interrupted": false,
+					"minute_after": 2979,
+					"minute_before": 2619,
+					"nutrition": 511,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 519,
+					"interrupted": false,
+					"minute_after": 2981,
+					"minute_before": 2979,
+					"nutrition": 510,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 399,
+					"interrupted": false,
+					"minute_after": 3101,
+					"minute_before": 2981,
+					"nutrition": 450,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 697,
+					"interrupted": false,
+					"minute_after": 3103,
+					"minute_before": 3101,
+					"nutrition": 449,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 2,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 692,
+					"interrupted": false,
+					"minute_after": 3108,
+					"minute_before": 3103,
+					"nutrition": 446,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 332,
+					"interrupted": false,
+					"minute_after": 3468,
+					"minute_before": 3108,
+					"nutrition": 266,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 630,
+					"interrupted": false,
+					"minute_after": 3470,
+					"minute_before": 3468,
+					"nutrition": 265,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 5,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 626,
+					"interrupted": false,
+					"minute_after": 3474,
+					"minute_before": 3470,
+					"nutrition": 863,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 266,
+					"interrupted": false,
+					"minute_after": 3834,
+					"minute_before": 3474,
+					"nutrition": 683,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 564,
+					"interrupted": false,
+					"minute_after": 3836,
+					"minute_before": 3834,
+					"nutrition": 682,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 204,
+					"interrupted": false,
+					"minute_after": 4196,
+					"minute_before": 3836,
+					"nutrition": 502,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 502,
+					"interrupted": false,
+					"minute_after": 4198,
+					"minute_before": 4196,
+					"nutrition": 501,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 497,
+					"interrupted": false,
+					"minute_after": 4203,
+					"minute_before": 4198,
+					"nutrition": 499,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 377,
+					"interrupted": false,
+					"minute_after": 4323,
+					"minute_before": 4203,
+					"nutrition": 439,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 675,
+					"interrupted": false,
+					"minute_after": 4325,
+					"minute_before": 4323,
+					"nutrition": 438,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 315,
+					"interrupted": false,
+					"minute_after": 4685,
+					"minute_before": 4325,
+					"nutrition": 258,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 613,
+					"interrupted": false,
+					"minute_after": 4687,
+					"minute_before": 4685,
+					"nutrition": 257,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 3,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 609,
+					"interrupted": false,
+					"minute_after": 4691,
+					"minute_before": 4687,
+					"nutrition": 855,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 579,
+					"interrupted": false,
+					"minute_after": 4721,
+					"minute_before": 4691,
+					"nutrition": 840,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 573,
+					"interrupted": false,
+					"minute_after": 4724,
+					"minute_before": 4721,
+					"nutrition": 838,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 553,
+					"interrupted": false,
+					"minute_after": 4744,
+					"minute_before": 4724,
+					"nutrition": 828,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 547,
+					"interrupted": false,
+					"minute_after": 4747,
+					"minute_before": 4744,
+					"nutrition": 827,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 532,
+					"interrupted": false,
+					"minute_after": 4762,
+					"minute_before": 4747,
+					"nutrition": 819,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 526,
+					"interrupted": false,
+					"minute_after": 4765,
+					"minute_before": 4762,
+					"nutrition": 818,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 4,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 511,
+					"interrupted": false,
+					"minute_after": 4780,
+					"minute_before": 4765,
+					"nutrition": 810,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 505,
+					"interrupted": false,
+					"minute_after": 4783,
+					"minute_before": 4780,
+					"nutrition": 809,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 385,
+					"interrupted": false,
+					"minute_after": 4903,
+					"minute_before": 4783,
+					"nutrition": 749,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 683,
+					"interrupted": false,
+					"minute_after": 4905,
+					"minute_before": 4903,
+					"nutrition": 748,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 2,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 678,
+					"interrupted": false,
+					"minute_after": 4910,
+					"minute_before": 4905,
+					"nutrition": 745,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 318,
+					"interrupted": false,
+					"minute_after": 5270,
+					"minute_before": 4910,
+					"nutrition": 565,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 616,
+					"interrupted": false,
+					"minute_after": 5272,
+					"minute_before": 5270,
+					"nutrition": 564,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 256,
+					"interrupted": false,
+					"minute_after": 5632,
+					"minute_before": 5272,
+					"nutrition": 384,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 554,
+					"interrupted": false,
+					"minute_after": 5634,
+					"minute_before": 5632,
+					"nutrition": 383,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 550,
+					"interrupted": false,
+					"minute_after": 5638,
+					"minute_before": 5634,
+					"nutrition": 981,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 190,
+					"interrupted": false,
+					"minute_after": 5998,
+					"minute_before": 5638,
+					"nutrition": 801,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 488,
+					"interrupted": false,
+					"minute_after": 6000,
+					"minute_before": 5998,
+					"nutrition": 800,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 483,
+					"interrupted": false,
+					"minute_after": 6005,
+					"minute_before": 6000,
+					"nutrition": 798,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 363,
+					"interrupted": false,
+					"minute_after": 6125,
+					"minute_before": 6005,
+					"nutrition": 738,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 661,
+					"interrupted": false,
+					"minute_after": 6127,
+					"minute_before": 6125,
+					"nutrition": 737,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 301,
+					"interrupted": false,
+					"minute_after": 6487,
+					"minute_before": 6127,
+					"nutrition": 557,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 599,
+					"interrupted": false,
+					"minute_after": 6489,
+					"minute_before": 6487,
+					"nutrition": 556,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 239,
+					"interrupted": false,
+					"minute_after": 6849,
+					"minute_before": 6489,
+					"nutrition": 376,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 537,
+					"interrupted": false,
+					"minute_after": 6851,
+					"minute_before": 6849,
+					"nutrition": 375,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 533,
+					"interrupted": false,
+					"minute_after": 6855,
+					"minute_before": 6851,
+					"nutrition": 973,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 528,
+					"interrupted": false,
+					"minute_after": 6860,
+					"minute_before": 6855,
+					"nutrition": 970,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 498,
+					"interrupted": false,
+					"minute_after": 6890,
+					"minute_before": 6860,
+					"nutrition": 955,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 492,
+					"interrupted": false,
+					"minute_after": 6893,
+					"minute_before": 6890,
+					"nutrition": 954,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 472,
+					"interrupted": false,
+					"minute_after": 6913,
+					"minute_before": 6893,
+					"nutrition": 944,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 466,
+					"interrupted": false,
+					"minute_after": 6916,
+					"minute_before": 6913,
+					"nutrition": 942,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 451,
+					"interrupted": false,
+					"minute_after": 6931,
+					"minute_before": 6916,
+					"nutrition": 935,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 331,
+					"interrupted": false,
+					"minute_after": 7051,
+					"minute_before": 6931,
+					"nutrition": 875,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 629,
+					"interrupted": false,
+					"minute_after": 7053,
+					"minute_before": 7051,
+					"nutrition": 874,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 269,
+					"interrupted": false,
+					"minute_after": 7413,
+					"minute_before": 7053,
+					"nutrition": 694,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 567,
+					"interrupted": false,
+					"minute_after": 7415,
+					"minute_before": 7413,
+					"nutrition": 693,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 207,
+					"interrupted": false,
+					"minute_after": 7775,
+					"minute_before": 7415,
+					"nutrition": 513,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 505,
+					"interrupted": false,
+					"minute_after": 7777,
+					"minute_before": 7775,
+					"nutrition": 512,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 500,
+					"interrupted": false,
+					"minute_after": 7782,
+					"minute_before": 7777,
+					"nutrition": 509,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 380,
+					"interrupted": false,
+					"minute_after": 7902,
+					"minute_before": 7782,
+					"nutrition": 449,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 678,
+					"interrupted": false,
+					"minute_after": 7904,
+					"minute_before": 7902,
+					"nutrition": 448,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 318,
+					"interrupted": false,
+					"minute_after": 8264,
+					"minute_before": 7904,
+					"nutrition": 268,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 616,
+					"interrupted": false,
+					"minute_after": 8266,
+					"minute_before": 8264,
+					"nutrition": 267,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 4,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 612,
+					"interrupted": false,
+					"minute_after": 8270,
+					"minute_before": 8266,
+					"nutrition": 865,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 252,
+					"interrupted": false,
+					"minute_after": 8630,
+					"minute_before": 8270,
+					"nutrition": 685,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 550,
+					"interrupted": false,
+					"minute_after": 8632,
+					"minute_before": 8630,
+					"nutrition": 684,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 545,
+					"interrupted": false,
+					"minute_after": 8637,
+					"minute_before": 8632,
+					"nutrition": 682,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 185,
+					"interrupted": false,
+					"minute_after": 8997,
+					"minute_before": 8637,
+					"nutrition": 502,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 483,
+					"interrupted": false,
+					"minute_after": 8999,
+					"minute_before": 8997,
+					"nutrition": 501,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 363,
+					"interrupted": false,
+					"minute_after": 9119,
+					"minute_before": 8999,
+					"nutrition": 441,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 661,
+					"interrupted": false,
+					"minute_after": 9121,
+					"minute_before": 9119,
+					"nutrition": 440,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 301,
+					"interrupted": false,
+					"minute_after": 9481,
+					"minute_before": 9121,
+					"nutrition": 260,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 599,
+					"interrupted": false,
+					"minute_after": 9483,
+					"minute_before": 9481,
+					"nutrition": 259,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 595,
+					"interrupted": false,
+					"minute_after": 9487,
+					"minute_before": 9483,
+					"nutrition": 857,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 590,
+					"interrupted": false,
+					"minute_after": 9492,
+					"minute_before": 9487,
+					"nutrition": 854,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 560,
+					"interrupted": false,
+					"minute_after": 9522,
+					"minute_before": 9492,
+					"nutrition": 839,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 554,
+					"interrupted": false,
+					"minute_after": 9525,
+					"minute_before": 9522,
+					"nutrition": 838,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 534,
+					"interrupted": false,
+					"minute_after": 9545,
+					"minute_before": 9525,
+					"nutrition": 828,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 528,
+					"interrupted": false,
+					"minute_after": 9548,
+					"minute_before": 9545,
+					"nutrition": 826,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 513,
+					"interrupted": false,
+					"minute_after": 9563,
+					"minute_before": 9548,
+					"nutrition": 819,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 507,
+					"interrupted": false,
+					"minute_after": 9566,
+					"minute_before": 9563,
+					"nutrition": 817,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 3,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 492,
+					"interrupted": false,
+					"minute_after": 9581,
+					"minute_before": 9566,
+					"nutrition": 810,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 486,
+					"interrupted": false,
+					"minute_after": 9584,
+					"minute_before": 9581,
+					"nutrition": 808,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 366,
+					"interrupted": false,
+					"minute_after": 9704,
+					"minute_before": 9584,
+					"nutrition": 748,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 664,
+					"interrupted": false,
+					"minute_after": 9706,
+					"minute_before": 9704,
+					"nutrition": 747,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 304,
+					"interrupted": false,
+					"minute_after": 10066,
+					"minute_before": 9706,
+					"nutrition": 567,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 602,
+					"interrupted": false,
+					"minute_after": 10068,
+					"minute_before": 10066,
+					"nutrition": 566,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 242,
+					"interrupted": false,
+					"minute_after": 10428,
+					"minute_before": 10068,
+					"nutrition": 386,
+					"rations": 3
+				}
+			],
+			"trace_sha256": "f62c4e294f0ad406a7420b8e00c719dfe46d5e332bf791cd4eba589fa9062cdf"
+		},
+		{
+			"accounting": {
+				"rain_minutes_lost_to_capacity": 870,
+				"reeds_replenished": 5,
+				"repaired_rain_minutes": 4200,
+				"roots_replenished": 6,
+				"water_captured": 37,
+				"water_drawn": 33
+			},
+			"checkpoint_minute": 4442,
+			"command_counts": {
+				"cook": 5,
+				"draw_water": 11,
+				"drink": 33,
+				"eat": 8,
+				"forage": 5,
+				"harvest": 5,
+				"move": 18,
+				"repair_roof": 1,
+				"rest": 37,
+				"salvage": 1,
+				"survey": 1
+			},
+			"commands": 125,
+			"completed_counts": {
+				"cook": 5,
+				"draw_water": 11,
+				"drink": 33,
+				"eat": 8,
+				"forage": 5,
+				"harvest": 5,
+				"move": 18,
+				"repair_roof": 1,
+				"rest": 37,
+				"salvage": 1,
+				"survey": 1
+			},
+			"continuation_commands": 69,
+			"drink_threshold": 470,
+			"elapsed_minutes": 10427,
+			"final_cistern": 6,
+			"final_player": {
+				"alive": true,
+				"bleeding": 0,
+				"cell": [
+					-4,
+					-1
+				],
+				"fatigue": 0,
+				"health": 1000,
+				"hydration": 244,
+				"inventory": {
+					"dressing": 8,
+					"ration": 3,
+					"raw_roots": 0,
+					"reed": 3,
+					"scrap": 0,
+					"water": 3
+				},
+				"nutrition": 387,
+				"stress": 0,
+				"warmth": 1000
+			},
+			"final_root_stock": 2,
+			"final_state_sha256": "f7aaa08c79af00ad43cba0471ee995e81ca495e9d89ec6bdd44ecffc5e20d3a9",
+			"interruptions": 0,
+			"maintenance_commands": 67,
+			"maintenance_commands_per_day": 9.25290112208689,
+			"minimum_conditions_at_command_boundaries": {
+				"health": 1000,
+				"hydration": 182,
+				"nutrition": 267,
+				"warmth": 681
+			},
+			"name": "cargo-first",
+			"opening": [
+				"salvage",
+				"forage",
+				"harvest",
+				"forage",
+				"survey",
+				"repair_roof"
+			],
+			"outcome": "survived",
+			"overshoot_minutes": 347,
+			"repair_policy": true,
+			"seed": 29271,
+			"tide_delay_decisions": 6,
+			"tide_delay_minutes": 180,
+			"trace": [
+				{
+					"carried_water": 2,
+					"choice": "Travel: Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							4,
+							4
+						],
+						"type": "move"
+					},
+					"hydration": 816,
+					"interrupted": false,
+					"minute_after": 2,
+					"minute_before": 0,
+					"nutrition": 799,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"type": "salvage"
+					},
+					"hydration": 796,
+					"interrupted": false,
+					"minute_after": 22,
+					"minute_before": 2,
+					"nutrition": 789,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 794,
+					"interrupted": false,
+					"minute_after": 23,
+					"minute_before": 22,
+					"nutrition": 789,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 779,
+					"interrupted": false,
+					"minute_after": 38,
+					"minute_before": 23,
+					"nutrition": 781,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: harvest",
+					"cistern_water": 2,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 759,
+					"interrupted": false,
+					"minute_after": 58,
+					"minute_before": 38,
+					"nutrition": 771,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 744,
+					"interrupted": false,
+					"minute_after": 73,
+					"minute_before": 58,
+					"nutrition": 764,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							1,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 740,
+					"interrupted": false,
+					"minute_after": 75,
+					"minute_before": 73,
+					"nutrition": 763,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"type": "survey"
+					},
+					"hydration": 730,
+					"interrupted": false,
+					"minute_after": 85,
+					"minute_before": 75,
+					"nutrition": 758,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: repair_roof",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 726,
+					"interrupted": false,
+					"minute_after": 87,
+					"minute_before": 85,
+					"nutrition": 757,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: repair_roof",
+					"cistern_water": 2,
+					"command": {
+						"type": "repair_roof"
+					},
+					"hydration": 681,
+					"interrupted": false,
+					"minute_after": 132,
+					"minute_before": 87,
+					"nutrition": 734,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 2,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 666,
+					"interrupted": false,
+					"minute_after": 147,
+					"minute_before": 132,
+					"nutrition": 727,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 2,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 636,
+					"interrupted": false,
+					"minute_after": 177,
+					"minute_before": 147,
+					"nutrition": 712,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 630,
+					"interrupted": false,
+					"minute_after": 180,
+					"minute_before": 177,
+					"nutrition": 710,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 615,
+					"interrupted": false,
+					"minute_after": 195,
+					"minute_before": 180,
+					"nutrition": 703,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 609,
+					"interrupted": false,
+					"minute_after": 198,
+					"minute_before": 195,
+					"nutrition": 701,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 249,
+					"interrupted": false,
+					"minute_after": 558,
+					"minute_before": 198,
+					"nutrition": 521,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 547,
+					"interrupted": false,
+					"minute_after": 560,
+					"minute_before": 558,
+					"nutrition": 520,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 1,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 542,
+					"interrupted": false,
+					"minute_after": 565,
+					"minute_before": 560,
+					"nutrition": 518,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 182,
+					"interrupted": false,
+					"minute_after": 925,
+					"minute_before": 565,
+					"nutrition": 338,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 480,
+					"interrupted": false,
+					"minute_after": 927,
+					"minute_before": 925,
+					"nutrition": 337,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 3,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 476,
+					"interrupted": false,
+					"minute_after": 931,
+					"minute_before": 927,
+					"nutrition": 935,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 356,
+					"interrupted": false,
+					"minute_after": 1051,
+					"minute_before": 931,
+					"nutrition": 875,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 654,
+					"interrupted": false,
+					"minute_after": 1053,
+					"minute_before": 1051,
+					"nutrition": 874,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 294,
+					"interrupted": false,
+					"minute_after": 1413,
+					"minute_before": 1053,
+					"nutrition": 694,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 592,
+					"interrupted": false,
+					"minute_after": 1415,
+					"minute_before": 1413,
+					"nutrition": 693,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 2,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 587,
+					"interrupted": false,
+					"minute_after": 1420,
+					"minute_before": 1415,
+					"nutrition": 690,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 2,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 227,
+					"interrupted": false,
+					"minute_after": 1780,
+					"minute_before": 1420,
+					"nutrition": 510,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 2,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 525,
+					"interrupted": false,
+					"minute_after": 1782,
+					"minute_before": 1780,
+					"nutrition": 509,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 405,
+					"interrupted": false,
+					"minute_after": 1902,
+					"minute_before": 1782,
+					"nutrition": 449,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 703,
+					"interrupted": false,
+					"minute_after": 1904,
+					"minute_before": 1902,
+					"nutrition": 448,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 343,
+					"interrupted": false,
+					"minute_after": 2264,
+					"minute_before": 1904,
+					"nutrition": 268,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 641,
+					"interrupted": false,
+					"minute_after": 2266,
+					"minute_before": 2264,
+					"nutrition": 267,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 637,
+					"interrupted": false,
+					"minute_after": 2270,
+					"minute_before": 2266,
+					"nutrition": 865,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 632,
+					"interrupted": false,
+					"minute_after": 2275,
+					"minute_before": 2270,
+					"nutrition": 863,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 602,
+					"interrupted": false,
+					"minute_after": 2305,
+					"minute_before": 2275,
+					"nutrition": 848,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 572,
+					"interrupted": false,
+					"minute_after": 2335,
+					"minute_before": 2305,
+					"nutrition": 833,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 566,
+					"interrupted": false,
+					"minute_after": 2338,
+					"minute_before": 2335,
+					"nutrition": 831,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 546,
+					"interrupted": false,
+					"minute_after": 2358,
+					"minute_before": 2338,
+					"nutrition": 821,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 540,
+					"interrupted": false,
+					"minute_after": 2361,
+					"minute_before": 2358,
+					"nutrition": 820,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 525,
+					"interrupted": false,
+					"minute_after": 2376,
+					"minute_before": 2361,
+					"nutrition": 812,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 405,
+					"interrupted": false,
+					"minute_after": 2496,
+					"minute_before": 2376,
+					"nutrition": 752,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 703,
+					"interrupted": false,
+					"minute_after": 2498,
+					"minute_before": 2496,
+					"nutrition": 751,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 343,
+					"interrupted": false,
+					"minute_after": 2858,
+					"minute_before": 2498,
+					"nutrition": 571,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 641,
+					"interrupted": false,
+					"minute_after": 2860,
+					"minute_before": 2858,
+					"nutrition": 570,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 281,
+					"interrupted": false,
+					"minute_after": 3220,
+					"minute_before": 2860,
+					"nutrition": 390,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 579,
+					"interrupted": false,
+					"minute_after": 3222,
+					"minute_before": 3220,
+					"nutrition": 389,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 5,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 575,
+					"interrupted": false,
+					"minute_after": 3226,
+					"minute_before": 3222,
+					"nutrition": 987,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 2,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 570,
+					"interrupted": false,
+					"minute_after": 3231,
+					"minute_before": 3226,
+					"nutrition": 985,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 210,
+					"interrupted": false,
+					"minute_after": 3591,
+					"minute_before": 3231,
+					"nutrition": 805,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 508,
+					"interrupted": false,
+					"minute_after": 3593,
+					"minute_before": 3591,
+					"nutrition": 804,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 388,
+					"interrupted": false,
+					"minute_after": 3713,
+					"minute_before": 3593,
+					"nutrition": 744,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 686,
+					"interrupted": false,
+					"minute_after": 3715,
+					"minute_before": 3713,
+					"nutrition": 743,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 326,
+					"interrupted": false,
+					"minute_after": 4075,
+					"minute_before": 3715,
+					"nutrition": 563,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 624,
+					"interrupted": false,
+					"minute_after": 4077,
+					"minute_before": 4075,
+					"nutrition": 562,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 619,
+					"interrupted": false,
+					"minute_after": 4082,
+					"minute_before": 4077,
+					"nutrition": 559,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 259,
+					"interrupted": false,
+					"minute_after": 4442,
+					"minute_before": 4082,
+					"nutrition": 379,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 557,
+					"interrupted": false,
+					"minute_after": 4444,
+					"minute_before": 4442,
+					"nutrition": 378,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 4,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 553,
+					"interrupted": false,
+					"minute_after": 4448,
+					"minute_before": 4444,
+					"nutrition": 976,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 4,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 523,
+					"interrupted": false,
+					"minute_after": 4478,
+					"minute_before": 4448,
+					"nutrition": 961,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 4,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 517,
+					"interrupted": false,
+					"minute_after": 4481,
+					"minute_before": 4478,
+					"nutrition": 960,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 4,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 497,
+					"interrupted": false,
+					"minute_after": 4501,
+					"minute_before": 4481,
+					"nutrition": 950,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 4,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 491,
+					"interrupted": false,
+					"minute_after": 4504,
+					"minute_before": 4501,
+					"nutrition": 948,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 4,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 476,
+					"interrupted": false,
+					"minute_after": 4519,
+					"minute_before": 4504,
+					"nutrition": 941,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 4,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 470,
+					"interrupted": false,
+					"minute_after": 4522,
+					"minute_before": 4519,
+					"nutrition": 939,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 768,
+					"interrupted": false,
+					"minute_after": 4524,
+					"minute_before": 4522,
+					"nutrition": 938,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 4,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 753,
+					"interrupted": false,
+					"minute_after": 4539,
+					"minute_before": 4524,
+					"nutrition": 931,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 747,
+					"interrupted": false,
+					"minute_after": 4542,
+					"minute_before": 4539,
+					"nutrition": 929,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 387,
+					"interrupted": false,
+					"minute_after": 4902,
+					"minute_before": 4542,
+					"nutrition": 749,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 685,
+					"interrupted": false,
+					"minute_after": 4904,
+					"minute_before": 4902,
+					"nutrition": 748,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 680,
+					"interrupted": false,
+					"minute_after": 4909,
+					"minute_before": 4904,
+					"nutrition": 746,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 4,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 320,
+					"interrupted": false,
+					"minute_after": 5269,
+					"minute_before": 4909,
+					"nutrition": 566,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 4,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 618,
+					"interrupted": false,
+					"minute_after": 5271,
+					"minute_before": 5269,
+					"nutrition": 565,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 258,
+					"interrupted": false,
+					"minute_after": 5631,
+					"minute_before": 5271,
+					"nutrition": 385,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 556,
+					"interrupted": false,
+					"minute_after": 5633,
+					"minute_before": 5631,
+					"nutrition": 384,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 552,
+					"interrupted": false,
+					"minute_after": 5637,
+					"minute_before": 5633,
+					"nutrition": 982,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 192,
+					"interrupted": false,
+					"minute_after": 5997,
+					"minute_before": 5637,
+					"nutrition": 802,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 490,
+					"interrupted": false,
+					"minute_after": 5999,
+					"minute_before": 5997,
+					"nutrition": 801,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 485,
+					"interrupted": false,
+					"minute_after": 6004,
+					"minute_before": 5999,
+					"nutrition": 798,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 365,
+					"interrupted": false,
+					"minute_after": 6124,
+					"minute_before": 6004,
+					"nutrition": 738,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 663,
+					"interrupted": false,
+					"minute_after": 6126,
+					"minute_before": 6124,
+					"nutrition": 737,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 303,
+					"interrupted": false,
+					"minute_after": 6486,
+					"minute_before": 6126,
+					"nutrition": 557,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 601,
+					"interrupted": false,
+					"minute_after": 6488,
+					"minute_before": 6486,
+					"nutrition": 556,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 241,
+					"interrupted": false,
+					"minute_after": 6848,
+					"minute_before": 6488,
+					"nutrition": 376,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 539,
+					"interrupted": false,
+					"minute_after": 6850,
+					"minute_before": 6848,
+					"nutrition": 375,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 6,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 535,
+					"interrupted": false,
+					"minute_after": 6854,
+					"minute_before": 6850,
+					"nutrition": 973,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 530,
+					"interrupted": false,
+					"minute_after": 6859,
+					"minute_before": 6854,
+					"nutrition": 971,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 3,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 500,
+					"interrupted": false,
+					"minute_after": 6889,
+					"minute_before": 6859,
+					"nutrition": 956,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 494,
+					"interrupted": false,
+					"minute_after": 6892,
+					"minute_before": 6889,
+					"nutrition": 954,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 3,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 474,
+					"interrupted": false,
+					"minute_after": 6912,
+					"minute_before": 6892,
+					"nutrition": 944,
+					"rations": 1
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 468,
+					"interrupted": false,
+					"minute_after": 6915,
+					"minute_before": 6912,
+					"nutrition": 943,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 766,
+					"interrupted": false,
+					"minute_after": 6917,
+					"minute_before": 6915,
+					"nutrition": 942,
+					"rations": 1
+				},
+				{
+					"carried_water": 4,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 3,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 751,
+					"interrupted": false,
+					"minute_after": 6932,
+					"minute_before": 6917,
+					"nutrition": 934,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 391,
+					"interrupted": false,
+					"minute_after": 7292,
+					"minute_before": 6932,
+					"nutrition": 754,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 689,
+					"interrupted": false,
+					"minute_after": 7294,
+					"minute_before": 7292,
+					"nutrition": 753,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 329,
+					"interrupted": false,
+					"minute_after": 7654,
+					"minute_before": 7294,
+					"nutrition": 573,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 627,
+					"interrupted": false,
+					"minute_after": 7656,
+					"minute_before": 7654,
+					"nutrition": 572,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 622,
+					"interrupted": false,
+					"minute_after": 7661,
+					"minute_before": 7656,
+					"nutrition": 570,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 262,
+					"interrupted": false,
+					"minute_after": 8021,
+					"minute_before": 7661,
+					"nutrition": 390,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 560,
+					"interrupted": false,
+					"minute_after": 8023,
+					"minute_before": 8021,
+					"nutrition": 389,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 5,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 556,
+					"interrupted": false,
+					"minute_after": 8027,
+					"minute_before": 8023,
+					"nutrition": 987,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 196,
+					"interrupted": false,
+					"minute_after": 8387,
+					"minute_before": 8027,
+					"nutrition": 807,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 494,
+					"interrupted": false,
+					"minute_after": 8389,
+					"minute_before": 8387,
+					"nutrition": 806,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 374,
+					"interrupted": false,
+					"minute_after": 8509,
+					"minute_before": 8389,
+					"nutrition": 746,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 672,
+					"interrupted": false,
+					"minute_after": 8511,
+					"minute_before": 8509,
+					"nutrition": 745,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 667,
+					"interrupted": false,
+					"minute_after": 8516,
+					"minute_before": 8511,
+					"nutrition": 742,
+					"rations": 2
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 307,
+					"interrupted": false,
+					"minute_after": 8876,
+					"minute_before": 8516,
+					"nutrition": 562,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 605,
+					"interrupted": false,
+					"minute_after": 8878,
+					"minute_before": 8876,
+					"nutrition": 561,
+					"rations": 2
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 5,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 245,
+					"interrupted": false,
+					"minute_after": 9238,
+					"minute_before": 8878,
+					"nutrition": 381,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 5,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 543,
+					"interrupted": false,
+					"minute_after": 9240,
+					"minute_before": 9238,
+					"nutrition": 380,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 5,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 539,
+					"interrupted": false,
+					"minute_after": 9244,
+					"minute_before": 9240,
+					"nutrition": 978,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 6,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 509,
+					"interrupted": false,
+					"minute_after": 9274,
+					"minute_before": 9244,
+					"nutrition": 963,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 6,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 503,
+					"interrupted": false,
+					"minute_after": 9277,
+					"minute_before": 9274,
+					"nutrition": 962,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 6,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 483,
+					"interrupted": false,
+					"minute_after": 9297,
+					"minute_before": 9277,
+					"nutrition": 952,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 6,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 477,
+					"interrupted": false,
+					"minute_after": 9300,
+					"minute_before": 9297,
+					"nutrition": 950,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 6,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 462,
+					"interrupted": false,
+					"minute_after": 9315,
+					"minute_before": 9300,
+					"nutrition": 943,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 760,
+					"interrupted": false,
+					"minute_after": 9317,
+					"minute_before": 9315,
+					"nutrition": 942,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 3,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 755,
+					"interrupted": false,
+					"minute_after": 9322,
+					"minute_before": 9317,
+					"nutrition": 939,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Travel: Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 749,
+					"interrupted": false,
+					"minute_after": 9325,
+					"minute_before": 9322,
+					"nutrition": 938,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Keep limited reed fuel for the next cooking batch",
+					"cistern_water": 3,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 734,
+					"interrupted": false,
+					"minute_after": 9340,
+					"minute_before": 9325,
+					"nutrition": 930,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Return to refuge: Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 728,
+					"interrupted": false,
+					"minute_after": 9343,
+					"minute_before": 9340,
+					"nutrition": 929,
+					"rations": 3
+				},
+				{
+					"carried_water": 5,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 3,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 368,
+					"interrupted": false,
+					"minute_after": 9703,
+					"minute_before": 9343,
+					"nutrition": 749,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 3,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 666,
+					"interrupted": false,
+					"minute_after": 9705,
+					"minute_before": 9703,
+					"nutrition": 748,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 306,
+					"interrupted": false,
+					"minute_after": 10065,
+					"minute_before": 9705,
+					"nutrition": 568,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 6,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 604,
+					"interrupted": false,
+					"minute_after": 10067,
+					"minute_before": 10065,
+					"nutrition": 567,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 6,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 244,
+					"interrupted": false,
+					"minute_after": 10427,
+					"minute_before": 10067,
+					"nutrition": 387,
+					"rations": 3
+				}
+			],
+			"trace_sha256": "94d97e2b14989dba9d93a74d9a1c44502dd765a81f072b7b7b0cab85a08061b4"
+		},
+		{
+			"accounting": {
+				"rain_minutes_lost_to_capacity": 0,
+				"reeds_replenished": 2,
+				"repaired_rain_minutes": 0,
+				"roots_replenished": 1,
+				"water_captured": 0,
+				"water_drawn": 2
+			},
+			"checkpoint_minute": -1,
+			"command_counts": {
+				"cook": 2,
+				"draw_water": 1,
+				"drink": 5,
+				"eat": 2,
+				"forage": 2,
+				"harvest": 2,
+				"move": 6,
+				"rest": 10,
+				"salvage": 1,
+				"survey": 1
+			},
+			"commands": 32,
+			"completed_counts": {
+				"cook": 2,
+				"draw_water": 1,
+				"drink": 5,
+				"eat": 2,
+				"forage": 2,
+				"harvest": 2,
+				"move": 6,
+				"rest": 9,
+				"salvage": 1,
+				"survey": 1
+			},
+			"continuation_commands": 0,
+			"drink_threshold": 400,
+			"elapsed_minutes": 2187,
+			"final_cistern": 0,
+			"final_player": {
+				"alive": true,
+				"bleeding": 0,
+				"cell": [
+					-4,
+					-1
+				],
+				"fatigue": 0,
+				"health": 997,
+				"hydration": 119,
+				"inventory": {
+					"dressing": 5,
+					"ration": 3,
+					"raw_roots": 0,
+					"reed": 2,
+					"scrap": 3,
+					"water": 0
+				},
+				"nutrition": 907,
+				"stress": 0,
+				"warmth": 1000
+			},
+			"final_root_stock": 0,
+			"final_state_sha256": "17715ee54d5fcab7481cbaf4f93b49b0350a4e5d080b5512faedb68d2bfa16f7",
+			"interruptions": 1,
+			"maintenance_commands": 14,
+			"maintenance_commands_per_day": 9.21810699588477,
+			"minimum_conditions_at_command_boundaries": {
+				"health": 997,
+				"hydration": 119,
+				"nutrition": 379,
+				"warmth": 656
+			},
+			"name": "neglected-roof",
+			"opening": [
+				"survey",
+				"salvage",
+				"forage",
+				"forage",
+				"harvest"
+			],
+			"outcome": "expected_provision_failure",
+			"overshoot_minutes": 0,
+			"repair_policy": false,
+			"seed": 81733,
+			"tide_delay_decisions": 1,
+			"tide_delay_minutes": 30,
+			"trace": [
+				{
+					"carried_water": 2,
+					"choice": "Travel: Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							1,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 816,
+					"interrupted": false,
+					"minute_after": 2,
+					"minute_before": 0,
+					"nutrition": 799,
+					"rations": 1
+				},
+				{
+					"carried_water": 2,
+					"choice": "Opening: survey",
+					"cistern_water": 2,
+					"command": {
+						"type": "survey"
+					},
+					"hydration": 806,
+					"interrupted": false,
+					"minute_after": 12,
+					"minute_before": 2,
+					"nutrition": 794,
+					"rations": 1
+				},
+				{
+					"carried_water": 2,
+					"choice": "Travel: Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							4,
+							4
+						],
+						"type": "move"
+					},
+					"hydration": 802,
+					"interrupted": false,
+					"minute_after": 14,
+					"minute_before": 12,
+					"nutrition": 793,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: salvage",
+					"cistern_water": 2,
+					"command": {
+						"type": "salvage"
+					},
+					"hydration": 782,
+					"interrupted": false,
+					"minute_after": 34,
+					"minute_before": 14,
+					"nutrition": 783,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 780,
+					"interrupted": false,
+					"minute_after": 35,
+					"minute_before": 34,
+					"nutrition": 783,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 765,
+					"interrupted": false,
+					"minute_after": 50,
+					"minute_before": 35,
+					"nutrition": 775,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: forage",
+					"cistern_water": 2,
+					"command": {
+						"type": "forage"
+					},
+					"hydration": 750,
+					"interrupted": false,
+					"minute_after": 65,
+					"minute_before": 50,
+					"nutrition": 768,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Opening: harvest",
+					"cistern_water": 2,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 730,
+					"interrupted": false,
+					"minute_after": 85,
+					"minute_before": 65,
+					"nutrition": 758,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 2,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 724,
+					"interrupted": false,
+					"minute_after": 88,
+					"minute_before": 85,
+					"nutrition": 756,
+					"rations": 1
+				},
+				{
+					"carried_water": 3,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 2,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 709,
+					"interrupted": false,
+					"minute_after": 103,
+					"minute_before": 88,
+					"nutrition": 749,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 2,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 349,
+					"interrupted": false,
+					"minute_after": 463,
+					"minute_before": 103,
+					"nutrition": 569,
+					"rations": 3
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 2,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 647,
+					"interrupted": false,
+					"minute_after": 465,
+					"minute_before": 463,
+					"nutrition": 568,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Batch a bounded transfer from stored rainwater",
+					"cistern_water": 0,
+					"command": {
+						"type": "draw_water"
+					},
+					"hydration": 642,
+					"interrupted": false,
+					"minute_after": 470,
+					"minute_before": 465,
+					"nutrition": 565,
+					"rations": 3
+				},
+				{
+					"carried_water": 4,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 282,
+					"interrupted": false,
+					"minute_after": 830,
+					"minute_before": 470,
+					"nutrition": 385,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 0,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 580,
+					"interrupted": false,
+					"minute_after": 832,
+					"minute_before": 830,
+					"nutrition": 384,
+					"rations": 3
+				},
+				{
+					"carried_water": 3,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 0,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 576,
+					"interrupted": false,
+					"minute_after": 836,
+					"minute_before": 832,
+					"nutrition": 982,
+					"rations": 2
+				},
+				{
+					"carried_water": 3,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 216,
+					"interrupted": false,
+					"minute_after": 1196,
+					"minute_before": 836,
+					"nutrition": 802,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 0,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 514,
+					"interrupted": false,
+					"minute_after": 1198,
+					"minute_before": 1196,
+					"nutrition": 801,
+					"rations": 2
+				},
+				{
+					"carried_water": 2,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 120,
+						"type": "rest"
+					},
+					"hydration": 394,
+					"interrupted": false,
+					"minute_after": 1318,
+					"minute_before": 1198,
+					"nutrition": 741,
+					"rations": 2
+				},
+				{
+					"carried_water": 1,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 0,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 692,
+					"interrupted": false,
+					"minute_after": 1320,
+					"minute_before": 1318,
+					"nutrition": 740,
+					"rations": 2
+				},
+				{
+					"carried_water": 1,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 332,
+					"interrupted": false,
+					"minute_after": 1680,
+					"minute_before": 1320,
+					"nutrition": 560,
+					"rations": 2
+				},
+				{
+					"carried_water": 0,
+					"choice": "Drink carried water before another long commitment",
+					"cistern_water": 0,
+					"command": {
+						"type": "drink"
+					},
+					"hydration": 630,
+					"interrupted": false,
+					"minute_after": 1682,
+					"minute_before": 1680,
+					"nutrition": 559,
+					"rations": 2
+				},
+				{
+					"carried_water": 0,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 360,
+						"type": "rest"
+					},
+					"hydration": 270,
+					"interrupted": false,
+					"minute_after": 2042,
+					"minute_before": 1682,
+					"nutrition": 379,
+					"rations": 2
+				},
+				{
+					"carried_water": 0,
+					"choice": "Eat when the full ration benefit fits",
+					"cistern_water": 0,
+					"command": {
+						"type": "eat"
+					},
+					"hydration": 266,
+					"interrupted": false,
+					"minute_after": 2046,
+					"minute_before": 2042,
+					"nutrition": 977,
+					"rations": 1
+				},
+				{
+					"carried_water": 0,
+					"choice": "Defer exposed travel until a safer tide window",
+					"cistern_water": 0,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 236,
+					"interrupted": false,
+					"minute_after": 2076,
+					"minute_before": 2046,
+					"nutrition": 962,
+					"rations": 1
+				},
+				{
+					"carried_water": 0,
+					"choice": "Travel: Use an accessible root patch while the tide permits",
+					"cistern_water": 0,
+					"command": {
+						"target": [
+							2,
+							6
+						],
+						"type": "move"
+					},
+					"hydration": 230,
+					"interrupted": false,
+					"minute_after": 2079,
+					"minute_before": 2076,
+					"nutrition": 961,
+					"rations": 1
+				},
+				{
+					"carried_water": 0,
+					"choice": "Use an accessible root patch while the tide permits",
+					"cistern_water": 0,
+					"command": {
+						"type": "harvest"
+					},
+					"hydration": 210,
+					"interrupted": false,
+					"minute_after": 2099,
+					"minute_before": 2079,
+					"nutrition": 951,
+					"rations": 1
+				},
+				{
+					"carried_water": 0,
+					"choice": "Travel: Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 0,
+					"command": {
+						"target": [
+							-4,
+							-1
+						],
+						"type": "move"
+					},
+					"hydration": 204,
+					"interrupted": false,
+					"minute_after": 2102,
+					"minute_before": 2099,
+					"nutrition": 949,
+					"rations": 1
+				},
+				{
+					"carried_water": 0,
+					"choice": "Prepare a two-ration batch with recorded fuel",
+					"cistern_water": 0,
+					"command": {
+						"type": "cook"
+					},
+					"hydration": 189,
+					"interrupted": false,
+					"minute_after": 2117,
+					"minute_before": 2102,
+					"nutrition": 942,
+					"rations": 3
+				},
+				{
+					"carried_water": 0,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 159,
+					"interrupted": false,
+					"minute_after": 2147,
+					"minute_before": 2117,
+					"nutrition": 927,
+					"rations": 3
+				},
+				{
+					"carried_water": 0,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 129,
+					"interrupted": false,
+					"minute_after": 2177,
+					"minute_before": 2147,
+					"nutrition": 912,
+					"rations": 3
+				},
+				{
+					"carried_water": 0,
+					"choice": "Hold a long sheltered watch while resources and ecology advance",
+					"cistern_water": 0,
+					"command": {
+						"duration": 30,
+						"type": "rest"
+					},
+					"hydration": 119,
+					"interrupted": true,
+					"minute_after": 2187,
+					"minute_before": 2177,
+					"nutrition": 907,
+					"rations": 3
+				}
+			],
+			"trace_sha256": "700f41b168003863cbf2a472b46044afb02015f80b1634dfb0a983ff61d6648a"
+		}
+	],
+	"scope": "Continuous simulation, bounded provisioning, public-command decisions, resource accounting and disk save/load continuation.",
+	"status": "passed",
+	"successful_policies": 2,
+	"target_minutes": 10080
+}

@@ -40,6 +40,60 @@ not edit authored scenes or game logic. A different Blender/glTF exporter versio
 can change binary serialization. Compare both manifest structure and rendered
 results before accepting an engine or asset-tool upgrade.
 
+## Station catchment assembly
+
+The gauge-house revision adds closed sloped gable boards, selected split board
+ends, load-bearing joints, physically scaled timber/roof UV mapping, a fitted
+sheet repair, and a half-round eave catchment feeding a closed wall reservoir.
+Original vertex colors carry broad dampness and per-piece age; the PBR images
+remain editable source maps. The zinc map uses restrained oxide bloom; localized
+iron-red corrosion is authored around the old repair fasteners. These are original
+procedural geometry and surface choices, not photographic or downloaded sources.
+The shared limestone source was also revised from conspicuous veining to subtle
+granular pores; both the station plinth and the mast footings use that map.
+
+`gauge_house.glb`, `gutter_broken.glb` and `gutter_repaired.glb` use the **same
+house origin, scale and facing**. Instantiate both connector variants at the
+house transform and show exactly one from authoritative repair state. The broken
+connector hangs away from the fixed screened inlet; the repaired connector joins
+it with retaining bands. No simulation state or collection behavior is embedded
+in these art files.
+
+The closed reservoir occupies approximately house-local X=1.81–2.53 m,
+Z=−2.86…−2.14 m. Its mounting hardware stays within X=1.795–2.552 m; the tap
+reaches Z=−2.984 m. It clears the door jamb and is supported above the porch by
+triangulated corbels anchored into the station timber. The capacity is six
+abstract canteen measures; no physical liter capacity is asserted.
+
+The house preserves one additional mesh node, `CisternLevelMarker`. Keep its
+authored X/Z and set its local Godot Y to `0.95 + 0.10 * stored_measures`, with
+stored measures in 0–6. Its exported position represents empty. Six fixed ticks
+mark Y=1.05…1.55 m. All other static house pieces are joined by material; the
+pointer adds one tiny mesh draw, without transparent water geometry.
+
+The generator assigns asset-local mesh datablock names. This prevents Blender's
+global primitive numbering from changing unrelated GLB metadata when an earlier
+asset gains construction detail. The first rebuild after this naming change
+updates metadata on existing assets without changing their geometry or materials.
+The shared limestone image change described above is an intentional exception;
+unmodified mesh geometry can also serialize with a different triangle order.
+
+## Watch lantern
+
+`watch_lantern.glb` is an original compact wall fixture for the refuge light. It
+uses the existing oxidized iron maps for its rain hood, oil cup, guard and bracket,
+with two constant materials for restrained clear glazing and the small warm
+emissive wick. It adds no texture pack and contains no light node.
+
+The lantern is approximately 0.252 m wide and 0.445 m tall. Its origin is at the
+wick/native light center, with front −Z. The bracket reaches 0.405 m behind the
+origin along +Z. Mount it at house-local `(0, 2.05, -2.35)` with the house's scale
+and yaw; the current Witness Nine mount is world `(-8, 4, -3.65)`, yaw PI. The wall
+plate then meets the front-wall construction. Illumination remains the native
+OmniLight in presentation; the art file supplies a visible source, not a second
+lighting system. Integrated day/night captures must assess the emissive core's
+readability and restraint before visual acceptance.
+
 ## Review status
 
 These are original **benchmark assets**, not approved production hero assets.

@@ -1,0 +1,104 @@
+{
+	"content_id": "sounding-basin-v2",
+	"sha256": "d7fef444832a5b696454acba3c1d4ce33b7e0cf1949633f8dec5ccd705122252",
+	"state": {
+		"log": [
+			{
+				"kind": "discovery",
+				"minute": 0,
+				"text": "The sounding is low. The abandoned watch still has a dry room."
+			},
+			{
+				"kind": "action",
+				"minute": 2,
+				"text": "Cross the basin · 2 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 12,
+				"text": "The mast agrees with the stone: this basin reaches its crest every four hours."
+			},
+			{
+				"kind": "action",
+				"minute": 12,
+				"text": "Read the sounding · 10 min."
+			},
+			{
+				"kind": "action",
+				"minute": 14,
+				"text": "Cross the basin · 2 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 34,
+				"text": "A sealed canteen, three fittings and a clean dressing. The crate bears a recent tally."
+			},
+			{
+				"kind": "action",
+				"minute": 34,
+				"text": "Recover stranded cargo · 20 min."
+			},
+			{
+				"kind": "action",
+				"minute": 37,
+				"text": "Cross the basin · 3 min."
+			},
+			{
+				"kind": "action",
+				"minute": 67,
+				"text": "Rest in the gauge house · 30 min."
+			}
+		],
+		"minute": 67,
+		"player": {
+			"alive": true,
+			"bleeding": 0,
+			"cell": [
+				-4,
+				-1
+			],
+			"fatigue": 51,
+			"health": 1000,
+			"hydration": 746,
+			"inventory": {
+				"dressing": 3,
+				"ration": 1,
+				"reed": 0,
+				"scrap": 3,
+				"water": 3
+			},
+			"stress": 52,
+			"warmth": 957
+		},
+		"rng_state": 901066255,
+		"seed": 81733,
+		"turn": 6,
+		"world": {
+			"brine_mm": 687,
+			"cargo_salvaged": true,
+			"mast_surveyed": true,
+			"reeds_remaining": 4,
+			"wildlife": [
+				{
+					"behavior": "seeking high ground",
+					"cell": [
+						2,
+						6
+					],
+					"id": "grazer-01",
+					"reserve": 712
+				},
+				{
+					"behavior": "grazing",
+					"cell": [
+						1,
+						12
+					],
+					"id": "grazer-02",
+					"reserve": 652
+				}
+			]
+		}
+	},
+	"version": 1
+}

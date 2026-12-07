@@ -1,0 +1,191 @@
+{
+	"checked_at_utc": "2026-12-07T21:28:15Z",
+	"embedded_compressed_textures": 81,
+	"engine": "4.5.1-stable (official)",
+	"extracted_model_pngs": [],
+	"failures": [],
+	"inspection": "headless imported resources; no native render",
+	"manifest_sha256": "b7759d37741aa90ee6bb75b6efe81083d12e9c9f3ba0d6c06cc750a716ce361d",
+	"material_surfaces": 46,
+	"mesh_nodes": 14,
+	"model_count": 13,
+	"models": [
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 15,
+			"external_png_dependencies": [],
+			"id": "cargo",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 6
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 6,
+			"external_png_dependencies": [],
+			"id": "dead_ash",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 2
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 15,
+			"external_png_dependencies": [],
+			"id": "gauge_house",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 2,
+			"surfaces": 9
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 0,
+			"external_png_dependencies": [],
+			"id": "grazer",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 3
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 6,
+			"external_png_dependencies": [],
+			"id": "gutter_broken",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 3
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 6,
+			"external_png_dependencies": [],
+			"id": "gutter_repaired",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 2
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 3,
+			"external_png_dependencies": [],
+			"id": "reed_clump",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 2
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 3,
+			"external_png_dependencies": [],
+			"id": "rock_01",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 1
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 3,
+			"external_png_dependencies": [],
+			"id": "rock_02",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 1
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 3,
+			"external_png_dependencies": [],
+			"id": "rock_03",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 1
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 9,
+			"external_png_dependencies": [],
+			"id": "sounding_mast",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 6
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 9,
+			"external_png_dependencies": [],
+			"id": "surveyor",
+			"instantiated": true,
+			"light_nodes": 0,
+			"mesh_nodes": 1,
+			"surfaces": 7
+		},
+		{
+			"embedded_image_mode": 2,
+			"embedded_textures": 3,
+			"external_png_dependencies": [],
+			"id": "watch_lantern",
+			"instantiated": true,
+			"light_nodes": 0,
+			"materials": [
+				{
+					"emission_enabled": false,
+					"emission_energy_multiplier": 1.0,
+					"emission_rgb": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"name": "oxidized_iron",
+					"transparency_mode": 0
+				},
+				{
+					"emission_enabled": false,
+					"emission_energy_multiplier": 1.0,
+					"emission_rgb": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"name": "watch_lantern_glass",
+					"transparency_mode": 4
+				},
+				{
+					"emission_enabled": true,
+					"emission_energy_multiplier": 1.39999997615814,
+					"emission_rgb": [
+						1.0,
+						0.649956464767456,
+						0.322726130485535
+					],
+					"name": "watch_lantern_core",
+					"transparency_mode": 0
+				}
+			],
+			"mesh_nodes": 1,
+			"root_position_m": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"surfaces": 3
+		}
+	],
+	"passed": true,
+	"texture_class": "PortableCompressedTexture2D",
+	"texture_dimensions_px": [
+		512,
+		512
+	],
+	"visual_acceptance": false
+}

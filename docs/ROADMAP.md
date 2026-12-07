@@ -45,19 +45,29 @@ Local tests, remote CI, exported builds and rendered art review are separate evi
 **Dependency:** M0 interaction and reproducibility gates.
 **Priority:** highest after the foundation.
 
-Improve Witness Nine until it supports a complete, understandable survival cycle and a stronger visual benchmark.
+Improve Witness Nine until it supports a complete, understandable survival cycle and a stronger visual benchmark. **M1 is open.** The first mechanical provisioning pass is locally verified; it does not close the art, hardware or engaging-play gates.
 
 | Priority | Work | Acceptance criteria |
 | --- | --- | --- |
 | P0 | Establish target desktop hardware and Forward+ art tier | Record GPU/CPU/driver, 1080p settings, repeatable camera path, p50/p95 frame times, scene counts and memory. Meet the art bible's visibility/material gates and assess the 16.7 ms p95 target. |
 | P0 | Character and creature craft | One credible human and one grazer pass anatomy, scale, close-view, contact and locomotion review. No rigid sliding representation is promoted by implication. |
 | P0 | Complete the shoreline/shelter view | Consistent water contact, physically readable materials, plausible structure and a stronger light hierarchy. At least score 3 in every relevant vertical-slice category; record remaining defects. |
-| P0 | Sustainable provisioning loop | Implement a learnable source of safe water, food use and a limited material repair/crafting loop. A seven-day scenario is survivable through decisions, not an infinite refill interaction; resource conservation and depletion tests pass. |
+| P0 | Sustainable provisioning loop — mechanical pass verified locally | A finite cistern, repaired rain catchment, usable food, reed fuel and six-hour rest now support two seven-day command policies with conserved resources. The no-repair control fails provision. Complete a human playtest of command burden and meaningful alternatives; an automated survivor is not the full acceptance gate. |
 | P1 | Knowledge and forecast value | Surveying changes a real planning decision. Explain what is observed, forecast and unknown without exposing hidden certainty or arbitrary surprises. |
 | P1 | Better injury and exposure | Add a small useful injury distinction and wetness recovery, with visible causes, treatment costs and persistent consequences. Avoid a large medical catalogue before the distinction changes play. |
 | P1 | Input and presentation access | Keyboard coverage, control remapping, text scaling, sound-independent warnings and tested smaller-window layouts. Document remaining accessibility limits. |
 
 **Exit evidence:** an observed first-week playtest, a reproducible scenario/replay, accepted benchmark captures and target-hardware timings. If the core decision loop is tedious or one route dominates, revise it before adding a new biome.
+
+### First M1 pass: what is established and what remains open
+
+- **Mechanical provisioning:** the fixed rain schedule replenishes only a repaired collector, at one water per 90 rainy minutes, with six-unit storage and no banked overflow. Drawing is a transfer. Root access stock is capped; food requires harvested roots and reed fuel. The repair consumes the single cargo's fittings. See [M1 Economy](M1_ECONOMY.md) for exact rates and source references.
+- **Sustained deterministic evidence:** `tests/first_week.gd` passes 6,448 repeated invariant observations across two viable policies and one neglect control. The two successful runs reach 10,428 and 10,427 minutes in 129 and 125 committed intents, respectively. Their day-three disk checkpoints match every subsequent result, full state and RNG state against uninterrupted runs. The control exhausts its water and reaches urgent thirst at minute 2,187; it is a provision failure while alive, not a claimed death.
+- **Condition and persistence behavior:** the current core suite has 222 passing checks, including rain exposure, finite recipes and catchment, long-rest needs interruption, conditional health recovery without one-minute critical-rest repetition, and validated schema-1/content-v2 migration into schema 2. The founding M0 counts above remain historical evidence of that checkpoint.
+- **Native presentation integration verified:** 55 rendered checks cover the healthy provisioning loop, actual work-button input, broken/repaired gutter state, the cistern pointer, rain, saved-clock night lighting, HUD bounds and integrated saves. Normal and neutral close captures are inspected; all assets remain provisional under the art gate. The later stable critical-rest correction is covered by focused core regressions; no injury animation acceptance is implied. See the current validation review for retained evidence.
+- **Design concern:** each successful policy still spends 67 committed intents on provision/treatment maintenance over approximately 7.24 days, about 9.25 per day, in addition to travel and rest. Both preserve full health and settle into a dominant safe-refuge routine. This is a functioning survival budget, not evidence that those repeated decisions are enjoyable. Observe a player before increasing feature breadth.
+
+Next acceptance work should address readability and tedium within this place, finish the visual review, and measure the named desktop hardware tier. Do not mark M1 complete merely because the machine gates pass.
 
 ## M2 — One human obligation and a connected local ecology
 

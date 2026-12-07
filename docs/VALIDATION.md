@@ -1,71 +1,79 @@
-# Founding validation record
+# M1 provisioning increment — validation record
 
-**Date:** 2026-12-07. **Engine:** Godot Standard 4.5.1, official build `f62fdbde1`. **Content:** `sounding-basin-v2`. **Scene:** Witness Nine, seed 81733.
+**Date:** 2026-12-07. **Engine:** Godot Standard 4.5.1, official build `f62fdbde1`. **Content:** `sounding-basin-v2`. **Save schema:** 2. **Scene:** Witness Nine.
 
-The functional foundation passes the checks below. **The production visual benchmark is not approved.** This record distinguishes executable evidence, actual rendered review and targets that still need to be earned.
+The provisioning increment passes the functional gates below. It gives the existing station a renewable supply loop with finite stores and makes that infrastructure visible. **M1 remains open, and the production visual benchmark is not approved.** The earlier [M0 validation record](VALIDATION_M0.md), reports and captures remain available for comparison.
 
 ## Accepted functional evidence
 
-| Gate | Observed result | Evidence |
+| Gate | Observed result | Retained evidence |
 | --- | --- | --- |
-| Core regression | **126 checks, zero failures.** | `tests/test_runner.gd`; [full validation report](../reports/validation-final.json). |
-| CPU benchmark | **1,000/1,000 accepted commands**, 14,818 simulated minutes; dispatch p50 **0.226 ms**, p95 **0.709 ms**, maximum **1.498 ms**. | [Simulation report](../reports/simulation-final.json). |
-| Asset integrity | 10 original GLBs, 24 source texture maps, 66,272 source triangles. Digests, geometry, bounds, material counts and provenance passed. | `assets/manifest.json`; full validation report. |
-| Embedded textures | 66 loaded 512×512 `PortableCompressedTexture2D` resources; no external extracted PNG dependencies after the pinned import. | Engine resource inspection and committed `.glb.import` settings. |
-| Resource pack | **16,120,116-byte PCK** exported and launched from an empty resource root. | SHA256 `133ebb572ee7acfaf46fce987fc0896bda17bdb1ab2f2873c13c2a27a0c9f8d3`; full validation report. |
-| Native integration | **24 rendered checks, zero failures.** Includes real scene/rig loading, camera without time, mouse route selection, Enter commitment, survey, salvage, sheltered rest, save/load continuation, focused-button Enter/Space, J note folding and a movement interruption at the origin. | [Native render report](../reports/render-final.json); `tools/render_smoke.py`. |
-| Alternate renderer | Forward+ initialized through software Vulkan 1.4.305 and captured the scene; exit 0, no logged errors. | [Forward+ evidence](../reports/forward-plus-render.json) and [actual viewport](media/witness-nine-forward-plus.png). This is a capture check, not the complete interaction suite. |
-| Fresh remote environment | The first published checkpoint passed pinned-engine bootstrap, content validation, 126 regressions, CPU benchmark, pack export and isolated pack startup on Ubuntu 24.04. | [Inspected GitHub Actions run](https://github.com/dovvnloading/Endless-Survival/actions/runs/47907594364), commit `0e6a623e50b9e1199df76d969843ce5c0d8a388a`. Inspect the [workflow](https://github.com/dovvnloading/Endless-Survival/actions/workflows/validate.yml) for each subsequent commit's result. |
+| Core regression | **222 checks, zero failures.** Covers deterministic commands, interruptions, provisioning, rain boundaries, finite capacities, recipe spending, stable critical recovery and historical/current save validation. | [Full validation report](../reports/m1-validation.json), [run log](../reports/m1-validation.log), `tests/test_runner.gd`. |
+| First-week policies | **6,448 repeated invariant observations, zero failures**, across 286 accepted commands. Two informed policies survive beyond seven days; a roof-neglect control reaches expected provision failure while alive. | [Complete traces and accounting](../reports/m1-first-week.json), [economy review](M1_ECONOMY.md), `tests/first_week.gd`. |
+| Save continuation | Day-three disk checkpoints produce **141 subsequent command/result/full-state comparisons** against uninterrupted references, including saved RNG and journal. | First-week report; historical schema-1 fixture in `tests/fixtures/`. |
+| CPU benchmark | **1,000/1,000 accepted commands**, 14,818 world minutes; dispatch p50 **0.308 ms**, p95 **0.651 ms**, maximum **1.347 ms**. | [Simulation report](../reports/m1-simulation.json). |
+| Asset integrity | **13 original GLBs, 24 source texture maps, 80,078 source triangles.** Digests, real geometry, bounds, material counts and provenance pass. | Full validation report and `assets/manifest.json`. |
+| Imported resources | All 13 models instantiate: **14 mesh nodes, 46 material surfaces, 81 embedded compressed 512×512 textures**, no extracted PNG dependencies. The lantern imports its emissive core and no light node. | [Read-only engine resource inspection](../reports/m1-import-inspection.json). |
+| Resource pack | **19,287,384-byte PCK** exported and launched from an empty resource root. | Full validation report; SHA256 `c395e3d6e0dc03beab0ae680ae3404871ab2cb7b0a03c12b66ac62953226acb4`. |
+| Native interaction | **55 checks, zero failures**, strict diagnostic scan passed; **183.1 seconds** for the native phase. Includes actual work-button input, repair/cooking/water/food, six-hour rest, rain/night projection, HUD bounds and integrated save/load. | [Native report](../reports/m1-render.json), [engine log](../reports/m1-render.log), [accepted gate run](../reports/m1-render-run.log). |
+| Alternate renderer | Forward+ captured the repaired rainy watch through software Vulkan 1.4.305; exit 0, no logged errors. | [Actual viewport](media/m1-witness-nine-forward-plus.png), [engine log](../reports/m1-forward-plus.log). A capture check, not the full interaction suite. |
+| Remote automation | The workflow runs import, core, first-week, CPU and isolated-pack gates on each published commit. Match the run's commit to the revision being assessed; its artifact contains run-specific evidence. | [GitHub Actions workflow and runs](https://github.com/dovvnloading/Endless-Survival/actions/workflows/validate.yml). This retained table records the local observations above. |
 
-CPU measurements are from an AMD EPYC 9V74 host with nine logical processors available. The workload resets every six commands and includes command validation, pathfinding, minute ticks, physiology, ecology and journal completion. It excludes rendering, imports, sound, file I/O and regional streaming. These numbers do not establish large-world capacity.
+CPU measurements are from an AMD EPYC 9V74 host with nine logical processors available. The workload resets every six commands and excludes rendering, asset loading, audio, save I/O, startup and regional streaming. It does not establish large-world capacity. The resource-pack check uses the native engine with an exported PCK from a source-isolated root; it does not certify a distributable Linux or Windows executable.
 
-The pack check uses the native engine with a PCK from a source-isolated working directory. It verifies that resource imports and packing are sufficient to start the game. **It does not certify a standalone Linux or Windows executable export.**
+The healthy native sequence finishes at **minute 674, day 2 at 03:24**, with the catchment repaired and **three water in the cistern**. The pointer and gutter assembly agree with that state before and after loading. The subsequent narrow critical-rest correction and its preview warnings are covered by the final core suite. No injured-character motion or injury-specific native interaction acceptance is claimed.
+
+## What the week experiment establishes
+
+| Policy | Time reached | Accepted intents | Observed outcome |
+| --- | ---: | ---: | --- |
+| Survey first | 10,428 minutes | 129 | Alive, health 1,000; 36 water captured, 33 drawn and consumed. |
+| Cargo first | 10,427 minutes | 125 | Alive, health 1,000; 37 water captured, 33 drawn and consumed. |
+| Neglect catchment repair | 2,187 minutes | 32 | No carried or stored clean water; hydration 119, health 997, still alive. |
+
+The target horizon is 10,080 minutes. Runs stop after the first complete command crossing it; the overshoot is recorded. These policies use public commands and the ordinary save API without state grants or clock jumps. They are informed automated planners, not untrained human players. The neglect control stops at provision failure; it does not establish death or an inability to repair afterward.
+
+The successful policies each perform **67 maintenance intents**, about **9.25 per simulated day**. Both settle into a safe-refuge routine with full health. That is the main design concern left by this increment: coherent supply accounting is established, but compelling sustained decisions are not. Human first-week playtesting and meaningful alternative pressures are required before increasing content breadth. The full rate budget and all qualifications are in [M1_ECONOMY](M1_ECONOMY.md).
 
 ## Actual rendered evidence
 
-All four images below come from the native game viewport. None is an illustration, offline asset render or predicted appearance.
+These are native game viewports. The neutral inspection is explicitly a developer lighting mode, not an ordinary night scene. [Capture metadata, hashes and presentation fingerprints](../reports/m1-capture-manifest.json) preserve the context.
 
 | Capture | World state and view | Renderer |
 | --- | --- | --- |
-| [Low-water overview](media/witness-nine-low.png) | Minute 0; 16:10; −0.150 m brine datum. Default camera. | Compatibility / OpenGL / llvmpipe. |
-| [High-water overview](media/witness-nine-high.png) | Minute 127; 18:17; +1.262 m datum. The same scene after committed actions. | Compatibility / OpenGL / llvmpipe. |
-| [Close inspection](media/witness-nine-detail.png) | Minute 0; HUD hidden; station, mast, surveyor and ground contact. | Compatibility / OpenGL / llvmpipe. |
-| [Forward+ overview](media/witness-nine-forward-plus.png) | Minute 0; default camera; volumetric fog density 0.0025 after rejecting an excessive fog pass. | Forward+ / Vulkan / llvmpipe. |
+| [Opening overview](media/m1-witness-nine-low.png) | Minute 0, 16:10, −0.150 m datum; broken catchment, two stored water; normal HUD and camera. | Compatibility / OpenGL. |
+| [High-water overview](media/m1-witness-nine-high.png) | Minute 127, 18:17, +1.262 m datum; surveyed and salvaged; normal saved-clock dusk. | Compatibility / OpenGL. |
+| [Repaired rainy watch](media/m1-witness-nine-rain.png) | Minute 674, 03:24, +0.425 m datum; repaired gutter, three stored water; rain and normal night lighting. | Compatibility / OpenGL. |
+| [Neutral shelter inspection](media/m1-witness-nine-detail.png) | Same validated minute-674 watch and three-water pointer; close camera, HUD hidden, forced daylight, rain/fog hidden. | Compatibility / OpenGL. |
+| [Forward+ rainy watch](media/m1-witness-nine-forward-plus.png) | Same minute-674 watch and default camera; normal night/rain state with the advanced atmosphere tier. | Forward+ / Vulkan. |
 
-The captures are 1600×1000, seed 81733, on Mesa 25.0.7 / llvmpipe LLVM 19.1.7 software graphics. Default camera focus is (−1, 0.8, 1), orthographic size 34 m, azimuth 0.58 rad and elevation 0.73 rad. The close inspection uses focus (−5, 1.8, −3.2), size 18 m, azimuth 0.70 rad and elevation 0.64 rad. Cosmetic ripples and idle animation use presentation time, so their exact phase is not a deterministic screenshot promise.
+All captures are **1600×1000**, seed **81733**, on **llvmpipe LLVM 19.1.7 software graphics**. Compatibility uses Mesa 25.0.7-2+deb13u1. Default focus is (−1, 0.8, 1), orthographic size 34 m, azimuth 0.58 rad and elevation 0.73 rad. Detail focus is (−5, 1.8, −3.2), size 18 m, azimuth 0.70 rad and elevation 0.64 rad. Cosmetic rain, ripples and idle motion use presentation time, so exact pixel hashes are evidence of the retained captures, not a deterministic frame promise.
 
-The final Compatibility run reports **221 draw calls** and **309,282 rendered primitives** at high water. Across 80 sampled frames, median frame time was **901.640 ms** and p95 was **1,042.234 ms**. This is approximately one frame per second in software and **is not an acceptable gameplay frame rate or a target-GPU measurement**. The sample establishes a diagnostic baseline and exposed visible/input defects; it cannot establish the desktop performance budget.
+At the minute-127 high-water baseline, the native run reports **294 draw calls** and **334,240 rendered primitives**. Eighty sampled frames have median **906.105 ms** and p95 **1,076.507 ms**. This is roughly one software-rendered frame per second, which is not an acceptable desktop gameplay result. It is a diagnostic baseline and **does not measure a target GPU**. No M1 frame-time target is passed by these numbers.
 
-The original integrated reports remain in [render-baseline.json](../reports/render-baseline.json) and [simulation-baseline.json](../reports/simulation-baseline.json). They are historical observations, not the current acceptance numbers.
+## Critique, rejection and corrections
 
-## Critique and changes made
+The shelter pass improves construction rather than adding unrelated scenery. The gables now close correctly, boards carry directional grain, roof joints and a replacement sheet have plausible boundaries, and the real gutter connects to a supported protected cistern. The level marker is separate from the tank mesh. A mounted lantern replaces an unexplained local warm light.
 
-The first scene was rejected as the visual benchmark: pale terrain deposits and a broad sage light/fog wash flattened the material hierarchy. The next pass reduced mineral noise and pale vegetation, separated soil from stone, added a localized warm refuge light and established a background ridge. Close asset review rejected a toy-like surveyor; the generator was revised with continuous sleeves, a protective hood and more deliberate limb proportions.
+Intermediate review rejected uniform rust striping and limestone that read as marble. The generator now localizes fastener wear and uses granular, pitted stone. Close neutral inspection shows the lantern, cistern supports, roof joints and physical scale clearly, but regular masonry and repetitive boards remain visible. The closed decorative door still represents an outside shelter interaction; no enterable interior was added.
 
-The next native review exposed insufficient terrain relief and graphic planar water. Content v2 adds visible northwest shelves to the **shared simulation/render height field**, and water coloration now samples that exact field for depth. Both solid outcrop footprints are represented in navigation. Movement presentation samples the continuous ground surface between logical cells. A close render exposed diagonal ground striping; shadow bias and excessive shader detail frequency were corrected, then the scene was captured again.
+The first overnight lighting pass hid too much of the ground and channel. Native revisions increased the cool key/fill and reflected light, and slightly reduced rain fog. The accepted provisional image keeps the channel, mast, stakes and refuge readable while preserving the time-of-day distinction. Forward+ produces stronger ground and atmospheric response than Compatibility; that difference is recorded, not treated as established visual parity.
 
-The first actual Forward+ render was too foggy. Its volumetric density was reduced from 0.009 to 0.0025 and a second native capture was inspected. A restrained procedural sky now supplies environment reflections, while the authored background and diffuse ambient colors remain separate. Grass uses actual blade normals, darker material, seeded patches and slope filtering instead of an evenly scattered bright field. Switching backends did not automatically solve material or asset quality.
+An initial native attempt also exposed a missing imported lantern scene despite its committed source sidecar. The diagnostic gate rejected that run even though its internal interaction assertions passed. Play and rendered-validation launchers now run an incremental import before starting the game. The accepted native run followed that preflight and had no runtime errors.
 
-| Art dimension | Current score (0–4) | Review |
-| --- | --- | --- |
-| Composition | 2 | Station, mast, cargo and the changing shore communicate the initial loop. The scene still lacks a sufficiently rich, distinctive environmental story. |
-| Scale and anatomy | 2 | Measured scale and revised human silhouette are usable for interaction. Production anatomy, garment construction and deformation are not approved. |
-| Materials | 2 | Original embedded PBR maps, wet ground and depth-sensitive brine function. Repeated procedural wear and overly simple water remain visible. |
-| Lighting and atmosphere | 2 | Warm refuge contrast and terrain readability improved; both renderers produced real images. Target-hardware lighting and stable visual parity remain open. |
-| Motion and interaction readability | 2 | Input and elapsed-time consequences are exercised. Work animations, foot IK, animal locomotion and close deformation quality remain unimplemented. |
+Final core review found a recovery trap: the old severe-injury rule forced stable sheltered rest to stop after one minute. At 100 health, reaching 150 through 15-minute healing ticks would require hundreds of repeated rest decisions. The fix permits dry, sheltered, non-bleeding rest when health is not worsening. Focused tests verify a six-hour recovery from 100 to 124, interruption under critical bleeding or thirst damage, preservation of ordinary low-needs behavior, and truthful mutation-free previews.
 
-These are **foundation assets, not approved production art**. M1 requires a new review against the measurable criteria in [ART_BIBLE.md](ART_BIBLE.md) and [ROADMAP.md](ROADMAP.md). Do not expand content volume to avoid resolving these shortcomings.
+| Art dimension | Current scene score (0–4) | Assessment |
+| --- | ---: | --- |
+| Composition | 2 | Shelter and exposed work form a coherent place. Distinctive inhabited history and additional meaningful visual evidence remain sparse. |
+| Scale and anatomy | 2 | Station fittings have measured scale and plausible attachment. Human deformation, garment construction and grazer anatomy/motion are still provisional. |
+| Materials | 2 | Shelter wear and construction improve in close view. Repetition, simplified terrain surfaces and planar water still prevent production approval. |
+| Lighting and atmosphere | 2 | Saved-clock dusk/night, rain and a physical refuge light function and have been inspected. Backend parity and target-hardware review remain open. |
+| Motion and readability | 2 | Work controls, feedback, storage/repair state and time consequences are exercised. Work animation, animal locomotion, foot IK and a full accessibility review remain absent. |
 
-## Behavioral defects closed during integration
+These scores retain the scene in the art bible's coherent-foundation band. They do not promote the human, grazer or whole environment to approved production art. M1 requires the stronger [Art Bible](ART_BIBLE.md) and [Roadmap](ROADMAP.md) acceptance evidence.
 
-- Movement applies the deepest water encountered within each minute, preventing a dry endpoint from concealing a wet crossing.
-- Interrupted movement animates only the route prefix actually reached. An interruption at the origin performs no visual crossing.
-- Enter commits a selected plan even when a landmark button has GUI focus.
-- Space plans a wait without activating the focused Commit button or changing state. J folds field notes while Tab remains available for focus navigation.
-- Actor presentation follows the shared continuous ground height during movement, rather than interpolating only endpoint elevation.
-- Dummy-audio sessions skip playback and release streams cleanly. This removes the observed headless exit leak; it does not establish listening quality.
-
-## Reproduce the evidence
+## Reproduce
 
 From the repository root:
 
@@ -75,14 +83,18 @@ python3 tools/validate.py
 python3 tools/render_smoke.py
 ```
 
-The rendered suite needs a real desktop display or a configured Xvfb display. An explicit engine can be passed with `--godot /absolute/path/to/Godot`. Reports under `reports/local/` are generated working evidence; accepted observations are copied into `reports/` and `docs/media/` at review checkpoints. The validation tool does not grant art approval.
+The native suite requires a desktop display or configured Xvfb display. Pass `--godot /absolute/path/to/godot` to use the exact pinned editor. Generated work goes to `reports/local/`; accepted milestone observations are retained under `reports/` and `docs/media/`.
 
-For individual captures, launch the pinned engine with `--path . --resolution 1600x1000 -- --capture=/absolute/path/capture.png`. Add `--detail-view` after `--` for the close inspection. Add `--rendering-method forward_plus` **before** `--` to inspect that backend. Capture mode waits twelve process frames and exits. Use `--audio-driver Dummy` when no audio device exists.
+For the retained rainy watch:
 
-The founding sandbox needed an isolated software display with temporary keymap output relocated into the writable workspace. Software Vulkan came from the exact Debian package and digest recorded in the Forward+ evidence. No engine source or game rules were changed to accommodate that display setup.
+```sh
+/absolute/path/to/godot --path . --audio-driver Dummy --resolution 1600x1000 -- --watch=res://reports/m1-rain-watch.json --capture=/absolute/path/rain.png
+```
+
+Add `--detail-view --neutral-light` after `--` for the close neutral inspection. Add `--rendering-method forward_plus` before `--` for the alternate backend. `--watch` validates the whole save and exits with failure if invalid; it does not silently substitute a new game. Capture mode waits twelve process frames, writes the actual viewport and exits. Import first through bootstrap or the validator when launching the engine directly. The retained report watches are automated fixtures, not personal saves.
 
 ## Gates still open
 
-The target is 60 FPS at 1920×1080 on a named midrange desktop GPU, with budgets in the architecture/art bible. No such GPU was available. Standalone Linux/Windows exports, Windows bootstrap, Linux arm64 bootstrap, macOS, real audio listening, complete Forward+ interaction validation and target-GPU performance remain unobserved.
+M1 needs an observed human first-week session, less repetitive maintenance, meaningful alternatives to the dominant refuge routine, stronger character/creature craft and production environment acceptance. Dynamic weather, persistent drying/wet clothing, social encounters, a complete injury model and regional simulation remain future systems.
 
-The current scene has finite provisioning. It does not yet establish sustainable indefinite survival, human social simulation, combat, a complete injury model, regional streaming or a finished animation/sound pipeline. Those are roadmap work, not implied features of the passing founding checks.
+No named desktop GPU was available. The 1080p/60 FPS target, complete Forward+ interaction suite, standalone Linux/Windows executable exports, Windows or arm64 bootstrap, macOS, real audio listening, control remapping and comprehensive accessibility remain unobserved. These are explicit gates rather than implied features of the passing tests.

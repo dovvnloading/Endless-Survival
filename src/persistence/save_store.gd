@@ -3,11 +3,15 @@ extends RefCounted
 ## The digest detects accidental corruption; it is deliberately not anti-cheat or encryption.
 
 const World = preload("res://src/content/world_definition.gd")
-const VERSION := 1
+const Provisioning = preload("res://src/simulation/provisioning.gd")
+const VERSION := 2
+const LEGACY_VERSION := 1
 const MAX_BYTES := 262144
 const MAX_MINUTE := 10000000
-const STAT_KEYS := ["health", "warmth", "hydration", "fatigue", "stress", "bleeding"]
-const ITEM_KEYS := ["water", "dressing", "scrap", "ration", "reed"]
+const LEGACY_STAT_KEYS := ["health", "warmth", "hydration", "fatigue", "stress", "bleeding"]
+const STAT_KEYS := ["health", "warmth", "hydration", "fatigue", "stress", "bleeding", "nutrition"]
+const LEGACY_ITEM_KEYS := ["water", "dressing", "scrap", "ration", "reed"]
+const ITEM_KEYS := ["water", "dressing", "scrap", "ration", "reed", "raw_roots"]
 
 static func encode(state: Dictionary) -> Dictionary:
 	var candidate: Dictionary = _validate_state(state)
@@ -27,22 +31,32 @@ static func decode(text: String) -> Dictionary:
 	if not envelope is Dictionary:
 		return _bad("Save envelope must be an object.")
 	if not _exact_keys(envelope, ["version", "content_id", "sha256", "state"]):
-		return _bad("Save envelope fields do not match version 1.")
-	if not _int_in(envelope.version, VERSION, VERSION):
-		return _bad("Unsupported save version. This build reads version 1 only.")
+		return _bad("Save envelope fields do not match a supported version.")
+	if not _int_in(envelope.version, LEGACY_VERSION, VERSION):
+		return _bad("Unsupported save version. This build reads version 2 and migrates valid version 1 watches.")
 	if envelope.content_id != World.CONTENT_ID:
 		return _bad("Save belongs to a different world-content revision.")
 	if not envelope.sha256 is String or envelope.sha256.length() != 64:
 		return _bad("Save integrity digest is invalid.")
 	if not envelope.state is Dictionary:
 		return _bad("Save state must be an object.")
-	var validated: Dictionary = _validate_state(envelope.state)
+	var source_version: int = int(envelope.version)
+	var validated: Dictionary = _validate_state(envelope.state, source_version)
 	if not validated.ok:
 		return validated
 	var canonical: String = JSON.stringify(validated.state, "", true)
 	if canonical.sha256_text() != envelope.sha256:
 		return _bad("Save integrity check failed. The live watch is unchanged.")
-	return {"ok": true, "state": validated.state, "reason": ""}
+	if source_version == LEGACY_VERSION:
+		## Only a valid historical schema-1/content-v2 state reaches this point. Verify
+		## its original canonical digest before adding defaults; preserve every old field.
+		var migrated: Dictionary = validated.state.duplicate(true)
+		Provisioning.install_defaults(migrated)
+		var checked_migration: Dictionary = _validate_state(migrated)
+		if not checked_migration.ok:
+			return checked_migration
+		return {"ok": true, "state": checked_migration.state, "reason": "Watch upgraded from save schema 1 to 2.", "migrated_from": LEGACY_VERSION}
+	return {"ok": true, "state": validated.state, "reason": "", "migrated_from": 0}
 
 static func save(simulation: RefCounted, path: String = "user://sounding-watch.json") -> Dictionary:
 	var encoded: Dictionary = encode(simulation.snapshot())
@@ -82,9 +96,9 @@ static func load_into(simulation: RefCounted, path: String = "user://sounding-wa
 	if not decoded.ok:
 		return decoded
 	simulation.state = decoded.state.duplicate(true)
-	return {"ok": true, "reason": "Watch restored.", "path": path}
+	return {"ok": true, "reason": decoded.reason if int(decoded.migrated_from) > 0 else "Watch restored.", "path": path, "migrated_from": decoded.migrated_from}
 
-static func _validate_state(raw: Dictionary) -> Dictionary:
+static func _validate_state(raw: Dictionary, version: int = VERSION) -> Dictionary:
 	if not _exact_keys(raw, ["seed", "rng_state", "minute", "turn", "player", "world", "log"]):
 		return _bad("State fields do not match this save version.")
 	for key in ["seed", "rng_state"]:
@@ -95,27 +109,41 @@ static func _validate_state(raw: Dictionary) -> Dictionary:
 	if not raw.player is Dictionary or not raw.world is Dictionary or not raw.log is Array:
 		return _bad("State sections have invalid types.")
 	var p: Dictionary = raw.player
-	if not _exact_keys(p, ["cell", "health", "warmth", "hydration", "fatigue", "stress", "bleeding", "inventory", "alive"]):
+	var player_fields: Array = ["cell", "health", "warmth", "hydration", "fatigue", "stress", "bleeding", "inventory", "alive"]
+	if version == VERSION:
+		player_fields.append("nutrition")
+	if not _exact_keys(p, player_fields):
 		return _bad("Player fields do not match this save version.")
 	if not _valid_cell(p.cell) or World.is_solid(p.cell):
 		return _bad("Invalid player position.")
-	for key in STAT_KEYS:
+	for key in (STAT_KEYS if version == VERSION else LEGACY_STAT_KEYS):
 		if not _int_in(p[key], 0, 1000):
 			return _bad("Invalid player condition: %s." % key)
 	if not p.alive is bool or p.alive != (int(p.health) > 0):
 		return _bad("Player life state is inconsistent.")
-	if not p.inventory is Dictionary or not _exact_keys(p.inventory, ITEM_KEYS):
+	var item_fields: Array = ITEM_KEYS if version == VERSION else LEGACY_ITEM_KEYS
+	if not p.inventory is Dictionary or not _exact_keys(p.inventory, item_fields):
 		return _bad("Inventory fields do not match this save version.")
-	for key in ITEM_KEYS:
+	for key in item_fields:
 		if not _int_in(p.inventory[key], 0, 100000):
 			return _bad("Invalid inventory quantity.")
 	var w: Dictionary = raw.world
-	if not _exact_keys(w, ["brine_mm", "cargo_salvaged", "mast_surveyed", "reeds_remaining", "wildlife"]):
+	var world_fields: Array = ["brine_mm", "cargo_salvaged", "mast_surveyed", "reeds_remaining", "wildlife"]
+	if version == VERSION:
+		world_fields.append_array(["roof_repaired", "cistern_water", "catchment_progress", "roots_remaining"])
+	if not _exact_keys(w, world_fields):
 		return _bad("World fields do not match this save version.")
 	if not _int_in(w.brine_mm, World.LOW_WATER_MM, World.HIGH_WATER_MM) or int(w.brine_mm) != World.water_at(int(raw.minute)):
 		return _bad("Tide state does not agree with the saved time.")
 	if not w.cargo_salvaged is bool or not w.mast_surveyed is bool or not _int_in(w.reeds_remaining, 0, 4):
 		return _bad("Invalid point-of-interest state.")
+	if version == VERSION:
+		if not w.roof_repaired is bool or not _int_in(w.cistern_water, 0, World.CISTERN_CAPACITY) or not _int_in(w.catchment_progress, 0, World.RAIN_MINUTES_PER_WATER - 1):
+			return _bad("Invalid roof catchment or cistern state.")
+		if (not w.roof_repaired or int(w.cistern_water) == World.CISTERN_CAPACITY) and int(w.catchment_progress) != 0:
+			return _bad("Broken or full catchment cannot retain hidden collection progress.")
+		if not _int_in(w.roots_remaining, 0, World.ROOT_STOCK_CAPACITY):
+			return _bad("Invalid accessible root stock.")
 	if not w.wildlife is Array or w.wildlife.size() != 2:
 		return _bad("Wildlife population does not match the basin revision.")
 	var ids: Array = []

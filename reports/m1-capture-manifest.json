@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-07",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "content_id": "sounding-basin-v2",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "software_graphics": true,
+  "compatibility_api": "OpenGL 4.5 / Mesa 25.0.7-2+deb13u1",
+  "forward_plus_api": "Vulkan 1.4.305",
+  "audio": "Dummy; listening not assessed",
+  "production_art_approved": false,
+  "target_gpu_performance_measured": false,
+  "captures": [
+    {
+      "path": "docs/media/m1-witness-nine-low.png",
+      "sha256": "c97faef44f31819eb617358c987447cc7039e4851ce9a11455ffcacb1cd6d484",
+      "bytes": 1138637,
+      "resolution_px": [
+        1600,
+        1000
+      ],
+      "seed": 81733,
+      "elapsed_minute": 0,
+      "lighting_mode": "saved-clock",
+      "renderer": "gl_compatibility",
+      "camera": "default",
+      "reviewed": true
+    },
+    {
+      "path": "docs/media/m1-witness-nine-high.png",
+      "sha256": "93641b1411a740cd4d57c52a548ebd6e093dd7e2e9302cd1ca67ee506930f5ce",
+      "bytes": 728305,
+      "resolution_px": [
+        1600,
+        1000
+      ],
+      "seed": 81733,
+      "elapsed_minute": 127,
+      "lighting_mode": "saved-clock",
+      "renderer": "gl_compatibility",
+      "camera": "default",
+      "reviewed": true
+    },
+    {
+      "path": "docs/media/m1-witness-nine-rain.png",
+      "sha256": "311fdb49df1121ec31ace8449fb036ff1b2f170e37e9d095b8cd606f48d29ae6",
+      "bytes": 645919,
+      "resolution_px": [
+        1600,
+        1000
+      ],
+      "seed": 81733,
+      "elapsed_minute": 674,
+      "lighting_mode": "saved-clock",
+      "renderer": "gl_compatibility",
+      "camera": "default",
+      "reviewed": true
+    },
+    {
+      "path": "docs/media/m1-witness-nine-detail.png",
+      "sha256": "60b97835deeceb6cc6d4d3e405f09f56a49e3878c1f7cf2a1ae9ddd9d6d63531",
+      "bytes": 1040858,
+      "resolution_px": [
+        1600,
+        1000
+      ],
+      "seed": 81733,
+      "elapsed_minute": 674,
+      "lighting_mode": "neutral-inspection",
+      "renderer": "gl_compatibility",
+      "camera": "detail",
+      "reviewed": true
+    },
+    {
+      "path": "docs/media/m1-witness-nine-forward-plus.png",
+      "sha256": "f811fd627276241a0aaef65e5f71fd0792d4cefa85990a1bf646e0b61359b8b2",
+      "bytes": 763171,
+      "resolution_px": [
+        1600,
+        1000
+      ],
+      "seed": 81733,
+      "elapsed_minute": 674,
+      "lighting_mode": "saved-clock",
+      "renderer": "forward_plus",
+      "camera": "default",
+      "reviewed": true
+    }
+  ],
+  "presentation_fingerprints": {
+    "src/main.gd": "53987bee0aee1474fa166952009234f4b943ab74564a445189a1416688d71a31",
+    "src/presentation/world_view.gd": "d9ed6b528166cfe82393d8ea1981d43b7a6836832fb1c8b5bab09810b78efdd2",
+    "src/presentation/terrain_view.gd": "be7560d310e432d0c6d80ddfcb67e1c44a6eee4e9fc5e72beaef62633d47b6ce",
+    "src/presentation/hud.gd": "12f1346250c5dee0d70c0bfcccd11a9ef54e6dabfae3e7347c677849065b4315",
+    "src/presentation/orbit_camera.gd": "1cfec702e62fd5d296a983115dd3d8262670af41943dbb2d45c61a49290e5466",
+    "src/presentation/shaders/ground.gdshader": "5a365ee3c93bc966b1f6ce02a013215b9926d00b9c068e1e9e326781d55977da",
+    "src/presentation/shaders/rain.gdshader": "943d8046767015e283a85568c40bdc256665fe1f8e223949ccbb3ccf97ab24a9",
+    "assets/manifest.json": "b7759d37741aa90ee6bb75b6efe81083d12e9c9f3ba0d6c06cc750a716ce361d"
+  },
+  "default_camera": {
+    "focus_m": [
+      -1,
+      0.8,
+      1
+    ],
+    "orthographic_size_m": 34,
+    "azimuth_rad": 0.58,
+    "elevation_rad": 0.73
+  },
+  "detail_camera": {
+    "focus_m": [
+      -5,
+      1.8,
+      -3.2
+    ],
+    "orthographic_size_m": 18,
+    "azimuth_rad": 0.7,
+    "elevation_rad": 0.64
+  },
+  "notes": [
+    "All captures are actual native game viewports. Cosmetic rain, water and idle phases vary with presentation time.",
+    "Neutral inspection keeps the validated minute674 watch and cistern3/6, but forces daylight and hides rain/fog for material review.",
+    "Native interaction suite covers the healthy provisioning sequence through minute674; later stable-critical-rest and preview corrections are covered by focused core tests. No injury animation review is implied.",
+    "Forward+ is a single capture check, not the complete interaction suite or hardware-performance acceptance."
+  ]
+}

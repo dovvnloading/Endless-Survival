@@ -12,6 +12,14 @@ var sun: DirectionalLight3D
 var movement: Tween
 var cargo: Node3D
 var lantern: OmniLight3D
+var environment: Environment
+var sky_material: ProceduralSkyMaterial
+var gutter_broken: Node3D
+var gutter_repaired: Node3D
+var cistern_marker: Node3D
+var rainfall: MeshInstance3D
+var current_minute: int = 0
+var review_lighting := false
 var visual_rng := RandomNumberGenerator.new()
 var _model_cache: Dictionary = {}
 
@@ -22,6 +30,7 @@ func build(state: Dictionary) -> void:
 	terrain.build()
 	_lighting()
 	_assets()
+	_add_rain()
 	player = _asset("surveyor",Terrain.cell_position(state.player.cell),0.0,Vector3.ONE)
 	player.name = "Surveyor"
 	animation_player = _find_animation(player)
@@ -40,7 +49,7 @@ func build(state: Dictionary) -> void:
 
 func _lighting() -> void:
 	var world_environment := WorldEnvironment.new()
-	var environment := Environment.new()
+	environment = Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color("394849")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -53,7 +62,7 @@ func _lighting() -> void:
 	environment.fog_density = 0.0015
 	## Reflections have a coherent overcast source without changing the authored
 	## background or diffuse ambient light. No screen-space reflection dependency.
-	var sky_material := ProceduralSkyMaterial.new()
+	sky_material = ProceduralSkyMaterial.new()
 	sky_material.sky_top_color = Color("43555d")
 	sky_material.sky_horizon_color = Color("85877a")
 	sky_material.ground_bottom_color = Color("242b25")
@@ -89,7 +98,7 @@ func _lighting() -> void:
 	sun.light_angular_distance = 0.7
 	add_child(sun)
 	lantern = OmniLight3D.new()
-	lantern.position = Vector3(-8,3.6,-2.7)
+	lantern.position = Vector3(-8,4.0,-3.65)
 	lantern.light_color = Color("ffb561")
 	lantern.light_energy = 1.6
 	lantern.omni_range = 5.5
@@ -103,6 +112,13 @@ func _assets() -> void:
 		var node: Node3D = _asset(name_id,Vector3(p[0],World.height_m(p[0],p[1]),p[1]),PI if key == "shelter" else -0.3,Vector3.ONE)
 		if key == "cargo":
 			cargo = node
+		elif key == "shelter":
+			gutter_broken = _asset("gutter_broken",node.position,PI,Vector3.ONE)
+			gutter_repaired = _asset("gutter_repaired",node.position,PI,Vector3.ONE)
+			cistern_marker = node.find_child("CisternLevelMarker",true,false) as Node3D
+			var lamp_position: Vector3 = node.position + Vector3(0,2.05,2.35)
+			_asset("watch_lantern",lamp_position,PI,Vector3.ONE)
+			lantern.position = lamp_position
 	## Explicit solid outcrops correspond to World.BLOCKED_CELLS; other large geology is outside playable bounds.
 	_asset("rock_01",Vector3(-21,World.height_m(-21,-13),-13),0.3,Vector3(1.2,1.2,1.2))
 	_asset("rock_02",Vector3(17,World.height_m(17,-15),-15),-0.3,Vector3(0.9,0.9,0.9))
@@ -138,6 +154,33 @@ func _assets() -> void:
 	_scatter("dead_ash",trees)
 	_add_grass()
 	_add_markers()
+
+func _add_rain() -> void:
+	## Sparse cosmetic streaks follow the authoritative weather flag. Their phase
+	## uses presentation time and never determines collection or exposure.
+	var rain_rng := RandomNumberGenerator.new()
+	rain_rng.seed = 928499
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(420):
+		var x: float = rain_rng.randf_range(-30,30)
+		var z: float = rain_rng.randf_range(-26,26)
+		var base := Vector3(x,World.height_m(x,z)+0.1,z)
+		var phase: float = rain_rng.randf()
+		for uv in [Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(1,0),Vector2(1,1),Vector2(0,1)]:
+			st.set_uv(uv)
+			st.set_color(Color(phase,0,0,1))
+			st.set_normal(Vector3.FORWARD)
+			st.add_vertex(base+Vector3((uv.x-0.5)*0.025+uv.y*0.16,uv.y*0.55,uv.y*0.04))
+	rainfall = MeshInstance3D.new()
+	rainfall.name = "RainStreaks"
+	rainfall.mesh = st.commit()
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://src/presentation/shaders/rain.gdshader")
+	rainfall.material_override = material
+	rainfall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rainfall.extra_cull_margin = 10.0
+	add_child(rainfall)
 
 func _near_important(x: float,z: float) -> bool:
 	for key in World.POIS:
@@ -281,6 +324,12 @@ func show_path(path: Array) -> void:
 
 func sync(state: Dictionary,path: Array = []) -> void:
 	terrain.set_water(float(state.world.brine_mm)/1000.0)
+	current_minute = int(state.minute)
+	gutter_broken.visible = not state.world.roof_repaired
+	gutter_repaired.visible = state.world.roof_repaired
+	if cistern_marker:
+		cistern_marker.position.y = 0.95+float(state.world.cistern_water)*0.10
+	_update_atmosphere()
 	var destination: Vector3 = Terrain.cell_position(state.player.cell)
 	if movement and movement.is_running():
 		movement.kill()
@@ -315,9 +364,40 @@ func sync(state: Dictionary,path: Array = []) -> void:
 		if actor.position.distance_to(next) > 0.01:
 			actor.look_at(Vector3(next.x,actor.position.y,next.z),Vector3.UP)
 			create_tween().tween_property(actor,"position",next,0.6)
-	## Clock drives the lighting target; real-time only animates water and rig presentation.
-	var late: float = clampf(float(state.minute)/300.0,0,1)
-	sun.light_energy = lerpf(1.35,0.50,late)
+
+func _update_atmosphere() -> void:
+	## A repeatable day/night art curve, not astronomical or meteorological simulation.
+	## Time comes from the saved watch; shader TIME is reserved for cosmetic motion.
+	var raining: bool = World.is_raining(current_minute)
+	var hour: float = float(posmod(World.START_CLOCK_MINUTES+current_minute,1440))/60.0
+	var solar_height: float = sin((hour-6.0)*PI/12.0)
+	var daylight: float = smoothstep(-0.06,0.35,solar_height)
+	if review_lighting:
+		daylight = 1.0
+		raining = false
+		sun.rotation_degrees = Vector3(-42,-38,0)
+	else:
+		sun.rotation_degrees = Vector3(-maxf(12.0,solar_height*62.0),40.0-(hour-6.0)*8.0,0) if solar_height > 0.0 else Vector3(-32,45,0)
+	sun.light_color = Color("9cb5c9").lerp(Color("ead9bc"),daylight)
+	## Keep wet ground and channel margins readable through the overnight watch.
+	sun.light_energy = lerpf(0.50,1.35,daylight)*(0.65 if raining else 1.0)
+	environment.ambient_light_energy = lerpf(0.40,0.55,daylight)*(0.86 if raining else 1.0)
+	environment.ambient_light_color = Color("829cb2").lerp(Color("9bb6c1"),daylight)
+	environment.background_color = Color("17252e").lerp(Color("394849"),daylight)
+	environment.fog_enabled = not review_lighting
+	environment.fog_density = 0.0025 if raining else 0.0015
+	sky_material.sky_energy_multiplier = lerpf(0.20,0.7,daylight)
+	sky_material.ground_energy_multiplier = lerpf(0.10,0.45,daylight)
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		environment.volumetric_fog_enabled = not review_lighting
+		environment.volumetric_fog_density = 0.0035 if raining else 0.0025
+	rainfall.visible = raining
+	terrain.set_rain(raining)
+
+func set_review_lighting(enabled: bool) -> void:
+	## Explicit neutral inspection mode for close asset review; never changes state.
+	review_lighting = enabled
+	_update_atmosphere()
 
 func _place_actor_on_ground(weight: float,start: Vector3,end: Vector3) -> void:
 	var pos: Vector3 = start.lerp(end,weight)

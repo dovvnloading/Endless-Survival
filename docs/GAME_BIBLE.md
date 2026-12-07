@@ -102,9 +102,9 @@ The authoritative clock uses integer simulation minutes. An accepted command adv
 
 “The world evolves independently” means world systems do not wait for the player to visit or notice them. It does **not** mean an offline timer punishes someone for closing the game or considering a decision. There is no wall-clock survival drain in the founding design.
 
-### 5.2 Foundation command contract
+### 5.2 Current command contract
 
-These are the intended founding command durations. Runtime content and tests are the executable authority; change these values deliberately and update this table with them.
+M0 established movement, surveying, salvage, reeds, treatment, drinking and short shelter rests. The first M1 pass adds a finite catchment/food economy and longer rests. Runtime content and tests are the executable authority; change these values deliberately and update this table with them.
 
 | Intent | Intended duration | Decision it should express |
 | --- | --- | --- |
@@ -112,10 +112,15 @@ These are the intended founding command durations. Runtime content and tests are
 | Survey | 10 minutes | Spend a safe interval to improve the forecast and understand the station. |
 | Salvage | 20 minutes | Recover useful finite supplies while a low position remains accessible. |
 | Forage | 15 minutes | Exchange time and local ecological stock for supplies. |
-| Rest in shelter | 30 minutes | Recover at a defensible location while the world continues. |
+| Rest in shelter | 30, 120 or 360 minutes; default 30 | Recover at a defensible location while needs, rain, tide and ecology continue. Six hours is a commitment that can be interrupted. |
 | Bandage | 5 minutes | Spend a finite treatment resource and time to limit an existing injury. |
 | Drink | 2 minutes | Use carried safe water; untreated brine is not drinking water. |
 | Wait | 15, 30 or 60 minutes | Deliberately observe or cross a pressure window. |
+| Repair roof catchment | 45 minutes at shelter | Spend the cargo's 3 fittings and 2 reed bundles on a persistent functional improvement. Materials are consumed on completion. |
+| Draw water | 5 minutes at shelter | Transfer the quoted amount from stored water, up to 3 units and the six-unit draw allowance. This does not create water. |
+| Harvest roots | 20 minutes at the reedbed | Use one accessible patch to gather 2 raw roots while low ground remains workable. |
+| Cook | 15 minutes at shelter | Spend 2 raw roots and 1 reed bundle as fuel at the start; receive 2 rations only on completion. |
+| Eat | 4 minutes | Spend a prepared ration at the start; restore up to 600 nutrition on completion. |
 
 Movement, interactions and UI must share the same command boundary. A click animation cannot quietly change authoritative position before the command validates.
 
@@ -125,7 +130,7 @@ The implementation contract for Witness Nine opens at local **16:10**, elapsed m
 
 Movement uses approximately **12 m/minute** before slope and rounding costs. Exposed work is interrupted above **0.18 m** local brine depth; deeper abrasive exposure can cause bleeding above **0.25 m**, and depth above **0.42 m** is a severe hazard and route constraint. These thresholds are explicit game tuning values, not medical or geological measurements. A site must be reachable and valid before a command spends any time.
 
-The foundation's wildlife update cadence is **15 minutes**, with high-ground seeking and nearby-player avoidance as the initial behaviors. A depleted reedpatch recovers one stock unit per **240 minutes**; cargo is finite. Shelter provides a warm dry place. A successful survey reveals a reliable forecast for the simple local cycle. More complex seasonal changes and imperfect forecasts remain future work.
+The foundation's wildlife update cadence is **15 minutes**, with high-ground seeking and nearby-player avoidance as the initial behaviors. A depleted reedpatch recovers one stock unit per **240 minutes**; cargo is finite. Shelter provides a warm dry place. In the first M1 pass, surveying uses the pressure gauge and station weather tables to reveal the authored local tide and rain schedules. More complex seasonal changes and imperfect forecasts remain future work.
 
 These values must remain synchronized with the simulation source and tests. Their inclusion documents the intended integration contract; the validation record determines which behaviors have actually passed.
 
@@ -133,7 +138,7 @@ These values must remain synchronized with the simulation source and tests. Thei
 
 Before commitment, expose known duration, required supplies, location requirements and foreseeable exposure. Do not reveal perfect information merely because it exists in the simulation.
 
-Observable immediate danger should interrupt a long intent at a minute boundary. Preserve time already elapsed, materials actually consumed and progress genuinely made. Cancellation cannot reverse weather, movement, injuries or the world clock. An interrupt system is a production target until covered by tests; the current build must state which interruption conditions it actually supports.
+Observable immediate danger interrupts supported long intents at a minute boundary. Preserve time already elapsed, materials actually consumed and progress genuinely made. Cancellation cannot reverse weather, movement, injuries or the world clock. The implemented conditions cover changing route passability, rising brine, death, severe injury during long work, and a rest newly crossing below 120 hydration or nutrition. The threshold-crossing minute and its effects still occur. Drinking, eating, drawing water and cooking remain available as recovery actions when their requirements are met; being below a needs threshold does not itself forbid recovery.
 
 A future task may reserve a material at acceptance and consume it at a defined work phase. There must never be a state where cancellation duplicates material. Persistent partial construction and arbitrary resumable jobs are future milestones, not required claims for the first slice.
 
@@ -145,6 +150,28 @@ A future task may reserve a material at acceptance and consume it at a defined w
 - Randomness can select a plausible weather transition or encounter condition. It must not substitute for missing rules.
 - Tests should exercise consequences: interrupted work, inaccessible targets, depleted sites, save continuation and long waits.
 - World time, event history and resource stock survive saving and loading.
+
+### 5.5 M1 provision and recovery rules
+
+The first M1 loop is deliberately local: recover fittings before the lower cargo site floods; gather reeds and accessible roots; repair the gauge-house gutter; use stored rainwater and prepared food between exposed work windows. The repair restores **rain collection**, not an entire building or a new interior simulation. The existing shelter remains usable before repair.
+
+The protected cistern starts with **2 water** and holds **6**. Carried stock starts at **2**, and the single cargo adds **1**. The unrepaired roof adds nothing. After repair, each **90 completed rainy minutes** adds one cistern unit if capacity remains. A full cistern discards additional catchment progress; there is no hidden overflow reserve. Drawing transfers the amount quoted before the five-minute job, even if rain adds water during it. The six-unit allowance constrains drawing; it is not a general container-weight system.
+
+Rain is an authored first-week schedule: elapsed-day phases **[360,720)** and **[1080,1320)** of a 1,440-minute cycle, totaling 600 rainy minutes per day. These correspond to 22:10–04:10 and 10:10–14:10 on the opening clock. The interval beginning at minute 360 completes its first rainy minute at 361, and an empty repaired collector's first full unit at 450. This is a transparent test weather pattern, not a regional weather simulation. Basin brine never replenishes clean-water inventory.
+
+Root stock starts at **1 accessible patch**, caps at **2**, and gains at most one patch at each elapsed-day boundary. Harvesting consumes a patch on completion. This is an explicit coarse model of accessible harvest stock; it does not claim that a cut rhizome grows back overnight or that an off-screen surveyor exists. More credible ecological recruitment and depletion belong to the later ecology work.
+
+Conditions use normalized integer game units from 0 to 1,000, not medical measurements. Nutrition starts at 800 and loses one unit on every even absolute minute; a completed meal restores up to 600. Hydration continues to lose one unit per minute, or two during movement; a completed drink restores up to 300. Ordinary wakeful fatigue increases by one on even minutes, movement adds three per minute, and sheltered rest removes two per minute.
+
+Dry ground outside shelter cools the player by **1 warmth/minute**, or **2 during rain**. Brine exposure retains its **9/minute** cooling; a dry shelter adds **7/minute**. Rain therefore creates a small real exposure cost alongside its provisioning benefit. These rules do not yet model clothing saturation, wind or drying equipment.
+
+Below 120 nutrition, starvation costs one health every five absolute minutes. Sheltered rest can recover one health every 15 absolute minutes only while alive, warm enough (at least 600), hydrated and nourished (both at least 350), and not bleeding. Recovery is slow and conditional; a safe roof does not erase neglected needs or active blood loss.
+
+Critical injury does not force a stable survivor to restart recovery every minute. Below 150 health, dry sheltered rest continues when there is no bleeding or health loss during that minute. Active bleeding or further critical deterioration interrupts it; exposed work retains its severe-injury interruption. Needs can still wake the player when they newly cross the urgent threshold.
+
+Save schema **2** preserves these resources, repair state and partial catchment progress. Validated historical schema-1 saves for **`sounding-basin-v2`** migrate by preserving their existing fields and adding explicit initial provision defaults. The old state's digest is checked first. Migration grants no retroactive rain collection or root replenishment. Incompatible content, unsupported future schemas and malformed data still reject without replacing the live watch; this is not a promise of universal save compatibility.
+
+The measured budgets, automated policy findings and remaining repetition risk are recorded in [M1 Economy](M1_ECONOMY.md).
 
 ## 6. Interconnected survival systems
 
@@ -198,7 +225,7 @@ These coordinates record the founding render positions in meters. The gauge-hous
 
 **What can I safely accomplish before the next rise, and what should I preserve for afterward?**
 
-The intended short loop is to inspect the place, survey pressure, choose between exposed salvage and forage, return to shelter, and watch the changed conditions. More than one sequence should be viable. Shelter must remain reachable in the opening scenario. A demonstration should not depend on secretly knowing an optimal order.
+The founding short loop is to inspect the place, survey pressure, choose between exposed salvage and forage, return to shelter, and watch the changed conditions. M1 extends it with a functional catchment repair, finite water transfers and cooking: what can be secured outside now, and what useful work should wait for shelter during the rise? More than one sequence should be viable. Shelter must remain reachable in the opening scenario. A demonstration should not depend on secretly knowing an optimal order.
 
 ### Acceptance targets for the founding slice
 
@@ -216,6 +243,8 @@ The intended short loop is to inspect the place, survey pressure, choose between
 ## 9. Scope discipline
 
 The founding slice establishes the camera, terrain, materials, representative procedural assets, interaction boundary, initial pressure/exposure/resource loop, deterministic state and persistence. It is not proof of a production open world, final character art, human AI, deep ecology, complex wounds, multiplayer or indefinite content.
+
+The first M1 mechanical pass demonstrates two public-command policies surviving beyond seven simulated days, with finite resource accounting and mid-run save continuation. It does not establish seven days of engaging authored play. After repair, the safe-refuge routine remains dominant; recurring provision commands, incentives to leave shelter and the small ecology model still require playtesting. Rain/catchment projection, a saved-clock day/night art curve, contextual actions and recipe/store UI are presentation work whose final rendered evidence must be assessed separately.
 
 Future expansion should first strengthen this place: improve one creature, make a second meaningful route, introduce one human with a schedule and obligation, or add a material interaction that changes the current decisions. A new biome or feature is justified only when the existing slice cannot answer the next design question.
 

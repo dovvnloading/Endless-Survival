@@ -1,0 +1,225 @@
+{
+	"content_id": "sounding-basin-v2",
+	"sha256": "63335ef20bb7f907dd7306600f88b483a3bb0b4d13cd0779a882881ec6c4aa13",
+	"state": {
+		"log": [
+			{
+				"kind": "action",
+				"minute": 37,
+				"text": "Cross the basin · 3 min."
+			},
+			{
+				"kind": "action",
+				"minute": 67,
+				"text": "Rest in the gauge house · 30 min."
+			},
+			{
+				"kind": "world",
+				"minute": 120,
+				"text": "The sounding turns. The brine is now falling."
+			},
+			{
+				"kind": "action",
+				"minute": 127,
+				"text": "Hold position · 60 min."
+			},
+			{
+				"kind": "action",
+				"minute": 187,
+				"text": "Hold position · 60 min."
+			},
+			{
+				"kind": "action",
+				"minute": 190,
+				"text": "Cross the basin · 3 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 205,
+				"text": "Two reed bundles and a field dressing. The grazers leave the cut bed."
+			},
+			{
+				"kind": "action",
+				"minute": 205,
+				"text": "Gather salt reeds · 15 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 220,
+				"text": "Two reed bundles and a field dressing. The grazers leave the cut bed."
+			},
+			{
+				"kind": "action",
+				"minute": 220,
+				"text": "Gather salt reeds · 15 min."
+			},
+			{
+				"kind": "world",
+				"minute": 240,
+				"text": "A full pressure tide has passed. One cut reed patch is usable again."
+			},
+			{
+				"kind": "world",
+				"minute": 240,
+				"text": "The sounding turns. The brine is now rising."
+			},
+			{
+				"kind": "discovery",
+				"minute": 240,
+				"text": "Two firm roots lifted from an accessible patch. They still need cooking."
+			},
+			{
+				"kind": "action",
+				"minute": 240,
+				"text": "Harvest accessible roots · 20 min."
+			},
+			{
+				"kind": "action",
+				"minute": 243,
+				"text": "Cross the basin · 3 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 288,
+				"text": "The gutter holds. Rain can now reach the protected cistern."
+			},
+			{
+				"kind": "action",
+				"minute": 288,
+				"text": "Repair the roof catchment · 45 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 303,
+				"text": "The reed fire has cooked two rations. The fuel and raw roots are spent."
+			},
+			{
+				"kind": "action",
+				"minute": 303,
+				"text": "Cook two rations · 15 min."
+			},
+			{
+				"kind": "discovery",
+				"minute": 308,
+				"text": "Drew 2 clean water from the cistern."
+			},
+			{
+				"kind": "action",
+				"minute": 308,
+				"text": "Draw cistern water · 5 min."
+			},
+			{
+				"kind": "action",
+				"minute": 312,
+				"text": "Eat a prepared ration · 4 min."
+			},
+			{
+				"kind": "action",
+				"minute": 314,
+				"text": "Drink clean water · 2 min."
+			},
+			{
+				"kind": "world",
+				"minute": 360,
+				"text": "Rain begins across the basin."
+			},
+			{
+				"kind": "world",
+				"minute": 360,
+				"text": "The sounding turns. The brine is now falling."
+			},
+			{
+				"kind": "world",
+				"minute": 450,
+				"text": "The roof collected one clean water. Cistern: 1/6."
+			},
+			{
+				"kind": "world",
+				"minute": 480,
+				"text": "A full pressure tide has passed. One cut reed patch is usable again."
+			},
+			{
+				"kind": "world",
+				"minute": 480,
+				"text": "The sounding turns. The brine is now rising."
+			},
+			{
+				"kind": "world",
+				"minute": 540,
+				"text": "The roof collected one clean water. Cistern: 2/6."
+			},
+			{
+				"kind": "world",
+				"minute": 600,
+				"text": "The sounding turns. The brine is now falling."
+			},
+			{
+				"kind": "world",
+				"minute": 630,
+				"text": "The roof collected one clean water. Cistern: 3/6."
+			},
+			{
+				"kind": "action",
+				"minute": 674,
+				"text": "Rest in the gauge house · 360 min."
+			}
+		],
+		"minute": 674,
+		"player": {
+			"alive": true,
+			"bleeding": 0,
+			"cell": [
+				-4,
+				-1
+			],
+			"fatigue": 0,
+			"health": 1000,
+			"hydration": 433,
+			"inventory": {
+				"dressing": 5,
+				"ration": 2,
+				"raw_roots": 0,
+				"reed": 1,
+				"scrap": 0,
+				"water": 4
+			},
+			"nutrition": 819,
+			"stress": 0,
+			"warmth": 1000
+		},
+		"rng_state": 2073000941,
+		"seed": 81733,
+		"turn": 19,
+		"world": {
+			"brine_mm": 425,
+			"cargo_salvaged": true,
+			"catchment_progress": 44,
+			"cistern_water": 3,
+			"mast_surveyed": true,
+			"reeds_remaining": 4,
+			"roof_repaired": true,
+			"roots_remaining": 0,
+			"wildlife": [
+				{
+					"behavior": "grazing",
+					"cell": [
+						0,
+						8
+					],
+					"id": "grazer-01",
+					"reserve": 712
+				},
+				{
+					"behavior": "grazing",
+					"cell": [
+						-9,
+						12
+					],
+					"id": "grazer-02",
+					"reserve": 712
+				}
+			]
+		}
+	},
+	"version": 2
+}

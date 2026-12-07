@@ -128,3 +128,39 @@
 **Decision:** Process Enter commitment and Space wait planning before GUI input, with help-dialog and presentation-busy guards. Fold the journal with J; retain Tab for focus traversal. Keep mouse buttons and on-screen controls available. Native smoke checks deliberately assign button focus before exercising the shortcuts.
 
 **Consequences:** A shortcut has one documented meaning regardless of which ordinary HUD button holds focus. Planning a wait never spends time by itself. Do not fix future input conflicts merely by removing keyboard accessibility from every control.
+
+## ADR-012: A measured provisioning loop before broader crafting
+
+**Date:** 2026-12-07 · **Status:** implemented; first-week policy evidence exists, balance and human-playtest acceptance remain open.
+
+**Problem:** The founding scene contained finite clean water and no implemented food consumption. Surviving longer could not test sustained decisions, and the shelter was primarily a condition-recovery location.
+
+**Decision:** Make the existing station productive through one physical repair: three recovered fittings and two reed bundles restore its catchment. An authored daily rain schedule supplies finite cistern storage. Roots are harvested from accessible patches and cooked with reeds at shelter. Meals, water transfer and 30/120/360-minute rests use the same preview, integer-minute and interruption contracts. Extract these rules into a focused pure provisioning module instead of introducing a general recipe framework.
+
+**Alternatives:** An unrestricted crafting catalogue would expand content ahead of a demonstrated loop. Instant daily inventory grants would hide the infrastructure and time decisions. Random weather would obscure the first economy measurement. Literal overnight root growth would undermine the setting; the stock explicitly represents patches becoming accessible across the basin cycle.
+
+**Evidence:** Two public-command policies survive beyond seven elapsed days with full-state/RNG agreement after a day-three disk reload. A repair-neglect policy exhausts its available clean water at minute 2,187 while still alive. The successful policies perform 67 maintenance intents each, about nine per day. Full traces and the budget are recorded in [M1_ECONOMY](M1_ECONOMY.md).
+
+**Consequences:** This is renewable provisioning with finite stores, not evidence of a balanced endless economy. The safe refuge dominates both successful policies; health remains full. M1 cannot close on these scripts alone. It needs human playtesting and pressures that create distinct viable routines without multiplying repetitive needs. Preserve the measured baseline when changing rates or adding those pressures.
+
+**Recovery correction:** Final review found that the inherited below-150-health interruption stopped even stable sheltered rest after one minute, turning slow healing into hundreds of repeated commands. Rest now continues if dry, sheltered, not bleeding and not losing health in that tick. Critical ongoing damage and dangerous work retain interruption. Four focused regressions protect stable recovery, bleeding, worsening critical thirst and the existing noncritical low-needs behavior; week-policy outcomes are unchanged.
+
+## ADR-013: Preserve valid historical watches with one explicit migration
+
+**Date:** 2026-12-07 · **Status:** implemented with historical-fixture, corruption and continuation regressions.
+
+**Decision:** Write schema 2 and read schema 1 only for the unchanged `sounding-basin-v2` content. Validate the old exact schema and its original canonical digest before adding provisioning defaults; then validate the new whole state. Preserve every existing field, including elapsed time, inventory, journal and RNG. Initialize nutrition 800, raw roots zero, broken catchment, two cistern water, zero collection progress and one accessible root patch. Never infer past rain yields.
+
+**Alternatives:** Rejecting every founding save would discard a compatible terrain and valid watch unnecessarily. Treating missing keys as defaults in the ordinary decoder would allow damaged schema-2 saves to masquerade as migrations. A general multi-version migration framework would be premature with one actual historical format.
+
+**Consequences:** The first `sounding-basin-v1` terrain remains incompatible. Unknown/future versions still reject. Successful loading returns whether a migration occurred; subsequent saving writes schema 2. Historical fixture provenance and old-field preservation are regression contracts. ADR-006's original schema-1 decision is superseded by this narrow compatibility policy; its integrity and atomic replacement rules remain in force.
+
+## ADR-014: Infrastructure state must be legible in the actual environment
+
+**Date:** 2026-12-07 · **Status:** implemented presentation increment; individual assets remain provisional.
+
+**Decision:** Model physically connected broken/repaired gutter assemblies, a protected cistern with a moving level pointer, supported construction and a mounted watch lantern. Project repair and water quantity directly from simulation state. Derive rain, wet-ground response and day/night lighting from saved time; keep frame-time rain motion cosmetic. Provide an explicitly neutral lighting mode for close asset inspection alongside normal gameplay captures.
+
+**Rejected revisions:** Unclosed gables, undirected board grain, continuous rust striping and stone textures reading as marble were revised during the shelter pass. An unexplained warm point light prompted the physical lantern fixture. Passing asset hashes or attractive distant silhouettes cannot excuse these close-view defects.
+
+**Consequences:** Terrain, navigation and interaction footprints remain unchanged, so content v2 remains valid. The tank pointer and connector visibility must restore correctly on load. Neutral inspection captures must be labeled; they cannot be presented as ordinary night lighting. Rain wetness is immediate and visual, without persistent drying or wet-clothing state. Work animation, enterable shelter space, character deformation and target-hardware art/performance gates remain open.

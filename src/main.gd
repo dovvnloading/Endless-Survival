@@ -24,6 +24,15 @@ var smoke_deadline_msec: int = 0
 func _ready() -> void:
 	set_process(false)
 	simulation.new_game(81733)
+	## Developer captures can start from a validated saved watch, including a
+	## first-week policy checkpoint. Failed loads never fall back to a new scene.
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--watch="):
+			var loaded: Dictionary = SaveStore.load_into(simulation,argument.trim_prefix("--watch="))
+			if not loaded.ok:
+				push_error("Capture watch could not load: "+str(loaded.reason))
+				get_tree().quit(2)
+				return
 	view = WorldView.new()
 	view.name = "WorldView"
 	add_child(view)
@@ -54,7 +63,7 @@ func _process(_delta: float) -> void:
 	## Smoke timeout uses real elapsed time; software-rendered frame delta can be clamped.
 	if smoke_deadline_msec > 0 and Time.get_ticks_msec() >= smoke_deadline_msec:
 		set_process(false)
-		push_error("Rendered smoke exceeded 300 wall-clock seconds; busy=%s, selected=%s"%[busy,selected])
+		push_error("Rendered smoke exceeded 450 wall-clock seconds; busy=%s, selected=%s"%[busy,selected])
 		get_tree().quit(2)
 
 func _input(event: InputEvent) -> void:
@@ -114,6 +123,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _select_command(command: Dictionary) -> void:
 	if busy:
 		return
+	var kind: String = str(command.get("type",""))
+	if Simulation.ACTIONS.has(kind):
+		var site: String = Simulation.ACTIONS[kind].poi
+		if not site.is_empty():
+			hud.focus_site(site)
 	selected = command.duplicate(true)
 	var plan: Dictionary = simulation.preview(selected)
 	hud.show_plan(selected,plan)
@@ -121,6 +135,7 @@ func _select_command(command: Dictionary) -> void:
 
 func _select_poi(id: String) -> void:
 	var poi: Dictionary = World.POIS[id]
+	hud.focus_site(id)
 	if World.at_poi(simulation.state.player.cell,id):
 		_select_command({"type":poi.action})
 	else:
@@ -183,6 +198,8 @@ func _mute() -> void:
 	hud.show_notice("Sound muted." if sound.toggle_mute() else "Sound restored.")
 
 func _capture_and_quit(path: String) -> void:
+	if "--neutral-light" in OS.get_cmdline_user_args():
+		view.set_review_lighting(true)
 	if "--detail-view" in OS.get_cmdline_user_args():
 		camera.focus_point = Vector3(-5.0,1.8,-3.2)
 		camera.size = 18.0
@@ -215,6 +232,17 @@ func _key(code: Key) -> void:
 	Input.parse_input_event(event)
 	await get_tree().process_frame
 
+func _click_button(button: Button) -> void:
+	await get_tree().process_frame
+	var point: Vector2 = button.get_global_rect().get_center()
+	for pressed in [true,false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = point
+		click.pressed = pressed
+		Input.parse_input_event(click)
+		await get_tree().process_frame
+
 func _check(condition: bool,message: String) -> void:
 	smoke_checks += 1
 	if not condition:
@@ -230,7 +258,7 @@ func _smoke_action(command: Dictionary) -> void:
 
 func _run_smoke() -> void:
 	## Exercises actual composition and injected input, with native rendering enabled.
-	smoke_deadline_msec = Time.get_ticks_msec() + 300000
+	smoke_deadline_msec = Time.get_ticks_msec() + 450000
 	set_process(true)
 	var output := "res://reports/local"
 	for argument in OS.get_cmdline_user_args():
@@ -241,6 +269,8 @@ func _run_smoke() -> void:
 		await get_tree().process_frame
 	_check(view.player != null and view.wildlife.size()==2,"Representative actors loaded")
 	_check(view.animation_player != null,"Surveyor rig loaded")
+	_check(hud.layout_fits(),"HUD panels clip or overlap at the benchmark size")
+	_check(view.cistern_marker != null and view.gutter_broken.visible and not view.gutter_repaired.visible,"Broken catchment or cistern marker missing")
 	await _capture(output+"/witness-nine-low.png")
 	print("SMOKE_CAPTURE low")
 	## Regression: an interrupted first step keeps the player at the route origin.
@@ -326,7 +356,55 @@ func _run_smoke() -> void:
 			samples.append(float(now-previous)/1000.0)
 		previous = now
 	samples.sort()
-	var report := {"checks":smoke_checks,"failures":smoke_errors,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"resolution":[get_viewport().size.x,get_viewport().size.y],"seed":81733,"final_minute":simulation.state.minute,"frame_sample_count":samples.size(),"frame_p50_ms":samples[int(samples.size()*0.5)],"frame_p95_ms":samples[int(samples.size()*0.95)],"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"note":"Software rendering timing is diagnostic only, not a target-GPU performance claim."}
+	var baseline_minute: int = int(simulation.state.minute)
+	var baseline_draw_calls: float = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	var baseline_primitives: float = Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+	## Complete the provisioning loop through the same native composition. The
+	## autonomous seven-day experiment remains a separate headless gate.
+	await _smoke_action({"type":"wait","duration":60})
+	await _smoke_action({"type":"move","target":World.POIS.reeds.cell.duplicate()})
+	await _smoke_action({"type":"forage"})
+	await _smoke_action({"type":"forage"})
+	var minute_before_harvest: int = int(simulation.state.minute)
+	await _click_button(hud.site_buttons["Harvest roots"])
+	_check(selected.get("type","")=="harvest" and simulation.state.minute==minute_before_harvest,"Root work button did not plan without time")
+	_check(hud.materials.text.to_lower().contains("root"),"Harvest preview omitted its actual output")
+	await _commit()
+	_check(simulation.state.player.inventory.raw_roots==2,"Native harvest did not add its finite roots")
+	await _smoke_action({"type":"move","target":World.POIS.shelter.cell.duplicate()})
+	hud.focus_site("shelter")
+	await _click_button(hud.site_buttons["Repair roof"])
+	_check(selected.get("type","")=="repair_roof" and simulation.preview(selected).ok,"Repair button did not select available shelter work")
+	await _commit()
+	_check(simulation.state.world.roof_repaired and simulation.state.player.inventory.scrap==0,"Native repair did not consume fittings and persist")
+	_check(view.gutter_repaired.visible and not view.gutter_broken.visible,"Repair did not switch the visible connector")
+	await _smoke_action({"type":"cook"})
+	_check(simulation.state.player.inventory.raw_roots==0 and simulation.state.player.inventory.ration==3,"Native cooking did not convert raw food")
+	await _smoke_action({"type":"draw_water"})
+	_check(simulation.state.world.cistern_water==0 and simulation.state.player.inventory.water==5,"Native water draw did not transfer finite storage")
+	await _smoke_action({"type":"eat"})
+	_check(simulation.state.player.inventory.ration==2 and simulation.state.player.nutrition>900,"Native meal did not consume food and restore nutrition")
+	await _smoke_action({"type":"drink"})
+	_check(SaveStore.save(simulation,output+"/repaired-watch.json").ok,"Repaired watch could not be recorded")
+	var before_long_rest: int = int(simulation.state.minute)
+	await _smoke_action({"type":"rest","duration":360})
+	_check(simulation.state.minute==before_long_rest+360,"Prepared six-hour rest did not finish")
+	_check(simulation.state.world.cistern_water>=3 and view.rainfall.visible,"Rain failed to replenish and appear during the long watch")
+	_check(is_equal_approx(view.cistern_marker.position.y,0.95+float(simulation.state.world.cistern_water)*0.10),"Cistern pointer disagrees with stored water")
+	_check(view.environment.ambient_light_energy<0.4,"The overnight watch did not change the lighting")
+	_check(hud.layout_fits(),"Provisioning HUD clips or overlaps after long field notes")
+	var camp: Dictionary = simulation.snapshot()
+	_check(SaveStore.save(simulation,output+"/rain-watch.json").ok,"Rain watch could not be recorded")
+	await _smoke_action({"type":"draw_water"})
+	_check(SaveStore.load_into(simulation,output+"/rain-watch.json").ok,"Provisioned watch could not reload")
+	view.sync(simulation.snapshot())
+	hud.update_state(simulation.snapshot())
+	_check(simulation.snapshot()==camp and view.gutter_repaired.visible,"Provisioning save changed resources, time or repair presentation")
+	hud.show_notice("THE ROOF HOLDS  /  Rain gathers while the watch rests.")
+	for i in range(5):
+		await get_tree().process_frame
+	await _capture(output+"/witness-nine-rain.png")
+	var report := {"checks":smoke_checks,"failures":smoke_errors,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"resolution":[get_viewport().size.x,get_viewport().size.y],"seed":81733,"baseline_minute":baseline_minute,"final_minute":simulation.state.minute,"roof_repaired":simulation.state.world.roof_repaired,"cistern_water":simulation.state.world.cistern_water,"frame_sample_count":samples.size(),"frame_p50_ms":samples[int(samples.size()*0.5)],"frame_p95_ms":samples[int(samples.size()*0.95)],"draw_calls":baseline_draw_calls,"primitives":baseline_primitives,"note":"Frame diagnostics sample the high-water baseline at minute127 before the provisioning scenario. Software timing is not a target-GPU performance claim."}
 	var file := FileAccess.open(output+"/render-smoke.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"\t"))
 	file.close()

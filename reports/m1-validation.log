@@ -1,0 +1,17 @@
+[pass] Asset integrity: 13 models, 24 textures, 80078 triangles
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--version"]
+[pass] Pinned engine version (0.02s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/engine.log", "--editor", "--import"]
+[pass] Resource import and parse (4.00s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/engine.log", "--script", "tests/test_runner.gd"]
+[pass] Deterministic regression suite (0.35s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/engine.log", "--script", "tests/first_week.gd", "--", "--output=reports/local/first-week.json"]
+[pass] Seven-day provisioning and save continuation (0.99s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/engine.log", "--script", "tests/benchmark.gd", "--", "--output=reports/local/simulation-benchmark.json"]
+[pass] Simulation CPU benchmark (0.52s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/engine.log", "--export-pack", "Linux", "/workspace/scratch/db1627a60d41/Endless-Survival/build/EndlessSurvival.pck"]
+[pass] Linux resource-pack export (3.61s)
+ARGV: ["/workspace/scratch/db1627a60d41/toolchain/Godot_v4.5.1-stable_linux.x86_64", "--headless", "--path", "/workspace/scratch/db1627a60d41/Endless-Survival/build/pack-smoke", "--log-file", "/workspace/scratch/db1627a60d41/Endless-Survival/reports/local/pack-engine.log", "--main-pack", "/workspace/scratch/db1627a60d41/Endless-Survival/build/EndlessSurvival.pck", "--quit-after", "3"]
+[pass] Packed scene headless smoke (2.11s)
+VALIDATION PASSED
+Visual quality, GPU frame time and native platform exports remain separate review gates.

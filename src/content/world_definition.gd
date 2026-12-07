@@ -13,9 +13,17 @@ const START_CLOCK_MINUTES := 970
 const TIDE_PERIOD := 240
 const LOW_WATER_MM := -150
 const HIGH_WATER_MM := 1350
+## Authored first-week weather/resource tuning; geographic content remains revision2.
+const DAY_MINUTES := 1440
+const CISTERN_CAPACITY := 6
+const CARRIED_WATER_DRAW_CAP := 6
+const RAIN_MINUTES_PER_WATER := 90
+const ROOT_STOCK_CAPACITY := 2
+const REST_DURATIONS := [30, 120, 360]
+const RAIN_WINDOWS := [[360, 720], [1080, 1320]]
 const POIS := {
 	"shelter": {"name": "Gauge house", "cell": [-4, -1], "render_position": [-8.0, -6.0], "action": "rest", "description": "Warm masonry, a dry bench and a lamp someone still tends."},
-	"mast": {"name": "Sounding mast", "cell": [1, -1], "render_position": [2.0, -2.0], "action": "survey", "description": "Read pressure marks. Ten minutes buys a reliable local tide forecast."},
+	"mast": {"name": "Sounding mast", "cell": [1, -1], "render_position": [2.0, -2.0], "action": "survey", "description": "Read pressure marks. Ten minutes with the pressure gauge and weather tables calibrates local tide and rain forecasts."},
 	"cargo": {"name": "Stranded cargo", "cell": [4, 4], "render_position": [8.0, 8.0], "action": "salvage", "description": "A survey crate caught below the high-water line. Recovery takes twenty minutes."},
 	"reeds": {"name": "Salt reed bed", "cell": [2, 6], "render_position": [4.0, 12.0], "action": "forage", "description": "Fibrous stems bind a dressing; cutting takes fifteen minutes and disturbs the grazing beds."}
 }
@@ -79,3 +87,28 @@ static func clock_text(minute: int) -> String:
 
 static func at_poi(cell: Array, poi: String) -> bool:
 	return POIS.has(poi) and distance(cell, POIS[poi].cell) <= 1
+
+static func is_raining(minute: int) -> bool:
+	var day_minute: int = posmod(minute, DAY_MINUTES)
+	for window in RAIN_WINDOWS:
+		if day_minute >= int(window[0]) and day_minute < int(window[1]):
+			return true
+	return false
+
+static func minutes_to_rain(minute: int) -> int:
+	if is_raining(minute):
+		return 0
+	var day_minute: int = posmod(minute, DAY_MINUTES)
+	for window in RAIN_WINDOWS:
+		if day_minute < int(window[0]):
+			return int(window[0]) - day_minute
+	return DAY_MINUTES - day_minute + int(RAIN_WINDOWS[0][0])
+
+static func minutes_to_rain_change(minute: int) -> int:
+	var day_minute: int = posmod(minute, DAY_MINUTES)
+	for window in RAIN_WINDOWS:
+		if day_minute < int(window[0]):
+			return int(window[0]) - day_minute
+		if day_minute < int(window[1]):
+			return int(window[1]) - day_minute
+	return DAY_MINUTES - day_minute + int(RAIN_WINDOWS[0][0])

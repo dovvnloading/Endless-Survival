@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from bootstrap import ROOT, FATAL, ValidationError, cached_engine, check_version
+from bootstrap import ROOT, FATAL, ValidationError, cached_engine, check_version, run_engine
 from play import graphical_environment
 
 
@@ -18,13 +18,17 @@ def main() -> int:
     parser.add_argument("--godot", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/local")
     parser.add_argument("--renderer", choices=("gl_compatibility", "forward_plus"), default="gl_compatibility")
-    parser.add_argument("--timeout", type=int, default=180)
+    parser.add_argument("--timeout", type=int, default=300)
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     engine = args.godot.resolve() if args.godot else cached_engine()
     try:
         check_version(engine, output / "render-version.log")
+        # A new GLB may have a committed sidecar but no current imported scene.
+        # Reconcile resources before accepting native evidence from this checkout.
+        run_engine(engine, ["--headless", "--path", str(ROOT), "--editor", "--import"],
+                   "Render resource import", output / "render-import.log")
         command = [str(engine), "--path", str(ROOT), "--resolution", "1600x1000",
                    "--audio-driver", "Dummy", "--rendering-method", args.renderer,
                    "--", "--smoke-test", f"--output={output}"]
@@ -46,7 +50,7 @@ def main() -> int:
         report = json.loads((output / "render-smoke.json").read_text())
         if report["failures"]:
             raise ValidationError(str(report["failures"]))
-        for name in ("witness-nine-low.png", "witness-nine-high.png"):
+        for name in ("witness-nine-low.png", "witness-nine-high.png", "witness-nine-rain.png"):
             if not (output / name).is_file():
                 raise ValidationError(f"Capture missing: {name}")
         print(f"[pass] {report['checks']} rendered checks in {time.monotonic()-started:.1f}s")

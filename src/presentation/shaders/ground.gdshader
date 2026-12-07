@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform float water_level = -0.15;
+uniform float rain_wetness = 0.0;
 varying vec3 world_position;
 varying vec3 world_normal;
 
@@ -31,7 +32,7 @@ void fragment() {
 	float path_b = abs(p.y + 1.7 - p.x * 0.12);
 	float path = (1.0-smoothstep(0.3,1.1,min(path_a,path_b))) * (1.0-stone);
 	soil = mix(soil,vec3(0.125,0.104,0.072),path * 0.48);
-	float wet = 1.0-smoothstep(water_level+0.05,water_level+0.38,world_position.y);
+	float wet = max(rain_wetness,1.0-smoothstep(water_level+0.05,water_level+0.38,world_position.y));
 	soil *= mix(1.0,0.64,wet);
 	float salt = (1.0-smoothstep(0.02,0.10,abs(world_position.y-1.38))) * smoothstep(0.67,0.88,noise(p*5.3));
 	ALBEDO = mix(soil,vec3(0.23,0.25,0.21),salt*0.18) * mix(0.94,1.04,grain);

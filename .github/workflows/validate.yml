@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Acquire checksum-pinned Godot 4.5.1 Standard
         run: python3 tools/bootstrap.py --no-import
-      - name: Validate content, simulation and resource pack
+      - name: Validate content, simulation, first-week policies and resource pack
         run: python3 tools/validate.py
       - name: Preserve validation evidence
         if: always()

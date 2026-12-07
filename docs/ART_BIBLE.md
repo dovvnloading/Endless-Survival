@@ -194,8 +194,16 @@ Capture draw calls, triangles, visible object count and memory alongside timing 
 
 ## 12. Current foundation asset classification
 
-The planned first build uses original procedural continuous/terraced ground, irregular beveled rocks, a custom gauge-house, sounding equipment, cargo, vegetation and a human silhouette. Those assets establish scale, composition, interaction and the reproducible generation path.
+The current build uses original procedural continuous/terraced ground, irregular beveled rocks, a custom gauge-house, sounding equipment, cargo, vegetation, a rigged surveyor and static grazers. Those assets establish scale, composition, interaction and the reproducible generation path.
 
 Their expected shortcomings include limited authored surface detail, simplified anatomy, simple motion and incomplete audio. They must remain classified as **foundation assets** until actual inspection proves otherwise. Replace poor focal assets rather than adding fog, decorative effects or more content to distract from them.
 
 The next art milestone should improve one complete view: a convincing shelter, one anatomically credible character, one well-studied material set and the shoreline that connects them. The standard rises through visible evidence.
+
+### M1 shelter increment
+
+The shelter now has closed boarded gables, grain aligned with construction, localized dampness and splits, roof standing joints and a repair sheet, real half-round guttering, a supported protected cistern, a six-mark gauge and a mounted lantern. Broken and repaired connectors share the exact house origin; the runtime changes their visibility from authoritative repair state. Stored water moves a separate pointer without changing the tank mesh.
+
+Close inspection rejected continuous rust striping and limestone that read as marble veins. The revised source localizes fastener wear and uses granular, pitted stone. Neutral captures establish geometry/material inspection; ordinary saved-clock captures establish the actual play lighting. Keep those contexts labeled and preserve the comparison in [VALIDATION](VALIDATION.md).
+
+This increment does not approve the whole scene. Repeated masonry, a closed decorative entrance, limited interior evidence, character deformation, grazer locomotion and work animation remain visible or documented deficiencies. The original human and grazer retain provisional status. A successful state-driven gutter switch is an interaction achievement, not a substitute for the production craft gate.

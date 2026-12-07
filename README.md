@@ -6,9 +6,9 @@
 
 This repository establishes a native game, deterministic simulation, original asset workshop and living design authority. It is an early foundation with an ambitious quality target. It is **not a completed survival game or an approved AAA art benchmark**. Known limitations and failed or pending production gates are part of the project record.
 
-![Witness Nine at the opening low tide, captured from the running game](docs/media/witness-nine-low.png)
+![Witness Nine at the opening low tide, captured from the running game](docs/media/m1-witness-nine-low.png)
 
-Actual native Compatibility game capture, seed 81733. [The same place at high water](docs/media/witness-nine-high.png) · [Closer asset view](docs/media/witness-nine-detail.png) · [Forward+ capture](docs/media/witness-nine-forward-plus.png) · [Measured validation and art critique](docs/VALIDATION.md).
+Actual native Compatibility game capture, seed 81733. [The same place at high water](docs/media/m1-witness-nine-high.png) · [Repaired shelter in the rain](docs/media/m1-witness-nine-rain.png) · [Neutral shelter inspection](docs/media/m1-witness-nine-detail.png) · [Measured validation and art critique](docs/VALIDATION.md).
 
 ## Play the founding scene
 
@@ -45,9 +45,13 @@ python3 tools/play.py --renderer forward_plus
 
 Compatibility is the reproducible default. Switching renderers is an experiment, not evidence that the Forward+ art gate has passed.
 
+The play and rendered-validation launchers refresh incremental imports before starting the game, including newly added GLBs after a repository update. A sidecar file alone does not guarantee that its imported scene exists in a particular checkout.
+
 ### Your first watch
 
-Start by choosing **Sounding**. The first selection plans a route to the mast. Review its duration, then press **Enter** to commit. Select the mast again when you arrive to read it. Consider whether you have time to recover the stranded cargo before returning to the gauge-house. Try another watch in which you delay first: the same geography becomes a different decision as the brine rises.
+Start by choosing **Sounding**. The first selection plans a route to the mast. Review its duration, then press **Enter** to commit. Select the mast again when you arrive to read its pressure and weather tables. Consider whether you have time to recover the stranded cargo before returning to the gauge-house. Try another watch in which you delay first: the same geography becomes a different decision as the brine rises.
+
+The shelter now has a repairable catchment and a sealed cistern with two measures of clean water. Recover the cargo's three fittings and gather reed bindings to repair it. Each completed 90 minutes of rain then yields one water, up to six stored. At the reeds, **Harvest roots** supplies food that must be cooked at the shelter using a reed bundle. Select a landmark to expose its work controls; each button previews the job before Enter commits it. Prepare food and water before choosing a longer rest.
 
 Planning and camera movement are free. Committing an action advances the world minute by minute. The tide, physiology and grazers continue during that time. The simulation does not punish time spent reading the interface or time away from the game.
 
@@ -62,26 +66,29 @@ Planning and camera movement are free. Committing an action advances the world m
 | Q / E | Rotate the camera. |
 | F / Home | Center on the surveyor / restore the benchmark camera. |
 | Escape | Cancel the plan without spending time. |
-| J / H | Fold field notes / open the field guide. |
+| J / H | Toggle field notes / open the field guide. At compact window sizes, notes and site work share the left panel area. |
 | Tab | Move keyboard focus between interface controls. |
 | F5 / F9 | Save / restore the recorded watch while the game is running. |
 | M / F10 | Mute sound / hide the interface. |
 | N after death | Begin a new watch. |
 
-The action panel also offers waiting, drinking and dressing a wound. Actions report their costs and invalidity before commitment. Surveying takes 10 minutes; salvage 20; gathering reeds 15; sheltered rest 30; drinking 2; dressing a wound 5. Movement cost follows distance and ascent. If conditions interrupt work, elapsed consequences and consumed supplies remain; unfinished work does not grant completion rewards.
+The action panel also offers waiting, eating, drinking and dressing a wound. Actions report their costs, spending time and invalidity before commitment. Surveying takes 10 minutes; salvage 20; gathering reeds 15; roof repair 45; drawing water 5; harvesting roots 20; cooking 15; eating 4; drinking 2; dressing a wound 5. Sheltered rest offers 30 minutes, two hours or six hours. Food and water needs continue during rest; falling reserves can interrupt a long rest. Movement cost follows distance and ascent. If conditions interrupt work, elapsed consequences and consumed supplies remain; unfinished work does not grant completion rewards.
 
 ### Save behavior
 
 The game uses one explicit watch slot, `user://sounding-watch.json`. F5 replaces that slot through a validated staging write and atomic rename; F9 validates the entire envelope before replacing live state. There is no automatic load, autosave or offline time advancement in this foundation.
 
-The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch. Save schema 1 rejects incompatible schemas and content revisions. The current `sounding-basin-v2` terrain deliberately rejects saves from the first `sounding-basin-v1` checkpoint; migrations are future work.
+The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch.
+
+Save schema **2** accepts the current `sounding-basin-v2` terrain and upgrades fully valid schema-1 saves from that same terrain revision. Migration preserves existing time, conditions, inventory, journal and RNG, then initializes the new provisioning fields: nutrition 80%, no raw roots, a broken catchment, two stored water, zero collection progress and one accessible root patch. It does not grant retroactive rain or harvests. The older `sounding-basin-v1` terrain and unknown future schemas remain incompatible.
 
 ## What is established
 
 - Native 3D orthographic presentation with pan, orbit and zoom; continuous terrain and physical elevation shared with navigation; changing water height and wet ground response.
-- An original gauge-house, sounding mast, cargo, geological forms, reeds, tree, surveyor and grazer; embedded PBR maps, meter-scale provenance and reproducible Blender source. The surveyor has an original rig with idle/walk clips.
-- Integer-minute command resolution, deterministic A*, persistent RNG, a 240-minute pressure tide, exposure, cold, hydration, fatigue, bleeding, health, shelter effects, finite supplies and autonomous grazer relocation.
-- Preview/commit interaction, field notes, forecast discovery, safe failure paths, strict save/load validation and a bounded state journal.
+- An original gauge-house with visible broken/repaired guttering, cistern gauge and mounted lantern; sounding mast, cargo, geological forms, reeds, tree, surveyor and grazer; embedded PBR maps, meter-scale provenance and reproducible Blender source. The surveyor has an original rig with idle/walk clips.
+- Integer-minute command resolution, deterministic A*, persistent RNG, a 240-minute pressure tide, exposure, cold, hydration, nutrition, fatigue, bleeding, health, shelter effects, finite storage, replenishing harvest stock and autonomous grazer relocation.
+- Catchment repair, scheduled rain collection, water transfer, root harvesting/cooking, meals and longer rests. Saved world time drives the rain and day/night presentation; the weather schedule is an authored benchmark, not a climate simulation.
+- Preview/commit interaction, contextual work controls, scrollable field notes, forecast discovery, safe failure paths, strict save/load validation with a tested historical migration, and a bounded state journal.
 - Headless behavioral tests, a CPU simulation benchmark, asset integrity gates, standalone resource-pack validation and an actual rendered interaction smoke procedure.
 - Original procedural ambient/feedback audio as a provisional acoustic sketch. Automated visual runs use a Dummy audio driver and do not establish listening quality.
 
@@ -90,7 +97,7 @@ The seed and content are fixed for this benchmark. It is a deliberately small au
 ## Validate and reproduce
 
 ```bash
-# Import/parse, asset integrity, simulation regressions, CPU benchmark,
+# Import/parse, asset integrity, simulation regressions, seven-day policies, CPU benchmark,
 # export a data pack, and launch that pack from an empty resource root.
 python3 tools/validate.py
 
@@ -104,7 +111,9 @@ python3 tools/validate.py --assets-only
 blender --background --factory-startup --python tools/generate_assets.py
 ```
 
-All engine-facing tools accept `--godot /absolute/path/to/godot`. Machine-readable reports and logs go to `reports/local/`. `render_smoke.py` captures low and high water, injects mouse/keyboard input, exercises survey/salvage/rest, verifies integrated save/load, and records the renderer, device, resolution and frame distribution. A headless test does not substitute for viewing those images.
+All engine-facing tools accept `--godot /absolute/path/to/godot`. Machine-readable reports and logs go to `reports/local/`. `render_smoke.py` captures low water, high water and a repaired rainy watch. It injects mouse/keyboard input, exercises the provisioning loop and integrated save/load, checks HUD bounds and visible infrastructure, and records the renderer, device, resolution and frame distribution. A headless test does not substitute for viewing those images.
+
+The seven-day policies use public commands without state grants. They test two viable opening orders, a roof-neglect control and save/reload continuation; their repeated invariant observations are not separate human playtests. Read [M1_ECONOMY](docs/M1_ECONOMY.md) for the measured resource budget and the still-dominant safe-refuge routine.
 
 The validation pack is `build/EndlessSurvival.pck`. Successful [GitHub Actions runs](https://github.com/dovvnloading/Endless-Survival/actions/workflows/validate.yml) attach that pack and their validation evidence. Run the pack with the matching Standard engine:
 
@@ -142,10 +151,13 @@ Read [ARCHITECTURE](docs/ARCHITECTURE.md) before changing those boundaries. Nati
 | [DECISIONS](docs/DECISIONS.md) | Consequential choices, evidence and rejected alternatives. |
 | [TECHNICAL_DEBT](docs/TECHNICAL_DEBT.md) | Tracked limitations with exit conditions. |
 | [VALIDATION](docs/VALIDATION.md) | What was actually exercised and observed. |
+| [M1_ECONOMY](docs/M1_ECONOMY.md) | Provisioning rules, week-policy measurements and remaining balance problems. |
 
 ## Current limits and next gate
 
-The founding scene proves a command loop and a place. Clean water is finite; an indefinite food/water economy is not implemented. Stress is recorded but does not yet affect perception or decisions. Combat, human encounters, crafting, regional streaming, weather simulation and a complete injury model are future systems. Grazers have no locomotion rig or predation behavior. Character deformation, work animations, localized material wear, depth/reflection treatment and accessibility all need further work.
+The founding scene now supports a renewable provisioning loop with finite stores. Two scripted policies survive beyond seven days, but that does not establish balanced indefinite survival: once repaired and stocked, shelter maintenance dominates their decisions. M1 remains open pending varied pressures, a human first-week playtest and production visual acceptance. The current daily harvest schedule represents newly accessible patches, not roots growing overnight.
+
+Stress is recorded but does not yet affect perception or decisions. Combat, human encounters, a general crafting system, regional streaming, a dynamic weather model and a complete injury model are future systems. Grazers have no locomotion rig or predation behavior. Character deformation, work animations, broader material refinement, depth/reflection treatment and accessibility all need further work. Rain wetness is currently a visual response to the schedule, without persistent drying or wet clothing.
 
 The next milestone must earn a production visual benchmark and a sustainable survival loop before expanding the map. The ambitious target is enforced through evidence and rejection, not by describing foundation assets as finished.
 

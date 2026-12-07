@@ -1,0 +1,29 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SMOKE_CAPTURE low
+SMOKE_INPUT camera
+SMOKE_INPUT route {"target":[1,-1],"type":"move"}
+SMOKE_INPUT commit busy=true
+SMOKE_MOVE complete
+SMOKE_ACTION {"type":"survey"}
+SMOKE_ACTION {"target":[4,4],"type":"move"}
+SMOKE_ACTION {"type":"salvage"}
+SMOKE_ACTION {"target":[-4,-1],"type":"move"}
+SMOKE_ACTION {"type":"rest"}
+SMOKE_ACTION {"duration":15,"type":"wait"}
+SMOKE_ACTION {"duration":60,"type":"wait"}
+SMOKE_ACTION {"duration":60,"type":"wait"}
+SMOKE_ACTION {"target":[2,6],"type":"move"}
+SMOKE_ACTION {"type":"forage"}
+SMOKE_ACTION {"type":"forage"}
+SMOKE_ACTION {"target":[-4,-1],"type":"move"}
+SMOKE_ACTION {"type":"cook"}
+SMOKE_ACTION {"type":"draw_water"}
+SMOKE_ACTION {"type":"eat"}
+SMOKE_ACTION {"type":"drink"}
+SMOKE_ACTION {"duration":360,"type":"rest"}
+SMOKE_ACTION {"type":"draw_water"}
+RENDER_SMOKE {"baseline_minute":127,"checks":55,"cistern_water":3,"device":"llvmpipe (LLVM 19.1.7, 256 bits)","draw_calls":294.0,"engine":"4.5.1-stable (official)","failures":[],"final_minute":674,"frame_p50_ms":906.105,"frame_p95_ms":1076.507,"frame_sample_count":80,"note":"Frame diagnostics sample the high-water baseline at minute127 before the provisioning scenario. Software timing is not a target-GPU performance claim.","primitives":334240.0,"renderer":"gl_compatibility","resolution":[1600,1000],"roof_repaired":true,"seed":81733}
