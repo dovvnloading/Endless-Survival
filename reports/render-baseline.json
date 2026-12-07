@@ -1,0 +1,19 @@
+{
+	"checks": 18,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"draw_calls": 222.0,
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"final_minute": 127,
+	"frame_p50_ms": 841.534,
+	"frame_p95_ms": 973.004,
+	"frame_sample_count": 80,
+	"note": "Software rendering timing is diagnostic only, not a target-GPU performance claim.",
+	"primitives": 317698.0,
+	"renderer": "gl_compatibility",
+	"resolution": [
+		1600,
+		1000
+	],
+	"seed": 81733
+}

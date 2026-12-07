@@ -1,0 +1,13 @@
+.godot/
+.DS_Store
+*.tmp
+*.log
+build/
+reports/local/
+tools/.cache/
+.venv/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+export_credentials.cfg

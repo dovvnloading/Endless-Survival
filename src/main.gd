@@ -1,0 +1,300 @@
+extends Node3D
+
+## Composition root. Simulation and presentation are composed here.
+const Simulation = preload("res://src/simulation/simulation.gd")
+const SaveStore = preload("res://src/persistence/save_store.gd")
+const World = preload("res://src/content/world_definition.gd")
+const WorldView = preload("res://src/presentation/world_view.gd")
+const OrbitCamera = preload("res://src/presentation/orbit_camera.gd")
+const Hud = preload("res://src/presentation/hud.gd")
+const Sound = preload("res://src/presentation/audio_controller.gd")
+const Terrain = preload("res://src/presentation/terrain_view.gd")
+
+var simulation = Simulation.new()
+var view: Node3D
+var camera: Camera3D
+var hud: CanvasLayer
+var sound: Node
+var selected: Dictionary = {}
+var busy := false
+var smoke_checks := 0
+var smoke_errors: Array[String] = []
+var smoke_deadline_msec: int = 0
+
+func _ready() -> void:
+	set_process(false)
+	simulation.new_game(81733)
+	view = WorldView.new()
+	view.name = "WorldView"
+	add_child(view)
+	view.build(simulation.state)
+	camera = OrbitCamera.new()
+	camera.name = "SurveyCamera"
+	add_child(camera)
+	hud = Hud.new()
+	add_child(hud)
+	hud.command_selected.connect(_select_command)
+	hud.location_selected.connect(_select_poi)
+	hud.commit_requested.connect(_commit)
+	hud.save_requested.connect(_save)
+	hud.load_requested.connect(_load)
+	hud.restart_requested.connect(_restart)
+	hud.mute_requested.connect(_mute)
+	sound = Sound.new()
+	add_child(sound)
+	hud.update_state(simulation.snapshot())
+	if "--smoke-test" in OS.get_cmdline_user_args():
+		_run_smoke.call_deferred()
+	else:
+		for argument in OS.get_cmdline_user_args():
+			if argument.begins_with("--capture="):
+				_capture_and_quit.call_deferred(argument.trim_prefix("--capture="))
+
+func _process(_delta: float) -> void:
+	## Smoke timeout uses real elapsed time; software-rendered frame delta can be clamped.
+	if smoke_deadline_msec > 0 and Time.get_ticks_msec() >= smoke_deadline_msec:
+		set_process(false)
+		push_error("Rendered smoke exceeded 300 wall-clock seconds; busy=%s, selected=%s"%[busy,selected])
+		get_tree().quit(2)
+
+func _input(event: InputEvent) -> void:
+	## GUI Buttons consume Enter before _unhandled_input. A selected plan owns this shortcut.
+	## Leave normal button activation alone when there is no plan or a help dialog is open.
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode in [KEY_ENTER,KEY_KP_ENTER] and not selected.is_empty():
+			if hud and hud.help_panel.visible:
+				return
+			get_viewport().set_input_as_handled()
+			_commit()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if busy:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var origin: Vector3 = camera.project_ray_origin(event.position)
+		var direction: Vector3 = camera.project_ray_normal(event.position)
+		var query := PhysicsRayQueryParameters3D.create(origin,origin+direction*250)
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			var position_on_ground: Vector3 = hit.position
+			var cell := [int(round(position_on_ground.x/World.CELL_SIZE)),int(round(position_on_ground.z/World.CELL_SIZE))]
+			_select_command({"type":"move","target":cell})
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_ESCAPE:
+				selected.clear()
+				view.show_path([])
+				hud.clear_plan()
+			KEY_1: _select_poi("shelter")
+			KEY_2: _select_poi("mast")
+			KEY_3: _select_poi("cargo")
+			KEY_4: _select_poi("reeds")
+			KEY_SPACE: _select_command({"type":"wait","duration":15})
+			KEY_F5: _save()
+			KEY_F9: _load()
+			KEY_M: _mute()
+			KEY_F:
+				camera.focus_point = Terrain.cell_position(simulation.state.player.cell)
+				camera.refresh()
+			KEY_N:
+				if not simulation.state.player.alive:
+					_restart()
+
+func _select_command(command: Dictionary) -> void:
+	if busy:
+		return
+	selected = command.duplicate(true)
+	var plan: Dictionary = simulation.preview(selected)
+	hud.show_plan(selected,plan)
+	view.show_path(plan.get("path",[]))
+
+func _select_poi(id: String) -> void:
+	var poi: Dictionary = World.POIS[id]
+	if World.at_poi(simulation.state.player.cell,id):
+		_select_command({"type":poi.action})
+	else:
+		_select_command({"type":"move","target":poi.cell.duplicate()})
+	hud.show_notice("%s — %s"%[poi.name,poi.description])
+
+func _commit() -> void:
+	if busy or selected.is_empty():
+		return
+	var plan: Dictionary = simulation.preview(selected)
+	if not plan.ok:
+		hud.show_plan(selected,plan)
+		return
+	busy = true
+	hud.set_busy(true)
+	var command: Dictionary = selected.duplicate(true)
+	var result: Dictionary = simulation.dispatch(command)
+	selected.clear()
+	view.show_path([])
+	view.sync(simulation.snapshot(),plan.path if command.type == "move" else [])
+	hud.update_state(simulation.snapshot())
+	hud.clear_plan()
+	sound.action_resolved(result.interrupted)
+	hud.show_notice(result.reason if result.interrupted else "%s · %d minutes committed."%[plan.action_label,result.elapsed])
+	if command.type == "move" and view.movement and view.movement.is_running():
+		await view.movement.finished
+	busy = false
+	hud.set_busy(false)
+
+func _save() -> void:
+	var result: Dictionary = SaveStore.save(simulation)
+	hud.show_notice("Watch recorded. F9 returns to this moment." if result.ok else "Save failed: "+str(result.get("error",result.get("reason","Unknown error"))))
+
+func _load() -> void:
+	if busy:
+		return
+	var result: Dictionary = SaveStore.load_into(simulation)
+	if result.ok:
+		selected.clear()
+		view.show_path([])
+		view.sync(simulation.snapshot())
+		hud.update_state(simulation.snapshot())
+		hud.clear_plan()
+		hud.show_notice("Recorded watch restored. The water remembers its hour.")
+	else:
+		hud.show_notice("Load failed: "+str(result.get("error",result.get("reason","Unknown error"))))
+
+func _restart() -> void:
+	if busy:
+		return
+	simulation.new_game(81733)
+	selected.clear()
+	view.show_path([])
+	view.sync(simulation.snapshot())
+	hud.update_state(simulation.snapshot())
+	hud.clear_plan()
+	hud.show_notice("A new watch begins at Witness Nine.")
+
+func _mute() -> void:
+	hud.show_notice("Sound muted." if sound.toggle_mute() else "Sound restored.")
+
+func _capture_and_quit(path: String) -> void:
+	for i in range(12):
+		await get_tree().process_frame
+	await _capture(path)
+	get_tree().quit()
+
+func _capture(path: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	var error: Error = image.save_png(path)
+	if error != OK:
+		push_error("Capture failed: %s (%s)"%[path,error_string(error)])
+
+func _key(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = true
+	Input.parse_input_event(event)
+	event = InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = false
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+
+func _check(condition: bool,message: String) -> void:
+	smoke_checks += 1
+	if not condition:
+		smoke_errors.append(message)
+		push_error("SMOKE: "+message)
+
+func _smoke_action(command: Dictionary) -> void:
+	print("SMOKE_ACTION "+JSON.stringify(command))
+	_select_command(command)
+	_check(simulation.preview(command).ok,"Action rejected: "+str(command))
+	await _commit()
+	await get_tree().process_frame
+
+func _run_smoke() -> void:
+	## Exercises actual composition and injected input, with native rendering enabled.
+	smoke_deadline_msec = Time.get_ticks_msec() + 300000
+	set_process(true)
+	var output := "res://reports/local"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--output="):
+			output = argument.trim_prefix("--output=")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
+	for i in range(8):
+		await get_tree().process_frame
+	_check(view.player != null and view.wildlife.size()==2,"Representative actors loaded")
+	_check(view.animation_player != null,"Surveyor rig loaded")
+	await _capture(output+"/witness-nine-low.png")
+	print("SMOKE_CAPTURE low")
+	## Regression: an interrupted first step keeps the player at the route origin.
+	var stopped_state: Dictionary = simulation.snapshot()
+	var stopped_plan: Dictionary = simulation.preview({"type":"move","target":World.POIS.mast.cell.duplicate()})
+	view.sync(stopped_state,stopped_plan.path)
+	_check(not view.movement or not view.movement.is_running(),"Unreached route was animated after a zero-step interruption")
+	_check(view.player.position.is_equal_approx(Terrain.cell_position(stopped_state.player.cell)),"Zero-step interruption moved the visual player")
+	var minute_before: int = simulation.state.minute
+	await _key(KEY_Q)
+	await _key(KEY_E)
+	print("SMOKE_INPUT camera")
+	_check(simulation.state.minute==minute_before,"Camera consumed simulation time")
+	var screen: Vector2 = camera.unproject_position(Terrain.cell_position(World.POIS.mast.cell))
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = screen
+	click.pressed = true
+	Input.parse_input_event(click)
+	await get_tree().process_frame
+	click = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = screen
+	click.pressed = false
+	Input.parse_input_event(click)
+	await get_tree().process_frame
+	_check(selected.get("type","")=="move","Terrain click did not plan movement")
+	_check(simulation.state.minute==minute_before,"Planning consumed simulation time")
+	print("SMOKE_INPUT route "+JSON.stringify(selected))
+	## Enter must commit even when a landmark button retains keyboard focus.
+	hud.poi_buttons["mast"].grab_focus()
+	await _key(KEY_ENTER)
+	hud.poi_buttons["mast"].release_focus()
+	print("SMOKE_INPUT commit busy=",busy)
+	while busy:
+		await get_tree().process_frame
+	print("SMOKE_MOVE complete")
+	_check(simulation.state.minute>minute_before,"Enter did not commit planned route")
+	if simulation.state.player.cell != World.POIS.mast.cell:
+		await _smoke_action({"type":"move","target":World.POIS.mast.cell.duplicate()})
+	await _smoke_action({"type":"survey"})
+	_check(simulation.state.world.mast_surveyed,"Mast did not reveal forecast")
+	await _smoke_action({"type":"move","target":World.POIS.cargo.cell.duplicate()})
+	await _smoke_action({"type":"salvage"})
+	_check(simulation.state.world.cargo_salvaged,"Cargo recovery failed")
+	await _smoke_action({"type":"move","target":World.POIS.shelter.cell.duplicate()})
+	await _smoke_action({"type":"rest"})
+	var saved: Dictionary = simulation.snapshot()
+	var save_path: String = output+"/smoke-watch.json"
+	_check(SaveStore.save(simulation,save_path).ok,"Integrated save failed")
+	await _smoke_action({"type":"wait","duration":15})
+	_check(SaveStore.load_into(simulation,save_path).ok,"Integrated load failed")
+	_check(simulation.snapshot()==saved,"Integrated save/load changed state")
+	view.sync(simulation.snapshot())
+	hud.update_state(simulation.snapshot())
+	await _smoke_action({"type":"wait","duration":60})
+	hud.show_notice("HIGH-WATER WATCH  /  The same landscape, changed by your commitments.")
+	for i in range(5):
+		await get_tree().process_frame
+	await _capture(output+"/witness-nine-high.png")
+	var samples: Array[float] = []
+	var previous: int = Time.get_ticks_usec()
+	for i in range(90):
+		await get_tree().process_frame
+		var now: int = Time.get_ticks_usec()
+		if i >= 10:
+			samples.append(float(now-previous)/1000.0)
+		previous = now
+	samples.sort()
+	var report := {"checks":smoke_checks,"failures":smoke_errors,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"resolution":[get_viewport().size.x,get_viewport().size.y],"seed":81733,"final_minute":simulation.state.minute,"frame_sample_count":samples.size(),"frame_p50_ms":samples[int(samples.size()*0.5)],"frame_p95_ms":samples[int(samples.size()*0.95)],"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"note":"Software rendering timing is diagnostic only, not a target-GPU performance claim."}
+	var file := FileAccess.open(output+"/render-smoke.json",FileAccess.WRITE)
+	file.store_string(JSON.stringify(report,"\t"))
+	file.close()
+	print("RENDER_SMOKE "+JSON.stringify(report))
+	get_tree().quit(0 if smoke_errors.is_empty() else 1)

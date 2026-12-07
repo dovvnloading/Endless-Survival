@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "seed": 73019,
+  "generator": "tools/generate_assets.py",
+  "generator_runtime": "Blender 4.3.2",
+  "units": "meters",
+  "coordinates": "glTF Y-up, character forward -Z, origin at ground",
+  "provenance": "Original procedural geometry and textures created for Endless Survival; no third-party artwork.",
+  "status": "Provisional benchmark assets; requires rendered art-direction review. Not hero-asset approval.",
+  "assets": [
+    {
+      "id": "gauge_house",
+      "path": "assets/models/gauge_house.glb",
+      "sha256": "893034035d41bf201a0679a3a5ecf48880821063d1844d43dff4b52fd6bec34a",
+      "bytes": 7740556,
+      "triangles": 35834,
+      "vertices": 18584,
+      "materials": [
+        "chalk_limestone",
+        "instrument_ivory",
+        "oxidized_iron",
+        "split_heartwood",
+        "tar_and_recesses",
+        "waterlogged_ash",
+        "weathered_zinc"
+      ],
+      "material_count": 7,
+      "bounds_min_m": [
+        -3.4219,
+        -0.0124,
+        -3.6132
+      ],
+      "bounds_max_m": [
+        3.455,
+        4.545,
+        2.419
+      ],
+      "notes": "Weathered 6\u00d74m gauge house. Front faces -Z. Includes fixed closed door; decorative interior is not navigable. Roof height 3.9m, chimney 4.55m.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "sounding_mast",
+      "path": "assets/models/sounding_mast.glb",
+      "sha256": "76beab660d627b0e23ed86fdd5d0e257fcb2e12d97f551236d17b7cd5b469cca",
+      "bytes": 3840504,
+      "triangles": 12516,
+      "vertices": 6504,
+      "materials": [
+        "chalk_limestone",
+        "instrument_ivory",
+        "oxide_red",
+        "oxidized_iron",
+        "tar_and_recesses",
+        "waterlogged_ash"
+      ],
+      "material_count": 6,
+      "bounds_min_m": [
+        -0.96,
+        0.0,
+        -0.96
+      ],
+      "bounds_max_m": [
+        0.96,
+        4.16,
+        0.96
+      ],
+      "notes": "4.1m mechanical sounding mast; four braced legs, pulley, cable, crank and ivory pressure dial. Front faces -Z.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "cargo",
+      "path": "assets/models/cargo.glb",
+      "sha256": "2785474ae0592daf493a9a654abd2ee3a86e05fbcc2a8383c9842242fe4639f1",
+      "bytes": 4868068,
+      "triangles": 2964,
+      "vertices": 1542,
+      "materials": [
+        "instrument_ivory",
+        "oxidized_iron",
+        "split_heartwood",
+        "tanned_leather",
+        "waterlogged_ash",
+        "waxed_canvas"
+      ],
+      "material_count": 6,
+      "bounds_min_m": [
+        -0.645,
+        0.0158,
+        -1.8438
+      ],
+      "bounds_max_m": [
+        0.6,
+        1.109,
+        1.05
+      ],
+      "notes": "Grounded 1.2\u00d72.9m sled with supply trunk, straps, iron fittings and tow rope. Cache origin ground center.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "rock_01",
+      "path": "assets/models/rock_01.glb",
+      "sha256": "4da95db2f4579f38d4f4710fc07c84db21eead920b5d40bf444e1a307194f265",
+      "bytes": 1081384,
+      "triangles": 400,
+      "vertices": 202,
+      "materials": [
+        "basalt_lamination"
+      ],
+      "material_count": 1,
+      "bounds_min_m": [
+        -1.3986,
+        -0.0306,
+        -1.0665
+      ],
+      "bounds_max_m": [
+        1.5322,
+        1.3825,
+        1.1248
+      ],
+      "notes": "Irregular faceted geological rock with broad lamination, chamfered fractures and textured mineral bedding. Approximate meter-scale bounds recorded below.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "rock_02",
+      "path": "assets/models/rock_02.glb",
+      "sha256": "b3291cce4e55baf7299a24f152806db76403bd9e9640cd5759cdad912584bc27",
+      "bytes": 1079848,
+      "triangles": 378,
+      "vertices": 191,
+      "materials": [
+        "basalt_lamination"
+      ],
+      "material_count": 1,
+      "bounds_min_m": [
+        -1.9908,
+        -0.0347,
+        -1.2527
+      ],
+      "bounds_max_m": [
+        2.2499,
+        1.714,
+        1.2979
+      ],
+      "notes": "Irregular faceted geological rock with broad lamination, chamfered fractures and textured mineral bedding. Approximate meter-scale bounds recorded below.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "rock_03",
+      "path": "assets/models/rock_03.glb",
+      "sha256": "a8afe971fa0091bb5f91f6dd7403fa0e20e44bdb1f91898b372fb4e8355c99ab",
+      "bytes": 1080548,
+      "triangles": 388,
+      "vertices": 196,
+      "materials": [
+        "basalt_lamination"
+      ],
+      "material_count": 1,
+      "bounds_min_m": [
+        -0.9962,
+        -0.024,
+        -0.684
+      ],
+      "bounds_max_m": [
+        1.0065,
+        0.6296,
+        0.762
+      ],
+      "notes": "Irregular faceted geological rock with broad lamination, chamfered fractures and textured mineral bedding. Approximate meter-scale bounds recorded below.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "reed_clump",
+      "path": "assets/models/reed_clump.glb",
+      "sha256": "b1dfaf86e76648e56f7dfc3d4118b2ddbef2327f8ffbbe326fda2653a24046d5",
+      "bytes": 1113768,
+      "triangles": 772,
+      "vertices": 678,
+      "materials": [
+        "split_heartwood",
+        "winter_reed"
+      ],
+      "material_count": 2,
+      "bounds_min_m": [
+        -0.3799,
+        -0.0008,
+        -0.403
+      ],
+      "bounds_max_m": [
+        0.5407,
+        1.1124,
+        0.3564
+      ],
+      "notes": "0.8m wide winter reed cluster, 23 bent stems and seed heads. No alpha cards or texture overdraw.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "dead_ash",
+      "path": "assets/models/dead_ash.glb",
+      "sha256": "3557f07bda79dd34a6e4285f29978f83d22a5f73579ed892695c597e16e44155",
+      "bytes": 2256840,
+      "triangles": 1996,
+      "vertices": 1042,
+      "materials": [
+        "split_heartwood",
+        "waterlogged_ash"
+      ],
+      "material_count": 2,
+      "bounds_min_m": [
+        -1.5123,
+        -0.1543,
+        -1.1813
+      ],
+      "bounds_max_m": [
+        1.4696,
+        4.9767,
+        1.2764
+      ],
+      "notes": "4.8m salt-killed wind-pruned ash; irregular tapered trunk, forked branches, exposed roots. Deliberately sparse silhouette.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "surveyor",
+      "path": "assets/models/surveyor.glb",
+      "sha256": "802349fb7305872c0f530aa0ab7e48182d8c5b72eecc60c7da5109e9f2411456",
+      "bytes": 3028940,
+      "triangles": 6520,
+      "vertices": 3352,
+      "materials": [
+        "oxide_red",
+        "oxidized_iron",
+        "surveyor_skin",
+        "tanned_leather",
+        "tar_and_recesses",
+        "waxed_canvas",
+        "wool_trousers"
+      ],
+      "material_count": 7,
+      "bounds_min_m": [
+        -0.3229,
+        -0.0,
+        -0.22
+      ],
+      "bounds_max_m": [
+        0.3229,
+        1.7828,
+        0.164
+      ],
+      "notes": "1.78m anatomical surveyor, charcoal waxed coat, oxide scarf, satchel and open storm hood. Original rigid-weight armature with idle and walk cycles; requires production skin/cloth replacement.",
+      "quality_status": "benchmark-provisional"
+    },
+    {
+      "id": "grazer",
+      "path": "assets/models/grazer.glb",
+      "sha256": "03ee823e89d2a003d4c442dba6ddd2d342d1fb627cb1fd8a31754aa588344600",
+      "bytes": 190540,
+      "triangles": 4504,
+      "vertices": 2314,
+      "materials": [
+        "grazer_damp_fur",
+        "grazer_hoof",
+        "tar_and_recesses"
+      ],
+      "material_count": 3,
+      "bounds_min_m": [
+        -0.23,
+        0.005,
+        -0.835
+      ],
+      "bounds_max_m": [
+        0.23,
+        1.2714,
+        0.7023
+      ],
+      "notes": "Lean shore ungulate, shoulder 0.98m including neck, body 1.15m nose-to-tail. Anatomical hocks and hooves; static provisional wildlife mesh, not a completed creature animation asset.",
+      "quality_status": "benchmark-provisional"
+    }
+  ],
+  "textures": [
+    {
+      "path": "assets/textures/basalt_lamination_albedo.png",
+      "bytes": 318768,
+      "sha256": "d66391fe2a7b6d8fee78a13a1d7371828f0037c238a9619a54117489edd73b4f"
+    },
+    {
+      "path": "assets/textures/basalt_lamination_normal.png",
+      "bytes": 524564,
+      "sha256": "0dc1f9faf85e1566a6df5ea30704436c5dd7c14e9bb6729b531833f38ffdb783"
+    },
+    {
+      "path": "assets/textures/basalt_lamination_roughness.png",
+      "bytes": 209362,
+      "sha256": "1675ecc237e86da84e0e02c504b84fe3a7ea148676ef6aebcf4e6558974ba178"
+    },
+    {
+      "path": "assets/textures/chalk_limestone_albedo.png",
+      "bytes": 357548,
+      "sha256": "76386c3c90067693b4bcc8d798c9ec6480ea30af7da414c9dc119ae19bec6072"
+    },
+    {
+      "path": "assets/textures/chalk_limestone_normal.png",
+      "bytes": 524860,
+      "sha256": "d30e1ef97886b6729339b861118f44656e21a15b98cf693a37547f0b0a328474"
+    },
+    {
+      "path": "assets/textures/chalk_limestone_roughness.png",
+      "bytes": 210549,
+      "sha256": "ad060745e7688f8ae97ca7dd21fb4db8ec9af38782a85bc543d685dd7e867045"
+    },
+    {
+      "path": "assets/textures/oxidized_iron_albedo.png",
+      "bytes": 401165,
+      "sha256": "7491b87d1f8c1179a8ee27dce4a667b35f862b8931e0d4e8b4256a738fd1b9ed"
+    },
+    {
+      "path": "assets/textures/oxidized_iron_normal.png",
+      "bytes": 425014,
+      "sha256": "3375275456e47a07bd9da4514aa96c6073fdf69688784fe19a93dfbc9873c0a8"
+    },
+    {
+      "path": "assets/textures/oxidized_iron_roughness.png",
+      "bytes": 173467,
+      "sha256": "953f045b4146b55b3de11f58ef6e2bc69ea5bbe7842e9a4e729bef60cca18063"
+    },
+    {
+      "path": "assets/textures/split_heartwood_albedo.png",
+      "bytes": 330184,
+      "sha256": "7f687329eaca5cd1065c22f81e7a85bfc00cb390368f57901bf88290c441bb87"
+    },
+    {
+      "path": "assets/textures/split_heartwood_normal.png",
+      "bytes": 538507,
+      "sha256": "1846a7b02b0f19fde1db25a098c6c4f66b0a340d2c298cf0e79ad0ea5acfb5e5"
+    },
+    {
+      "path": "assets/textures/split_heartwood_roughness.png",
+      "bytes": 212903,
+      "sha256": "5daf777935606275ebf2c0cefaf54697ce30a9133b3add3e282f5b8c3588d840"
+    },
+    {
+      "path": "assets/textures/tanned_leather_albedo.png",
+      "bytes": 220317,
+      "sha256": "b75fa6a9c3f44ed24fdd5c104292ac3f2cf445d1b0a20f027364e3079ee27a44"
+    },
+    {
+      "path": "assets/textures/tanned_leather_normal.png",
+      "bytes": 392279,
+      "sha256": "2aec13b8f4268f934982d303046addd2e090c9cb442e444dba7d81c5a00ca512"
+    },
+    {
+      "path": "assets/textures/tanned_leather_roughness.png",
+      "bytes": 158150,
+      "sha256": "332ff33af6cba4c1f68a827ac426c4af7b9b0b98dd89e47a26d99c1d14b4b615"
+    },
+    {
+      "path": "assets/textures/waterlogged_ash_albedo.png",
+      "bytes": 290459,
+      "sha256": "b908f21c61ca7b424c539234171b044f9e7e0a2dae5995777afec4274262995c"
+    },
+    {
+      "path": "assets/textures/waterlogged_ash_normal.png",
+      "bytes": 538753,
+      "sha256": "2abcf223343eee686f20544c7d56882d76129d8b2f987dce14868e5fd094b05c"
+    },
+    {
+      "path": "assets/textures/waterlogged_ash_roughness.png",
+      "bytes": 212975,
+      "sha256": "483ae6fe3c5a16dcc63e3fc56f5936f24d39c0cf2a0cf8aff1f4c97677730f09"
+    },
+    {
+      "path": "assets/textures/waxed_canvas_albedo.png",
+      "bytes": 228045,
+      "sha256": "39b0a5dd0ababc18187a835b2fe42f45fc227432cbf7684d0bf26837d402c0f9"
+    },
+    {
+      "path": "assets/textures/waxed_canvas_normal.png",
+      "bytes": 391693,
+      "sha256": "22b1e26508d88baccea63f83abe2012f047d0c79dca7e633c1150cbee7133433"
+    },
+    {
+      "path": "assets/textures/waxed_canvas_roughness.png",
+      "bytes": 157584,
+      "sha256": "16f8112e72edbe296fd48fb9e52748e22aa8df317fb362ab26f528e076f6b43c"
+    },
+    {
+      "path": "assets/textures/weathered_zinc_albedo.png",
+      "bytes": 426686,
+      "sha256": "9bb2833e8497bcedf6fe5bb844ca839cc08e52c1791caf521dc6e3d74093b7ad"
+    },
+    {
+      "path": "assets/textures/weathered_zinc_normal.png",
+      "bytes": 425359,
+      "sha256": "137285cfa1c021d30ef498084d508edd1a07110219c276f52f48660b987f8d33"
+    },
+    {
+      "path": "assets/textures/weathered_zinc_roughness.png",
+      "bytes": 173649,
+      "sha256": "749700ceac345b21c13d3936d301dad6272f01125eef535048c31ffde6b2bc44"
+    }
+  ]
+}

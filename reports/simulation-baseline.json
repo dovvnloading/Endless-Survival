@@ -1,0 +1,18 @@
+{
+	"acceptance": "All commands accepted; p95 below 8 ms on the measured machine. GPU performance is a separate gate.",
+	"accepted": 1000,
+	"benchmark": "sounding-simulation-v1",
+	"commands": 1000,
+	"dispatch_max_ms": 0.843,
+	"dispatch_p50_ms": 0.203,
+	"dispatch_p95_ms": 0.577,
+	"engine": "4.5.1-stable (official)",
+	"excludes": "Rendering, audio, assets, save I/O, startup, world streaming; resets every six commands",
+	"includes": "Command validation, A* preview, minute ticks, physiology, ecology, completion and journal",
+	"interruptions": 0,
+	"logical_processors": 9,
+	"os": "Linux",
+	"processor": "AMD EPYC 9V74 80-Core Processor",
+	"total_ms": 234.206,
+	"world_minutes": 14818
+}

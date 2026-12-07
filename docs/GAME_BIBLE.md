@@ -1,0 +1,226 @@
+# Endless Survival — Game Bible
+
+**Status:** founding creative direction and gameplay contract.
+**Setting:** The Sounding · **Region:** the Rill Basin · **Benchmark:** Witness Nine.
+**Audience:** adults. Violence, bodily injury, scarcity and disturbing discoveries are consequential parts of the world.
+**Authority:** this document defines the intended game. The README and validation records describe what the current build actually proves. A feature appearing here is not evidence that it is implemented.
+
+> The country is sold in hours, not acres.
+
+## 1. The promise
+
+Endless Survival is a top-down, partially isometric survival sandbox about inhabiting a place that will continue without you. You commit to work that takes time; pressure, weather, animals and other people spend that time too. A good plan creates options. A bad decision can leave a useful shelter inaccessible, a wound neglected, a relationship damaged or a familiar route underwater.
+
+The player should remember circumstances and decisions: the hour spent carrying a stranger uphill, the equipment left behind to keep a promise, the shelter built where yesterday's map said it was safe. Resource bars support those stories. They are not the central experience.
+
+The first environment must establish this promise with a small number of interacting systems. Its purpose is to test the direction and establish a reproducible standard, not to pretend that a complete survival simulation or final art pipeline already exists.
+
+### Design pillars
+
+1. **Time has opportunity cost.** Useful actions expose the player to other processes. Observation is valuable because it makes a longer commitment safer.
+2. **Causes precede consequences.** Weather, materials, anatomy, ecology and human motives explain outcomes. Surprise comes from incomplete knowledge and interactions, not arbitrary punishment.
+3. **The world has its own business.** Wildlife follows habitat and food; people pursue work and obligations. Distant regions evolve when simulation time advances.
+4. **A place remembers.** Extraction, damage, bodies, abandoned equipment, route knowledge and social decisions persist. Depletion is not replenished merely by leaving the screen.
+5. **Complexity must earn its attention.** Add a variable when it creates a meaningful decision. Automate repeated low-risk work and batch routine actions where consequences remain legible.
+6. **Craft is visible.** Convincing scale, material response, composition and animation matter at every milestone. A simple asset must still be deliberately made.
+
+## 2. Premises considered and challenged
+
+These are creative hypotheses, not claims that no comparable fiction exists. Originality must survive implementation, playtesting and later reference research.
+
+| Premise | Distinctive potential | Critical objection | Decision |
+| --- | --- | --- | --- |
+| **The Sounding** — functioning societies lease a brine basin by its intervals of safe exposure. Pressure tides move through connected strata; public witnesses certify routes and shelters. | Environmental prediction, civic obligations, extraction and habitat all use the same clock. A pressure station gives the first scene a clear function and visual identity. | Could become familiar flood survival with occult decoration. It needs observable geology, credible institutions, working distant towns and persistent local consequences. | **Selected.** The physical rules and land-tenure culture are mutually useful to play. |
+| **The Inheritance Forest** — the dead become identifiable ecological territories, and their descendants negotiate rights over ancestral growth. | Burial, food and property create unusually intimate survival decisions. | Risks reducing grief to a resource mechanic and making every plant a lore exposition device. The central supernatural rule is difficult to communicate through a first scene. | Rejected as the founding premise. Do not import its supernatural rule into The Sounding. |
+| **The Moving Country** — communities cultivate and travel on living landforms whose migrations reshape access to food and other settlements. | Husbandry at landscape scale; migration makes shelter and geography dynamic. | A world carried by enormous organisms has familiar precedents. Moving terrain multiplies navigation, animation and persistence risks before intimate survival works. | Rejected for this game foundation. |
+| **The Calendar War** — neighboring valleys inhabit different seasons and exchange years through negotiated crossings. | Time could become a tangible economic and political resource. | Temporal exceptions would obscure the causal clock that this game needs. It invites puzzle solutions and campaign exposition rather than durable ecological simulation. | Rejected. Time is strategically valuable without supernatural time travel. |
+
+### Originality guardrails
+
+- No zombie outbreak, nuclear wasteland, contagious transformation or convenient global collapse.
+- No assumption that every unsettling event is supernatural. Instruments and lived knowledge matter.
+- No default secret corporation, chosen survivor, lost-memory opening or final machine that fixes the world.
+- No cult wallpaper in place of culture. Practices must have social, ecological or historical reasons.
+- No arbitrary lethal weather revelation. A new danger must leave evidence that a careful player can learn to read.
+- The basin is inhabited, argued over and economically connected. Remote does not mean that civilization has vanished.
+
+## 3. The Sounding: established world rules
+
+### 3.1 A country with intervals
+
+The low country sits above interconnected permeable strata. Dense, cold mineral brine rises through fissures and drains back into the ground in pressure cycles. Water occupies routes, undercuts banks and changes the usefulness of buildings. Safe high ground is valuable because it remains dry across many cycles.
+
+People call the measurable rise and fall **the Sounding**. It predates their written history. Its deep cause is not settled canon. The game must not use that uncertainty as permission for inconsistent local behavior.
+
+The Rill Basin is one worked region among functioning upland towns, market roads, quarry settlements and other basins. Surveying, drainage and extraction have altered local behavior over generations. Some old tables remain useful; others describe a landscape that people themselves changed.
+
+### 3.2 Physical contract
+
+- Brine enters connected low ground through channels and fissures. It does not appear on an isolated summit to punish a player.
+- Elevation, barriers, drainage and pressure determine exposure. The foundation may approximate this with a level and terrain mask; that approximation must be documented.
+- A rise has warning signs: changing gauge readings, resonating stays, wet seams, animal movement and distant sounding signals. Which signs the player can perceive depends on position, weather and equipment.
+- Flooding primarily threatens access, footing, heat and equipment. Mist is not a magical infection. Any future chemical hazard requires an explicit material, exposure pathway and readable warning.
+- Weather and pressure are related systems, not interchangeable names for a random event table. A storm can worsen visibility and heat loss even during a falling tide.
+- Built structures persist. A damaged gate, removed brace or cleared drain must not silently restore itself after leaving the region.
+- Unfamiliar animals have bodies, energy needs, habitats and behavioral limits. They do not spawn beside the player simply because a tension meter is low.
+- Simulation uncertainty is seeded and saved. Rendering variation never determines survival outcomes.
+
+### 3.3 Knowledge is useful property
+
+Lowland contracts specify **safe intervals**, access routes and responsibilities. An acre that is usable for four hours is not worth the same as an acre that remains safe for a day. Maps are dated working instruments; an old reliable route may be wrong after excavation or bank failure.
+
+Public **witness stations** measure pressure and attest to passage conditions. Their keepers are surveyors, maintainers and accountable neighbors. A report can protect travelers, divert trade or expose a dishonest lease. Numbers in station names record a regional registry, not a religious order.
+
+**Witness Nine** is a neglected station at a minor crossing in the Rill Basin. Its gauge-house still offers shelter. Its sounding mast still responds to pressure. The station's damage and unfinished work tell a local history without requiring a tutorial character or a global catastrophe.
+
+The player arrives as a capable traveler with reasons to remain. The sandbox does not require amnesia, unique immunity or royal descent. Taking responsibility for a station is an opportunity with obligations, not a mandatory main quest.
+
+## 4. Cultural identity and environmental narrative
+
+Culture grows around the practical difficulty of promising a safe passage through changing ground.
+
+| Practice or institution | Reason it exists | How it can appear in play |
+| --- | --- | --- |
+| Public witness ledgers | Route claims need a dated record and someone answerable for them. | A damp book, conflicting entries, a useful forecast, later disputes over a report. |
+| Paired sounding signals | Travelers compare nearby stations before entering low ground. | A distant bell answers; an absent answer creates uncertainty, not automatic supernatural danger. |
+| High-water marks on door jambs | Families and workers keep local evidence across generations. | Several dated scars contradict a newly painted official safety line. |
+| Tools tethered above the floor | Workers expect rising water and limited visibility. | Empty hooks, a cut tether, a tool found below a former waterline. |
+| Raised burial shelves | Communities protect remains from erosion and scavenging. | Carefully maintained dry ledges, names repaired by different hands, a place avoided during salvage. |
+| Shared refuge obligations | A safe house can be the only reachable dry place during a rise. | Helping a stranger consumes food and space but creates a relationship; exclusion has witnesses and consequences. |
+
+The first scene should tell one small, interpretable story: Witness Nine was maintained, somebody attempted a repair, and the stranded cargo arrived after conditions became unsafe. The player may infer abandonment, negligence or interrupted work. A future answer should emerge from physical evidence and people, not a collectible exposition monologue.
+
+Discovery should revise assumptions. A structure presented as natural drainage may incorporate an older human intervention; a supposedly irresponsible keeper may have recorded a real change that the regional registry ignored. These are future story opportunities, not implemented branching quests.
+
+## 5. Long-turn simulation
+
+### 5.1 An intent, not a universal round
+
+The player chooses an **intent** with a duration and contextual requirements. There is no single round in which every creature performs one action. A twenty-minute salvage job and a five-minute treatment create different opportunities and risks.
+
+The authoritative clock uses integer simulation minutes. An accepted command advances through minute substeps. All relevant systems advance for those minutes in a stable order. The camera, menus, inspection and route planning do not spend time.
+
+“The world evolves independently” means world systems do not wait for the player to visit or notice them. It does **not** mean an offline timer punishes someone for closing the game or considering a decision. There is no wall-clock survival drain in the founding design.
+
+### 5.2 Foundation command contract
+
+These are the intended founding command durations. Runtime content and tests are the executable authority; change these values deliberately and update this table with them.
+
+| Intent | Intended duration | Decision it should express |
+| --- | --- | --- |
+| Move | Route-dependent; minimum one minute | Distance, footing, elevation and exposure matter. Local movement includes cautious passage and assessment, not a claim that ordinary walking takes minutes per footstep. |
+| Survey | 10 minutes | Spend a safe interval to improve the forecast and understand the station. |
+| Salvage | 20 minutes | Recover useful finite supplies while a low position remains accessible. |
+| Forage | 15 minutes | Exchange time and local ecological stock for supplies. |
+| Rest in shelter | 30 minutes | Recover at a defensible location while the world continues. |
+| Bandage | 5 minutes | Spend a finite treatment resource and time to limit an existing injury. |
+| Drink | 2 minutes | Use carried safe water; untreated brine is not drinking water. |
+| Wait | 15, 30 or 60 minutes | Deliberately observe or cross a pressure window. |
+
+Movement, interactions and UI must share the same command boundary. A click animation cannot quietly change authoritative position before the command validates.
+
+### Founding scenario constants
+
+The implementation contract for Witness Nine opens at local **16:10**, elapsed minute **0**. Its deliberately simple pressure model uses a **240-minute triangular cycle**: brine level **−0.15 m** at minute 0, **+1.35 m** at minute 120, then **−0.15 m** at minute 240. This known test waveform establishes reproducible timing; it is not the complete production geology or weather model.
+
+Movement uses approximately **12 m/minute** before slope and rounding costs. Exposed work is interrupted above **0.18 m** local brine depth; deeper abrasive exposure can cause bleeding above **0.25 m**, and depth above **0.42 m** is a severe hazard and route constraint. These thresholds are explicit game tuning values, not medical or geological measurements. A site must be reachable and valid before a command spends any time.
+
+The foundation's wildlife update cadence is **15 minutes**, with high-ground seeking and nearby-player avoidance as the initial behaviors. A depleted reedpatch recovers one stock unit per **240 minutes**; cargo is finite. Shelter provides a warm dry place. A successful survey reveals a reliable forecast for the simple local cycle. More complex seasonal changes and imperfect forecasts remain future work.
+
+These values must remain synchronized with the simulation source and tests. Their inclusion documents the intended integration contract; the validation record determines which behaviors have actually passed.
+
+### 5.3 Commitments and interruptions
+
+Before commitment, expose known duration, required supplies, location requirements and foreseeable exposure. Do not reveal perfect information merely because it exists in the simulation.
+
+Observable immediate danger should interrupt a long intent at a minute boundary. Preserve time already elapsed, materials actually consumed and progress genuinely made. Cancellation cannot reverse weather, movement, injuries or the world clock. An interrupt system is a production target until covered by tests; the current build must state which interruption conditions it actually supports.
+
+A future task may reserve a material at acceptance and consume it at a defined work phase. There must never be a state where cancellation duplicates material. Persistent partial construction and arbitrary resumable jobs are future milestones, not required claims for the first slice.
+
+### 5.4 Determinism and readable uncertainty
+
+- Identical initial state, seed and command sequence must produce the same authoritative result.
+- Use a simulation-owned random stream for events that need uncertainty; save its state.
+- Stable entity ordering prevents a changed scene-tree order from changing who survives.
+- Randomness can select a plausible weather transition or encounter condition. It must not substitute for missing rules.
+- Tests should exercise consequences: interrupted work, inaccessible targets, depleted sites, save continuation and long waits.
+- World time, event history and resource stock survive saving and loading.
+
+## 6. Interconnected survival systems
+
+The table below is the intended production direction. It must not be read as the current feature list.
+
+| System | Useful relationships | Avoid |
+| --- | --- | --- |
+| Body and injury | Wounds alter movement, carrying, sleep, heat retention and treatment needs. Blood or a body can affect scavengers and human evidence. | A single health bar pretending to represent all anatomy; random hidden instant death. |
+| Exposure | Wet clothing, wind, shelter, activity and fatigue change thermal risk. Brine can make a short route more costly than a long dry one. | Constant food-and-water clicking with no change in decision quality. |
+| Psychology | Sleep, isolation, pain, witnessed violence, social safety and routines affect attention and recovery. | Randomly removing player control or using mental illness as a monster explanation. |
+| Ecology | Plants depend on salinity and elevation; grazers move with forage and dry passage; predators follow prey and carrion. | Enemies spawning because the player needs combat. |
+| People | Work schedules, claims, information, refuge duties and material needs create cooperation or conflict. | Undifferentiated bandits and universally hostile strangers. |
+| Craft and structures | Repair restores specific functions; bracing, drainage, insulation and storage create different benefits. | Hundreds of recipes that only change numerical tiers. |
+| Scarcity | Extraction has a location, rate and recovery condition. Lost equipment and depleted sites remain meaningful. | Loot containers refilling when the camera turns away. |
+| Consequence | Death, injury, environmental damage and broken promises alter future options. | A scripted tragedy that ignores the player's preparation. |
+
+### Ecology direction
+
+Rill vegetation tolerates mineral stress: low reeds in wet seams, pale grasses on periodically exposed shelves, dark shrubs and sparse trees above the usual reach. Distribution should explain the terrain before the player opens a map.
+
+Representative fauna begin with a believable ridge browser and a channel scavenger. The former seeks dry connected forage; the latter exploits exposed carcasses and shallow channels. Final species need anatomical studies, locomotion and ecological tests before receiving hero asset status. A procedural silhouette in the founding scene is a representation for playtesting, not an accepted creature design.
+
+Hostility should have a cause: territory, hunger, fear, social dispute or a deliberate human objective. Combat is costly and physical. Evasion, observation, shelter and negotiation must remain valid ways to survive.
+
+## 7. Mature content standard
+
+Injury and violence may be severe. A crushed limb, an animal feeding on a body, a failed refuge or an encounter with human cruelty can belong here when the world and systems support them.
+
+Represent cause, vulnerability and consequence. Do not use interchangeable gore decals to claim maturity. A wound should correspond to the damaged body region; a corpse should affect local ecology and the people who knew the person. Avoid sexual violence as ambient dressing. Provide content settings and clear presentation controls as those systems enter production.
+
+The founding environment can establish dread through exposure, silence, material evidence and difficult timing. It does not need gratuitous violence to prove the audience target.
+
+## 8. Witness Nine: founding playable environment
+
+### Spatial brief
+
+The benchmark covers approximately 66 × 58 meters with a two-meter logical grid and continuous visible terrain. West and north hold higher dry ground. A meandering eastern brine channel separates usable low shelves. Terrain must look like connected geology, not a board of stacked cubes.
+
+| Element | Approximate world X/Z | Purpose |
+| --- | --- | --- |
+| Gauge-house | −8 / −5 | A believable maintained building, sheltered rest and the warm visual anchor. |
+| Sounding mast | 3 / −2 | Pressure evidence, survey interaction and a distinctive silhouette. |
+| Stranded cargo | 9 / 7 | A finite salvage opportunity near increasing exposure. |
+| Reedbed | 5 / 12 | Habitat and a finite forage opportunity. |
+| Player opening position | −3 / 5 | A readable view of shelter, route and exposed work. |
+| Brine channel | Around X = 10, meandering | Elevation, surface response and changing access. |
+
+These coordinates are scene composition targets, not fictional geography. Adjust them when pathfinding, slope readability or framing provides a concrete reason.
+
+### First-session question
+
+**What can I safely accomplish before the next rise, and what should I preserve for afterward?**
+
+The intended short loop is to inspect the place, survey pressure, choose between exposed salvage and forage, return to shelter, and watch the changed conditions. More than one sequence should be viable. Shelter must remain reachable in the opening scenario. A demonstration should not depend on secretly knowing an optimal order.
+
+### Acceptance targets for the founding slice
+
+- The player can navigate, inspect the important sites and perform contextually valid commands.
+- Height and cover visibly correspond to route and exposure decisions.
+- Waiting advances pressure and other implemented world systems without needing a player movement trigger.
+- An invalid command explains why it failed and does not consume time or resources.
+- Sites have finite state; repeated salvage or forage cannot create unlimited supplies.
+- At least one consequential long action changes the next decision.
+- Save/load preserves the clock, player state, site depletion and deterministic continuation.
+- The camera supports readable framing and deliberate inspection without changing simulation state.
+- The actual rendered scene is reviewed against the art bible and photographed at fixed benchmark settings.
+- Implemented interactions, unimplemented systems and visual shortcomings are listed honestly in the README and validation notes.
+
+## 9. Scope discipline
+
+The founding slice establishes the camera, terrain, materials, representative procedural assets, interaction boundary, initial pressure/exposure/resource loop, deterministic state and persistence. It is not proof of a production open world, final character art, human AI, deep ecology, complex wounds, multiplayer or indefinite content.
+
+Future expansion should first strengthen this place: improve one creature, make a second meaningful route, introduce one human with a schedule and obligation, or add a material interaction that changes the current decisions. A new biome or feature is justified only when the existing slice cannot answer the next design question.
+
+## 10. How this bible changes
+
+Change established world rules with a decision record that explains the effect on existing systems and content. Tag an unproven idea as an experiment. Record what a playtest showed before converting it into a standard. Remove ideas that fail their purpose; do not preserve them because they sound ambitious.
+
+Every milestone review asks: What decision became better? What cause became clearer? What consequence now persists? What visible quality actually improved?
