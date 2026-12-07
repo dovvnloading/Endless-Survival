@@ -1,0 +1,22 @@
+{
+	"baseline_minute": 127,
+	"checks": 71,
+	"cistern_water": 3,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"draw_calls": 302.0,
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"final_minute": 674,
+	"frame_p50_ms": 835.266,
+	"frame_p95_ms": 1010.465,
+	"frame_sample_count": 80,
+	"note": "Frame diagnostics sample the high-water baseline at minute127 before the provisioning scenario. Software timing is not a target-GPU performance claim.",
+	"primitives": 334520.0,
+	"renderer": "gl_compatibility",
+	"resolution": [
+		1600,
+		1000
+	],
+	"roof_repaired": true,
+	"seed": 81733
+}

@@ -35,6 +35,17 @@ func _run() -> void:
 	scenarios.append(_run_scenario("neglected-roof", 81733, false, false, 400))
 	_check(scenarios[0].opening != scenarios[1].opening, "Successful policies use different opening choices")
 	_check(scenarios[0].trace_sha256 != scenarios[1].trace_sha256, "Successful policies are distinct command histories")
+	var routine_manual: Dictionary = _run_scenario("routine-manual", 81733, true, false, 400, true, true)
+	var routine_batched: Dictionary = _run_scenario("routine-batched", 81733, true, false, 400, true, false)
+	_check(routine_manual.physical_state_sha256==routine_batched.physical_state_sha256, "Paired routine policies end with identical physical state, journal and RNG")
+	_check(_fingerprint(routine_manual.accounting)==_fingerprint(routine_batched.accounting) and _fingerprint(routine_manual.primitive_counts)==_fingerprint(routine_batched.primitive_counts), "Batching preserves the exact resource budget and primitive work")
+	_check(int(routine_batched.commands)<int(routine_manual.commands) and int(routine_batched.command_counts.get("prepare_watch",0))>0, "Bounded preparation measurably reduces committed intents")
+	var comparison: Dictionary = {
+		"manual": routine_manual, "batched": routine_batched,
+		"commands_saved": int(routine_manual.commands)-int(routine_batched.commands),
+		"identical_physical_state": routine_manual.physical_state_sha256==routine_batched.physical_state_sha256,
+		"scope": "The same decisions and quoted primitive steps; only commitment grouping differs. Physical-state comparison excludes accepted-turn count."
+	}
 	var successful_policies: int = 0
 	var demonstrated_counterfactuals: int = 0
 	for scenario in scenarios:
@@ -43,7 +54,7 @@ func _run() -> void:
 		elif not scenario.repair_policy and scenario.outcome == "expected_provision_failure":
 			demonstrated_counterfactuals += 1
 	var report: Dictionary = {
-		"scenario": "witness-nine-first-week-v1", "engine": Engine.get_version_info().string,
+		"scenario": "witness-nine-first-week-v2", "engine": Engine.get_version_info().string,
 		"content_id": World.CONTENT_ID, "target_minutes": TARGET_MINUTES,
 		"checkpoint_target_minute": CHECKPOINT_MINUTE, "checks": checks,
 		"failures": failures.duplicate(), "status": "passed" if failures.is_empty() else "failed",
@@ -51,7 +62,7 @@ func _run() -> void:
 		"horizon": "Stop at the first complete command boundary at or after seven days; report the actual bounded overshoot.",
 		"scope": "Continuous simulation, bounded provisioning, public-command decisions, resource accounting and disk save/load continuation.",
 		"limitations": "Scripted policies are not human playtests. Committed intents are not physical mouse clicks. This does not approve M1 art, hardware performance, long-term ecology or seven days of authored content.",
-		"scenarios": scenarios
+		"scenarios": scenarios, "routine_comparison": comparison
 	}
 	var output: String = ""
 	for argument in OS.get_cmdline_user_args():
@@ -68,16 +79,19 @@ func _run() -> void:
 			return
 		file.store_string(JSON.stringify(report, "\t", true) + "\n")
 		file.close()
-	for scenario in scenarios:
+	var displayed_scenarios: Array = scenarios.duplicate()
+	displayed_scenarios.append_array([routine_manual, routine_batched])
+	for scenario in displayed_scenarios:
 		print("FIRST-WEEK POLICY: %s · %s · %d min · %d commands · water captured/drawn/drunk %d/%d/%d · harvests %d · continuation checks %d" % [
 			scenario.name, scenario.outcome, scenario.elapsed_minutes, scenario.commands,
 			scenario.accounting.water_captured, scenario.accounting.water_drawn,
-			int(scenario.command_counts.get("drink", 0)), int(scenario.completed_counts.get("harvest", 0)),
+			int(scenario.primitive_counts.get("drink", 0)), int(scenario.primitive_completed.get("harvest", 0)),
 			scenario.continuation_commands])
+	print("PREPARED WATCH COMPARISON: %d fewer intents; identical physical state %s" % [comparison.commands_saved, comparison.identical_physical_state])
 	print("FIRST-WEEK TESTS: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)
 
-func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: bool, drink_threshold: int) -> Dictionary:
+func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: bool, drink_threshold: int, use_watch: bool = false, manual_watch: bool = false) -> Dictionary:
 	var simulation: RefCounted = Sim.new()
 	simulation.new_game(seed_value)
 	var initial: Dictionary = simulation.snapshot()
@@ -95,6 +109,9 @@ func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: boo
 	var trace: Array = []
 	var counts: Dictionary = {}
 	var completed: Dictionary = {}
+	var primitive_counts: Dictionary = {}
+	var primitive_completed: Dictionary = {}
+	var pending_steps: Array = []
 	var totals: Dictionary = {"water_drawn": 0, "water_captured": 0, "repaired_rain_minutes": 0, "rain_minutes_lost_to_capacity": 0, "roots_replenished": 0, "reeds_replenished": 0}
 	var minimums: Dictionary = {"health": 1000, "warmth": 1000, "hydration": 1000, "nutrition": 1000}
 	var interruptions: int = 0
@@ -107,13 +124,21 @@ func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: boo
 		if not before.player.alive:
 			outcome = "dead"
 			break
-		if int(before.minute) >= TARGET_MINUTES:
+		if int(before.minute) >= TARGET_MINUTES and pending_steps.is_empty():
 			outcome = "survived"
 			break
 		if not repair and int(before.player.hydration) < 120 and int(before.player.inventory.water) == 0 and int(before.world.cistern_water) == 0:
 			outcome = "expected_provision_failure"
 			break
-		var choice: Dictionary = _choose_command(simulation, opening, drink_threshold, cargo_first)
+		var choice: Dictionary
+		if not pending_steps.is_empty():
+			choice = _choice(pending_steps.pop_front(), "Commit the next quoted preparation step manually")
+		else:
+			choice = _choose_command(simulation, opening, drink_threshold, cargo_first, use_watch)
+			if manual_watch and choice.command.type == "prepare_watch":
+				var quoted: Dictionary = simulation.preview(choice.command)
+				pending_steps = quoted.steps.duplicate(true)
+				choice = _choice(pending_steps.pop_front(), "Commit the first quoted preparation step manually")
 		var command: Dictionary = choice.command
 		var preview: Dictionary = simulation.preview(command)
 		_check(preview.ok, "%s: policy selected a valid %s command" % [name, command.type])
@@ -130,15 +155,22 @@ func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: boo
 		counts[kind] = int(counts.get(kind, 0)) + 1
 		if result.interrupted:
 			interruptions += 1
+			pending_steps.clear()
 		else:
 			completed[kind] = int(completed.get(kind, 0)) + 1
 			if not opening.is_empty() and kind == opening[0]:
 				opening.pop_front()
+		var physical_steps: Array = result.step_results if kind == "prepare_watch" else [{"command":command,"elapsed":result.elapsed,"interrupted":result.interrupted}]
+		for step in physical_steps:
+			var primitive: String = step.command.type
+			primitive_counts[primitive] = int(primitive_counts.get(primitive,0)) + 1
+			if not step.interrupted:
+				primitive_completed[primitive] = int(primitive_completed.get(primitive,0)) + 1
 		if choice.tide_delay:
 			tide_delays += 1
 			delay_minutes += int(result.elapsed)
 		_account(name, before, after, command, preview, result, totals)
-		_check_invariants(name, initial, after, counts, completed, totals)
+		_check_invariants(name, initial, after, primitive_counts, primitive_completed, totals)
 		for stat in minimums:
 			minimums[stat] = mini(int(minimums[stat]), int(after.player[stat]))
 		trace.append({
@@ -164,9 +196,9 @@ func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: boo
 	var final_state: Dictionary = simulation.snapshot()
 	if repair:
 		_check(outcome == "survived" and final_state.player.alive, "%s: public-command policy survives seven days" % name)
-		_check(int(final_state.minute) >= TARGET_MINUTES and int(final_state.minute) < TARGET_MINUTES + 360, "%s: seven-day horizon has bounded command-boundary overshoot" % name)
+		_check(int(final_state.minute) >= TARGET_MINUTES and int(final_state.minute) < TARGET_MINUTES + (368 if use_watch else 360), "%s: seven-day horizon has bounded command-boundary overshoot" % name)
 		_check(int(completed.get("repair_roof", 0)) == 1 and final_state.world.roof_repaired, "%s: finite materials produce exactly one durable repair" % name)
-		_check(int(totals.water_captured) > 0 and int(counts.get("eat", 0)) > 0 and int(completed.get("harvest", 0)) > 0, "%s: success actually uses renewable water and prepared food" % name)
+		_check(int(totals.water_captured) > 0 and int(primitive_counts.get("eat", 0)) > 0 and int(completed.get("harvest", 0)) > 0, "%s: success actually uses renewable water and prepared food" % name)
 		_check(checkpoint_minute >= CHECKPOINT_MINUTE and continuation_commands >= 20, "%s: substantial continuation follows the mid-run disk reload" % name)
 		_check(trace.size() <= MAX_SUCCESS_COMMANDS, "%s: committed-intent burden remains below the declared regression ceiling" % name)
 		_check(int(final_state.player.hydration) >= 120 and int(final_state.player.nutrition) >= 120, "%s: seven-day success retains usable condition, not only a positive life flag" % name)
@@ -177,27 +209,40 @@ func _run_scenario(name: String, seed_value: int, repair: bool, cargo_first: boo
 	if FileAccess.file_exists(save_path):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 	var maintenance: int = 0
+	var primitive_maintenance: int = 0
 	for kind in ["drink", "eat", "draw_water", "harvest", "cook", "forage", "bandage"]:
 		maintenance += int(counts.get(kind, 0))
+		primitive_maintenance += int(primitive_counts.get(kind, 0))
+	maintenance += int(counts.get("prepare_watch",0))
+	var physical_state: Dictionary = final_state.duplicate(true)
+	physical_state.erase("turn")
 	return {
 		"name": name, "seed": seed_value, "repair_policy": repair, "opening": original_opening,
 		"drink_threshold": drink_threshold, "outcome": outcome, "elapsed_minutes": int(final_state.minute),
 		"overshoot_minutes": maxi(0, int(final_state.minute) - TARGET_MINUTES), "commands": trace.size(),
 		"command_counts": counts, "completed_counts": completed, "interruptions": interruptions,
+		"primitive_counts": primitive_counts, "primitive_completed": primitive_completed,
+		"routine_policy": use_watch, "manual_routine_steps": manual_watch,
+		"maintenance_primitive_actions": primitive_maintenance,
 		"maintenance_commands": maintenance, "maintenance_commands_per_day": maintenance * 1440.0 / maxi(1, int(final_state.minute)),
 		"tide_delay_decisions": tide_delays, "tide_delay_minutes": delay_minutes,
 		"checkpoint_minute": checkpoint_minute, "continuation_commands": continuation_commands,
 		"minimum_conditions_at_command_boundaries": minimums, "accounting": totals,
 		"final_player": final_state.player, "final_cistern": int(final_state.world.cistern_water),
 		"final_root_stock": int(final_state.world.roots_remaining), "final_state_sha256": _fingerprint(final_state),
+		"physical_state_sha256": _fingerprint(physical_state),
 		"trace_sha256": JSON.stringify(trace, "", true).sha256_text(), "trace": trace
 	}
 
-func _choose_command(simulation: RefCounted, opening: Array[String], drink_threshold: int, harvest_first: bool) -> Dictionary:
+func _choose_command(simulation: RefCounted, opening: Array[String], drink_threshold: int, harvest_first: bool, use_watch: bool = false) -> Dictionary:
 	var state: Dictionary = simulation.snapshot()
 	var bag: Dictionary = state.player.inventory
 	if int(state.player.bleeding) > 0 and int(bag.dressing) > 0:
 		return _choice({"type": "bandage"}, "Treat existing bleeding before work")
+	if use_watch and opening.is_empty() and World.at_poi(state.player.cell,"shelter"):
+		var watch: Dictionary = {"type":"prepare_watch","duration":360}
+		if simulation.preview(watch).ok:
+			return _choice(watch, "Use finite carried provisions for one bounded sheltered watch")
 	if int(state.player.hydration) <= drink_threshold and int(bag.water) > 0:
 		return _choice({"type": "drink"}, "Drink carried water before another long commitment")
 	if int(state.player.nutrition) <= 400 and int(bag.ration) > 0:

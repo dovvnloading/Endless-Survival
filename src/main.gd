@@ -9,8 +9,10 @@ const OrbitCamera = preload("res://src/presentation/orbit_camera.gd")
 const Hud = preload("res://src/presentation/hud.gd")
 const Sound = preload("res://src/presentation/audio_controller.gd")
 const Terrain = preload("res://src/presentation/terrain_view.gd")
+const WebBridge = preload("res://src/presentation/web_bridge.gd")
 
 var simulation = Simulation.new()
+var web_bridge = WebBridge.new()
 var view: Node3D
 var camera: Camera3D
 var hud: CanvasLayer
@@ -52,12 +54,24 @@ func _ready() -> void:
 	sound = Sound.new()
 	add_child(sound)
 	hud.update_state(simulation.snapshot())
+	web_bridge.action_requested.connect(_on_web_action)
+	if OS.has_feature("web"):
+		_activate_web_bridge.call_deferred()
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_run_smoke.call_deferred()
 	else:
 		for argument in OS.get_cmdline_user_args():
 			if argument.begins_with("--capture="):
 				_capture_and_quit.call_deferred(argument.trim_prefix("--capture="))
+
+func _activate_web_bridge() -> void:
+	if not OS.has_feature("web"):
+		return
+	## Ready means the composed scene has reached a rendered frame. Native/headless
+	## paths never await this Web-only readiness handshake.
+	await RenderingServer.frame_post_draw
+	web_bridge.activate()
+	_publish_web_summary()
 
 func _process(_delta: float) -> void:
 	## Smoke timeout uses real elapsed time; software-rendered frame delta can be clamped.
@@ -110,8 +124,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: _select_poi("mast")
 			KEY_3: _select_poi("cargo")
 			KEY_4: _select_poi("reeds")
-			KEY_F5: _save()
-			KEY_F9: _load()
+			KEY_F5:
+				if not OS.has_feature("web"):
+					_save()
+			KEY_F9:
+				if not OS.has_feature("web"):
+					_load()
 			KEY_M: _mute()
 			KEY_F:
 				camera.focus_point = Terrain.cell_position(simulation.state.player.cell)
@@ -157,6 +175,7 @@ func _commit() -> void:
 	view.show_path([])
 	view.sync(simulation.snapshot(),plan.path if command.type == "move" else [])
 	hud.update_state(simulation.snapshot())
+	_publish_web_summary()
 	hud.clear_plan()
 	sound.action_resolved(result.interrupted)
 	hud.show_notice(result.reason if result.interrupted else "%s · %d minutes committed."%[plan.action_label,result.elapsed])
@@ -164,10 +183,17 @@ func _commit() -> void:
 		await view.movement.finished
 	busy = false
 	hud.set_busy(false)
+	_publish_web_summary()
 
 func _save() -> void:
 	var result: Dictionary = SaveStore.save(simulation)
-	hud.show_notice("Watch recorded. F9 returns to this moment." if result.ok else "Save failed: "+str(result.get("error",result.get("reason","Unknown error"))))
+	var message: String = "Save failed: "+str(result.get("error",result.get("reason","Unknown error")))
+	if result.ok:
+		message = "Watch recorded. F9 returns to this moment."
+		if OS.has_feature("web"):
+			message = "Watch saved in this browser. Use Load to return to it." if OS.is_userfs_persistent() else "Watch saved for this session. Export a file to keep it after closing this page."
+	_show_notice(message)
+	_publish_web_summary()
 
 func _load() -> void:
 	if busy:
@@ -179,9 +205,10 @@ func _load() -> void:
 		view.sync(simulation.snapshot())
 		hud.update_state(simulation.snapshot())
 		hud.clear_plan()
-		hud.show_notice("Recorded watch restored. The water remembers its hour.")
+		_show_notice("Recorded watch restored. The water remembers its hour.")
 	else:
-		hud.show_notice("Load failed: "+str(result.get("error",result.get("reason","Unknown error"))))
+		_show_notice("Load failed: "+str(result.get("error",result.get("reason","Unknown error"))))
+	_publish_web_summary()
 
 func _restart() -> void:
 	if busy:
@@ -192,7 +219,70 @@ func _restart() -> void:
 	view.sync(simulation.snapshot())
 	hud.update_state(simulation.snapshot())
 	hud.clear_plan()
-	hud.show_notice("A new watch begins at Witness Nine.")
+	_show_notice("A new watch begins at Witness Nine.")
+	_publish_web_summary()
+
+func _show_notice(message: String) -> void:
+	hud.show_notice(message)
+	web_bridge.notify(message)
+
+func _publish_web_summary() -> void:
+	if not OS.has_feature("web"):
+		return
+	var state: Dictionary = simulation.snapshot()
+	var minute: int = int(state.minute)
+	web_bridge.update({
+		"minute": minute,
+		"day": 1+int((World.START_CLOCK_MINUTES+minute)/World.DAY_MINUTES),
+		"clock": World.clock_text(minute),
+		"turn": int(state.turn),
+		"health": int(state.player.health),
+		"hydration": int(state.player.hydration),
+		"nutrition": int(state.player.nutrition),
+		"carried_water": int(state.player.inventory.water),
+		"cistern_water": int(state.world.cistern_water),
+		"roof_repaired": bool(state.world.roof_repaired),
+		"cell": "%d, %d"%[state.player.cell[0],state.player.cell[1]],
+		"alive": bool(state.player.alive),
+		"busy": busy
+	})
+
+func _on_web_action(action: String, text: String) -> void:
+	if action == "help":
+		hud.help_panel.visible = not hud.help_panel.visible
+		return
+	if busy:
+		_show_notice("Wait for the current action to finish before using watch controls.")
+		_publish_web_summary()
+		return
+	match action:
+		"save": _save()
+		"load": _load()
+		"export": _export_watch()
+		"import": _import_watch(text)
+
+func _export_watch() -> void:
+	var encoded: Dictionary = SaveStore.encode(simulation.snapshot())
+	if not encoded.ok:
+		_show_notice("Export failed: "+str(encoded.reason))
+		return
+	web_bridge.download_watch(encoded.text)
+	_show_notice("Watch file download requested. Keep it to restore this watch.")
+
+func _import_watch(text: String) -> void:
+	var result: Dictionary = SaveStore.restore_text(simulation, text)
+	if not result.ok:
+		## Validation failure preserves the current state and every pending-plan view.
+		_show_notice("Import rejected: "+str(result.reason))
+		_publish_web_summary()
+		return
+	selected.clear()
+	view.show_path([])
+	view.sync(simulation.snapshot())
+	hud.update_state(simulation.snapshot())
+	hud.clear_plan()
+	_show_notice("Watch imported. Use Save to replace this browser's recorded watch.")
+	_publish_web_summary()
 
 func _mute() -> void:
 	hud.show_notice("Sound muted." if sound.toggle_mute() else "Sound restored.")
@@ -400,6 +490,47 @@ func _run_smoke() -> void:
 	view.sync(simulation.snapshot())
 	hud.update_state(simulation.snapshot())
 	_check(simulation.snapshot()==camp and view.gutter_repaired.visible,"Provisioning save changed resources, time or repair presentation")
+	## Portable import uses the same validated restore boundary as local saving.
+	## A rejected candidate must leave the player's current plan visible and intact.
+	var pending_watch: Dictionary = {"type":"wait","duration":15}
+	_select_command(pending_watch)
+	var pending_cost: String = hud.cost.text
+	var pending_materials: String = hud.materials.text
+	_import_watch("This is not a watch envelope.")
+	_check(simulation.snapshot()==camp and selected==pending_watch,"Rejected portable import changed the watch or pending intent")
+	_check(hud.cost.text==pending_cost and hud.materials.text==pending_materials,"Rejected portable import cleared the visible preview")
+	var portable: Dictionary = SaveStore.encode(camp)
+	_check(portable.ok,"Current watch could not be encoded for portable restore")
+	if portable.ok:
+		_import_watch(portable.text)
+		_check(simulation.snapshot()==camp and selected.is_empty(),"Valid portable import did not restore transactionally and clear the plan")
+	## Exercise the actual six-hour preparation control, then restore the retained
+	## camp so the visual benchmark still represents the same minute674 watch.
+	hud.focus_site("shelter")
+	_check(hud.site_buttons.has("Prepare + rest 6h"),"Six-hour preparation control is missing")
+	if hud.site_buttons.has("Prepare + rest 6h"):
+		var before_preparation: Dictionary = simulation.snapshot()
+		await _click_button(hud.site_buttons["Prepare + rest 6h"])
+		_check(selected=={"type":"prepare_watch","duration":360} and simulation.snapshot()==before_preparation,"Preparation button failed to plan six hours without spending time")
+		var watch_plan: Dictionary = simulation.preview(selected)
+		_check(watch_plan.ok,"Six-hour preparation was rejected at the provisioned shelter")
+		if watch_plan.ok:
+			_check(int(watch_plan.water_cost)>0 and int(watch_plan.duration)>360,"Preparation omitted the necessary carried water or its time cost")
+			_check(hud.materials.text.to_lower().contains("water"),"Preparation preview omitted its supply cost")
+			await _commit()
+			var after_preparation: Dictionary = simulation.snapshot()
+			_check(int(after_preparation.minute)==int(before_preparation.minute)+int(watch_plan.duration),"Prepared rest did not spend its quoted preparation and rest minutes")
+			_check(int(after_preparation.player.inventory.water)==int(before_preparation.player.inventory.water)-int(watch_plan.water_cost),"Prepared rest spent a different water amount than quoted")
+			_check(int(after_preparation.player.inventory.ration)==int(before_preparation.player.inventory.ration)-int(watch_plan.ration_cost),"Prepared rest spent a different ration amount than quoted")
+			_check(int(after_preparation.player.hydration)==int(watch_plan.projected_hydration) and int(after_preparation.player.nutrition)==int(watch_plan.projected_nutrition),"Prepared rest disagrees with its projected condition")
+	_check(SaveStore.load_into(simulation,output+"/rain-watch.json").ok,"Benchmark watch did not reload after the preparation experiment")
+	selected.clear()
+	view.show_path([])
+	view.sync(simulation.snapshot())
+	hud.update_state(simulation.snapshot())
+	hud.clear_plan()
+	_check(simulation.snapshot()==camp and int(simulation.state.minute)==674,"Preparation experiment altered the retained minute674 visual benchmark")
+	_check(hud.layout_fits(),"Prepared-watch controls clip or overlap the benchmark HUD")
 	hud.show_notice("THE ROOF HOLDS  /  Rain gathers while the watch rests.")
 	for i in range(5):
 		await get_tree().process_frame

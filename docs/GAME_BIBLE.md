@@ -121,6 +121,7 @@ M0 established movement, surveying, salvage, reeds, treatment, drinking and shor
 | Harvest roots | 20 minutes at the reedbed | Use one accessible patch to gather 2 raw roots while low ground remains workable. |
 | Cook | 15 minutes at shelter | Spend 2 raw roots and 1 reed bundle as fuel at the start; receive 2 rations only on completion. |
 | Eat | 4 minutes | Spend a prepared ration at the start; restore up to 600 nutrition on completion. |
+| Prepare + rest | Chosen 30/120/360-minute rest plus 0–8 preparation minutes at shelter | Quote the minimum carried drinks and meal needed to finish that rest with at least 180 hydration and nutrition, then execute the fixed steps with their normal costs and interruptions. |
 
 Movement, interactions and UI must share the same command boundary. A click animation cannot quietly change authoritative position before the command validates.
 
@@ -172,6 +173,16 @@ Critical injury does not force a stable survivor to restart recovery every minut
 Save schema **2** preserves these resources, repair state and partial catchment progress. Validated historical schema-1 saves for **`sounding-basin-v2`** migrate by preserving their existing fields and adding explicit initial provision defaults. The old state's digest is checked first. Migration grants no retroactive rain collection or root replenishment. Incompatible content, unsupported future schemas and malformed data still reject without replacing the live watch; this is not a promise of universal save compatibility.
 
 The measured budgets, automated policy findings and remaining repetition risk are recorded in [M1 Economy](M1_ECONOMY.md).
+
+### 5.6 Bounded watch preparation
+
+`prepare_watch` accepts the same requested rest durations as ordinary rest, with 30 minutes as the default. The command first quotes a fixed sequence: zero to two drinks, then zero or one meal, then the chosen rest. It uses only finite carried water and prepared rations. Drawing, cooking, harvesting and treatment remain explicit decisions. There is no repeating routine or autonomous survival mode.
+
+Preparation targets **at least 180 hydration and 180 nutrition after the full watch**, accounting for time spent drinking and eating. This is an 18% reserve floor, below the 35% condition requirement for healing. It does not promise full recovery or remove the reason to prepare a better-supplied rest. Already sufficient reserves consume no items. If the minimum required carried supplies are missing, the entire preparation intent rejects without spending time; ordinary rest remains available.
+
+Preview exposes the ordered `steps`, `rest_duration`, total `duration`, `water_cost`, `ration_cost` and conditional `projected_hydration`/`projected_nutrition`, alongside the normal costs and risks. One accepted preparation command counts as one intent. Its primitive steps retain their original integer-minute effects, world updates, item spending and completion effects. Each item is consumed only when its own step starts. An interruption stops the remaining sequence, preserves completed drinks/meals and elapsed consequences, and leaves later items untouched. The journal records the work actually performed.
+
+The paired first-week experiment compares committing those steps manually with the same bounded command. Both runs must agree on the complete physical state, journal, RNG and resource accounting; only the accepted-intent count may differ. This evaluates reduced command burden without changing the economy. It remains an automated test rather than evidence that a human finds the routine engaging. No new persistent fields or schema revision are required.
 
 ## 6. Interconnected survival systems
 

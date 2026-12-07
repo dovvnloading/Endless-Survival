@@ -6,6 +6,51 @@ const World = preload("res://src/content/world_definition.gd")
 const INITIAL_NUTRITION := 800
 const INITIAL_CISTERN_WATER := 2
 const INITIAL_ROOT_STOCK := 1
+## A bounded preparation policy, not a promise of full reserves or automatic survival.
+const WATCH_RESERVE := 180
+const MAX_WATCH_WATER := 2
+const MAX_WATCH_RATIONS := 1
+
+static func plan_watch(state: Dictionary, rest_duration: int) -> Dictionary:
+	## Quotes a fixed order: the minimum necessary drinks, then a meal, then rest.
+	## Project the same clamped consumption/completion arithmetic as the primitives.
+	## No cistern access, cooking, treatment or repeated autonomous routine is implied.
+	for water_count in range(MAX_WATCH_WATER + 1):
+		for ration_count in range(MAX_WATCH_RATIONS + 1):
+			var minute: int = int(state.minute)
+			var hydration: int = int(state.player.hydration)
+			var nutrition: int = int(state.player.nutrition)
+			var steps: Array = []
+			for item in range(water_count):
+				hydration = mini(1000, maxi(0, hydration - 2) + 300)
+				nutrition = _nutrition_after(nutrition, minute, 2)
+				minute += 2
+				steps.append({"type": "drink"})
+			if ration_count > 0:
+				hydration = maxi(0, hydration - 4)
+				nutrition = mini(1000, _nutrition_after(nutrition, minute, 4) + 600)
+				minute += 4
+				steps.append({"type": "eat"})
+			hydration = maxi(0, hydration - rest_duration)
+			nutrition = _nutrition_after(nutrition, minute, rest_duration)
+			if hydration < WATCH_RESERVE or nutrition < WATCH_RESERVE:
+				continue
+			if int(state.player.inventory.water) < water_count or int(state.player.inventory.ration) < ration_count:
+				return {"ok": false, "reason": "This watch needs %d carried water and %d prepared ration. Draw water or cook first, or choose ordinary rest." % [water_count, ration_count]}
+			steps.append({"type": "rest", "duration": rest_duration})
+			return {
+				"ok": true, "reason": "", "steps": steps, "rest_duration": rest_duration,
+				"duration": minute - int(state.minute) + rest_duration,
+				"water_cost": water_count, "ration_cost": ration_count,
+				"projected_hydration": hydration, "projected_nutrition": nutrition,
+				"cost_text": "As each step starts: %d carried water + %d ration" % [water_count, ration_count],
+				"outcome_text": "Prepare, then rest %d min · Targets at least 18%% food/water, not full recovery" % rest_duration
+			}
+	return {"ok": false, "reason": "No bounded preparation can support that watch. Choose a shorter rest."}
+
+static func _nutrition_after(nutrition: int, minute: int, duration: int) -> int:
+	var ticks: int = int((minute + duration) / 2) - int(minute / 2)
+	return maxi(0, nutrition - ticks)
 
 static func install_defaults(state: Dictionary) -> void:
 	state.player.nutrition = INITIAL_NUTRITION

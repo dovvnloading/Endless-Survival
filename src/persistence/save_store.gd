@@ -92,11 +92,19 @@ static func load_into(simulation: RefCounted, path: String = "user://sounding-wa
 		return _bad("Save exceeds the permitted size.")
 	var text: String = file.get_as_text()
 	file.close()
+	var restored: Dictionary = restore_text(simulation, text)
+	if restored.ok:
+		restored.path = path
+	return restored
+
+static func restore_text(simulation: RefCounted, text: String) -> Dictionary:
+	## Native files and portable browser imports share one validation boundary.
+	## A failed decode never alters the currently running watch.
 	var decoded: Dictionary = decode(text)
 	if not decoded.ok:
-		return decoded
+		return {"ok": false, "reason": decoded.reason, "migrated_from": 0}
 	simulation.state = decoded.state.duplicate(true)
-	return {"ok": true, "reason": decoded.reason if int(decoded.migrated_from) > 0 else "Watch restored.", "path": path, "migrated_from": decoded.migrated_from}
+	return {"ok": true, "reason": decoded.reason if int(decoded.migrated_from) > 0 else "Watch restored.", "migrated_from": decoded.migrated_from}
 
 static func _validate_state(raw: Dictionary, version: int = VERSION) -> Dictionary:
 	if not _exact_keys(raw, ["seed", "rng_state", "minute", "turn", "player", "world", "log"]):

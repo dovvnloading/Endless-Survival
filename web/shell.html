@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191b">
+  <meta name="description" content="Keep a neglected watch in the Rill Basin. A playable, long-turn survival foundation where every committed minute changes the country.">
+  <title>Endless Survival — Witness Nine</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  $GODOT_HEAD_INCLUDE
+</head>
+<body>
+  <div id="game-shell">
+    <header class="watch-bar">
+      <a class="wordmark" href="https://github.com/dovvnloading/Endless-Survival" target="_blank" rel="noopener">ENDLESS SURVIVAL <span>/ WITNESS NINE</span></a>
+      <output id="watch-status" aria-live="polite">THE RILL BASIN</output>
+      <nav aria-label="Watch tools">
+        <button type="button" data-action="save" disabled title="Keep this watch in this browser">Save</button>
+        <button type="button" data-action="load" disabled title="Restore the watch saved in this browser">Load</button>
+        <button type="button" data-action="export" disabled title="Download a portable copy of this watch">Export</button>
+        <button type="button" id="import-watch" disabled title="Open a portable watch file">Import</button>
+        <button type="button" data-action="help" disabled>Field guide</button>
+        <button type="button" id="fullscreen" title="Expand the game to fill your display">Fullscreen</button>
+      </nav>
+    </header>
+    <main id="stage">
+      <canvas id="canvas" width="1600" height="1000" tabindex="0" aria-label="Witness Nine game. Click to plan a route. Enter commits. H opens the field guide.">This game requires a browser with WebGL 2 support.</canvas>
+      <section id="entry" aria-labelledby="entry-title">
+        <div class="entry-shade"></div>
+        <div class="entry-content">
+          <p class="eyebrow">THE SOUNDING <span>PUBLIC STATION 09</span></p>
+          <h1 id="entry-title">A country<br>borrowed in hours.</h1>
+          <p class="lede">The ground is cold. The tide is rising.<br>Someone has to keep the watch.</p>
+          <div class="entry-rule"></div>
+          <p class="premise">Read the pressure tables. Recover the stranded cargo. Mend a refuge before the basin takes back its low ground. Every minute you commit changes the water, your body, and the life around you.</p>
+          <button type="button" id="begin" class="begin">ENTER WITNESS NINE <span aria-hidden="true">↗</span></button>
+          <p class="play-note">Desktop keyboard &amp; mouse · Free planning · Consequential turns</p>
+          <div id="loading" hidden>
+            <label for="download-progress" id="load-status">Preparing the watch…</label>
+            <progress id="download-progress" max="100"></progress>
+            <p id="load-detail">Loading the game and its original assets.</p>
+          </div>
+          <div id="failure" role="alert" hidden>
+            <h2>The watch could not open.</h2>
+            <p id="failure-reason"></p>
+            <button type="button" id="retry">Reload and try again</button>
+          </div>
+          <noscript><p class="error">JavaScript is required to run the game. You can also play the native project from the repository.</p></noscript>
+        </div>
+        <aside class="entry-aside" aria-label="How to begin">
+          <p class="eyebrow">YOUR FIRST WATCH</p>
+          <ol>
+            <li><span>01</span><div><strong>Read the country</strong><p>Select Sounding. Review the crossing before you commit.</p></div></li>
+            <li><span>02</span><div><strong>Give it time</strong><p>Enter commits your plan. Looking and moving the camera cost nothing.</p></div></li>
+            <li><span>03</span><div><strong>Make shelter last</strong><p>Recover fittings and gather reeds. Repair the roof to catch rain.</p></div></li>
+          </ol>
+          <p class="foundation">A playable foundation in active development.<br>Original art remains under review.</p>
+          <a href="https://github.com/dovvnloading/Endless-Survival#your-first-watch" target="_blank" rel="noopener">Read the field notes <span aria-hidden="true">↗</span></a>
+        </aside>
+        <p class="image-caption">WITNESS NINE / ACTUAL GAME CAPTURE, NEUTRAL INSPECTION</p>
+      </section>
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <footer class="watch-footer"><span>SHIFT + TAB / WATCH TOOLS &nbsp; · &nbsp; H / FIELD GUIDE</span><span id="storage-status">Save in this browser · Export to keep a portable copy</span></footer>
+  </div>
+  <input type="file" id="watch-file" accept=".json,application/json" hidden aria-label="Choose a saved watch">
+  <script src="$GODOT_URL"></script>
+  <script>
+    const GODOT_CONFIG = $GODOT_CONFIG;
+    const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

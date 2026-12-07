@@ -131,7 +131,7 @@ func _header() -> void:
 	tools_row.offset_top = 170
 	tools_row.offset_bottom = 204
 	root.add_child(tools_row)
-	for item in [["F5  Save",save_requested],["F9  Load",load_requested],["M  Sound",mute_requested]]:
+	for item in [["Save watch" if OS.has_feature("web") else "F5  Save",save_requested],["Load watch" if OS.has_feature("web") else "F9  Load",load_requested],["M  Sound",mute_requested]]:
 		var button := _button(item[0])
 		button.custom_minimum_size = Vector2(132,34)
 		button.add_theme_font_size_override("font_size",13)
@@ -238,12 +238,15 @@ func _site_actions() -> void:
 		"cargo": [["Recover cargo",{"type":"salvage"}]]
 	}
 	for id in groups:
+		var section := VBoxContainer.new()
+		section.add_theme_constant_override("separation",4)
+		box.add_child(section)
+		site_grids[id] = section
 		var grid := GridContainer.new()
 		grid.columns = 3 if id == "shelter" else 2
 		grid.add_theme_constant_override("h_separation",5)
 		grid.add_theme_constant_override("v_separation",4)
-		box.add_child(grid)
-		site_grids[id] = grid
+		section.add_child(grid)
 		for item in groups[id]:
 			var command: Dictionary = item[1]
 			var button := _button(item[0])
@@ -254,6 +257,22 @@ func _site_actions() -> void:
 			grid.add_child(button)
 			site_buttons[item[0]] = button
 			intent_buttons.append(button)
+		if id == "shelter":
+			section.add_child(_label("PREPARE + REST  /  CARRIED FOOD & WATER",10,GOLD))
+			var routine_row := HBoxContainer.new()
+			routine_row.add_theme_constant_override("separation",5)
+			section.add_child(routine_row)
+			for item in [["30 min",30,"Prepare + rest 30m"],["2 hours",120,"Prepare + rest 2h"],["6 hours",360,"Prepare + rest 6h"]]:
+				var duration: int = item[1]
+				var button := _button(item[0])
+				button.custom_minimum_size.y = 30
+				button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				button.add_theme_font_size_override("font_size",12)
+				button.tooltip_text = "Quote the carried water and meal needed before this rest. Review the full time and supplies before committing."
+				button.pressed.connect(func() -> void: command_selected.emit({"type":"prepare_watch","duration":duration}))
+				routine_row.add_child(button)
+				site_buttons[item[2]] = button
+				intent_buttons.append(button)
 	_refresh_site()
 
 func focus_site(id: String) -> void:
@@ -347,7 +366,8 @@ func _help() -> void:
 	help_panel.add_child(box)
 	box.add_child(_label("A COUNTRY BORROWED IN HOURS",12,GOLD))
 	box.add_child(_label("Keep the watch",30,PAPER))
-	var guide := _label("Witness Nine has a dry refuge and a broken roof catchment. Two canteen measures remain in its sealed tank. The pressure tide is rising around the stranded survey crate.\n\nChoose a landmark to inspect its work. Click ground to plan a crossing; Enter commits it. The mast's pressure and weather tables reveal the local forecast. Every minute spent working changes the water, your body and the animals.\n\nRecover the crate's fittings and gather reed bindings to mend the roof. Once repaired, rain fills the cistern up to six measures. Draw supplies before a long dry watch; the basin's brine is not drinking water.\n\nHarvest roots on exposed ground and cook them with a reed bundle at shelter. Eat carried meals, drink clean water and dress bleeding before a long rest. A prepared six-hour rest can carry you through a dangerous tide.\n\nPlanning and camera movement cost no time. Space plans a short wait. F follows you; Home restores the view. J opens field notes; Tab moves button focus. F5 saves, F9 loads, M mutes and F10 hides the interface.",15,PAPER)
+	var save_help := "Use Save and Load to keep a watch in this browser. Export keeps a portable copy; Import opens it. Reloading starts a new watch until you Load." if OS.has_feature("web") else "F5 saves, F9 loads, M mutes and F10 hides the interface."
+	var guide := _label("Witness Nine has a dry refuge and a broken roof catchment. Two canteen measures remain in its sealed tank. The pressure tide is rising around the stranded survey crate.\n\nChoose a landmark to inspect its work. Click ground to plan a crossing; Enter commits it. The mast's pressure and weather tables reveal the local forecast. Every minute spent working changes the water, your body and the animals.\n\nRecover the crate's fittings and gather reed bindings to mend the roof. Once repaired, rain fills the cistern up to six measures. Draw supplies before a long dry watch; the basin's brine is not drinking water.\n\nHarvest roots on exposed ground and cook them with a reed bundle at shelter. Prepare + rest quotes the carried water and meal needed before sleeping. The whole sequence spends real time and stops on danger. It does not draw from the cistern or dress bleeding. Ordinary rest remains available.\n\nPlanning and camera movement cost no time. Space plans a short wait. F follows you; Home restores the view. J opens field notes; Tab moves button focus. H closes this guide.\n\n"+save_help,15,PAPER)
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guide.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(guide)

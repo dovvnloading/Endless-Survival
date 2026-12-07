@@ -37,7 +37,9 @@ func _run() -> void:
 	_test_roof_cistern_and_rain()
 	_test_rain_exposure()
 	_test_food_and_long_rest()
+	_test_prepare_watch()
 	_test_schema_migration()
+	_test_portable_restore()
 	print("SIMULATION TESTS: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)
 
@@ -488,6 +490,113 @@ func _test_food_and_long_rest() -> void:
 	hunger.state.player.hydration = 1000
 	var hungry_wake: Dictionary = hunger.dispatch({"type":"rest","duration":120})
 	_check(hungry_wake.interrupted and hungry_wake.elapsed==10 and hunger.state.player.nutrition==119 and hunger.state.player.health==999, "New urgent hunger interrupts rest without erasing elapsed starvation damage")
+
+func _test_portable_restore() -> void:
+	var reference := _fresh(99)
+	reference.dispatch({"type":"move","target":World.POIS.shelter.cell})
+	reference.dispatch({"type":"rest","duration":120})
+	var encoded: Dictionary = Save.encode(reference.snapshot())
+	var restored := _fresh(123)
+	var accepted: Dictionary = Save.restore_text(restored, encoded.text)
+	_check(accepted.ok and accepted.migrated_from==0 and _fingerprint(restored.state)==_fingerprint(reference.state), "Portable restore accepts a complete valid schema2 snapshot")
+	for command in [{"type":"prepare_watch","duration":120},{"type":"wait","duration":15}]:
+		var expected: Dictionary = reference.dispatch(command)
+		var actual: Dictionary = restored.dispatch(command)
+		_check(_fingerprint(expected)==_fingerprint(actual) and _fingerprint(reference.state)==_fingerprint(restored.state), "Portable restore preserves subsequent results, complete state and RNG")
+	var envelope: Dictionary = JSON.parse_string(encoded.text)
+	var corrupt: Dictionary = envelope.duplicate(true)
+	corrupt.sha256 = "0".repeat(64)
+	var wrong_content: Dictionary = envelope.duplicate(true)
+	wrong_content.content_id = "sounding-basin-v1"
+	var future: Dictionary = envelope.duplicate(true)
+	future.version = Save.VERSION + 1
+	var incomplete: Dictionary = envelope.duplicate(true)
+	incomplete.state.player.erase("nutrition")
+	var invalid_inputs: Array = ["{", " ".repeat(Save.MAX_BYTES+1), JSON.stringify(corrupt), JSON.stringify(wrong_content), JSON.stringify(future), JSON.stringify(incomplete)]
+	for invalid_text in invalid_inputs:
+		var before: String = _fingerprint(restored.state)
+		var rejected: Dictionary = Save.restore_text(restored, invalid_text)
+		_check(not rejected.ok and rejected.migrated_from==0 and not rejected.reason.is_empty() and _fingerprint(restored.state)==before, "Invalid portable input preserves the live watch before replacement")
+	var historical: String = FileAccess.get_file_as_string("res://tests/fixtures/schema1_content_v2.json")
+	var migrated: Dictionary = Save.restore_text(restored, historical)
+	var expected_legacy: Dictionary = Save.decode(historical)
+	_check(migrated.ok and migrated.migrated_from==1 and _fingerprint(restored.state)==_fingerprint(expected_legacy.state), "Portable legacy restore uses the same validated historical migration")
+	var legacy_reference := _fresh()
+	legacy_reference.state = expected_legacy.state.duplicate(true)
+	var expected_continuation: Dictionary = legacy_reference.dispatch({"type":"wait","duration":15})
+	var actual_continuation: Dictionary = restored.dispatch({"type":"wait","duration":15})
+	_check(_fingerprint(expected_continuation)==_fingerprint(actual_continuation) and _fingerprint(legacy_reference.state)==_fingerprint(restored.state), "Portable migration preserves deterministic continuation")
+
+func _test_prepare_watch() -> void:
+	var prepared := _sheltered()
+	_set_fixture_time(prepared, 100)
+	prepared.state.player.hydration = 220
+	prepared.state.player.nutrition = 190
+	var initial: Dictionary = prepared.snapshot()
+	var command: Dictionary = {"type":"prepare_watch", "duration":360}
+	var plan: Dictionary = prepared.preview(command)
+	_check(plan.ok and plan.duration==368 and plan.rest_duration==360 and plan.water_cost==2 and plan.ration_cost==1, "Watch preview quotes minimum finite supplies and includes their actual preparation time")
+	_check(plan.steps==[{"type":"drink"},{"type":"drink"},{"type":"eat"},{"type":"rest","duration":360}] and plan.projected_hydration==452 and plan.projected_nutrition==606, "Watch preview fixes ordered primitive steps and conditional ending reserves")
+	_check(_fingerprint(prepared.state)==_fingerprint(initial), "Watch planning never consumes supplies, minutes or RNG")
+	var manual := _fresh()
+	manual.state = initial.duplicate(true)
+	for step in plan.steps:
+		manual.dispatch(step)
+	var result: Dictionary = prepared.dispatch(command)
+	_check(result.ok and not result.interrupted and result.elapsed==368 and result.steps_started==4 and result.steps_completed==4 and prepared.state.turn==int(initial.turn)+1, "One watch commitment executes all quoted steps as one accepted intent")
+	var prepared_physical: Dictionary = prepared.snapshot()
+	var manual_physical: Dictionary = manual.snapshot()
+	prepared_physical.erase("turn")
+	manual_physical.erase("turn")
+	_check(_fingerprint(prepared_physical)==_fingerprint(manual_physical), "Batched preparation exactly matches manual minute effects, journal and RNG apart from intent count")
+	_check(prepared.state.player.inventory.water==0 and prepared.state.player.inventory.ration==0 and prepared.state.player.hydration==plan.projected_hydration and prepared.state.player.nutrition==plan.projected_nutrition, "A completed watch spends only quoted supplies and reaches its promised conditional reserves")
+	var saved: Dictionary = Save.encode(prepared.snapshot())
+	var loaded: Dictionary = Save.decode(saved.text)
+	_check(saved.ok and loaded.ok and loaded.migrated_from==0 and _fingerprint(loaded.state)==_fingerprint(prepared.state), "Completed bounded routine remains exactly compatible with save schema2")
+	var supplied := _sheltered()
+	var enough: Dictionary = supplied.preview(command)
+	_check(enough.ok and enough.water_cost==0 and enough.ration_cost==0 and enough.duration==360 and enough.steps==[{"type":"rest","duration":360}], "Already sufficient reserves do not spend unnecessary items")
+	supplied.state.player.hydration = 400
+	var modest: Dictionary = supplied.preview(command)
+	_check(modest.ok and modest.water_cost==1 and modest.ration_cost==0 and modest.duration==362, "Preparation consumes one needed water rather than topping up every reserve")
+	var missing := _sheltered()
+	missing.state.player.hydration = 220
+	missing.state.player.nutrition = 190
+	missing.state.player.inventory.water = 1
+	var before: String = _fingerprint(missing.state)
+	var refused: Dictionary = missing.dispatch(command)
+	_check(not refused.ok and refused.elapsed==0 and _fingerprint(missing.state)==before, "Insufficient carried supplies reject the entire watch before partial preparation")
+	_check(missing.preview({"type":"rest","duration":360}).ok, "Ordinary rest remains a separate choice when preparation supplies are missing")
+	var distant := _fresh()
+	before = _fingerprint(distant.state)
+	_check(not distant.dispatch(command).ok and _fingerprint(distant.state)==before, "Watch preparation is contextual to the shelter")
+	for duration in [0, 60, 360.5, "360"]:
+		before = _fingerprint(supplied.state)
+		_check(not supplied.dispatch({"type":"prepare_watch","duration":duration}).ok and _fingerprint(supplied.state)==before, "Unsupported watch duration rejects without mutation")
+	var dying := _fresh()
+	dying.state = initial.duplicate(true)
+	dying.state.player.health = 1
+	dying.state.player.bleeding = 80
+	var stopped: Dictionary = dying.dispatch(command)
+	_check(stopped.ok and stopped.interrupted and stopped.elapsed==1 and stopped.steps_started==1 and stopped.steps_completed==0 and dying.state.player.inventory.water==1 and dying.state.player.inventory.ration==1, "Interruption spends only the begun item and leaves later drinks, meal and rest untouched")
+	var wounded := _fresh()
+	wounded.state = initial.duplicate(true)
+	wounded.state.player.health = 200
+	wounded.state.player.bleeding = 1
+	var wounded_manual := _fresh()
+	wounded_manual.state = wounded.snapshot()
+	var wounded_plan: Dictionary = wounded.preview(command)
+	_check(wounded_plan.risk.contains("Active bleeding"), "Routine preview exposes an existing injury instead of promising safe recovery")
+	for step in wounded_plan.steps:
+		var manual_result: Dictionary = wounded_manual.dispatch(step)
+		if manual_result.interrupted:
+			break
+	var interrupted: Dictionary = wounded.dispatch(command)
+	var wounded_physical: Dictionary = wounded.snapshot()
+	var wounded_manual_physical: Dictionary = wounded_manual.snapshot()
+	wounded_physical.erase("turn")
+	wounded_manual_physical.erase("turn")
+	_check(interrupted.interrupted and interrupted.elapsed==51 and interrupted.steps_completed==3 and _fingerprint(wounded_physical)==_fingerprint(wounded_manual_physical), "Interrupted rest keeps completed provisions and matches the same interrupted manual sequence")
 
 func _test_schema_migration() -> void:
 	var historical_text: String = FileAccess.get_file_as_string("res://tests/fixtures/schema1_content_v2.json")

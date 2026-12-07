@@ -1,10 +1,10 @@
 # M1 — Witness Nine Provisioning Economy
 
-**Status:** first mechanical pass verified locally, 2026-12-07. M1 remains open.
+**Status:** first mechanical pass and bounded watch preparation verified locally, 2026-12-07. M1 remains open.
 
 **Executable sources:** [world constants](../src/content/world_definition.gd), [simulation](../src/simulation/simulation.gd), [provisioning](../src/simulation/provisioning.gd), [first-week scenario](../tests/first_week.gd).
 
-**Evidence:** [retained command traces and resource accounting](../reports/m1-first-week.json); the [validation review](VALIDATION.md) describes the environment and integration status. New runs write `reports/local/first-week.json`.
+**Evidence:** [historical M1 command traces and resource accounting](../reports/m1-first-week.json) and [paired preparation-policy evidence](../reports/m1-routine-week.json); the [validation review](VALIDATION.md) describes the environment and integration status. New runs write `reports/local/first-week.json`.
 
 ## Purpose and scope
 
@@ -28,6 +28,7 @@ All condition values use normalized integer game units from 0 to 1,000. They are
 | Cooking | 15 minutes at shelter; spend 2 raw roots and 1 reed as fuel at the start; receive 2 prepared rations only on completion. |
 | Nutrition | Start 800; lose 1 on each even absolute minute. Eating takes 4 minutes, spends 1 ration at the start and restores up to 600 on completion. |
 | Rest | 30/120/360 minutes, default 30. Needs keep changing. Newly crossing below 120 hydration/nutrition interrupts rest after that minute's effects. Below 150 health, dry sheltered rest can continue without bleeding or health loss that minute; ongoing critical damage interrupts. Recovery actions remain available. |
+| Prepare + rest | One bounded shelter intent. Quote the minimum 0–2 carried water and 0–1 ration needed to end the requested 30/120/360-minute rest at hydration/nutrition ≥180. Each drink takes 2 minutes and each meal 4, so total time can be up to 368 minutes. No drawing, cooking or treatment is implicit. |
 | Fatigue | Ordinary activity adds 1 on even minutes; movement adds 3/minute; dry sheltered rest removes 2/minute. |
 | Exposure | Outside dry ground cools 1 warmth/minute, or 2 in rain; brine cools 9/minute; dry shelter restores 7/minute. Rain is useful for supply and costly for exposure. |
 | Starvation and recovery | Nutrition below 120 costs 1 health every 5 absolute minutes. Living sheltered rest restores 1 health every 15 minutes only at warmth ≥600, hydration/nutrition ≥350 and zero bleeding. |
@@ -36,7 +37,7 @@ Nominal uncapped rain supply is **6⅔ water/day**, versus **4.8 drinks/day** fo
 
 The repair restores catchment function. It does not create an enterable interior, change the underlying terrain or upgrade the existing shelter's warmth. The cistern and consumable stocks remain finite after repair.
 
-## Seven-day policy experiment
+## Historical first M1 seven-day policy experiment
 
 `tests/first_week.gd` makes decisions through `new_game`, `preview`, `dispatch` and the normal save API. It does not edit authoritative state, grant supplies or jump the clock. Two policies vary opening order, seed and drinking threshold. They read the authored terrain/tide rules and are informed automated planners, not untrained human players.
 
@@ -61,11 +62,35 @@ The neglect control follows the same stock-aware approach without repairing the 
 
 At the day-three checkpoint, the reference continues uninterrupted while a second simulation loads the actual saved file. Every subsequent command result and complete state, including RNG and bounded history, must match. The scenario also checks exact quoted transfers, rainy-time/capacity bounds, discarded overflow, finite repair/cargo, recipe costs and daily/tidal renewal. The observed run passes **6,448 repeated invariant observations** across **286 committed commands**, with no failures.
 
+## Bounded preparation: fewer intents for the same work
+
+The `prepare_watch` command batches routine carried consumption into one chosen rest. Its quoted order is drinks, meal, rest. Each primitive retains its time, per-item spending, interruption and world effects. Missing required supplies rejects the whole intent before any time passes; an accepted but interrupted sequence keeps its completed steps and stops before later items are spent. Supplies already sufficient for the requested watch are left alone. The reserve target is **180**, not full health or the **350** hydration/nutrition required for healing.
+
+The updated scenario retains the three historical policies unchanged and adds a controlled pair. Both use the same opening and the same preparation decisions. The manual member commits each quoted primitive separately; the batched member commits the entire fixed sequence once. They end at the same minute with identical conditions, inventory, world, bounded journal and RNG. The state comparison excludes only the accepted-intent counter.
+
+| Observed paired result | Manual quoted steps | Prepare + rest |
+| --- | ---: | ---: |
+| Elapsed minutes | 10,178 | 10,178 |
+| Committed intents | 105 | 73 |
+| Primitive maintenance actions | 63 | 63 |
+| Drink / meal / rest primitives | 32 / 8 / 27 | 32 / 8 / 27 |
+| Standalone drink / meal intents | 32 / 8 | 6 / 2 |
+| Combined prepare/rest intents | 0 | 27 |
+| Water captured / drawn | 33 / 33 | 33 / 33 |
+| Harvest / cook actions | 4 / 4 | 4 / 4 |
+| Mid-run save minute | 4,526 | 4,526 |
+| Subsequent saved-continuation comparisons | 62 | 43 |
+| Final health / hydration / nutrition | 1,000 / 210 / 511 | 1,000 / 210 / 511 |
+
+Batching removes **32 of 105 commitments, a 30.5% reduction**, while preserving the exact resource budget and primitive work. The 32 removed commitments are drinks/meals folded into already-planned rests. This is the controlled comparison; differences between this policy and the older 129/125-intent policies cannot all be attributed to the new command because their decisions differ.
+
+The report also retains `maintenance_commands`: 63 for the manual policy and 58 for the batched policy. That second number includes all 27 combined prepare/rest intents, while ordinary rest is excluded from the manual maintenance category. Use total commitments and the identical 63 primitive maintenance actions to assess the batching effect; do not imply that supplies or work disappeared. Across the three retained policies and the controlled pair, the current script passes **10,497 repeated invariant observations**, including normal disk-save continuation.
+
 ## Main remaining concern: a safe routine can become the whole game
 
-Both successful policies finish at full health with useful reserves. Each makes **67 provision/treatment maintenance intents** over roughly 7.24 days: about **9.25 per day**, before travel and resting. Thirty-three of those intents are drinks. These counts measure accepted game commands, not mouse clicks or the player's attention cost.
+The original successful policies finish at full health with useful reserves. Each makes **67 provision/treatment maintenance intents** over roughly 7.24 days: about **9.25 per day**, before travel and resting. Thirty-three of those intents are drinks. The bounded-preparation pass reduces repeated commitments in the controlled experiment above. These counts measure accepted game commands, not mouse clicks or the player's attention cost.
 
-After repairing the gutter, waiting safely at the gauge-house dominates much of the remaining schedule. The experiment proves that resources have coherent sources, costs, limits and consequences; it does not establish that repeating the routine is compelling. Test with a human before increasing the number of recipes or buildings. Evaluate whether batched routine consumption, clearer stock planning or a more meaningful existing work opportunity improves decisions while preserving exposure and resource accounting.
+After repairing the gutter, waiting safely at the gauge-house still dominates much of the remaining schedule. The experiments prove that resources have coherent sources, costs, limits and consequences, and that batching can preserve them with fewer commitments. They do not establish that repeating the routine is compelling. Test with a human before increasing the number of recipes or buildings. Clearer stock planning and a meaningful existing work opportunity remain candidates for improving decisions while preserving exposure and resource accounting.
 
 The next content obligation should give the player a reason to risk a safe interval, rather than merely increasing hunger rates until they click more often. Art, target hardware, injury depth, credible ecological replenishment and social consequences remain separate open gates.
 

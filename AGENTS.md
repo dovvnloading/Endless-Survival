@@ -30,6 +30,7 @@ Read `README.md`, `docs/GAME_BIBLE.md`, `docs/ART_BIBLE.md`, `docs/ARCHITECTURE.
 - Provisioning/rate changes also run `tests/first_week.gd` through the full validator. Preserve public-command traces and resource accounting; label policy simulations separately from human playtests. New fields cannot be defaulted silently in a damaged current-schema save.
 - Keep public interfaces documented near their definitions. Fail clearly on corrupt content or incompatible saves. Do not suppress parse or runtime errors to make validation green.
 - Initial release target is desktop. Forward+ is the intended art renderer; Compatibility is the accessible reference fallback. Every screenshot must identify which was actually used.
+- The Pages edition is a static, single-threaded Compatibility export of the same game. Preserve native behavior, relative runtime URLs and the browser bridge's five-request allowlist. Run `tools/export_web.py` after full validation; inspect the live browser after publishing. Export success is not browser-play acceptance. Portable imports use `SaveStore.restore_text`; invalid files must preserve both live state and the selected plan.
 
 ## Quality authority
 

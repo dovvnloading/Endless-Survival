@@ -1,0 +1,85 @@
+name: Build and deploy browser edition
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running deployment finish; a newer main build replaces queued work.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 / Node24
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 / Node24
+        with:
+          python-version: '3.12'
+      - name: Acquire checksum-pinned Godot 4.5.1 Standard
+        run: python3 tools/bootstrap.py --no-import
+      - name: Validate content, simulation, first-week policies and resource pack
+        run: python3 tools/validate.py
+      - name: Restore the checksum-pinned web templates
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 / Node24
+        with:
+          # The exporter rechecks both hashes on every use. Keep profiles,
+          # personal saves and the large upstream archive out of this cache.
+          path: |
+            tools/.cache/web-templates/4.5.1/web_nothreads_debug.zip
+            tools/.cache/web-templates/4.5.1/web_nothreads_release.zip
+          key: godot-web-4.5.1-nothreads-7f6c5efc-db624373-v1
+      - name: Export and structurally validate the browser build
+        # Actual browser interaction and visual acceptance are separate evidence.
+        run: python3 tools/export_web.py
+      - name: Preserve browser build and validation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 / Node24
+        with:
+          name: browser-validation-${{ github.sha }}
+          path: |
+            reports/local/
+            build/web/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload the validated Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        # Official release tags resolved to these commit SHAs on 2026-12-07.
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build/web
+          retention-days: 1
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read the configured Pages site
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0 / Node24
+        with:
+          # Enable Actions publishing once in repository Settings > Pages.
+          # GITHUB_TOKEN cannot create a previously disabled Pages site.
+          enablement: 'false'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1 / Node24

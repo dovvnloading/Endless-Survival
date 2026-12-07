@@ -4,6 +4,8 @@
 
 The provisioning increment passes the functional gates below. It gives the existing station a renewable supply loop with finite stores and makes that infrastructure visible. **M1 remains open, and the production visual benchmark is not approved.** The earlier [M0 validation record](VALIDATION_M0.md), reports and captures remain available for comparison.
 
+The subsequent **[browser and preparation pass](WEB_VALIDATION.md)** records the current 252-check core, paired routine comparison, 71-check native integration and Web export/deployment evidence. The tables below preserve this earlier provisioning checkpoint.
+
 ## Accepted functional evidence
 
 | Gate | Observed result | Retained evidence |

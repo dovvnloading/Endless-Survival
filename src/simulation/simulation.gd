@@ -18,7 +18,8 @@ const ACTIONS := {
 	"draw_water": {"duration": 5, "poi": "shelter", "label": "Draw cistern water"},
 	"harvest": {"duration": 20, "poi": "reeds", "label": "Harvest accessible roots"},
 	"cook": {"duration": 15, "poi": "shelter", "label": "Cook two rations"},
-	"eat": {"duration": 4, "poi": "", "label": "Eat a prepared ration"}
+	"eat": {"duration": 4, "poi": "", "label": "Eat a prepared ration"},
+	"prepare_watch": {"duration": 30, "poi": "shelter", "label": "Prepare + rest"}
 }
 
 var state: Dictionary = {}
@@ -65,6 +66,7 @@ func preview(command: Dictionary) -> Dictionary:
 	var duration: int = 0
 	var path: Array = []
 	var label: String = ""
+	var watch: Dictionary = {}
 	if kind == "move":
 		if not command.has("target") or not _valid_cell_argument(command.target):
 			return _invalid("Select a ground cell within the sounding basin.")
@@ -104,11 +106,16 @@ func preview(command: Dictionary) -> Dictionary:
 		if not requirement_error.is_empty():
 			return _invalid(requirement_error)
 		duration = int(action.duration)
-		if kind == "rest":
+		if kind in ["rest", "prepare_watch"]:
 			var requested: Variant = command.get("duration", 30)
 			if not _integer_number(requested) or not int(requested) in World.REST_DURATIONS:
 				return _invalid("Sheltered rest supports 30, 120 or 360 minutes.")
 			duration = int(requested)
+			if kind == "prepare_watch":
+				watch = Provisioning.plan_watch(state, duration)
+				if not watch.ok:
+					return _invalid(watch.reason)
+				duration = int(watch.duration)
 		label = action.label
 	else:
 		return _invalid("Unknown action.")
@@ -123,14 +130,22 @@ func preview(command: Dictionary) -> Dictionary:
 		risks.append("Rising brine may interrupt this action. Exposure persists after retreat.")
 	if int(state.player.warmth) < 300:
 		risks.append("You are cold. Further exposure can damage your health.")
+	if kind == "prepare_watch":
+		if int(state.player.bleeding) > 0:
+			risks.append("Active bleeding continues during preparation and rest; treat it first.")
+		if int(state.player.hydration) < 120 or int(state.player.nutrition) < 120:
+			risks.append("Urgent needs already cause harm; preparation still takes time.")
 	if int(state.player.health) < 150:
-		if kind == "rest":
+		if kind in ["rest", "prepare_watch"]:
 			risks.append("Critical injury: rest continues only while dry, sheltered and stable. Bleeding or further health loss will interrupt.")
 		elif kind in ["salvage", "forage", "harvest", "repair_roof", "survey", "wait"]:
 			risks.append("Critical injury will stop this action after one minute. Recover at shelter first.")
 	var water_after: int = int(state.player.hydration) - duration * (2 if kind == "move" else 1)
 	var nutrition_ticks: int = int((int(state.minute) + duration) / 2) - int(int(state.minute) / 2)
 	var nutrition_after: int = int(state.player.nutrition) - nutrition_ticks
+	if kind == "prepare_watch":
+		water_after = int(watch.projected_hydration)
+		nutrition_after = int(watch.projected_nutrition)
 	if water_after < 120:
 		risks.append("Urgent thirst will interrupt this rest." if kind == "rest" and int(state.player.hydration) >= 120 else "Your water deficit is becoming dangerous.")
 	elif int(state.player.hydration) < 250:
@@ -139,6 +154,8 @@ func preview(command: Dictionary) -> Dictionary:
 		risks.append("Urgent hunger will interrupt this rest." if kind == "rest" and int(state.player.nutrition) >= 120 else "Your food deficit is becoming dangerous.")
 	var result: Dictionary = {"ok": true, "reason": "", "duration": duration, "path": path, "risk": " ".join(risks) if not risks.is_empty() else "Conditions are stable for the planned watch.", "action_label": label}
 	result.merge(Provisioning.preview_details(kind, state))
+	if kind == "prepare_watch":
+		result.merge(watch, true)
 	return result
 
 func dispatch(command: Dictionary) -> Dictionary:
@@ -146,6 +163,8 @@ func dispatch(command: Dictionary) -> Dictionary:
 	if not plan.ok:
 		return {"ok": false, "reason": plan.reason, "elapsed": 0, "interrupted": false, "events": []}
 	var kind: String = command.type
+	if kind == "prepare_watch":
+		return _dispatch_watch(plan)
 	var duration: int = int(plan.duration)
 	var elapsed: int = 0
 	var interrupted: bool = false
@@ -225,6 +244,39 @@ func dispatch(command: Dictionary) -> Dictionary:
 		_log(reason, "danger")
 	state.turn += 1
 	return {"ok": true, "reason": reason, "elapsed": elapsed, "interrupted": interrupted, "events": _events.duplicate(true)}
+
+func _dispatch_watch(plan: Dictionary) -> Dictionary:
+	## Reuse primitive dispatches so every item, elapsed minute, ecology tick and
+	## interruption has exactly the same effects as committing the quoted steps.
+	## Only the accepted-intent counter is folded into this one bounded command.
+	var initial_turn: int = int(state.turn)
+	var elapsed: int = 0
+	var completed: int = 0
+	var interrupted: bool = false
+	var reason: String = ""
+	var events: Array = []
+	var step_results: Array = []
+	for step in plan.steps:
+		var result: Dictionary = dispatch(step)
+		if not result.ok:
+			interrupted = true
+			reason = result.reason
+			break
+		elapsed += int(result.elapsed)
+		events.append_array(result.events)
+		step_results.append({"command": step.duplicate(true), "elapsed": int(result.elapsed), "interrupted": bool(result.interrupted)})
+		if result.interrupted:
+			interrupted = true
+			reason = result.reason
+			break
+		completed += 1
+	state.turn = initial_turn + 1
+	_events = events.duplicate(true)
+	return {
+		"ok": true, "reason": reason, "elapsed": elapsed, "interrupted": interrupted,
+		"events": events, "steps_started": step_results.size(), "steps_completed": completed,
+		"step_results": step_results
+	}
 
 func _complete(kind: String, plan: Dictionary) -> void:
 	var provision_event: String = Provisioning.complete(kind, state, plan)

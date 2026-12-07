@@ -69,6 +69,14 @@ Improve Witness Nine until it supports a complete, understandable survival cycle
 
 Next acceptance work should address readability and tedium within this place, finish the visual review, and measure the named desktop hardware tier. Do not mark M1 complete merely because the machine gates pass.
 
+### Browser and preparation pass
+
+The Pages edition packages the same scene and simulation for desktop browsers, with a launch screen, load/error feedback, browser-local save/load and validated portable watch files. The build uses the pinned single-threaded Compatibility template. Its workflow validates before deployment; actual published-browser interaction remains separate evidence recorded in the validation report. Native builds remain first-class.
+
+The new **Prepare + rest** action folds a bounded drink/meal/rest sequence into one reviewed commitment. It spends the same time and resources, stops on the same interruptions, and has no repeating or background behavior. The controlled week comparison ends at minute **10,178** with identical physical state, journal, RNG and resources, using **105 manual commitments versus 73 prepared commitments**: 32 fewer, or 30.5%. Both execute the same 63 primitive maintenance actions. This addresses repetitive input while retaining the survival budget; it does not change the dominant safe-refuge strategy or close the human playtest gate.
+
+The core now passes **252 checks**, and the expanded first-week suite makes **10,497 invariant observations** with zero failures. The three original policies and their historical evidence remain intact. See [M1 Economy](M1_ECONOMY.md), [routine comparison](../reports/m1-routine-week.json) and [browser build guide](WEB_BUILD.md). Record actual native and live-browser results before calling this integration accepted.
+
 ## M2 — One human obligation and a connected local ecology
 
 **Dependencies:** M1 sustainable loop, injury/readability and asset acceptance.

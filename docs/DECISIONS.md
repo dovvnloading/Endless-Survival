@@ -164,3 +164,43 @@
 **Rejected revisions:** Unclosed gables, undirected board grain, continuous rust striping and stone textures reading as marble were revised during the shelter pass. An unexplained warm point light prompted the physical lantern fixture. Passing asset hashes or attractive distant silhouettes cannot excuse these close-view defects.
 
 **Consequences:** Terrain, navigation and interaction footprints remain unchanged, so content v2 remains valid. The tank pointer and connector visibility must restore correctly on load. Neutral inspection captures must be labeled; they cannot be presented as ordinary night lighting. Rain wetness is immediate and visual, without persistent drying or wet-clothing state. Work animation, enterable shelter space, character deformation and target-hardware art/performance gates remain open.
+
+## ADR-015: Bounded preparation reuses the existing minute contract
+
+**Date:** 2026-12-07 · **Status:** implemented with core and paired first-week evidence; human-playtest acceptance remains open.
+
+**Problem:** Each original successful week policy spent 67 intents on provisions/treatment, including 33 separate drinks. Repeating routine consumption before a known sheltered rest demanded decisions without changing the underlying work.
+
+**Decision:** Add `prepare_watch` at shelter for one requested 30/120/360-minute rest. Quote the minimum zero to two carried water and zero or one ration needed to finish with at least 180 hydration and nutrition, including preparation time. Execute the quoted drinks, meal and rest through their existing primitive commands. Spend each item only when its step begins, preserve completed effects, and stop immediately on interruption or death. Count the whole sequence as one accepted intent. Ordinary rest remains available; there is no implicit drawing, cooking, treatment or repeated autonomous routine.
+
+**Alternatives:** Free instant consumption would change survival costs. Full-reserve topping-up would waste supplies the selected watch does not need. An unbounded automatic-survival mode would conceal decisions and require a new scheduler. Adding a general workflow framework or persisted multi-stage job state is unnecessary for this fixed four-step maximum.
+
+**Evidence:** The controlled pair reaches minute 10,178 with identical physical state, journal, RNG and resource accounting. Manual commitment requires 105 intents; batching requires 73, a reduction of 32 or 30.5%. Both perform the same 63 primitive maintenance actions, including 32 drinks and eight meals, plus 27 rests. The three earlier policies retain their original results. [The retained report](../reports/m1-routine-week.json) contains 10,497 repeated invariant observations across all five runs and normal disk-save continuation. [The earlier M1 report](../reports/m1-first-week.json) remains historical evidence. These counts are automated policy observations, not human playtests or distinct test cases.
+
+**Consequences:** Preview exposes the fixed ordered steps, total duration, item costs and conditional ending reserves. An accepted interrupted routine reports actual begun/completed steps. The 180-unit reserve floor does not guarantee healing or make a hazardous rest safe. The synchronous routine introduces no persistent fields, new save schema or content revision. Safe-refuge dominance remains a design concern despite the lower command burden; the paired evidence isolates grouping and must not be used to attribute every difference from the older policies to batching.
+
+## ADR-016: Portable imports share the validated restore boundary
+
+**Date:** 2026-12-07 · **Status:** core helper and restoration regressions implemented; browser delivery requires separate platform validation.
+
+**Decision:** Expose `SaveStore.restore_text(simulation, text)` as the shared entry point for a native file's contents and a user-selected portable watch. Decode the complete size-limited envelope, validate schema/content/integrity, perform only the existing permitted migration, and replace live state once after success. Failed imports preserve the current watch. Native `load_into` delegates after its capped read; portable export uses `encode(snapshot())`. Save schema 2 and `sounding-basin-v2` remain unchanged.
+
+**Boundary:** The browser adapter publishes a read-only summary and accepts only save/load/export/import/help requests. The composition root routes those requests through existing game services. The page cannot request arbitrary simulation commands, grant inventory or mutate authoritative fields. An import is an explicit watch restore, not a second state-editing API. Presentation invalidates an old plan only after a successful restore.
+
+**Alternatives:** Duplicating save parsing in JavaScript would create conflicting acceptance rules. Defaulting missing current-schema fields would hide damaged saves. Exposing raw simulation mutation for browser testing would undermine the same command boundary the native build establishes.
+
+**Evidence and limits:** Focused tests cover valid current and historical text restoration, deterministic continuation, and unchanged live state after malformed, oversized, corrupt, wrong-content, future-version or incomplete-current-schema input. These tests certify the core restoration boundary. Browser storage durability, file dialogs, downloads, web rendering and published-site behavior need actual browser evidence; native filesystem rename guarantees do not imply browser power-loss durability.
+
+## ADR-017: Static browser distribution preserves the native game
+
+**Date:** 2026-12-07. **Status:** accepted implementation; live deployment and browser acceptance are recorded separately.
+
+**Context:** The owner requested a playable GitHub Pages edition and another development pass. The native project already owns the scene, authoritative long-turn simulation, original assets and validated saves. Reimplementing a browser imitation would split that authority and slow iteration.
+
+**Decision:** Export the exact pinned Godot 4.5.1 Standard project using its official single-threaded Web Compatibility template. Verify the official archive and extracted template hashes. Keep the browser shell outside the PCK, use relative runtime URLs beneath the repository path, and deploy only a fully validated artifact from main through the official pinned Pages actions. Pull requests build without deployment. Keep Web threads, extensions and service workers disabled; the static site requires no cross-origin-isolation workaround or backend.
+
+The shell owns launch/loading/error UI and browser file interactions. A narrow Web-only bridge permits save, load, export, import and help, with a read-only visible-state summary. The shared persistence decoder is the authority for portable imports. Native source remains the same; browser-specific shortcuts preserve browser reload behavior. Canvas policy 0 reserves space for the outer toolbar, and backing device pixel ratio is capped at 1.5. The actual launch capture is identified as a native neutral inspection image.
+
+**Rejected alternatives:** A separate JavaScript game, generated-video mockup, remote streaming server, account-backed saves, threaded export requiring unavailable Pages response headers, or a service worker that complicates deployment freshness without an offline-play requirement.
+
+**Consequences:** The initial payload includes the native scene and WebAssembly engine. Desktop keyboard/mouse remains the interaction target. A passing export or deployment does not prove rendering, saving, gameplay, cross-platform replay or hardware performance. Verify the published site and retain the environment, revision and remaining defects in the validation record. Native executable exports, production art and broader browser/device support remain separate gates. See [Web build](WEB_BUILD.md) for reproducible operations and primary platform references.

@@ -6,11 +6,21 @@
 
 This repository establishes a native game, deterministic simulation, original asset workshop and living design authority. It is an early foundation with an ambitious quality target. It is **not a completed survival game or an approved AAA art benchmark**. Known limitations and failed or pending production gates are part of the project record.
 
+**[Play Witness Nine in your browser](https://dovvnloading.github.io/Endless-Survival/)** · Desktop keyboard and mouse. Choose **Enter Witness Nine**, select a landmark or ground, then press **Enter** to commit a reviewed plan. The browser edition runs the same simulation and original scene. [Browser controls, saves and build instructions](docs/WEB_BUILD.md).
+
 ![Witness Nine at the opening low tide, captured from the running game](docs/media/m1-witness-nine-low.png)
 
 Actual native Compatibility game capture, seed 81733. [The same place at high water](docs/media/m1-witness-nine-high.png) · [Repaired shelter in the rain](docs/media/m1-witness-nine-rain.png) · [Neutral shelter inspection](docs/media/m1-witness-nine-detail.png) · [Measured validation and art critique](docs/VALIDATION.md).
 
 ## Play the founding scene
+
+### Browser edition
+
+The [GitHub Pages build](https://dovvnloading.github.io/Endless-Survival/) uses the Compatibility renderer with WebGL 2. Its first load downloads the engine and game assets; the launch screen reports progress. Use a current desktop browser with hardware acceleration. Mobile/touch controls and broad browser/device acceptance remain open.
+
+**Save** keeps one watch in this browser. **Load** restores it after returning or reloading; the game starts a fresh watch until you explicitly load. **Export** downloads a portable JSON watch, and **Import** validates and opens that file without overwriting the saved browser slot. Save again to replace that slot. Browser storage may be cleared or unavailable, so keep portable copies of watches you want to retain. Time advances only through committed actions, including after returning to the page.
+
+At shelter, **Prepare + rest** quotes the carried water and meal needed before a 30-minute, two-hour or six-hour rest. Inspect its full duration and supplies before committing. It uses the same physical actions as manual drinking, eating and resting; it cannot draw water, cook, or treat bleeding for you.
 
 ### Requirements
 
@@ -152,6 +162,8 @@ Read [ARCHITECTURE](docs/ARCHITECTURE.md) before changing those boundaries. Nati
 | [TECHNICAL_DEBT](docs/TECHNICAL_DEBT.md) | Tracked limitations with exit conditions. |
 | [VALIDATION](docs/VALIDATION.md) | What was actually exercised and observed. |
 | [M1_ECONOMY](docs/M1_ECONOMY.md) | Provisioning rules, week-policy measurements and remaining balance problems. |
+| [WEB_BUILD](docs/WEB_BUILD.md) | Browser play, portable saves, reproducible export and Pages publishing. |
+| [WEB_VALIDATION](docs/WEB_VALIDATION.md) | Browser/preparation pass evidence and separate live-platform acceptance. |
 
 ## Current limits and next gate
 
