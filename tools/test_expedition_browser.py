@@ -12,6 +12,7 @@ automation evidence, not a human session or reference-hardware acceptance.
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 from datetime import datetime, timezone
 from functools import partial
 import hashlib
@@ -61,6 +62,7 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     report: dict = {
         "status": "failed", "checks": [], "console": [], "page_errors": [],
+        "progress": [], "frame_samples": [], "pending_condition": "initialize runner",
         "started_at": datetime.now(timezone.utc).isoformat(),
         "viewport": {"width": 1280, "height": 800},
         "scope": "Automated Chromium software-WebGL interaction, not human or target-GPU acceptance.",
@@ -90,16 +92,62 @@ def main() -> int:
         thread.start()
         url = f"http://127.0.0.1:{server.server_port}/"
 
+        def progress(condition: str) -> None:
+            report["pending_condition"] = condition
+            record = {"condition": condition, "elapsed_seconds": round(time.monotonic() - started, 3),
+                      "observed_at": datetime.now(timezone.utc).isoformat()}
+            report["progress"].append(record)
+            print("BROWSER PROGRESS: " + json.dumps(record), flush=True)
+
         def check(ok: bool, description: str, **evidence: object) -> None:
             report["checks"].append({"description": description, "passed": bool(ok), **evidence})
             print(("PASS: " if ok else "FAIL: ") + description, flush=True)
             if not ok:
-                if page:
-                    try:
-                        page.screenshot(path=str(output / "failure.png"), timeout=15000)
-                    except Exception:
-                        pass
+                report["pending_condition"] = "Assertion: " + description
                 raise BrowserFailure(description)
+
+        def capture_failure() -> None:
+            # ExitStack invokes this before sync_playwright stops its browser.
+            # Keep each diagnostic bounded and preserve the original failure.
+            if report["status"] == "passed" or page is None or page.is_closed():
+                return
+            evidence: dict = {"pending_condition": report["pending_condition"],
+                              "observed_at": datetime.now(timezone.utc).isoformat(),
+                              "captured_before_browser_teardown": True, "errors": []}
+            try:
+                status = page.locator("#watch-status")
+                evidence["status_text"] = status.inner_text(timeout=2000)
+                evidence["status_attributes"] = {
+                    key: status.get_attribute("data-" + key, timeout=2000)
+                    for key in ("paused", "minute", "position", "alive", "mode")
+                }
+                evidence["body_game"] = page.locator("body").get_attribute("data-game", timeout=2000)
+                evidence["focused_element_id"] = page.locator(":focus").get_attribute("id", timeout=2000)
+            except Exception as error:
+                evidence["errors"].append("DOM observation: " + str(error))
+            if report["frame_samples"]:
+                evidence["latest_frame_sample"] = report["frame_samples"][-1]
+            try:
+                page.screenshot(path=str(output / "failure.png"), timeout=30000)
+                evidence["screenshot"] = "failure.png"
+            except Exception as error:
+                evidence["errors"].append("Failure screenshot: " + str(error))
+            report["failure_observation"] = evidence
+
+        def collect_console(message) -> None:
+            prefix = "EXPEDITION_FRAME_SAMPLE "
+            if message.text.startswith(prefix):
+                try:
+                    sample = json.loads(message.text[len(prefix):])
+                    # Each navigation reports at most 360 windows; retain the
+                    # initial timeline as well as the later reload, never a tail.
+                    if len(report["frame_samples"]) < 720:
+                        report["frame_samples"].append(sample)
+                    print("BROWSER FRAME SAMPLE: " + json.dumps(sample), flush=True)
+                    return
+                except (TypeError, ValueError):
+                    pass
+            report["console"].append({"kind": message.type, "text": message.text})
 
         # Chromium puts its Unix SingletonSocket below TMPDIR. The descriptive
         # reports path exceeds Linux's 108-byte socket-address limit on CI, so
@@ -113,7 +161,7 @@ def main() -> int:
         report["temporary_directory"] = str(temporary)
         report["expected_socket_path_bytes"] = socket_bytes
         os.environ["TMPDIR"] = str(temporary)
-        with sync_playwright() as playwright:
+        with sync_playwright() as playwright, ExitStack() as diagnostics:
             executable = args.chromium.resolve() if args.chromium else Path(playwright.chromium.executable_path)
             if not executable.is_file():
                 raise BrowserFailure("Chromium is unavailable. Run python3 -m playwright install chromium or supply --chromium.")
@@ -124,6 +172,7 @@ def main() -> int:
                 shutil.rmtree(profile)
             environment = isolated_environment()
             environment["TMPDIR"] = str(temporary)
+            progress("Launch isolated Chromium with software WebGL")
             context = playwright.chromium.launch_persistent_context(
                 str(profile), executable_path=str(executable), headless=True,
                 accept_downloads=True, viewport=report["viewport"],
@@ -134,28 +183,74 @@ def main() -> int:
             )
             report["browser"] = context.browser.version if context.browser else "Chromium persistent context"
             page = context.pages[0]
+            diagnostics.callback(capture_failure)
             page.set_default_timeout(args.timeout * 1000)
-            page.on("console", lambda message: report["console"].append({"kind": message.type, "text": message.text}))
+            page.on("console", collect_console)
             page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
+            # Observe browser frame delivery without a game command or global
+            # testing API. Windows cover at least one second and retain p50/p95,
+            # maximum gaps, ready/paused status and focus from initial loading.
+            page.add_init_script("""(() => {
+                const navigation = Date.now();
+                const start = performance.now();
+                let previous = start;
+                let windowStart = start;
+                let samples = [];
+                let windows = 0;
+                const frame = now => {
+                    samples.push(now - previous);
+                    previous = now;
+                    if (now - windowStart >= 1000) {
+                        samples.sort((a, b) => a - b);
+                        const status = document.getElementById('watch-status');
+                        const active = document.activeElement;
+                        const rounded = value => Math.round(value * 1000) / 1000;
+                        const count = samples.length;
+                        console.debug('EXPEDITION_FRAME_SAMPLE ' + JSON.stringify({
+                            navigation_id: navigation, observed_at_ms: Date.now(),
+                            since_navigation_ms: rounded(now - start), window_ms: rounded(now - windowStart),
+                            frames: count, p50_gap_ms: rounded(samples[Math.floor((count - 1) * 0.50)]),
+                            p95_gap_ms: rounded(samples[Math.floor((count - 1) * 0.95)]),
+                            max_gap_ms: rounded(samples[count - 1]),
+                            gaps_over_500ms: samples.filter(value => value > 500).length,
+                            game: document.body ? document.body.dataset.game : null,
+                            published_paused: status ? status.dataset.paused : null,
+                            document_has_focus: document.hasFocus(), document_hidden: document.hidden,
+                            active_element: active ? (active.id || active.tagName) : null
+                        }));
+                        samples = [];
+                        windowStart = now;
+                        windows += 1;
+                    }
+                    if (windows < 360 && now - start < 900000) requestAnimationFrame(frame);
+                };
+                requestAnimationFrame(frame);
+            })();""")
+            progress("Load local export shell and finish its network requests")
             page.goto(url, wait_until="networkidle")
 
             def summary() -> dict:
+                progress("Read the accessible browser status")
                 return page.locator("#watch-status").evaluate("node => ({...node.dataset})")
 
             def wait_paused(value: bool = True) -> None:
+                progress("Await published paused=" + str(value).lower())
                 page.wait_for_function("value => document.querySelector('#watch-status').dataset.paused === String(value)", arg=value)
 
             def focus_canvas() -> None:
                 # The centre of the canvas can contain Resume or a chart point.
                 # This corner is outside every in-game instrument/modal at this
                 # fixed viewport, so returning focus cannot activate game UI.
+                progress("Click the safe canvas corner to return focus")
                 page.locator("#canvas").click(position={"x": 8, "y": 8})
+                progress("Await document focus with canvas as the active element")
                 page.wait_for_function("document.hasFocus() && document.activeElement === document.getElementById('canvas')")
 
             def published_status() -> dict:
                 # The bridge publishes every 250 ms. A cached data-paused value
                 # can predate a blur or input, so wait for its next actual write
                 # instead of guessing a delay or toggling an already changed UI.
+                progress("Await the next actual paused-status publication")
                 return page.locator("#watch-status").evaluate("""(node, timeoutMs) => new Promise((resolve, reject) => {
                     const observer = new MutationObserver(() => {
                         observer.disconnect();
@@ -172,19 +267,23 @@ def main() -> int:
             def pause() -> None:
                 focus_canvas()
                 if published_status().get("paused") != "true":
+                    progress("Press Escape to pause")
                     page.keyboard.press("Escape")
                 wait_paused()
 
             def resume() -> None:
                 focus_canvas()
                 if published_status().get("paused") == "true":
+                    progress("Press Escape to resume")
                     page.keyboard.press("Escape")
                 wait_paused(False)
 
             def export_snapshot(name: str) -> dict:
+                progress("Download portable snapshot " + name)
                 with page.expect_download() as download_info:
                     page.locator('[data-action="export"]').click()
                 path = output / (name + ".json")
+                progress("Preserve downloaded snapshot " + name)
                 download_info.value.save_as(path)
                 data = json.loads(path.read_text(encoding="utf-8"))
                 if "state" not in data:
@@ -192,7 +291,9 @@ def main() -> int:
                 return data
 
             def import_file(name: str) -> None:
+                progress("Select portable import " + name)
                 page.locator("#watch-file").set_input_files(str(output / (name + ".json")))
+                progress("Await successful portable import response")
                 page.locator("#toast").filter(has_text="Watch restored.").wait_for(state="visible")
 
             def wait_persisted(digest: str) -> None:
@@ -234,6 +335,7 @@ def main() -> int:
                     return false;
                 }"""
                 try:
+                    progress("Await exact midtask digest in existing IndexedDB /userfs FILE_DATA")
                     page.wait_for_function(predicate, arg=digest, polling=100, timeout=args.timeout * 1000)
                 except PlaywrightTimeoutError as error:
                     raise BrowserFailure(f"The exact midtask save did not reach /userfs FILE_DATA within {args.timeout} seconds; reload was withheld.") from error
@@ -244,27 +346,38 @@ def main() -> int:
                 return state["minute"] * 40 + state["exploration"]["tick"]
 
             def launch() -> None:
+                progress("Click Begin on the ordinary launch page")
                 page.locator("#begin").click()
+                progress("Await the exported game ready signal")
                 page.wait_for_function("document.body.dataset.game === 'ready'")
+                progress("Await the first accessible game status")
                 page.wait_for_function("document.querySelector('#watch-status').dataset.minute !== undefined")
+
+            def screenshot(name: str) -> None:
+                progress("Capture actual browser pixels: " + name)
+                page.screenshot(path=str(output / name))
 
             launch()
             check(summary().get("alive") == "true", "Exported game reaches a live expedition through the launch page")
+            progress("Observe WebGL renderer and actual canvas dimensions")
             report["graphics"] = page.locator("#canvas").evaluate("""canvas => {
                 const gl = canvas.getContext('webgl2');
                 if (!gl) return {webgl2: false};
                 const extension = gl.getExtension('WEBGL_debug_renderer_info');
                 return {webgl2: true, vendor: gl.getParameter(gl.VENDOR), renderer: gl.getParameter(gl.RENDERER),
+                    backing_pixels: [canvas.width, canvas.height], css_pixels: [canvas.clientWidth, canvas.clientHeight],
+                    device_pixel_ratio: window.devicePixelRatio,
                     device: extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : 'unavailable'};
             }""")
             pause()
             initial = export_snapshot("01-opening")
-            page.screenshot(path=str(output / "01-opening.png"))
+            screenshot("01-opening.png")
             check(initial["state"]["exploration"]["x_mm"] == -4000 and initial["state"]["exploration"]["z_mm"] == 6000,
                   "Startup preserves the authored opening position")
 
             # Direct continuous movement, followed by a full-state pause check.
             resume()
+            progress("Hold ordinary S input for one second")
             page.keyboard.down("s")
             page.wait_for_timeout(1000)
             page.keyboard.up("s")
@@ -274,34 +387,42 @@ def main() -> int:
             distance = math.hypot(b["x_mm"] - a["x_mm"], b["z_mm"] - a["z_mm"])
             check(distance >= 350 and state_ticks(walked["state"]) > state_ticks(initial["state"]),
                   "Real keyboard input moves the player while simulation time advances", distance_mm=distance)
+            progress("Observe complete-state manual pause for 1.2 seconds")
             page.wait_for_timeout(1200)
             stopped = export_snapshot("03-paused")
             check(stopped["state"] == walked["state"], "Manual pause preserves the complete exported snapshot")
 
             # The actual map and toolbar focus boundary exercise scene input.
             resume()
+            progress("Open the field map with M")
             page.keyboard.press("m")
             wait_paused()
-            page.screenshot(path=str(output / "04-map.png"))
+            screenshot("04-map.png")
             mapped = export_snapshot("04-map")
+            progress("Read the paused map for 700 ms")
             page.wait_for_timeout(700)
             mapped_later = export_snapshot("05-map-still")
             check(mapped_later["state"] == mapped["state"], "Reading the field map stops complete-state progression")
             focus_canvas()
+            progress("Close the field map with M")
             page.keyboard.press("m")
             wait_paused(False)
+            progress("Hold S before transferring keyboard focus")
             page.keyboard.down("s")
             page.wait_for_timeout(250)
+            progress("Transfer focus to the real toolbar with Shift+Tab and release S")
             page.keyboard.press("Shift+Tab")
             page.keyboard.up("s")
             wait_paused()
             focus_state = export_snapshot("06-toolbar-focus")
             focus_canvas()
+            progress("Observe returned canvas focus without explicit resume for one second")
             page.wait_for_timeout(1000)
             check(summary().get("paused") == "true", "Returning canvas focus does not implicitly resume")
             focus_later = export_snapshot("07-refocused")
             check(focus_later["state"] == focus_state["state"], "Toolbar focus loss retains zero unattended progression")
             resume()
+            progress("Observe ordinary resumed frames with no held input for one second")
             page.wait_for_timeout(1000)
             pause()
             released = export_snapshot("07b-resumed-focus")
@@ -313,9 +434,11 @@ def main() -> int:
 
             # A real main-thread stall must pause, with no accumulated time debt.
             resume()
+            progress("Induce a 750 ms browser main-thread stall")
             page.evaluate("() => { const end = performance.now() + 750; while (performance.now() < end) {} }")
             wait_paused()
             stalled = export_snapshot("08-stalled")
+            progress("Observe stability after the induced stall for 800 ms")
             page.wait_for_timeout(800)
             stalled_later = export_snapshot("09-stall-paused")
             check(stalled_later["state"] == stalled["state"], "An induced 750 ms browser stall pauses and remains stable")
@@ -325,6 +448,7 @@ def main() -> int:
             restored = export_snapshot("10-imported-opening")
             check(restored["state"] == initial["state"], "Portable import restores the entire exported expedition")
             resume()
+            progress("Start a real drink with 1 and allow 500 ms of ordinary frames")
             page.keyboard.press("1")
             page.wait_for_timeout(500)
             pause()
@@ -335,18 +459,24 @@ def main() -> int:
             water = initial["state"]["player"]["inventory"]["water"]
             check(working["state"]["player"]["inventory"]["water"] == water - 1,
                   "Starting the task spends exactly one carried water")
+            progress("Save the partial task through the ordinary browser toolbar")
             page.locator('[data-action="save"]').click()
+            progress("Await the virtual-filesystem save response")
             page.locator("#toast").filter(has_text="Watch saved.").wait_for(state="visible")
             wait_persisted(working["sha256"])
             check(True, "The exact midtask save reaches persistent browser storage before reload")
+            progress("Reload the real browser page after confirmed persistence")
             page.reload(wait_until="networkidle")
             launch()
             pause()
+            progress("Load the saved partial task through the browser toolbar")
             page.locator('[data-action="load"]').click()
+            progress("Await the saved-watch restore response")
             page.locator("#toast").filter(has_text="Watch restored.").wait_for(state="visible")
             reloaded = export_snapshot("12-reloaded-midtask")
             check(reloaded["state"] == working["state"], "Browser save survives page reload and restores exact midtask state")
             resume()
+            progress("Allow 4.3 seconds of ordinary frames to complete restored work")
             page.wait_for_timeout(4300)
             pause()
             completed = export_snapshot("13-completed")
@@ -356,25 +486,25 @@ def main() -> int:
 
             malformed = output / "invalid-import.json"
             malformed.write_text('{"schema": 999, "state": {}}', encoding="utf-8")
+            progress("Select the malformed portable import")
             page.locator("#watch-file").set_input_files(str(malformed))
+            progress("Await the explicit malformed-import rejection")
             page.locator("#toast").filter(has_text="Save envelope fields do not match a supported version.").wait_for(state="visible")
             rejected = export_snapshot("14-after-invalid-import")
             check(rejected["state"] == completed["state"], "A rejected portable import preserves the live expedition")
-            page.screenshot(path=str(output / "15-final.png"))
+            screenshot("15-final.png")
             script_errors = [entry["text"] for entry in report["console"] if entry["kind"] == "error" and re.search(r"SCRIPT ERROR|Parse Error|Compile Error|ERROR:|Uncaught", entry["text"], re.I)]
             check(not report["page_errors"] and not script_errors, "The exercised browser session has no JavaScript or Godot runtime errors", runtime_errors=script_errors)
-            report["status"] = "passed"
+            progress("Close the completed isolated browser context")
             context.close()
             context = None
+            report["status"] = "passed"
         return 0
     except Exception as error:
         report["error"] = f"{type(error).__name__}: {error}"
+        report["failed_condition"] = report["pending_condition"]
         print("BROWSER VALIDATION FAILED: " + report["error"], file=sys.stderr, flush=True)
-        if page:
-            try:
-                page.screenshot(path=str(output / "failure.png"), timeout=15000)
-            except Exception:
-                pass
+        print("BROWSER FAILED CONDITION: " + report["failed_condition"], file=sys.stderr, flush=True)
         return 1
     finally:
         if context:

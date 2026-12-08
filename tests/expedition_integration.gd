@@ -22,6 +22,7 @@ func _run() -> void:
 	game._controlled_test = true
 	await process_frame
 	_check(game.get_script().resource_path == "res://src/expedition_main.gd", "default scene opens real-time expedition")
+	await _verify_initial_atlas_layout()
 	var initial: Vector3 = game.simulation.position_m()
 	await _key(KEY_W, true)
 	for tick in range(20):
@@ -118,6 +119,27 @@ func _run() -> void:
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
 
+func _verify_initial_atlas_layout() -> void:
+	## Reproduce the native gallery's first-show sequence before the hidden
+	## catalog has received a container layout. Selection alone is insufficient.
+	var before: Dictionary = game.simulation.snapshot()
+	game._pause("map")
+	game.hud._select_chart_site("ash_waystation")
+	for frame in range(3): await process_frame
+	_check(_catalog_selection_visible("ash_waystation"),
+		"first map opening reveals the selected Ashbound row after layout, not only its marker and title")
+	_check(game.simulation.snapshot() == before, "deferred first-map layout cannot advance or mutate the expedition")
+	game._resume()
+
+func _catalog_selection_visible(id: String) -> bool:
+	var list: ItemList = game.hud.site_list
+	var index: int = game.hud._listed_sites.find(id)
+	if index < 0 or not list.is_visible_in_tree() or list.get_selected_items() != PackedInt32Array([index]): return false
+	var row: Rect2 = list.get_item_rect(index)
+	row.position -= Vector2(list.get_h_scroll_bar().value, list.get_v_scroll_bar().value)
+	return row.has_area() and Rect2(Vector2.ZERO, list.size).encloses(row) \
+		and list.get_item_at_position(row.get_center(), true) == index
+
 func _verify_atlas_controls() -> void:
 	## Mouse fixtures use control-local InputEvents at the chart's actual layout;
 	## keyboard fixtures traverse the application's input and Godot GUI dispatch.
@@ -134,6 +156,8 @@ func _verify_atlas_controls() -> void:
 		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find(selected)])
 		and chart.selected_site == selected and hud.site_title.text == str(World.SITES[selected].name),
 		"changing catalog filter synchronizes selected row, title and chart instead of retaining a hidden destination")
+	for frame in range(2): await process_frame
+	_check(_catalog_selection_visible(selected), "rebuilt filtered catalog exposes the complete selected row")
 	var tracked := false
 	for button in hud.map_panel.find_children("*", "Button", true, false):
 		if button.text == "Track this destination":
@@ -146,6 +170,8 @@ func _verify_atlas_controls() -> void:
 	_check(hud.site_filter.selected == 0 and hud._selected_site == "glass_cache"
 		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find("glass_cache")]),
 		"chart selection outside a filter opens the all-destinations catalog and shows that row")
+	for frame in range(2): await process_frame
+	_check(_catalog_selection_visible("glass_cache"), "chart selection outside the filter scrolls its restored catalog row fully into view")
 	hud._select_chart_site(hud._listed_sites[0])
 	hud.site_list.grab_focus()
 	await _key(KEY_DOWN, true)

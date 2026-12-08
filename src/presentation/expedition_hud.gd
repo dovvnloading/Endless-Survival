@@ -292,6 +292,8 @@ func _build_menus() -> void:
 	site_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	site_list.add_theme_font_size_override("font_size", 16)
 	site_list.item_selected.connect(func(index: int): _select_chart_site(_listed_sites[index]))
+	site_list.resized.connect(_reveal_catalog_selection, CONNECT_DEFERRED)
+	map_panel.visibility_changed.connect(_reveal_catalog_selection, CONNECT_DEFERRED)
 	catalog.add_child(site_list)
 	site_title = _label("Witness Nine", 20, ACCENT)
 	site_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -482,8 +484,15 @@ func _select_chart_site(id: String) -> void:
 	var index: int = _listed_sites.find(id)
 	if index >= 0:
 		site_list.select(index)
-		site_list.ensure_current_is_visible()
+		_reveal_catalog_selection()
 	_update_site_details()
+
+func _reveal_catalog_selection() -> void:
+	if not is_instance_valid(site_list) or not site_list.is_visible_in_tree() or site_list.size.x <= 0.0: return
+	# First map show starts with a zero-width list. Reveal after container layout
+	# and after rebuilding items, so a valid selected row cannot remain offscreen.
+	site_list.force_update_list_size()
+	site_list.ensure_current_is_visible()
 
 func _update_site_details() -> void:
 	if not World.SITES.has(_selected_site) or _latest_state.is_empty(): return

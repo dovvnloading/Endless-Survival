@@ -3,9 +3,13 @@ extends Node3D
 const World = preload("res://src/content/expedition_world.gd")
 const DETAIL_RADIUS := 1
 const VISIBLE_RADIUS := 2
+const OUTER_SPACING := 4
 const HORIZON_RADIUS := 6
 const HORIZON_SPACING := 16
 const MAX_HORIZON_CHUNKS := 144
+## Twenty 64 m perimeter edges, sixteen 4 m spans each, at most four triangles
+## per span including the reverse faces. World area cannot increase this count.
+const MAX_HORIZON_SEAM_TRIANGLES := 1280
 const GROUND_SHADER = preload("res://src/presentation/shaders/expedition_ground.gdshader")
 const WATER_SHADER = preload("res://src/presentation/shaders/expedition_brine.gdshader")
 const MAX_WATER_LEVEL: float = World.FoundingWorld.HIGH_WATER_MM / 1000.0
@@ -16,6 +20,7 @@ var centre := Vector2i(100000, 100000)
 var horizon: MeshInstance3D
 var horizon_tiles: Dictionary = {}
 var _horizon_builds := 0
+var _horizon_seam_triangles := 0
 var _water_level := -0.15
 var _wetness := 0.0
 var _weather: Dictionary = {"wind_mps": 3.0, "wind_angle": 0.0, "rain": 0.0}
@@ -57,7 +62,7 @@ func update_environment(position: Vector3, water_level: float, wetness: float, w
 					if not chunks.has(key):
 						## Fill the complete visible footprint before the horizon
 						## relinquishes it. Fine detail can stream; coverage cannot.
-						_make_chunk(key, 4)
+						_make_chunk(key, OUTER_SPACING)
 					if int(chunks[key].step) != _step_for(key):
 						_pending.append(key)
 		_build_horizon()
@@ -76,7 +81,7 @@ func residency() -> Dictionary:
 	for record in chunks.values():
 		water_chunks += 1 if record.water != null else 0
 		water_tiles += record.water_tiles.size()
-	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": 4, "horizon_chunks": horizon_tiles.size(), "maximum_horizon_chunks": MAX_HORIZON_CHUNKS, "complete_horizon_coverage": _horizon_complete(), "horizon_tile_builds": _horizon_builds}
+	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": OUTER_SPACING, "horizon_chunks": horizon_tiles.size(), "maximum_horizon_chunks": MAX_HORIZON_CHUNKS, "complete_horizon_coverage": _horizon_complete(), "horizon_tile_builds": _horizon_builds, "horizon_seam_triangles": _horizon_seam_triangles, "maximum_horizon_seam_triangles": MAX_HORIZON_SEAM_TRIANGLES}
 
 func ensure_destination(position: Vector3) -> void:
 	## Loading a distant save must have the collision-matching surface under the
@@ -90,7 +95,7 @@ func _chunk_at(position: Vector3) -> Vector2i:
 	return Vector2i(floori(position.x / World.CHUNK_SIZE), floori(position.z / World.CHUNK_SIZE))
 
 func _step_for(key: Vector2i) -> int:
-	return 1 if maxi(absi(key.x - centre.x), absi(key.y - centre.y)) <= DETAIL_RADIUS else 4
+	return 1 if maxi(absi(key.x - centre.x), absi(key.y - centre.y)) <= DETAIL_RADIUS else OUTER_SPACING
 
 func _make_chunk(key: Vector2i, spacing_override: int = 0) -> void:
 	var origin := Vector2(float(key.x) * World.CHUNK_SIZE, float(key.y) * World.CHUNK_SIZE)
@@ -265,6 +270,16 @@ func _build_horizon() -> void:
 		normals.append_array(tile.normals)
 		for index in tile.indices:
 			indices.append(int(index) + offset)
+	## The 16 m horizon edge can lie above or below the 4 m visible edge. A
+	## downward skirt on only the visible side leaves sky cracks when the coarse
+	## edge is higher. Close their exact difference, with no terrain displacement.
+	var seams: Dictionary = _horizon_seams()
+	var seam_offset: int = vertices.size()
+	vertices.append_array(seams.vertices)
+	normals.append_array(seams.normals)
+	for index in seams.indices:
+		indices.append(int(index) + seam_offset)
+	_horizon_seam_triangles = seams.indices.size() / 3
 	colors.resize(vertices.size())
 	colors.fill(Color(0.0, 0.0, 0.0, 1.0))
 	var arrays: Array = []
@@ -282,6 +297,54 @@ func _build_horizon() -> void:
 		horizon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(horizon)
 	horizon.mesh = mesh
+
+func _horizon_seams() -> Dictionary:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var minimum := Vector2((centre.x - VISIBLE_RADIUS) * World.CHUNK_SIZE, (centre.y - VISIBLE_RADIUS) * World.CHUNK_SIZE)
+	var maximum := Vector2((centre.x + VISIBLE_RADIUS + 1) * World.CHUNK_SIZE, (centre.y + VISIBLE_RADIUS + 1) * World.CHUNK_SIZE)
+	var corners: Array[Vector2] = [minimum, Vector2(maximum.x, minimum.y), maximum, Vector2(minimum.x, maximum.y)]
+	var spans: int = (VISIBLE_RADIUS * 2 + 1) * World.CHUNK_SIZE / OUTER_SPACING
+	for edge in range(4):
+		var direction: Vector2 = (corners[(edge + 1) % 4] - corners[edge]).normalized()
+		for span in range(spans):
+			var a: Vector2 = corners[edge] + direction * span * OUTER_SPACING
+			var b: Vector2 = a + direction * OUTER_SPACING
+			var fine_a := Vector3(a.x, World.height_m(a.x, a.y), a.y)
+			var fine_b := Vector3(b.x, World.height_m(b.x, b.y), b.y)
+			var coarse_a := Vector3(a.x, _coarse_edge_height(a, edge % 2 == 0), a.y)
+			var coarse_b := Vector3(b.x, _coarse_edge_height(b, edge % 2 == 0), b.y)
+			var difference_a: float = coarse_a.y - fine_a.y
+			var difference_b: float = coarse_b.y - fine_b.y
+			if difference_a * difference_b < 0.0:
+				## Opposite signs cross inside this span. Split there instead of
+				## drawing a folded quad that extends beyond either terrain edge.
+				var crossing: Vector3 = fine_a.lerp(fine_b, difference_a / (difference_a - difference_b))
+				_append_seam_triangle(vertices, normals, indices, fine_a, coarse_a, crossing)
+				_append_seam_triangle(vertices, normals, indices, fine_b, crossing, coarse_b)
+			else:
+				_append_seam_triangle(vertices, normals, indices, fine_a, coarse_a, fine_b)
+				_append_seam_triangle(vertices, normals, indices, fine_b, coarse_a, coarse_b)
+	return {"vertices": vertices, "normals": normals, "indices": indices}
+
+func _coarse_edge_height(point: Vector2, horizontal: bool) -> float:
+	var along: float = point.x if horizontal else point.y
+	var base: float = floorf(along / HORIZON_SPACING) * HORIZON_SPACING
+	var a := Vector2(base, point.y) if horizontal else Vector2(point.x, base)
+	var b: Vector2 = a + (Vector2.RIGHT if horizontal else Vector2.DOWN) * HORIZON_SPACING
+	return lerpf(World.height_m(a.x, a.y), World.height_m(b.x, b.y), (along - base) / HORIZON_SPACING)
+
+func _append_seam_triangle(vertices: PackedVector3Array, normals: PackedVector3Array, indices: PackedInt32Array, a: Vector3, b: Vector3, c: Vector3) -> void:
+	if (b - a).cross(c - a).length_squared() < 0.0000000001:
+		return
+	var offset: int = vertices.size()
+	vertices.append_array(PackedVector3Array([a, b, c]))
+	for point in [a, b, c]:
+		normals.append(World.normal_at(point.x, point.z))
+	## A higher or lower coarse edge is visible from opposite sides. Keep the
+	## ground shader's culling policy and provide explicit faces for both views.
+	indices.append_array(PackedInt32Array([offset, offset + 1, offset + 2, offset + 2, offset + 1, offset]))
 
 func _horizon_tile(key: Vector2i) -> Dictionary:
 	var vertices := PackedVector3Array()

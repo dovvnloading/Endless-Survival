@@ -96,6 +96,9 @@ func _capture(filename: String, note: String) -> void:
 	game._refresh_hud()
 	await process_frame
 	await RenderingServer.frame_post_draw
+	var catalog: Dictionary = _catalog_state() if game.hud.map_panel.visible else {}
+	if not catalog.is_empty():
+		_check(bool(catalog.selection_visible), filename + " shows its selected catalog row fully inside the list viewport")
 	var frame: Image = root.get_texture().get_image()
 	_check(frame != null and not frame.is_empty(), filename + " has rendered pixels")
 	if frame == null or frame.is_empty(): return
@@ -108,8 +111,25 @@ func _capture(filename: String, note: String) -> void:
 		"minute": snapshot.minute, "tick": snapshot.exploration.tick, "position_mm": [snapshot.exploration.x_mm, snapshot.exploration.z_mm],
 		"weather": game.simulation.weather(), "fieldwork": snapshot.fieldwork, "pixels": [frame.get_width(), frame.get_height()],
 		"camera_position": [game.camera.position.x, game.camera.position.y, game.camera.position.z],
-		"camera_rotation": [game.camera.rotation.x, game.camera.rotation.y, game.camera.rotation.z], "residency": metrics})
+		"camera_rotation": [game.camera.rotation.x, game.camera.rotation.y, game.camera.rotation.z], "residency": metrics, "catalog": catalog})
 	print("EXPEDITION PROGRESS: " + JSON.stringify({"atlas_capture": filename, "stage": "written"}))
+
+func _catalog_state() -> Dictionary:
+	var list: ItemList = game.hud.site_list
+	var id: String = game.hud._selected_site
+	var index: int = game.hud._listed_sites.find(id)
+	var selected: PackedInt32Array = list.get_selected_items()
+	var offset := Vector2(list.get_h_scroll_bar().value, list.get_v_scroll_bar().value)
+	var row: Rect2 = list.get_item_rect(index) if index >= 0 else Rect2()
+	var visible_row := Rect2(row.position - offset, row.size)
+	var visible: bool = index >= 0 and selected == PackedInt32Array([index]) and visible_row.has_area() \
+		and Rect2(Vector2.ZERO, list.size).encloses(visible_row) \
+		and list.get_item_at_position(visible_row.get_center(), true) == index
+	return {"selected_site": id, "selected_index": index, "selected_items": Array(selected),
+		"scroll_offset": [offset.x, offset.y], "list_size": [list.size.x, list.size.y],
+		"item_rect": [row.position.x, row.position.y, row.size.x, row.size.y],
+		"visible_item_rect": [visible_row.position.x, visible_row.position.y, visible_row.size.x, visible_row.size.y],
+		"selection_visible": visible}
 
 func _check(condition: bool, message: String) -> void:
 	checks += 1

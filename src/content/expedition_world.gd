@@ -420,21 +420,25 @@ static func scenery_in_chunk(chunk: Vector2i) -> Array:
 	var original_chunk: bool = chunk.x >= -4 and chunk.x <= 3 and chunk.y >= -4 and chunk.y <= 3
 	var population: int = 19 if original_chunk else 30
 	for i in range(population):
-		var x: float = (float(chunk.x) + _hash(chunk.x, chunk.y, i * 5 + 1)) * CHUNK_SIZE
-		var z: float = (float(chunk.y) + _hash(chunk.x, chunk.y, i * 5 + 2)) * CHUNK_SIZE
+		var x: float = (float(chunk.x) + _scenery_hash(chunk, i * 5 + 1, original_chunk)) * CHUNK_SIZE
+		var z: float = (float(chunk.y) + _scenery_hash(chunk, i * 5 + 2, original_chunk)) * CHUNK_SIZE
 		if near_site(x, z, 8.0 if original_chunk else 14.0) or route_distance(x, z) < 3.2 or height_m(x, z) < 1.7:
 			continue
 		if original_chunk and PreviousRegion.route_distance(x, z) < 3.2:
 			continue # New navigation cannot put an obstacle onto a valid schema-3 position.
 		if x > -12.0 and x < 16.0 and z > -14.0 and z < 20.0:
 			continue
-		var size: float = 0.7 + _hash(chunk.x, chunk.y, i * 5 + 3) * 0.7
+		var size: float = 0.7 + _scenery_hash(chunk, i * 5 + 3, original_chunk) * 0.7
 		var tree: bool = i % 3 == 0 and height_m(x, z) > 2.0
 		if not original_chunk:
 			tree = i % (2 if Atlas.district_at(x, z) == "ash" else 5) == 0 and height_m(x, z) > 2.0
 		var model: String = "dead_ash" if tree else "rock_%02d" % (i % 3 + 1)
 		var radius: float = 0.27 * size if tree else (1.25 if i % 3 == 0 else (1.85 if i % 3 == 1 else 0.90)) * size
-		result.append({"id": model, "x": x, "z": z, "yaw": _hash(chunk.x, chunk.y, i * 5 + 4) * TAU, "scale": size, "radius": radius})
+		## A new outer prop's footprint must not reach inside the original world,
+		## where every formerly valid saved capsule position remains valid.
+		if not original_chunk and _circle_rectangle(Vector2(x, z), radius, Rect2(-256.0, -256.0, 512.0, 512.0)):
+			continue
+		result.append({"id": model, "x": x, "z": z, "yaw": _scenery_hash(chunk, i * 5 + 4, original_chunk) * TAU, "scale": size, "radius": radius})
 	if _scenery_order.size() < MAX_SCENERY_CACHE:
 		_scenery_order.append(chunk)
 	else:
@@ -461,6 +465,20 @@ static func _hash(x: int, z: int, salt: int) -> float:
 	var value: int = posmod(x * 73856093 + z * 19349663 + salt * 83492791 + 90173, 2147483647)
 	value = (value * 48271) % 2147483647
 	return float(value) / 2147483647.0
+
+static func _scenery_hash(chunk: Vector2i, salt: int, original_chunk: bool) -> float:
+	if original_chunk:
+		return _hash(chunk.x, chunk.y, salt)
+	## The legacy linear salt sequence places consecutive X/Z samples in a
+	## constant modular-difference band. Avalanche the outer chunks' integer key
+	## before normalization so neighboring salts do not form parallel prop rows.
+	## Explicit 32-bit masks and small multipliers keep intermediates inside
+	## signed 64-bit arithmetic; this does not consume the gameplay RNG.
+	var value: int = ((chunk.x * 73856093) ^ (chunk.y * 19349663) ^ (salt * 83492791) ^ 90173) & 0xffffffff
+	value = ((value ^ (value >> 16)) * 0x45d9f3b) & 0xffffffff
+	value = ((value ^ (value >> 16)) * 0x45d9f3b) & 0xffffffff
+	value = value ^ (value >> 16)
+	return float(value) / 4294967296.0
 
 static func _circle_rectangle(point: Vector2, radius: float, rectangle: Rect2) -> bool:
 	var nearest := Vector2(clampf(point.x, rectangle.position.x, rectangle.end.x), clampf(point.y, rectangle.position.y, rectangle.end.y))
