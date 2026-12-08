@@ -152,15 +152,18 @@ static func complete(kind: String, state: Dictionary, plan: Dictionary) -> Strin
 			state.player.nutrition = mini(1000, int(state.player.nutrition) + 600)
 	return ""
 
-static func advance_minute(state: Dictionary) -> Array[String]:
+static func advance_minute(state: Dictionary, raining_override: int = -1) -> Array[String]:
 	var events: Array[String] = []
 	## This tick completes [minute-1, minute). Rain beginning at360 yields its first
 	## complete rainy minute at361, and its first 90-minute collection at450.
 	var minute: int = int(state.minute)
+	## -1 retains the historical authored schedule. The real-time expedition
+	## supplies its completed interval's authoritative weather observation.
+	var raining: bool = World.is_raining(minute - 1) if raining_override < 0 else raining_override > 0
 	if state.world.roof_repaired:
 		if int(state.world.cistern_water) >= World.CISTERN_CAPACITY:
 			state.world.catchment_progress = 0
-		elif World.is_raining(minute - 1):
+		elif raining:
 			state.world.catchment_progress += 1
 			if int(state.world.catchment_progress) >= World.RAIN_MINUTES_PER_WATER:
 				state.world.catchment_progress = 0
@@ -169,6 +172,6 @@ static func advance_minute(state: Dictionary) -> Array[String]:
 	if minute % World.DAY_MINUTES == 0 and int(state.world.roots_remaining) < World.ROOT_STOCK_CAPACITY:
 		state.world.roots_remaining += 1
 		events.append("Another root patch is accessible after the basin's daily cycle.")
-	if World.is_raining(minute) != World.is_raining(minute - 1):
+	if raining_override < 0 and World.is_raining(minute) != World.is_raining(minute - 1):
 		events.append("Rain begins across the basin." if World.is_raining(minute) else "The rain passes. Stored water remains finite.")
 	return events

@@ -247,6 +247,19 @@ def main() -> int:
             summary = re.search(r"SIMULATION TESTS: (\d+) checks, 0 failures", output)
             require(summary is not None and int(summary.group(1)) > 0, "Test suite did not report completed passing checks")
             report["regression_checks"] = int(summary.group(1))
+            expedition_suites = [
+                ("expedition", "tests/expedition_tests.gd", "EXPEDITION TESTS", []),
+                ("expedition_clock", "tests/expedition_clock_tests.gd", "EXPEDITION CLOCK", []),
+                ("expedition_environment", "tests/expedition_environment_tests.gd", "EXPEDITION ENVIRONMENT", []),
+                ("expedition_integration", "tests/expedition_integration.gd", "EXPEDITION INTEGRATION", ["--", "--integration-test"]),
+            ]
+            for name, script, prefix, extra in expedition_suites:
+                expedition_output = run_engine(engine, [*common, "--script", script, *extra],
+                                               name.replace("_", " ").title(), reports / f"{name}.log")
+                result = re.search(re.escape(prefix) + r": (\d+) checks, 0 failures", expedition_output)
+                require(result is not None and int(result.group(1)) > 0,
+                        f"{name} did not report completed passing checks")
+                report[name] = {"checks": int(result.group(1)), "status": "passed", "rendered": False}
             first_week_path = reports / "first-week.json"
             first_week_path.unlink(missing_ok=True)
             week_output = run_engine(engine, [*common, "--script", "tests/first_week.gd", "--",

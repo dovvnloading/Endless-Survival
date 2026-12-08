@@ -306,7 +306,7 @@ func _complete(kind: String, plan: Dictionary) -> void:
 
 func _physiology(action: String, wet_depth: int) -> void:
 	var p: Dictionary = state.player
-	var sheltered: bool = World.at_poi(p.cell, "shelter") and wet_depth <= 0
+	var sheltered: bool = _physiology_sheltered(wet_depth)
 	p.hydration = maxi(0, int(p.hydration) - (2 if action == "move" else 1))
 	var minute: int = int(state.minute)
 	if minute % 2 == 0:
@@ -316,7 +316,7 @@ func _physiology(action: String, wet_depth: int) -> void:
 		fatigue_delta = -2
 	p.fatigue = clampi(int(p.fatigue) + fatigue_delta, 0, 1000)
 	## Weather applies to the interval just completed, matching catchment collection.
-	var dry_ground_cooling: int = 2 if World.is_raining(minute - 1) else 1
+	var dry_ground_cooling: int = _physiology_cooling(minute)
 	p.warmth = clampi(int(p.warmth) + (7 if sheltered else (-9 if wet_depth > 0 else -dry_ground_cooling)), 0, 1000)
 	p.stress = clampi(int(p.stress) + (-2 if sheltered else (3 if wet_depth > 0 else 0)), 0, 1000)
 	if wet_depth > 250:
@@ -338,6 +338,14 @@ func _physiology(action: String, wet_depth: int) -> void:
 			p.health = mini(1000, int(p.health) + 1)
 	if int(p.health) == 0:
 		p.alive = false
+
+func _physiology_sheltered(wet_depth: int) -> bool:
+	## The expedition supplies continuous-position shelter/exposure context while
+	## this historical command model retains its original cell-based behavior.
+	return World.at_poi(state.player.cell, "shelter") and wet_depth <= 0
+
+func _physiology_cooling(minute: int) -> int:
+	return 2 if World.is_raining(minute - 1) else 1
 
 func _ecology() -> void:
 	if int(state.minute) % 15 == 0:

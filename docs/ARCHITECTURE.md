@@ -1,67 +1,172 @@
 # Endless Survival — Architecture
 
-**Updated:** 2026-12-07
-**Status:** founding architecture with finite provisioning, bounded watch preparation and a shared portable-restore boundary. Consult [VALIDATION](VALIDATION.md) for the exact exercised revision and platform results. Production art, human first-week playtesting and target-hardware acceptance remain open gates.
-**Related authority:** [AGENTS](../AGENTS.md), [Game Bible](GAME_BIBLE.md), [Art Bible](ART_BIBLE.md), [Decisions](DECISIONS.md), [Technical debt](TECHNICAL_DEBT.md).
+**Updated:** 2026-12-08. **Current runtime:** the real-time Rill Basin expedition. The owner's exploration direction supersedes the former preview/commit product model. The retained command simulation remains shared rule code and an explicit historical test target.
+
+**Authority:** [development contract](../AGENTS.md), [open-world production plan and coordinate plot](OPEN_WORLD_PRODUCTION_PLAN.md), [game bible](GAME_BIBLE.md), [art bible](ART_BIBLE.md), [decision log](DECISIONS.md). [Validation](VALIDATION.md) records observed results; implemented source does not imply every platform, art or hardware gate has passed.
 
 ## 1. Technical position
 
-Endless Survival is a native desktop Godot **4.5.1 Standard** project with typed GDScript. The engine version is pinned in `.godot-version`; it is an intentionally tested baseline, not a claim to be the newest release. The first milestone is one convincing, inspectable environment with deterministic survival decisions. An extensible architecture must make that environment easier to improve before it makes hypothetical future regions possible.
+Godot **4.5.1 Standard**, typed GDScript and explicit pure-data services remain the baseline. `scenes/main.tscn` now composes `src/expedition_main.gd`. The default experience uses direct movement, a perspective follow/orbit camera and work that progresses while the world continues. There is no Enter-to-commit step. `scenes/legacy_benchmark.tscn` selects the older command model explicitly for historical rendering and regression work.
 
-Godot provides an editor, scene/resource workflow, native export path, material system and rendering backends in a compact development environment. Our choice is a fit judgment for this team and founding scope. It is not evidence that Godot, GDScript or the present code will meet an arbitrary open-world entity count or final rendering budget. Engine upgrades require fresh imports, replay tests, save compatibility review and visual comparison; they are not routine silent dependency updates. See [ADR-001](DECISIONS.md#adr-001-native-godot-foundation).
+The implementation covers one **512 × 512 m authored region**, from −256 m to +256 m in X/Z. This is a bounded first regional slice, not infinite procedural generation, a complete inhabited open world, or production art approval. The existing assets and deterministic rules remain useful while character craft, distinct regional content, interior play and broader ecology require further production.
 
-Unreal and Unity remain credible alternatives for different production circumstances. We have not built equivalent scenes in either and make no comparative performance claim. The reason to keep this native foundation is that its current tools support the immediate simulation, asset and editor workflow without building another engine around the prototype. Reconsider it only with a concrete unmet requirement and a measured comparison.
+The engine is pinned intentionally, not presented as the latest release. Upgrades require resource imports, replay/save review and actual renderer comparisons. No equivalent Unreal or Unity scene has been benchmarked; retaining Godot is a project-fit decision rather than a comparative performance claim. See [ADR-001](DECISIONS.md#adr-001-native-godot-foundation).
 
-### Renderer tiers
-
-| Tier | Role | Current claim |
+| Renderer tier | Role | Acceptance boundary |
 | --- | --- | --- |
-| Compatibility / OpenGL | Accessible reference backend; the default in `project.godot` during founding validation. | The local validation environment has software OpenGL. Observed captures and timings must identify that software renderer. |
-| Forward+ | Intended desktop art tier for evaluating richer lighting, atmosphere and contact. | Conditional effects exist in presentation. Actual hardware visual/performance acceptance remains a gate; the engine having a feature does not prove our scene uses it successfully. |
-| Headless | Core tests, imports, validation and export automation. | It proves logic and resource availability, not rendered image quality or GPU frame rate. |
-| Web / WebGL 2 Compatibility | Static browser distribution of the same scene and simulation, through the pinned single-threaded export. | Export integrity, live-browser behavior and hardware performance have separate acceptance evidence; no mobile-control or Forward+ parity claim. |
+| Compatibility / OpenGL | Default accessible desktop reference | Name the actual device and inspect the frames; software OpenGL cannot certify target-GPU throughput. |
+| Forward+ | Intended advanced desktop art tier | Conditional SSAO, glow and volumetric fog exist in presentation. Hardware image/performance acceptance remains separate. |
+| Web / WebGL 2 Compatibility | Pinned single-threaded export of the same expedition | Export integrity, actual browser interaction, storage, visibility/focus and device coverage require separate evidence. |
+| Headless | Core, clock, geography, composition, import and pack gates | Does not prove image quality, audio quality or GPU frame time. |
 
-The supported rendering features differ between backends. Keep a useful fallback composition and explicitly review the intended art tier rather than assuming the images match. The official [Godot 4.5 renderer overview](https://docs.godotengine.org/en/4.5/tutorials/rendering/renderers.html) defines that capability boundary.
+The official [Godot renderer overview](https://docs.godotengine.org/en/4.5/tutorials/rendering/renderers.html) describes backend differences. The project must assess its own materials and effects on each claimed tier.
 
 ## 2. Module ownership and dependency direction
 
-| Module | Responsibility | Must not own |
+| Module | Responsibility | Excluded authority |
 | --- | --- | --- |
-| `src/content/world_definition.gd` | World revision, geographic field, grid bounds, solid cells, POIs, tide/rain schedules, provisioning constants and clock formatting. | Live player state, visual scene nodes, frame time. |
-| `src/simulation/simulation.gd` | Command validation, intent costs, minute updates, physiology, finite sites, seeded ecology, completion, interruption and journal. | Input, camera, animation, audio, filesystem, scene graph. |
-| `src/simulation/provisioning.gd` | Provisioning defaults, requirements, bounded watch planning, preview details, spending/completion and scheduled catchment/harvest updates. | Scene state, filesystem, independent clocks or random streams. |
-| `src/simulation/pathfinder.gd` | Stable four-neighbor A* over integer cell pairs and current traversability. | Character movement tweens, physics-engine authority, world streaming. |
-| `src/persistence/save_store.gd` | Whole-snapshot validation, canonical JSON, integrity digest, staged save replacement and shared file/text restoration. | Game rules, UI policy, partial mutation of live state. |
-| `src/presentation/terrain_view.gd` | Continuous render mesh, picking surface, brine plane and material parameters derived from content/state. | A competing terrain model or survival calculations. |
-| `src/presentation/world_view.gd` | Asset placement, lights, cosmetic scatter, actors, route feedback and read-only state projection. | Authoritative position, random gameplay outcomes, time progression. |
-| `src/presentation/orbit_camera.gd` | Orthographic framing, orbit, zoom and pan. | Time or survival state changes. |
-| `src/presentation/hud.gd` and `audio_controller.gd` | Action selection, readable previews, journal/status display and audible feedback. | Hidden rule enforcement or gameplay randomness. Automated rendering uses Dummy audio; listening quality remains unverified. |
-| `src/presentation/web_bridge.gd` | Browser-page summary projection and the allowlisted save/load/export/import/help requests. Native activation is a no-op. | Arbitrary simulation commands, resource grants, state edits or a second persistence format. |
-| `src/main.gd` and `scenes/main.tscn` | Composition root: create the core and views, translate input into commands, coordinate save/load and update presentation. | A second copy of simulation rules. |
-| `tools/` and `tests/` | Reproducible generation, validation, deterministic regressions, exports and measured benchmarks. | Runtime dependencies on a developer's machine-specific paths. |
+| `src/application/fixed_step_clock.gd` | Convert active frame time into bounded 50 ms step delivery and interpolation alpha | No scene, OS clock or gameplay state |
+| `src/simulation/expedition.gd` | Integer fine position, movement, jobs, stamina/wetness, discoveries, completed-minute effects and authoritative time | No input APIs, camera, filesystem or scene objects |
+| `src/simulation/weather.gd` | Pure seeded weather-front sample from elapsed game time | No frame-time randomness or second saved clock |
+| `src/simulation/simulation.gd` | Shared physiology, finite completion effects, ecology and historical command semantics | Does not dispatch synchronous turns for expedition play |
+| `src/simulation/provisioning.gd` | Shared requirements, start spending, completion transfers, catchment and harvest accounting | No scene state or independent weather stream |
+| `src/content/expedition_world.gd` | Region terrain, one-metre triangle surface, sites, authored routes, solids, swept traversal and exact segment depth | No live player state or renderer-owned collision truth |
+| `src/content/world_definition.gd`, `pathfinder.gd` | Founding terrain/rule constants and historical A* contract; shared tide and provisioning constants | Not the expedition's continuous movement authority |
+| `src/persistence/expedition_store.gd` | Strict schema-3 envelope, integrity, validated text/file restore and staging replacement | No gameplay tuning or partial live-state edits |
+| `src/persistence/save_store.gd` | Historical schema-1/2 validation and narrow historical migration | Never silently upgrades an old watch into an expedition |
+| `src/presentation/expedition_terrain.gd` | Bounded 64 m mesh residency, local water surfaces, material state and coarse horizon | Does not unload or recreate simulation history |
+| `src/presentation/expedition_view.gd` and expedition shaders | Asset/actor projection, solar lighting, sky, rain, wind and wet surfaces | No authoritative movement, weather outcomes or resource mutation |
+| `src/presentation/expedition_camera.gd` | Perspective follow/orbit/zoom and terrain/solid clearance | Camera transform cannot move the player or spend time |
+| `src/presentation/expedition_hud.gd`, `field_map.gd`, `audio_controller.gd` | Context, action requests, progress, conditions, navigation and feedback | No duplicate requirement or survival rule enforcement |
+| `src/presentation/web_bridge.gd` | Five allowlisted browser requests and read-only summaries | No arbitrary gameplay commands or raw state-edit bridge |
+| `src/expedition_main.gd` | Composition, input/lifecycle orchestration, fixed-step delivery, save/load and view projection | No second survival engine or direct gameplay state editing |
 
-The simulation and pathfinder extend `RefCounted` and use explicit preloads. They can run without a `Node`, autoload, renderer or scene tree. The main scene owns their lifetime. Presentation may read state and request actions; it must not write `sim.state.player`, patch the tide or advance time itself. Tests may construct particular states to isolate a regression, but those fixtures are not runtime shortcuts.
+Core objects extend `RefCounted` and use explicit preload dependencies. `Expedition` subclasses the historical simulation to reuse the rule layer. Two physiology hooks supply continuous shelter/weather context; an optional precipitation argument supplies the shared provisioning updater. Calls without those overrides retain historical behavior. `Expedition.dispatch()` deliberately rejects, making an accidental return to synchronous command advancement visible.
 
-Godot's [scene-organization guidance](https://docs.godotengine.org/en/4.5/tutorials/best_practices/scene_organization.html) supports loose coupling and explicit composition. Our application is deliberately small: no global service locator, ECS framework or dependency-injection framework is needed to maintain these boundaries.
+Presentation reads snapshots/state and requests actions. Tests may construct fixtures to isolate a boundary; those fixtures are not a second runtime mutation interface. The native scene, exported pack and browser export all use the same default composition root.
 
 ## 3. Authoritative data and units
 
-The simulation state is a JSON-compatible dictionary containing only dictionaries, arrays, strings, booleans and integer authoritative quantities.
+One world unit equals one metre; Y is up and north is −Z. The expedition stores X/Z in integer millimetres. Its two-metre player cell is a checked projection used by retained shared rules, not the movement grid. Height is sampled from the same piecewise triangle field used by nearby terrain rendering. The field uses floating-point math under a pinned engine/content revision; cross-engine or cross-architecture bit-exact generation is not promised.
 
-| State section | Contents |
+| State section | Persisted data |
 | --- | --- |
-| Root | Seed, saved RNG state, elapsed minute and accepted-command count. |
-| Player | Integer `[x,z]` cell, health, warmth, hydration, nutrition, fatigue, stress, bleeding, inventory including raw roots, and life state. |
-| World | Integer brine level in millimetres, cargo/survey flags, reed/root stock, roof repair, cistern water, accumulated collection minutes and two identified animals. |
-| Journal | At most 32 timestamped entries with bounded text and a known event kind. |
+| Root | Seed, gameplay RNG, elapsed whole minute, accepted action-start counter, player/world state and bounded journal |
+| Player | Projected cell, health, warmth, hydration, nutrition, fatigue, stress, bleeding, finite inventory and life state |
+| World | Tide in millimetres, depleted/surveyed flags, finite vegetation stores, catchment/cistern state and two identified grazers |
+| Exploration position/time | `x_mm`, `z_mm`, `tick` in 0…39, and heading in millidegrees |
+| Exploration conditions | Stamina, sprint-recovery latch, clothing wetness and regional ground wetness, each bounded as appropriate |
+| Exploration pending consequences | Maximum traversed depth, moving/sheltered/rest tick counts and accumulated rain units in the unfinished minute |
+| Exploration history/work | Unique discovered site IDs and either no job or one fully specified active job |
+| Journal | At most 32 timestamped entries using known kinds and bounded text |
 
-Condition values use **0–1000** internal units. Their display can show percentages without losing integer resolution. Inventory quantities are integer counts. One engine unit is one metre; Y is up; the logical grid uses two-metre cells. The current domain is `x=-16…16`, `z=-14…14`—957 cells, with a center-to-center span of 64 × 56 metres. Visible terrain and background formations can extend outside the playable boundary without implying simulated neighboring regions.
+The root field named `turn` is retained for the accepted action-start count. It does not gate time or represent a player turn. Schema 3 deliberately permits this counter to exceed whole elapsed minutes: a valid action may begin at minute zero, and cancelled actions still began.
 
-The visible heightfield is continuous. Gameplay samples `height_mm(cell)` from the shared `height_m(x,z)` function and rounds it to millimetres. The field currently uses floating-point sine, exponential and interpolation operations. **This is pinned-engine/content determinism, not a cross-engine or cross-architecture bit-exact terrain specification.** If simulation must be replayed across different math libraries or engine revisions, bake a versioned integer height table or adopt specified fixed-point generation first.
+An active job contains exactly `kind`, `duration_ticks`, `elapsed_ticks`, `started_tick` and `transfer_count`. The final field is nonzero only for a quoted cistern transfer. The invariant `started_tick + elapsed_ticks == minute * 40 + tick` prevents a loaded job from claiming progress disconnected from saved time. A live job cannot already have reached its completion duration.
 
-POIs distinguish their render origins from interaction cells. The gauge-house model is centered at world `[-8,-6]`; its interaction cell `[-4,-1]` is at world `[-8,-2]`, outside the closed structure. Solid-cell exclusions represent the building footprint. This foundation does not implement an enterable building or physics-driven character collision.
+The player capsule has a 350 mm radius. `can_step` checks local segments against continuous ground, authored/scattered solid footprints, slope and water depth. Maximum accepted local request length is two metres; ordinary walk/sprint steps are much shorter. `maximum_depth_mm` evaluates endpoints and triangle-boundary crossings, so minute exposure includes the deepest actual accepted segment, including wall-slide segments. Loading on a dry bank cannot erase an earlier wet crossing.
 
-## 4. Command and time contract
+## 4. Fixed time, direct movement and work
+
+### Application clock and lifecycle
+
+`FixedStepClock.consume(delta)` emits at most ten 50 ms steps and an interpolation alpha. A negative/nonfinite delta or delta greater than **0.5 seconds** discards its remainder and requests a pause. The composition root also observes an OS frame gap greater than **500 ms**, which catches stalls that a clamped engine delta could hide. That wall-clock observation controls pause policy only; it never becomes elapsed survival time.
+
+At 20 ticks per active real second and 40 ticks per world minute, a world day takes **48 active real minutes**, and the 240-minute pressure cycle takes **eight active real minutes**. Pause, map, journal, guide and focus loss stop authoritative stepping and clear held movement. Resume resets frame remainder and held input, so time spent away is not simulated afterward. The nearby work panel remains live; the world continues while that panel is open.
+
+### Public expedition interface
+
+```gdscript
+const Expedition = preload("res://src/simulation/expedition.gd")
+var expedition = Expedition.new()
+expedition.new_game(81733)
+
+# Application delivers this once per accepted fixed tick, not once per render frame.
+var result = expedition.step(Vector2(1.0, 0.0), false)
+
+var quote = expedition.preview_action("drink")
+if quote.ok:
+    expedition.start_action("drink")
+# The drink now progresses through later fixed ticks; it does not advance time here.
+```
+
+`position_m()` projects authoritative position onto shared ground. `clock_minutes()` returns elapsed fractional world minutes. `weather()` derives the current seeded conditions. `snapshot()` deep-copies all authoritative state. `nearest_site()` returns the nearest site's identity, description, distance, action and actual reachable-work flag; core work validity still rechecks the 3.2 m reach and obstruction rule.
+
+`preview_action(kind, requested_duration=0)` is read-only and exposes world-minute duration, tick duration, active real seconds, label, costs, outcomes and risk. `start_action` revalidates, spends starting supplies once and records the task without jumping time. `job_progress()` reports the current fraction. `cancel_action()` keeps elapsed consequences and already-spent supplies. A movement intent cancels the current task before moving.
+
+`step(direction, sprint)` clamps direction length, advances authoritative state and returns movement, completion/interruption and new-event information. Walking is 3.6 m/s, sprinting 5.7 m/s before water constraints, with stamina cost and recovery. Direct traversal uses the shared swept surface and stable axis ordering for sliding. Its result is final before rendering interpolates the character.
+
+### Work and minute consequences
+
+Primitive work durations retain the finite economy: survey 10 world minutes, salvage 20, forage 15, roof repair 45, draw water 5, root harvest 20, cook 15, eat 4, drink 2 and bandage 5. Rest accepts 30, 120 or 360 world minutes. The historical `prepare_watch` batch and synchronous movement/wait commands are not expedition actions.
+
+Dressings, drinks, meals and cooking inputs are spent when work starts. Repair materials, harvest stock and a quoted water transfer are consumed on completion. Rewards appear once after the final tick only if the work remains valid. Flooding and death are checked before completion. A cancelled or interrupted task never refunds elapsed time or rewards unfinished work.
+
+Every completed minute updates the tide, physiology, rainfall collection and ecology. The unfinished minute's activity and exposure remain saved. Needs/recovery are **conservative whole-minute rules**: any movement charges movement physiology; protected rest recovery requires a complete resting minute. Starting a 30-minute rest between minute boundaries therefore earns 29 whole recovery updates while still taking exactly 30 world minutes. This bounded quantization is documented and tested; it is not precise continuous physiology.
+
+Rest can interrupt when hydration or nutrition crosses its urgent threshold. Critical injury interrupts hazardous work; dry, sheltered, stable recovery can continue. Conditions and body quantities remain normalized game units, not medical measurements.
+
+## 5. World evolution and presentation
+
+`Weather.sample(elapsed_minutes, seed)` blends seeded **120-world-minute fronts** across clear, overcast, rain, squall and mist profiles. It returns precipitation, cloud cover, fog density, wind speed/direction and temperature. Temperature also follows the local daily cycle. The profile label switches with the dominant blend; actual interpolated precipitation is authoritative even during a transition.
+
+Completed-interval rain wets exposed clothing and the regional ground. Shelter protects/dries clothing. Wetness, wind and cold affect cooling. A repaired collector uses the same rainfall observation, with the existing finite capacity and 90 rainy-minute unit rate; weak precipitation below the explicit collection threshold does not fill it. Dry ground gradually loses stored dampness after rain passes. These are shared game rules and visual responses, not a physical climate model.
+
+The opening local clock remains 16:10. Sun/moon direction, sky/cloud presentation, ambient light, fog and the refuge lamp derive from elapsed time and conditions. Cosmetic cloud, foliage, water and rain motion can use rendering time without affecting survival. The existing triangular pressure tide remains a single plane approximation. There is no connected hydraulic solve, seasons, lightning hazard, full shelter-volume model or offline weather simulation.
+
+The two existing grazers retain a 15-world-minute coarse ecology cadence and finite reserves. Their current motion is not production locomotion. Root/reed replenishment retains the documented accessible-stock approximation. Additional human inhabitants and a richer regional ecology remain production work.
+
+### Render residency and collision agreement
+
+Terrain uses 64 m chunks in a bounded 5 × 5 ring. The inner 3 × 3 uses one-metre mesh spacing; the outer ring uses four-metre spacing. The initial ring is built before play. On crossings, coarse coverage exists before detail replaces it; refinement is queued. A distant restore ensures the player's destination has the collision-matching detailed surface immediately. A separate coarse horizon is visual context, not extra traversable country.
+
+Solid scenery placement comes from the same content definitions used by traversal. Scene lifetime cannot reset depleted cargo, wetness, discoveries or infrastructure. Rendering chunks are not simulation regions: this build has one persistent region, and no unloaded-region catch-up scheduler. Native and browser performance require actual profiling despite bounded residency.
+
+## 6. Persistence and compatibility
+
+The expedition writes **schema 3**, content identity **`rill-basin-expedition-v1`**, to **`user://rill-expedition.json`**. The historical store retains its separate `user://sounding-watch.json` slot and schema-1/2 rules. Old watches deliberately reject in the expedition because they contain no fine position, tick phase or active-job semantics and describe different geography. Missing current fields are not filled with defaults.
+
+`encode(snapshot)` validates before constructing an envelope. `decode(text)` checks the 256 KiB limit, exact known keys, types, integer ranges, identity, canonical SHA-256 integrity, valid life state, position/cell agreement, solids, tide/time consistency, unique wildlife/discoveries, finite stores, bounded journal and job obligations. JSON numeric coordinates are validated and converted before integer-array solid membership; float parsing cannot bypass a blocked-cell rule.
+
+`restore_text` replaces state once after the entire candidate passes. Invalid text leaves the current expedition and its active job unchanged. `load_into` performs the capped file read and delegates to that same boundary. `save` writes a sibling staging file, flushes/closes, validates the written bytes, then renames over the destination. Failed validation or replacement retains the previous save. The digest detects accidental corruption; it is not authentication or anti-cheat. Concurrent writers, backups and power-loss guarantees remain unclaimed.
+
+Browser `save`, `load`, `export`, `import` and `help` remain the bridge's complete request allowlist. Portable export uses the same encoder; imports use the expedition restore boundary. After valid load, the composition root resets only transient input, frame remainder and presentation interpolation. Exporting or headless decoding does not prove browser storage durability, download dialogs or focus handling.
+
+## 7. Content and asset pipeline
+
+`tools/generate_assets.py` remains the editable deterministic Blender source for the original GLBs, material maps and limited animation; Blender 4.3.2 is the recorded source baseline. Runtime assets are committed and do not require Blender to play. `assets/manifest.json`, `ASSET_LICENSE.md` and `THIRD_PARTY.md` retain provenance and rights. No asset becomes production-approved because its hash, import or shader compiles.
+
+The expedition adds regional terrain/scenery projection and original procedural shaders around those assets. Close perspective review makes the provisional anatomy, work motion and repeated environment forms more apparent, and those remain explicit art tasks. The [art bible](ART_BIBLE.md) requires motion, neutral-material and multiple-weather inspection, not only an attractive wide view.
+
+## 8. Validation and budgets
+
+| Gate | Evidence it can establish | Evidence it cannot establish |
+| --- | --- | --- |
+| `tests/expedition_tests.gd` | Fixed-step replay, normalized movement, task timing/cancellation, weather/exposure, finite resources and strict midtask/subminute persistence | Human engagement, visual realism or graphics performance |
+| `tests/expedition_clock_tests.gd` | Actual frame partition, step caps and stall/reset policy | Browser focus events by themselves |
+| `tests/expedition_environment_tests.gd` | Shared terrain/collision, authored-route journeys, exposure sampling and residency structure | Inspected visual seams or camera composition without rendering |
+| `tests/expedition_integration.gd` | Default composition and injected control/lifecycle behavior | Actual GPU frames when run headless |
+| `tools/render_expedition.py` / `tests/expedition_render.gd` | Actual native frames and direct-input integration, with recorded renderer/device and opening/dusk/night/rain/ridge/map captures | Production art approval, human playtest or target-GPU performance by implication |
+| Historical `test_runner.gd`, `first_week.gd`, `benchmark.gd` | Retained rule/save/economy regressions and their explicitly named CPU workload | Real-time play balance, current rendering or a finished open world |
+| `tools/validate.py` | Imports, assets, current/historical suites, pack export and isolated packed startup | Published build success or platform acceptance not actually exercised |
+| `tools/export_web.py` plus browser review | Export integrity followed by observed WebGL play, input and persistence | Native/Forward+ parity or untested browsers/devices |
+
+`tools/render_smoke.py` is the historical benchmark harness. It cannot pass the new runtime's presentation gate. Latest local evidence lives in `reports/local/`; retained milestones and the [validation record](VALIDATION.md) identify accepted checkpoints. Counts and timings belong to their observed revisions.
+
+The art target remains 1080p at p95 frame time below 16.7 ms on a named desktop reference machine, with memory and scene counts. This is a target until measured. Historical command-dispatch CPU timing and software-rendered smoke timing are different workloads and must remain separately labeled. Godot's [command-line workflow](https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html) and [Linux export guidance](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_linux.html) define the relevant tooling; actual project outcomes need evidence.
+
+## 9. Growth after the regional foundation
+
+The [production plan](OPEN_WORLD_PRODUCTION_PLAN.md) plots the current places, routes, dependencies and AAA quality gates. Next work should improve complete journeys: distinctive destination content, refined movement/contact, an enterable refuge, readable exposure and useful forecast decisions. Target-hardware profiling determines whether mesh generation, material cost, instancing or native code needs attention.
+
+A later second region needs explicit identity, persistent local state, conserved resources and tested unloaded/catch-up behavior. The present render ring does not provide that simulation system. Human schedules, obligations, ecology and combat should enter through the same authoritative clock and validated persistence, with a concrete playable purpose before a large framework or catalogue is introduced.
+
+## Historical command architecture — M0/M1 reference only
+
+The following archived contracts explain the retained founding simulation, test policies and schema-1/2 fixtures. They do not describe default expedition play and do not override the real-time sections above. In particular, free planning, synchronous `dispatch`, the small logical grid, authored binary rain and the old save slot are historical behavior.
+
+### Historical command and time contract
+
 
 ```gdscript
 const Simulation = preload("res://src/simulation/simulation.gd")
@@ -80,7 +185,7 @@ if preview.ok:
 
 Action costs are implemented in the core: survey 10 minutes, salvage 20, forage 15, roof repair 45, water drawing 5, root harvesting 20, cooking 15, eating 4, bandage 5 and drink 2. Shelter rest accepts 30, 120 or 360 minutes; omitted duration remains 30. Waiting accepts 15, 30 or 60 minutes. Movement costs depend on an A* path, uphill effort and whole-minute rounding, at an approximate baseline of 12 metres per minute. Route planning is the unit of intent; deliberately splitting a journey into many commands introduces rounding costs.
 
-### Bounded preparation sequence
+#### Bounded preparation sequence
 
 `{"type":"prepare_watch","duration":360}` requests one shelter routine ending with the selected rest. The allowed requested durations are 30, 120 and 360 minutes, with 30 as the default. `Provisioning.plan_watch` quotes the minimum zero to two carried drinks and zero or one prepared ration needed to finish with hydration and nutrition at least 180. It accounts for consumption time, clamps and the absolute-minute nutrition schedule. This target does not promise full reserves or satisfy every healing condition.
 
@@ -98,7 +203,7 @@ Dispatch recomputes the quote and passes each step through ordinary primitive di
 
 The sequence resolves synchronously at the same command boundary as existing actions. There is no saved in-progress routine, resumable job or background survival loop. Automatic minute-level interruption remains active. No state field, save schema or geographic content change is required. The paired week test compares complete physical state, journal and RNG while excluding only the accepted-intent counter; see [ADR-015](DECISIONS.md#adr-015-bounded-preparation-reuses-the-existing-minute-contract).
 
-### Minute update order
+#### Minute update order
 
 For each minute of an accepted action:
 
@@ -116,21 +221,9 @@ Dressings, carried drinks, meals, cooking roots and cooking fuel are spent when 
 
 Rest interrupts when hydration or nutrition crosses below 120 during that command. Beginning another rest already below the threshold does not retrigger that crossing; the warning remains visible and physiological damage continues. Below 150 health, dangerous work still interrupts, but stable sheltered rest can continue on dry ground without bleeding or health loss during the completed minute. Critical bleeding or continuing damage interrupts rest. This exception closes a repeated one-minute recovery trap; aggregate health and slow conditional healing remain a foundation, not a completed medical system.
 
-## 5. Current independent world evolution
 
-The benchmark starts at local 16:10, elapsed minute zero. Its pressure tide rises linearly from −150 mm to 1350 mm over 120 minutes, then falls over the next 120. This is an authored test waveform, not fluid simulation or a geological model.
+### Historical persistence and compatibility
 
-Every committed minute affects the player and world. Wildlife updates every 15 minutes, changing reserves and moving toward dry ground or away from a nearby player. Reed stock regenerates by one patch after each 240-minute cycle, capped at four. Accessible root stock increases by one every 1,440 minutes, capped at two; this represents newly accessible patches, not overnight plant growth. Cargo stays depleted after recovery. These systems advance during rest and waiting as well as movement. They do not advance while the player studies a menu or closes the game.
-
-Rain is an authored repeating schedule at elapsed-day intervals `[360,720)` and `[1080,1320)`. A repaired catchment collects one water per 90 completed rainy minutes, capped at six stored. Partial collection persists through dry periods; a full tank discards excess collection progress. The first rainy interval starts at minute 360, its first completed wet minute is 361 and its first yield is 450. This interval convention is shared by exposed-ground cooling. See [M1_ECONOMY](M1_ECONOMY.md) for all tuning values and the measured week policies.
-
-Presentation derives rain visibility, immediate ground wetness and an authored day/night lighting curve from saved time. It does not save a second weather flag. Rain streak motion uses shader frame time as a cosmetic effect; it cannot change collection or physiology. Neutral inspection lighting is an explicit developer capture mode and does not modify the watch. The gutter assemblies switch on repair state; the cistern pointer uses `0.95 + 0.10 * cistern_water` metres in house-local Y. A physical mounted lantern represents the station's warm local light.
-
-Ecological variation uses an explicit persisted Park–Miller generator. The presentation's scatter generator has a separate seed. Rendering a different frame, changing the camera or rebuilding a decorative grass batch cannot consume the simulation random stream.
-
-The current wildlife model is two local actors, not a complete ecosystem. Stress is recorded and can recover, but does not yet change attention or choices. There is no off-region scheduler, settlement economy, combat, NPC social system or dynamic weather model. Those capabilities require new designs and evidence rather than scaling claims based on this small scene.
-
-## 6. Persistence and compatibility
 
 Save version **2**, current content revision **`sounding-basin-v2`**, consists of an envelope containing `version`, `content_id`, `sha256` and the complete state. The digest is calculated from sorted-key canonical JSON after numeric normalization. It detects accidental corruption; it is not encryption, a signature or an anti-cheat boundary. Provisioning adds schema fields but does not change the current terrain, navigation or POI footprint, so content identity remains v2.
 
@@ -147,45 +240,8 @@ Writing uses a sibling `.tmp` file, flushes and closes it, reads it back through
 
 Unknown/future versions and other content revisions **reject deliberately**. The narrow historical migration is protected by a real schema-1 fixture and continuation tests. It initializes nutrition 800, raw roots 0, broken roof, cistern water 2, collection progress 0 and accessible root stock 1. A later schema or content change must add and test its own migration or explicitly declare the break in the decision log and release notes.
 
-### Portable watch transfer
+#### Portable watch transfer
 
 `SaveStore.restore_text(simulation, text)` is the common live-state replacement boundary. It decodes and validates the entire text, including the size limit, content identity, exact schema and digest, before assigning a deep copy of the accepted state. It returns `ok`, `reason` and `migrated_from`. A failed restore leaves the full current watch unchanged; valid schema-1 text follows the same narrow migration as a native file. `load_into` performs its capped file read, delegates to this helper and adds the source path on success. Portable export calls `encode(snapshot())`, so there is one format and one validation policy.
 
 The browser page receives a read-only summary from presentation. Its bridge accepts only `save`, `load`, `export`, `import` and `help`, routed through the composition root. A page request cannot dispatch arbitrary gameplay or directly write simulation fields. Portable import is an explicit restore request; presentation should clear an old plan and reproject the scene only after validation succeeds. Browser storage persistence, download/file-picker behavior and actual web rendering require their own exercised platform evidence. Passing text-restoration tests does not establish those browser behaviors. See [ADR-016](DECISIONS.md#adr-016-portable-imports-share-the-validated-restore-boundary).
-
-## 7. Content and asset pipeline
-
-`tools/generate_assets.py` is the editable source of the founding original meshes, PBR base-color/normal/roughness textures and limited animation. An earlier toy-like character silhouette was rejected; the current surveyor adds deliberate anatomical masses, an armature and idle/walk cycles. That revision remains provisional and still requires character and motion acceptance. Blender 4.3.2 is the generator baseline. The runtime consumes committed `.glb` exports; it does not require Blender. Source texture PNGs remain available for inspection, while GLBs embed their used textures for portable import.
-
-`assets/manifest.json` records source seed, tool version, SHA-256 digests, dimensions, geometry counts, material slots and provisional review status. The asset rights record is `assets/ASSET_LICENSE.md`. Neither a valid manifest nor a successful import approves anatomy, materials, animation or visual craft. The [Art Bible](ART_BIBLE.md) is the acceptance authority.
-
-The terrain uses a continuous sampled mesh with irregular rock meshes and a separate brine surface. Scatter batches may use `MultiMesh`; decorative placements must avoid principal routes and focal interactions. Cosmetic variation and source geometry are reproducible under their recorded tool versions. Changes in Blender's exporter can change binary serialization, so upgrades require a structural and rendered comparison.
-
-## 8. Validation and budgets
-
-| Gate | Contract | Evidence boundary |
-| --- | --- | --- |
-| `tests/test_runner.gd` | Behavioral transitions, replay, path rules, interruption/death, finite rewards, bounded provisioning, portable restore and historical/current save validation. | Core checks run without rendering. |
-| `tests/first_week.gd` | The two original informed policies and neglect control, plus a paired manual/batched preparation experiment, resource accounting and mid-run disk-save continuation. | Repeated invariant observations are not distinct tests or human play sessions. The pair isolates grouping from economy changes. |
-| `tests/benchmark.gd` | 1,000 accepted commands, including route queries and minute updates; reset every six commands. | CPU dispatch cost excludes rendering, assets, audio, save I/O and startup. It is not a sustained-world stress test. |
-| Native rendered smoke | Real input, camera, site-work controls, resource conversion, visible repair/gauge, rain/night, HUD bounds and save/load projection. | Requires a display. Actual captures must be inspected; Dummy audio does not establish listening quality. |
-| Target-hardware Forward+ review | Named machine, repeatable camera path, stated settings and reviewed image/performance distributions. | Still open; software-rendered images cannot pass the GPU budget. |
-| Resource-pack build and remote CI | Export a PCK and launch it from an empty resource root; run the same gates on a fresh remote runner. | Certifies only the observed pack/workflow. Native executable exports require separate exercise. |
-
-The authoritative observations, hardware descriptions and retained machine-readable reports are in [VALIDATION](VALIDATION.md). Earlier M0 observations remain in [VALIDATION_M0](VALIDATION_M0.md). Generated latest-run reports live under `reports/local/`; accepted checkpoints are copied to `reports/` with milestone-specific names. New runs may legitimately have different timing distributions. Avoid copying a prior run's performance numbers into a claim about a new revision.
-
-The benchmark's current p95 gate is below 8 ms on its measured runner. The visual target is 1080p at a 95th-percentile frame time below 16.7 ms on a documented desktop reference machine. That GPU target remains a target until measured. Software-rendered validation is valuable for defects, but is not evidence of target-machine frame rate.
-
-Godot's [command-line documentation](https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html) covers headless import, scripted execution and export. [Linux export documentation](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_linux.html) distinguishes the project package from its native executable/template. Every claimed export must be built and exercised, not inferred from a preset file.
-
-## 9. Growth without premature machinery
-
-The next meaningful architecture extensions should answer measured needs:
-
-- Replace the finite A* open-list scan with a heap and cached integer navigation samples if representative route queries exceed their budget.
-- Introduce region identity, persistent chunk state and scheduled distant updates when a second region must evolve without being rendered. Define conservation and catch-up semantics before implementing streaming.
-- Extract physiology, ecology or interaction rules into focused pure modules when their current functions become difficult to reason about. Do not create a framework for nonexistent systems.
-- Consider native GDExtension code only after profiling identifies a costly stable algorithm and an end-to-end test protects its contract.
-- Extend versioned content data and the explicit migration path when authors need another scenario or historical schema; retain each real fixture.
-
-A new feature must preserve command validation, deterministic minute ordering, save integrity and honest rendered acceptance. Those contracts are more valuable than a speculative class hierarchy.

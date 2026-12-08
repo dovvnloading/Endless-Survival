@@ -20,6 +20,17 @@
   let failed = false;
   let busy = false;
   let toastTimer = null;
+  let focusLossEpoch = 0;
+
+  // Retain short focus losses even when no game frame runs between blur and
+  // refocus. The engine only reads this observation; it remains the authority
+  // for pausing and explicit resume. Loading losses are absorbed by its gate.
+  const recordFocusLoss = () => { focusLossEpoch += 1; };
+  window.addEventListener('blur', recordFocusLoss);
+  canvas.addEventListener('blur', recordFocusLoss);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) recordFocusLoss();
+  });
 
   function resizeCanvas() {
     // Policy 0 keeps the game inside its stage, without hiding HUD under chrome.
@@ -59,7 +70,7 @@
     refreshTools();
     resizeCanvas();
     canvas.focus({preventScroll: true});
-    notify('Choose Sounding to plan your first crossing. Enter commits. H opens the field guide.');
+    notify('WASD walks · Shift sprints · E interacts · M opens your field map · Esc pauses.');
   }
 
   function fail(message) {
@@ -84,8 +95,9 @@
   }
 
   // A narrow UI bridge: no arbitrary commands, time edits or mutable state API.
-  // Import validation and live-state replacement are exclusively in SaveStore.
+  // Import validation and live-state replacement are exclusively in ExpeditionStore.
   window.endlessSurvival = Object.freeze({
+    get focusLossEpoch() { return focusLossEpoch; },
     ready(callback, persistent) {
       if (typeof callback !== 'function') return;
       gameCallback = callback;
@@ -100,10 +112,10 @@
       try { summary = JSON.parse(String(json)); } catch (_) { return; }
       if (!summary || !Number.isInteger(summary.minute) || !Number.isInteger(summary.turn)) return;
       busy = Boolean(summary.busy);
-      status.textContent = `DAY ${String(summary.day).padStart(2, '0')} · ${summary.clock} · ${summary.alive ? 'WATCH ' + summary.turn : 'WATCH ENDED'}`;
+      status.textContent = `DAY ${String(summary.day).padStart(2, '0')} · ${summary.clock} · ${summary.alive ? (summary.paused ? 'PAUSED' : 'EXPLORING') : 'WATCH ENDED'}`;
       status.setAttribute('aria-label', `${status.textContent}. Water ${summary.carried_water}. Cistern ${summary.cistern_water}. Condition ${Math.floor(summary.health / 10)} percent.`);
       // The same read-only status is exposed for accessible inspection and QA.
-      for (const key of ['minute', 'turn', 'cell', 'health', 'hydration', 'nutrition', 'carried_water', 'cistern_water', 'roof_repaired', 'alive', 'busy']) {
+      for (const key of ['minute', 'turn', 'cell', 'health', 'hydration', 'nutrition', 'carried_water', 'cistern_water', 'roof_repaired', 'alive', 'busy', 'paused', 'mode', 'weather', 'position']) {
         status.setAttribute('data-' + key.replaceAll('_', '-'), String(summary[key]));
       }
       refreshTools();
@@ -114,7 +126,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'endless-survival-watch.json';
+      link.download = 'endless-survival-expedition.json';
       document.body.appendChild(link);
       link.click();
       link.remove();

@@ -1,0 +1,112 @@
+{
+	"checks": 120,
+	"failures": [],
+	"journeys": [
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "ridge",
+			"finish_minute": 23,
+			"health": 1000,
+			"position_m": [
+				-98.0500030517578,
+				-83.8939971923828
+			],
+			"start_minute": 0,
+			"ticks": 948
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "relay",
+			"finish_minute": 25,
+			"health": 1000,
+			"position_m": [
+				87.8889999389648,
+				-109.875
+			],
+			"start_minute": 0,
+			"ticks": 1021
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "marsh",
+			"finish_minute": 24,
+			"health": 1000,
+			"position_m": [
+				87.8929977416992,
+				115.856002807617
+			],
+			"start_minute": 0,
+			"ticks": 980
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "quarry",
+			"finish_minute": 23,
+			"health": 1000,
+			"position_m": [
+				-141.996994018555,
+				95.8669967651367
+			],
+			"start_minute": 0,
+			"ticks": 939
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "ridge",
+			"finish_minute": 144,
+			"health": 928,
+			"position_m": [
+				-98.0540008544922,
+				-83.8870010375977
+			],
+			"start_minute": 120,
+			"ticks": 996
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "relay",
+			"finish_minute": 146,
+			"health": 946,
+			"position_m": [
+				87.8980026245117,
+				-109.886001586914
+			],
+			"start_minute": 120,
+			"ticks": 1054
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "marsh",
+			"finish_minute": 145,
+			"health": 947,
+			"position_m": [
+				87.8919982910156,
+				115.853996276855
+			],
+			"start_minute": 120,
+			"ticks": 1028
+		},
+		{
+			"alive": true,
+			"arrived": true,
+			"destination": "quarry",
+			"finish_minute": 144,
+			"health": 948,
+			"position_m": [
+				-141.996994018555,
+				95.8639984130859
+			],
+			"start_minute": 120,
+			"ticks": 977
+		}
+	],
+	"renderer_evidence": "Headless resource/residency only; no art or GPU acceptance.",
+	"status": "passed"
+}

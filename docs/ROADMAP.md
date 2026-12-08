@@ -1,6 +1,6 @@
 # Endless Survival — Roadmap
 
-**Updated:** 2026-12-07. This is an acceptance-driven sequence, not a release-date promise. Finish the dependent gate before multiplying content.
+**Updated:** 2026-12-08. The owner has changed the product to continuous real-time exploration. The current E-series sequence below supersedes the former long-turn milestone order; retained M0–M4 sections are historical planning/evidence. This is an acceptance-driven sequence, not a release-date promise.
 
 ## Status language
 
@@ -12,7 +12,49 @@
 
 Local tests, remote CI, exported builds and rendered art review are separate evidence. Update this document when those outcomes are actually observed; do not infer one from another.
 
-## M0 — Founding standard and Witness Nine
+## Current expedition sequence
+
+The [open-world production plan](OPEN_WORLD_PRODUCTION_PLAN.md) provides the geographic plot, authored routes, file ownership, dependency map and detailed quality gates. The current region is 512 × 512 m with direct exploration, seeded weather and a saved day/night cycle. These systems establish a regional foundation; they do not certify AAA art, a dense inhabited world or target hardware.
+
+### E0 — Replace turn-based play with a coherent regional expedition
+
+| Workstream | Current implementation status | Acceptance obligation |
+| --- | --- | --- |
+| Default runtime and input | Implemented and exercised by composition/native smoke: `expedition_main.gd`, fixed 20 Hz stepping, continuous walk/sprint, perspective follow/orbit camera, contextual work and paused map/journal/guide | Retain the tested focus/stall/resume and navigation contracts; complete actual browser, exported-desktop, compact-layout and human-input acceptance. No Enter-to-commit flow. |
+| Authoritative simulation | Implemented and core regression exercised: 40 ticks/world minute, integer fine position, pending exposure, finite cancellable work, stamina and wetness | Keep deterministic replay across frame partitions; reject invalid actions; verify exact work timing and no reward duplication. Whole-minute survival precision remains explicit. |
+| Region and route plot | Implemented: eight site anchors in a bounded 512 m region; all four outward corridors passed continuous public-step journeys from low/crest fixtures; walked ridge overlook captured | Complete intermediate-tide and adverse-weather return journeys; inspect all landmarks, boundaries and footing in motion. Scenic destinations remain provisional content. |
+| Weather and daylight | Implemented: seeded blended fronts, precipitation-driven catchment/exposure, persistent dampness and saved-clock solar/moon/sky projection; final clear/dusk/night/rain stills inspected | Review representative conditions in motion and on target devices; retain approximate climate/hydraulic scope and one authoritative weather sample. |
+| Persistence | Implemented and strict save regressions exercised: schema 3, separate expedition slot, midtask/subminute continuation and atomic replacement | Preserve invalid-import state, exact resource accounting and explicitly incompatible historical watches. |
+| Bounded rendering | Implemented: 64 m chunks, 25-chunk terrain residency, nearby scenery and complete queued coverage; restore/camera checks and native traversal exercised | Measure transition cost, retained memory and frame delivery on target hardware; inspect wider motion coverage. Bounded count alone does not pass a frame budget. |
+| Build and evidence | Verified named machine gates: **369 expedition checks**, retained rules, packed startup and structural web export; **63 native checks** plus inspected six-view gallery at runtime `d924b31` | Preserve [exact evidence and scope](EXPEDITION_VALIDATION.md); actual browser play, exported-desktop session and production hardware/art approval remain open. |
+
+**E0 exit:** a player can walk a coherent route, observe changing conditions, perform/cancel useful work, pause safely, save mid-experience and resume identically. The actual current scene must be captured and inspected. All remaining art, hardware and browser gaps remain visible. Historical command-policy survival is supporting rule evidence, not a real-time human playtest.
+
+**Recorded E0 delivery:** the implementation and its named automated checks and native captures are observed at runtime **`d924b31188e8e61efd60f21edd7ec9b8dde5b5b6`**. [Native run 48112718162, job 147641852742](https://github.com/dovvnloading/Endless-Survival/actions/runs/48112718162/job/147641852742) passed **63 checks, 0 failures**. Its ordinary [opening](media/expedition-opening.png), [map](media/expedition-map.png), [dusk](media/expedition-dusk.png), [night](media/expedition-night.png), [rain](media/expedition-rain.png) and [ridge](media/expedition-ridge.png) were inspected individually. The ground bands, flat clear sky, bright reed clusters and missing overlook composition were corrected in those sampled views; production-art approval remains open.
+
+The [shadow-disabled opening](media/expedition-opening-shadows-disabled-diagnostic.png) is a diagnostic treatment. The [actual obstructed ridge arrival](media/expedition-ridge-arrival-obstruction-diagnostic.png) preserves normal game rendering before the **36-step** walk back toward the preceding waypoint (**948 → 984** cumulative steps), where the requested landscape camera clears the cairns. Both remain separate from the ordinary gallery. The [provenance index](../reports/expedition-evidence.json), [raw native report](../reports/expedition-render.json) and [validation review](EXPEDITION_VALIDATION.md) record the evidence and earlier rejected runs.
+
+This native evidence is **1600 × 1000 Compatibility on llvmpipe**, seed **81733**. The software scenario sampled **179 frames** over **635.985 s** (**649.504 s** including launch), with **p50 2,448.884 ms / p95 6,690.578 ms**. It establishes no target-GPU performance result or improvement against differently configured earlier captures. End-to-end human play, actual browser/exported-desktop sessions and the E1–E3 production gates remain open.
+
+### E1 — Earn the production visual and traversal benchmark
+
+Prioritize a credible human locomotion/contact set, anatomically reviewed grazer motion, purposeful work animations, stronger shelter/shoreline materials and distinctive destination silhouettes. Review neutral close views and motion as well as atmospheric wide views. Improve repeated scenery and boundary readability before adding more destination icons.
+
+Establish a named desktop GPU/CPU/driver configuration and a repeatable 1080p journey. Measure p50/p95 frame times, residency, geometry and memory; assess the 16.7 ms p95 target without substituting software-rendered timings. Exercise the exported desktop and browser builds separately. A successful build or enabled Forward+ effect is not production acceptance.
+
+### E2 — Make journeys produce richer consequences
+
+Add a coherent enterable refuge and physical work/contact, then one human obligation or richer local ecological interaction that changes a journey. Give forecasting useful uncertainty and deepen weather/exposure only when it creates understandable decisions. Observe real players for repeated maintenance burden, route alternatives and return-trip tension. Accessibility, control remapping, audio/listening review and broader device coverage belong in this work, not an assumed final polish pass.
+
+### E3 — Persistent connected regions and production slice
+
+A second region requires explicit identity, persistent local history, conserved resources and tested unloaded/catch-up rules. The current render ring does not supply those simulation semantics. Expand only after a second place has a concrete gameplay purpose and representative performance is measured. Complete supported-platform, save recovery, content, motion/audio and human-playtest gates before promoting the slice to production quality.
+
+## Historical milestone record
+
+The following M0–M4 entries preserve the founding direction, measured past checkpoints and formerly planned dependencies. References here to free planning, committed long turns, the small basin or a future dynamic-weather model describe those earlier revisions. They do not override E0–E3 or instruct the current expedition to return to turn-based play. Old local/CI/browser counts are evidence for their named checkpoints only.
+
+## Historical M0 — Founding standard and Witness Nine
 
 **Purpose:** Establish an original world, a reproducible repository and one playable environment where long actions have causal consequences.
 
@@ -40,7 +82,7 @@ Local tests, remote CI, exported builds and rendered art review are separate evi
 
 **M0 does not close:** production character art, Forward+ hardware performance, indefinite provisioning, complex anatomy, combat, social encounters or regional streaming.
 
-## M1 — Convincing inhabited place and sustainable first week
+## Historical M1 — Convincing inhabited place and sustainable first week
 
 **Dependency:** M0 interaction and reproducibility gates.
 **Priority:** highest after the foundation.
@@ -77,7 +119,7 @@ The new **Prepare + rest** action folds a bounded drink/meal/rest sequence into 
 
 The core now passes **252 checks**, and the expanded first-week suite makes **10,497 invariant observations** with zero failures. The native integration run passed **71 rendered checks**. The three original policies and their historical evidence remain intact. A focused seven-check render verified the notice wrapping and plain commit label corrected after live review. See [M1 Economy](M1_ECONOMY.md), [routine comparison](../reports/m1-routine-week.json) and [browser build guide](WEB_BUILD.md). These results establish the stated interaction paths; M1's production art, hardware and human-play gates remain open.
 
-## M2 — One human obligation and a connected local ecology
+## Historical M2 — One human obligation and a connected local ecology
 
 **Dependencies:** M1 sustainable loop, injury/readability and asset acceptance.
 
@@ -92,7 +134,7 @@ Acceptance requires:
 - If combat is introduced, evasion remains meaningful, anatomy/contact feedback is reviewed, and violent outcomes change later conditions.
 - Deterministic scenarios exercise cooperation, refusal, interruption, injury and absent-player evolution.
 
-## M3 — Persistent connected regions
+## Historical M3 — Persistent connected regions
 
 **Dependencies:** M2 demonstrates valuable off-screen processes; a measured local bottleneck justifies regional work.
 
@@ -108,7 +150,7 @@ Acceptance requires:
 
 Do not begin with infinite procedural generation. First prove that two places retain history and affect one another.
 
-## M4 — Production vertical slice
+## Historical M4 — Production vertical slice
 
 **Dependencies:** accepted art benchmark, sustainable survival, meaningful human/ecological consequences and verified regional persistence.
 
@@ -123,8 +165,8 @@ Acceptance includes:
 - Content settings, localization readiness and accessibility are evaluated with actual users and representative material.
 - Production scope and staffing are based on measured throughput and quality, not the quantity of proposed features.
 
-## Sequencing rules
+## Current sequencing rules
 
-Resolve a broken command boundary, corrupting save or unreadable danger before adding content. Resolve a visibly poor focal asset before filling the horizon with more props. Introduce native code, streaming infrastructure, new rendering features or larger data frameworks when an acceptance requirement or profile provides the reason.
+Resolve a broken fixed-step/action boundary, corrupting save, collision disagreement or unreadable danger before adding content. Resolve a visibly poor focal asset before filling the horizon with more props. Introduce native code, streaming infrastructure, new rendering features or larger data frameworks when an acceptance requirement or profile provides the reason.
 
 Open risks and deferred improvements live in [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md). A changed design contract belongs in [DECISIONS.md](DECISIONS.md); evidence of an observed build or playtest belongs in the validation record.

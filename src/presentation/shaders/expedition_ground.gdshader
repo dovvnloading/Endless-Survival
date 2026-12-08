@@ -1,0 +1,49 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+
+uniform float water_level = -0.15;
+uniform float ground_wetness = 0.0;
+varying vec3 world_position;
+varying vec3 world_normal;
+varying float trail_mask;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+float noise(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x), mix(hash21(i + vec2(0,1)), hash21(i + vec2(1,1)), f.x), f.y);
+}
+void vertex() {
+	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	trail_mask = COLOR.r;
+}
+void fragment() {
+	vec2 p = world_position.xz;
+	// Fade detail before its wavelength falls below the pixel footprint. MSAA
+	// cannot filter a procedural material's interior high-frequency pattern.
+	float footprint = max(length(dFdx(p)),length(dFdy(p)));
+	float broad = noise(p*0.075)*0.65 + noise(p*0.35)*0.35;
+	float detail_weight = 1.0-smoothstep(0.25,0.85,footprint*2.2);
+	float grain = mix(0.5,noise(p*2.2),detail_weight);
+	float slope = smoothstep(0.14,0.43,1.0-world_normal.y);
+	vec3 earth = mix(vec3(0.115,0.137,0.088),vec3(0.25,0.245,0.157),broad);
+	vec3 strata = mix(vec3(0.14,0.159,0.157),vec3(0.235,0.245,0.22),broad);
+	// Large mineral patches carry the rock face; regular contour stripes read
+	// as a rendering artifact at the exploration camera's grazing angles.
+	strata *= mix(0.94,1.03,noise(p*0.13+world_position.y*0.17));
+	vec3 surface = mix(earth,strata,slope);
+	float trail = trail_mask * (1.0-slope) * mix(0.90,1.0,grain);
+	surface = mix(surface,vec3(0.235,0.206,0.147),trail*0.72);
+	float salt = (1.0-smoothstep(0.02,0.30,abs(world_position.y-1.38))) * smoothstep(0.35,0.78,grain);
+	surface = mix(surface,vec3(0.32,0.33,0.27),salt*0.28);
+	float wet = max(ground_wetness*0.8,1.0-smoothstep(water_level+0.04,water_level+0.38,world_position.y));
+	surface *= mix(1.0,0.63,wet);
+	ALBEDO = surface*mix(0.96,1.04,grain);
+	ROUGHNESS = mix(0.94,0.35,wet);
+	SPECULAR = 0.34;
+}

@@ -1,0 +1,127 @@
+{
+  "review_date": "2026-12-08",
+  "repository": "dovvnloading/Endless-Survival",
+  "branch": "codex/realtime-open-world",
+  "purpose": "Retain rejected visual evidence and actual CI timeouts alongside the eventual accepted increment. Passing behavioral checks do not imply production-art or performance acceptance.",
+  "observations": [
+    {
+      "source_branch_revision": "ae89b65d9656bb3582abfe39bb8d633f5f6e642b",
+      "run_id": 48099719205,
+      "job_id": 147595385095,
+      "artifact_id": 16186046901,
+      "artifact_sha256": "ac733d4495a34b209c257d33dbd2f22acdc7ebfbde5d67a99ca66718c27856f2",
+      "behavioral_result": "43 rendered checks passed; all six requested captures produced",
+      "visual_result": "rejected",
+      "observed_defects": [
+        "Parallel ground bands when directional shadows are enabled",
+        "Overbright angular legacy reed scatter",
+        "Clear sky flattened by fog",
+        "Camera collapsed into a large character close-up at the ridge"
+      ],
+      "runner": "X11, gl_compatibility, llvmpipe LLVM 20.1.2, 1600x1000",
+      "scenario_seconds": 352.462435,
+      "observed_frame_p50_ms": 1109.054,
+      "observed_frame_p95_ms": 2316.688,
+      "target_gpu_performance_accepted": false
+    },
+    {
+      "source_branch_revision": "ae89b65d9656bb3582abfe39bb8d633f5f6e642b",
+      "run_id": 48099815917,
+      "job_id": 147595741070,
+      "artifact_id": 16186282995,
+      "artifact_sha256": "16a32a612da92ac76a926e11b07456c1a95ba8043f833df8bddcb34784aa13b3",
+      "result": "failed",
+      "reason": "Rendered scenario exceeded its 360-second execution limit during the ridge sequence. Earlier captures and the timeout log were preserved."
+    },
+    {
+      "source_branch_revision": "d05491c078bd7fe2a7172aebf23e3a0e59c836e7",
+      "observed_source_revision": "1524b2369df0a64695886363075d6f72d79bcd81",
+      "source_context": "pull-request merge tree",
+      "run_id": 48104819568,
+      "job_id": 147613583112,
+      "artifact_id": 16187284038,
+      "artifact_sha256": "f053f6b2dad747667e484ce128d91adb8cec083ebf0bfe0463b495cba236ff5c",
+      "behavioral_result": "57 rendered checks passed; six normal captures and one shadows-disabled diagnostic produced",
+      "visual_result": "rejected pending a controlled shadow investigation",
+      "corrected": [
+        "Clear-weather sky gradient and clouds are visible",
+        "Original bent-stem reeds replace the overbright angular scatter",
+        "Collision-safe camera no longer collapses into the character"
+      ],
+      "remaining": [
+        "Ground bands remain with directional shadows; no-shadows diagnostic removes them",
+        "Ridge arrival pose raises the camera to clear a nearby cairn; an adjacent reachable overlook is being evaluated"
+      ],
+      "scenario_seconds": 387.835716,
+      "launcher_render_seconds": 399.134689864,
+      "observed_frame_p50_ms": 1902.835,
+      "observed_frame_p95_ms": 4139.804,
+      "target_gpu_performance_accepted": false,
+      "timing_comparison_note": "Camera, shadow precision and harness workload changed. These software-runner observations do not establish a frame-rate improvement or a target-hardware regression."
+    },
+    {
+      "source_branch_revision": "d05491c078bd7fe2a7172aebf23e3a0e59c836e7",
+      "run_id": 48104804321,
+      "job_id": 147613529107,
+      "artifact_id": 16187758231,
+      "artifact_sha256": "59a1bc47eb85eb35a15f7672fbe3093104019bca0252faebdfad84b04394963f",
+      "result": "failed",
+      "reason": "Rendered scenario exceeded 480 seconds while still progressing through the ridge route. The last milestone was a rendered chunk transition at 466.024 seconds.",
+      "response": "Give software rendering an explicit bounded execution allowance and retain stage logs. This does not waive a hardware-performance gate."
+    },
+    {
+      "source_branch_revision": "b7dfe4cf6c69794bfb9a1a9eac4cf3a696db01d0",
+      "run_id": 48108963401,
+      "job_id": 147628393116,
+      "artifact_id": 16190990467,
+      "artifact_sha256": "5146e7ebbf21abec21781bd4d69bc676ee0c9aa91f6337be2ded7af1358fc453",
+      "evidence_checks": 45,
+      "failures": 0,
+      "purpose": "Eight controlled opening-pose comparisons before selecting a rendering correction.",
+      "finding": "Reference A and plain-ground H retain bands. Terrain-casters-off F removes bands while retaining prop shadows. Normal-bias-4 case B removes the visible bands with normal terrain casting and attached house/avatar shadows.",
+      "decision": "Use normal bias 4.0, depth bias 0.14, 100 m range and two splits. Retain all terrain and prop casting. Full ordinary scene inspection remains a separate gate.",
+      "diagnosis_scope": "Observed terrain self-shadow acne on the tested Compatibility software renderer; not a universal renderer diagnosis or hardware-performance result.",
+      "raw_report": "reports/expedition-shadow-diagnostic.json",
+      "retained_comparisons": [
+        "docs/media/shadow-review/shadow-A-reference.png",
+        "docs/media/shadow-review/shadow-B-normal-4.png",
+        "docs/media/shadow-review/shadow-F-terrain-casters-off.png",
+        "docs/media/shadow-review/shadow-H-plain-ground.png"
+      ]
+    },
+    {
+      "source_branch_revision": "d924b31188e8e61efd60f21edd7ec9b8dde5b5b6",
+      "run_id": 48112718162,
+      "job_id": 147641852742,
+      "artifact_id": 16192223756,
+      "artifact_sha256": "6d12eb20990cb8e20a91f37ba929788563b8e36e13aebabf78ca4368b02eabca",
+      "behavioral_result": "63 rendered checks passed; six normal captures and two explicitly identified diagnostics produced",
+      "visual_result": "Targeted defect corrections accepted in the inspected native stills by the implementer and independent reviewer; production art not approved",
+      "corrected": [
+        "Repeated terrain self-shadow bands absent in opening, ridge overlook and obstructed ridge arrival while avatar/prop shadows remain attached",
+        "Clear sky gradient and clouds remain visible",
+        "Restrained original reed geometry replaces the overbright legacy scatter",
+        "Reachable ridge overlook shows the basin horizon, station and channel with the unchanged requested camera after 36 public movement steps"
+      ],
+      "remaining": [
+        "Sparse repeated scenery and angular provisional art",
+        "Actual browser and camera-motion playtest",
+        "Target-hardware frame-time and memory acceptance",
+        "Production animation, material, interior, audio and accessibility work"
+      ],
+      "ridge_overlook_steps": 36,
+      "ridge_start_fixed_tick": 948,
+      "ridge_end_fixed_tick": 984,
+      "scenario_seconds": 635.985238,
+      "launcher_render_seconds": 649.5040680860001,
+      "frame_samples": 179,
+      "observed_frame_p50_ms": 2448.884,
+      "observed_frame_p95_ms": 6690.578,
+      "timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+      "target_gpu_performance_accepted": false,
+      "human_playtest": false,
+      "production_art_approved": false,
+      "raw_report": "reports/expedition-render.json"
+    }
+  ]
+}

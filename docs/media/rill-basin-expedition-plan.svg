@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1310" viewBox="0 0 1760 1310" role="img" aria-labelledby="title description">
+<title id="title">Rill Basin — real-time expedition spatial production plan</title>
+<desc id="description">North-up, coordinate-accurate 512 by 512 metre region from minus 256 to plus 256 on both X and Z axes. North is negative Z. Site positions and a 64 metre chunk grid are exact. Terrain bands and channel width are schematic. Four solid corridors match expedition_world.gd; the dashed ridge-to-quarry connection remains proposed. Includes a detailed Witness Nine inset, route lengths, scale bar and production scope notes.</desc>
+<defs>
+ <clipPath id="mapClip"><rect x="70" y="240" width="896" height="896" rx="4" /></clipPath>
+ <pattern id="marsh" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V15" stroke="#75b7bb" stroke-width="1" opacity=".23" /></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18" /></filter>
+</defs>
+<style>
+ text{font-family:Inter,Segoe UI,DejaVu Sans,sans-serif;fill:#e9eee6}
+ .muted{fill:#acb9b4}.dim{fill:#82938e}.kicker{fill:#a9c3b4;font-size:14px;font-weight:700;letter-spacing:3px}
+ .axis{fill:#9eaea6;font-size:13px}.name{font-size:19px;font-weight:700;letter-spacing:1.2px}.coord{fill:#b8c6bc;font-size:14px}
+ .body{font-size:16px;fill:#c3d0c9}.small{font-size:14px;fill:#acb9b4}.section{font-size:14px;fill:#91b1a4;letter-spacing:2px;font-weight:700}
+ .route{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:3.5}
+ .label{paint-order:stroke;stroke:#172725;stroke-width:7px;stroke-linejoin:round}
+</style>
+<rect width="1760" height="1310" fill="#101c1c" />
+<text x="70" y="63" class="kicker">ENDLESS SURVIVAL / PRODUCTION GEOGRAPHY / 08 DEC 2026</text>
+<text x="70" y="117" font-size="46" font-weight="650">The Rill Basin expedition</text>
+<text x="70" y="158" font-size="19" class="muted">One connected place. Continuous travel. Routes that change with the hour and the weather.</text>
+<path d="M70 186H1690" stroke="#3e5550" />
+<text x="70" y="216" class="section">SPATIAL PLAN · SITE COORDINATES IN METRES · NORTH = −Z</text>
+<text x="1012" y="216" class="section">IMPLEMENTATION &amp; ROUTE INTENT</text>
+<rect x="1012" y="240" width="678" height="896" rx="6" fill="#152522" stroke="#344b44" />
+<g clip-path="url(#mapClip)">
+ <rect x="70" y="240" width="896" height="896" fill="#24352c" />
+ <path d="M70 240H544L510 427L405 550L362 741L389 974L307 1136H70Z" fill="#43503a" opacity=".85" />
+ <path d="M70 240H340L295 417L199 645L227 846L173 1136H70Z" fill="#5c6047" opacity=".48" />
+ <path d="M70 293L263 270L282 388L223 500L234 650L176 753L211 946L167 1116" fill="none" stroke="#8c8e67" stroke-width="3" opacity=".32" />
+ <path d="M97 251L296 318L259 442L296 548L261 706L293 884L250 1053L282 1136" fill="none" stroke="#8c8e67" stroke-width="3" opacity=".25" />
+ <path d="M612 240H966V1136H766L706 1039L690 914L732 754L689 599L731 444Z" fill="#344b37" opacity=".8" />
+ <ellipse cx="681" cy="897" rx="128" ry="158" fill="#28504b" opacity=".72" />
+ <ellipse cx="681" cy="897" rx="128" ry="158" fill="url(#marsh)" />
+ <path d="M548 210C514 316 590 386 551 472S519 583 545 673S576 793 551 885S588 1046 554 1166" fill="none" stroke="#1d4850" stroke-width="47" opacity=".72" />
+ <path d="M548 210C514 316 590 386 551 472S519 583 545 673S576 793 551 885S588 1046 554 1166" fill="none" stroke="#458b8d" stroke-width="13" opacity=".65" />
+ <path d="M548 210C514 316 590 386 551 472S519 583 545 673S576 793 551 885S588 1046 554 1166" fill="none" stroke="#91bfc0" stroke-width="1.5" opacity=".45" />
+
+<path d="M70.00 240V1136 M70 240.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M182.00 240V1136 M70 352.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M294.00 240V1136 M70 464.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M406.00 240V1136 M70 576.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M518.00 240V1136 M70 688.00H966" fill="none" stroke="#bacbbb" stroke-width="1.1" opacity="0.25" />
+<path d="M630.00 240V1136 M70 800.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M742.00 240V1136 M70 912.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M854.00 240V1136 M70 1024.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<path d="M966.00 240V1136 M70 1136.00H966" fill="none" stroke="#bacbbb" stroke-width="0.65" opacity="0.13" />
+<polyline points="511.00,698.50 497.00,693.25 495.25,670.50 514.50,656.50 518.00,593.50 584.50,593.50 672.00,495.50" fill="none" stroke="#14231e" stroke-width="7" opacity=".75" />
+<polyline id="route-north" data-world-points="[(-4, 6), (-12, 3), (-13, -10), (-2, -18), (0, -54), (38, -54), (88, -110)]" points="511.00,698.50 497.00,693.25 495.25,670.50 514.50,656.50 518.00,593.50 584.50,593.50 672.00,495.50" class="route" stroke="#75d3cb" stroke-dasharray="" />
+<polyline points="511.00,698.50 497.00,723.00 456.75,733.50 413.00,639.00 341.25,551.50 346.50,541.00" fill="none" stroke="#14231e" stroke-width="7" opacity=".75" />
+<polyline points="511.00,698.50 500.50,705.50 500.50,758.00 518.00,796.50 602.00,796.50 672.00,891.00" fill="none" stroke="#14231e" stroke-width="7" opacity=".75" />
+<polyline id="route-south" data-world-points="[(-4, 6), (-10, 10), (-10, 40), (0, 62), (48, 62), (88, 116)]" points="511.00,698.50 500.50,705.50 500.50,758.00 518.00,796.50 602.00,796.50 672.00,891.00" class="route" stroke="#75d3cb" stroke-dasharray="" />
+<polyline points="511.00,698.50 399.00,779.00 297.50,831.50 269.50,842.00 269.50,856.00" fill="none" stroke="#14231e" stroke-width="7" opacity=".75" />
+<polyline points="511.00,698.50 497.00,723.00 456.75,733.50 413.00,639.00 341.25,551.50 346.50,541.00 276.50,646.00 245.00,751.00 269.50,856.00 269.50,842.00 297.50,831.50 399.00,779.00 511.00,698.50" fill="none" stroke="#14231e" stroke-width="7" opacity=".75" />
+<polyline id="route-west" data-world-points="[(-4, 6), (-12, 20), (-35, 26), (-60, -28), (-101, -78), (-98, -84), (-138, -24), (-156, 36), (-142, 96), (-142, 88), (-126, 82), (-68, 52), (-4, 6)]" points="511.00,698.50 497.00,723.00 456.75,733.50 413.00,639.00 341.25,551.50 346.50,541.00 276.50,646.00 245.00,751.00 269.50,856.00 269.50,842.00 297.50,831.50 399.00,779.00 511.00,698.50" class="route" stroke="#b8a4d8" stroke-dasharray="4 7" />
+<path d="M549.5 586.5L556.5 593.5L549.5 600.5L542.5 593.5Z" fill="#e1e8cd" stroke="#18342d" stroke-width="2" />
+<path d="M560.0 789.5L567.0 796.5L560.0 803.5L553.0 796.5Z" fill="#e1e8cd" stroke="#18342d" stroke-width="2" />
+<circle cx="512.0" cy="692.5" r="31" fill="none" stroke="#e7c082" stroke-width="1.4" stroke-dasharray="3 4" />
+<path d="M497.0 657.5L467.0 639.5H384.0" fill="none" stroke="#dcc38f" />
+<polyline id="route-ridge" data-world-points="[(-4, 6), (-12, 20), (-35, 26), (-60, -28), (-101, -78), (-98, -84)]" points="511.00,698.50 497.00,723.00 456.75,733.50 413.00,639.00 341.25,551.50 346.50,541.00" class="route" stroke="#e5bb77" stroke-dasharray="" />
+<polyline id="route-east" data-world-points="[(-4, 6), (-68, 52), (-126, 82), (-142, 88), (-142, 96)]" points="511.00,698.50 399.00,779.00 297.50,831.50 269.50,842.00 269.50,856.00" class="route" stroke="#b8a4d8" stroke-dasharray="" />
+<text x="567.5" y="586.5" class="small label">NORTHERN SHELF</text>
+<text x="578.0" y="818.5" class="small label">SOUTHERN SHELF</text>
+<g data-site="cairn-ridge" data-x="-98" data-z="-84"><circle cx="346.5" cy="541.0" r="10" fill="#162a22" stroke="#e7c082" stroke-width="3" /><circle cx="346.5" cy="541.0" r="3" fill="#e7c082" /><text x="191.5" y="518.0" class="name label">CAIRN RIDGE</text><text x="191.5" y="540.0" class="coord label">-98 / -84 m</text></g>
+<g data-site="relay" data-x="88" data-z="-110"><circle cx="672.0" cy="495.5" r="10" fill="#162a22" stroke="#e7c082" stroke-width="3" /><circle cx="672.0" cy="495.5" r="3" fill="#e7c082" /><text x="690.0" y="473.5" class="name label">RELAY</text><text x="690.0" y="495.5" class="coord label">+88 / -110 m</text></g>
+<g data-site="old-quarry" data-x="-142" data-z="96"><circle cx="269.5" cy="856.0" r="10" fill="#162a22" stroke="#e7c082" stroke-width="3" /><circle cx="269.5" cy="856.0" r="3" fill="#e7c082" /><text x="136.5" y="890.0" class="name label">OLD QUARRY</text><text x="136.5" y="912.0" class="coord label">-142 / +96 m</text></g>
+<g data-site="saltmarsh" data-x="88" data-z="116"><circle cx="672.0" cy="891.0" r="10" fill="#162a22" stroke="#e7c082" stroke-width="3" /><circle cx="672.0" cy="891.0" r="3" fill="#e7c082" /><text x="692.0" y="921.0" class="name label">SALTMARSH</text><text x="692.0" y="943.0" class="coord label">+88 / +116 m</text></g>
+<circle data-site="shelter" data-x="-8" data-z="-2" cx="504.0" cy="684.5" r="4" fill="#f3d08d" stroke="#172825" stroke-width="1.5" />
+<circle data-site="mast" data-x="2" data-z="-2" cx="521.5" cy="684.5" r="4" fill="#f3d08d" stroke="#172825" stroke-width="1.5" />
+<circle data-site="cargo" data-x="8" data-z="8" cx="532.0" cy="702.0" r="4" fill="#f3d08d" stroke="#172825" stroke-width="1.5" />
+<circle data-site="reeds" data-x="4" data-z="12" cx="525.0" cy="709.0" r="4" fill="#f3d08d" stroke="#172825" stroke-width="1.5" />
+<text x="349.0" y="627.5" class="name label">WITNESS NINE</text>
+<text x="349.0" y="649.5" class="coord label">Station cluster · inset at right</text>
+<text x="138" y="374" font-size="16" fill="#bdc4a1" opacity=".7" letter-spacing="3">WESTERN</text><text x="138" y="397" font-size="16" fill="#bdc4a1" opacity=".7" letter-spacing="3">UPLANDS</text>
+<text x="748" y="649" font-size="15" fill="#adc5a8" opacity=".65" letter-spacing="3">EASTERN</text><text x="748" y="672" font-size="15" fill="#adc5a8" opacity=".65" letter-spacing="3">SHELVES</text>
+<text x="641" y="1053" font-size="14" fill="#a4cbc5" opacity=".65" letter-spacing="3">WETLAND MARGINS</text>
+</g>
+<rect x="70" y="240" width="896" height="896" rx="4" fill="none" stroke="#a7b99b" stroke-width="1.5" />
+
+<text x="70.0" y="1160" text-anchor="middle" class="axis">-256</text>
+<text x="59" y="244.0" text-anchor="end" class="axis">-256</text>
+<text x="182.0" y="1160" text-anchor="middle" class="axis">-192</text>
+<text x="59" y="356.0" text-anchor="end" class="axis">-192</text>
+<text x="294.0" y="1160" text-anchor="middle" class="axis">-128</text>
+<text x="59" y="468.0" text-anchor="end" class="axis">-128</text>
+<text x="406.0" y="1160" text-anchor="middle" class="axis">-64</text>
+<text x="59" y="580.0" text-anchor="end" class="axis">-64</text>
+<text x="518.0" y="1160" text-anchor="middle" class="axis">+0</text>
+<text x="59" y="692.0" text-anchor="end" class="axis">+0</text>
+<text x="630.0" y="1160" text-anchor="middle" class="axis">+64</text>
+<text x="59" y="804.0" text-anchor="end" class="axis">+64</text>
+<text x="742.0" y="1160" text-anchor="middle" class="axis">+128</text>
+<text x="59" y="916.0" text-anchor="end" class="axis">+128</text>
+<text x="854.0" y="1160" text-anchor="middle" class="axis">+192</text>
+<text x="59" y="1028.0" text-anchor="end" class="axis">+192</text>
+<text x="966.0" y="1160" text-anchor="middle" class="axis">+256</text>
+<text x="59" y="1140.0" text-anchor="end" class="axis">+256</text>
+<text x="518" y="1183" text-anchor="middle" class="axis">X / EAST →</text>
+<text x="22" y="688" text-anchor="middle" class="axis" transform="rotate(-90 22 688)">Z / SOUTH →</text>
+<path d="M914 332V278 M914 278L905 297 M914 278L923 297" fill="none" stroke="#d6e1cf" stroke-width="2.5" />
+<text x="914" y="268" text-anchor="middle" font-size="17" font-weight="700">N</text>
+<text x="914" y="354" text-anchor="middle" class="small">−Z</text>
+<rect x="104" y="1070" width="112" height="8" fill="#dbe5cf" /><rect x="216" y="1070" width="112" height="8" fill="#738876" stroke="#dbe5cf" />
+<text x="104" y="1099" class="axis">0</text><text x="216" y="1099" text-anchor="middle" class="axis">64</text><text x="328" y="1099" text-anchor="end" class="axis">128 m</text>
+<text x="1040" y="278" class="section">REGION CONTRACT</text>
+<text x="1040" y="315" font-size="28" font-weight="650">512 × 512 metres</text>
+<text x="1040" y="345" class="body">64 m chunks · at most 5 × 5 resident · bounded region</text>
+<text x="1040" y="372" class="body">20 fixed ticks/s · 40 ticks/world minute · 48-minute day</text>
+<path d="M1040 397H1662" stroke="#3c5349" />
+<text x="1040" y="427" class="section">AUTHORED ROUTES &amp; PROPOSED CONNECTION</text>
+
+<path d="M1040 464H1098" class="route" stroke="#75d3cb" stroke-dasharray="" /><text x="1112" y="470" font-size="15" font-weight="700">NORTHERN SHELF → RELAY</text><text x="1112" y="493" font-size="15" fill="#75d3cb">184 m one way</text><text x="1112" y="516" class="small">Authored northern shelf; avoids the station footprints.</text>
+<path d="M1040 542H1098" class="route" stroke="#e5bb77" stroke-dasharray="" /><text x="1112" y="548" font-size="15" font-weight="700">OPENING → CAIRN RIDGE</text><text x="1112" y="571" font-size="15" fill="#e5bb77">171 m one way</text><text x="1112" y="594" class="small">Authored western ascent around the central scarp.</text>
+<path d="M1040 620H1098" class="route" stroke="#75d3cb" stroke-dasharray="" /><text x="1112" y="626" font-size="15" font-weight="700">SOUTHERN SHELF → MARSH</text><text x="1112" y="649" font-size="15" fill="#75d3cb">177 m one way</text><text x="1112" y="672" class="small">Authored southern crossing; inspect adjacent wet margins.</text>
+<path d="M1040 698H1098" class="route" stroke="#b8a4d8" stroke-dasharray="" /><text x="1112" y="704" font-size="15" font-weight="700">OPENING → OLD QUARRY</text><text x="1112" y="727" font-size="15" fill="#e5bb77">169 m one way</text><text x="1112" y="750" class="small">Authored quarry approach avoids its solid rock clusters.</text>
+<path d="M1040 776H1098" class="route" stroke="#b8a4d8" stroke-dasharray="4 7" /><text x="1112" y="782" font-size="15" font-weight="700">PROPOSED WESTERN CIRCUIT</text><text x="1112" y="805" font-size="15" fill="#b8a4d8">536 m loop · connecting leg unverified</text><text x="1112" y="828" class="small">Ridge-to-quarry connection needs its own traversal review.</text>
+<path d="M1040 855H1662" stroke="#3c5349" />
+<text x="1040" y="884" class="section">WITNESS NINE — EXACT WORK ANCHORS</text>
+<rect x="1040" y="904" width="210" height="210" fill="#243a31" stroke="#5e7466" />
+
+<path d="M1040.0 904V1114" stroke="#819687" opacity=".2" />
+<path d="M1092.5 904V1114" stroke="#819687" opacity=".2" />
+<path d="M1145.0 904V1114" stroke="#819687" opacity=".2" />
+<path d="M1197.5 904V1114" stroke="#819687" opacity=".2" />
+<path d="M1250.0 904V1114" stroke="#819687" opacity=".2" />
+<path d="M1040 904.0H1250" stroke="#819687" opacity=".2" />
+<path d="M1040 956.5H1250" stroke="#819687" opacity=".2" />
+<path d="M1040 1009.0H1250" stroke="#819687" opacity=".2" />
+<path d="M1040 1061.5H1250" stroke="#819687" opacity=".2" />
+<path d="M1040 1114.0H1250" stroke="#819687" opacity=".2" />
+<rect x="1086.725" y="944.425" width="32.550000000000004" height="29.925" fill="#6a7660" stroke="#c9caac" /><text x="1103.25" y="933.75" text-anchor="middle" font-size="11" fill="#c8cebb">HOUSE</text>
+<circle cx="1103.0" cy="977.5" r="5" fill="#f0ca83" stroke="#152c24" stroke-width="1.5" /><text x="1112.0" y="981.5" font-size="12" font-weight="700">H</text>
+<circle cx="1155.5" cy="977.5" r="5" fill="#f0ca83" stroke="#152c24" stroke-width="1.5" /><text x="1164.5" y="981.5" font-size="12" font-weight="700">M</text>
+<circle cx="1187.0" cy="1030.0" r="5" fill="#f0ca83" stroke="#152c24" stroke-width="1.5" /><text x="1196.0" y="1034.0" font-size="12" font-weight="700">C</text>
+<circle cx="1166.0" cy="1051.0" r="5" fill="#f0ca83" stroke="#152c24" stroke-width="1.5" /><text x="1175.0" y="1055.0" font-size="12" font-weight="700">R</text>
+<text x="1268" y="931" class="body">H  Shelter approach    −8 / −2</text>
+<text x="1268" y="960" class="body">M  Sounding mast        2 / −2</text>
+<text x="1268" y="989" class="body">C  Stranded cargo        8 / 8</text>
+<text x="1268" y="1018" class="body">R  Salt reeds                 4 / 12</text>
+<text x="1268" y="1054" class="small">House origin: −8 / −6 m.</text>
+<text x="1268" y="1077" class="small">Solid footprint is distinct from approach.</text>
+<text x="1268" y="1100" class="small">Inset: 40 × 40 m, north up.</text>
+<path d="M70 1211H1690" stroke="#3e5550" />
+<text x="70" y="1240" font-size="15" fill="#d4dbc9">SCHEMATIC, NOT AN ENGINE CAPTURE.</text>
+<text x="70" y="1266" class="small">Exact sites, extent, scale and four authored corridors. Terrain bands are schematic; dashed connecting leg remains proposed.</text>
+<text x="1690" y="1240" text-anchor="end" class="small">Routes start at −4 / 6 m; lengths are horizontal polylines.</text>
+<text x="1690" y="1266" text-anchor="end" class="small">Source: expedition_world.gd + production plan · revision 2</text>
+</svg>

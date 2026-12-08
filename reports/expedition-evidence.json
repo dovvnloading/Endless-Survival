@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-08",
+  "repository": "dovvnloading/Endless-Survival",
+  "branch": "codex/realtime-open-world",
+  "pull_request": "https://github.com/dovvnloading/Endless-Survival/pull/1",
+  "purpose": "Provenance and acceptance boundary for the real-time expedition increment. Source reports and engine captures remain unaltered; this index adds review context.",
+  "runtime_revision": "d924b31188e8e61efd60f21edd7ec9b8dde5b5b6",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "runtime_tree_fingerprint": {
+    "paths": [
+      "src",
+      "scenes",
+      "assets",
+      "project.godot",
+      "export_presets.cfg"
+    ],
+    "git_ls_tree_r_sha256": "c3ea1fac6f846d0bac1300990d13f92e7e49fe4ce8c346349b02200167f955c5",
+    "entry_count": 128,
+    "scope": "Source entries for these paths at runtime_revision; this index and subsequent documentation or web-cover edits are not part of that runtime snapshot."
+  },
+  "artifacts": {
+    "native": {
+      "source_revision": "d924b31188e8e61efd60f21edd7ec9b8dde5b5b6",
+      "source_context": "source branch push",
+      "workflow_run_id": 48112718162,
+      "job_id": 147641852742,
+      "artifact_id": 16192223756,
+      "name": "foundation-validation-d924b31188e8e61efd60f21edd7ec9b8dde5b5b6",
+      "sha256": "6d12eb20990cb8e20a91f37ba929788563b8e36e13aebabf78ca4368b02eabca",
+      "zip_bytes": 24132147,
+      "digest_verified_before_extract": true,
+      "workflow_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48112718162",
+      "artifact_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48112718162/artifacts/16192223756"
+    },
+    "web": {
+      "source_revision": "b389b1736dcc3d0fde079d0ad792cbadd202ad9c",
+      "source_branch_revision": "d924b31188e8e61efd60f21edd7ec9b8dde5b5b6",
+      "source_context": "pull-request merge tree",
+      "workflow_run_id": 48112730026,
+      "job_id": 147641895088,
+      "artifact_id": 16190373946,
+      "name": "browser-validation-b389b1736dcc3d0fde079d0ad792cbadd202ad9c",
+      "sha256": "25fd3f844be4a273f54ef0e0cc64bf269ba34df977a3adb3932ac8a514850634",
+      "zip_bytes": 29797843,
+      "digest_verified_before_extract": true,
+      "workflow_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48112730026",
+      "artifact_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48112730026/artifacts/16190373946"
+    },
+    "shadow": {
+      "source_revision": "b7dfe4cf6c69794bfb9a1a9eac4cf3a696db01d0",
+      "source_context": "source branch push; eight isolated comparisons before the final normal-bias selection",
+      "workflow_run_id": 48108963401,
+      "job_id": 147628393116,
+      "artifact_id": 16190990467,
+      "sha256": "5146e7ebbf21abec21781bd4d69bc676ee0c9aa91f6337be2ded7af1358fc453",
+      "zip_bytes": 6303055,
+      "digest_verified_before_extract": true,
+      "workflow_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48108963401",
+      "artifact_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48108963401/artifacts/16190990467"
+    }
+  },
+  "automated_results": {
+    "expedition_suites": {
+      "expedition": 181,
+      "expedition_clock": 12,
+      "expedition_environment": 120,
+      "expedition_integration": 56
+    },
+    "expedition_check_total": 369,
+    "historical_regression_checks": 252,
+    "historical_first_week_invariant_observations": 10497,
+    "first_week_count_is_unique_tests": false,
+    "rendered_checks": 63,
+    "controlled_shadow_evidence_checks": 45,
+    "failures": 0,
+    "isolated_pack_startup_passed": true,
+    "web_structural_release_passed": true,
+    "web_snapshot_bytes": 58849548,
+    "web_snapshot_includes_later_cover_update": false
+  },
+  "native_capture_scope": {
+    "renderer": "gl_compatibility",
+    "display": "X11",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "resolution": [
+      1600.0,
+      1000.0
+    ],
+    "seed": 81733,
+    "normal_views": 6,
+    "separate_diagnostics": 2,
+    "accelerated_fixed_step_scenarios": true,
+    "automatic_frame_driver_exercised": false,
+    "scenario_seconds": 635.985238,
+    "launcher_render_seconds": 649.5040680860001,
+    "frame_samples": 179,
+    "observed_frame_p50_ms": 2448.884,
+    "observed_frame_p95_ms": 6690.578,
+    "timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+    "residency_at_end": {
+      "complete_visible_coverage": true,
+      "detail_spacing_m": 1,
+      "maximum_chunks": 25,
+      "maximum_scenery_chunks": 9,
+      "model_cache_entries": 12,
+      "outer_spacing_m": 4,
+      "pending_chunks": 0,
+      "pending_scenery": 0,
+      "resident_chunks": 25,
+      "scenery_chunks": 9,
+      "scenery_instances": 4348,
+      "sky_updates": 53,
+      "terrain_mesh_builds": 80,
+      "water_chunks": 10,
+      "water_resource_builds": 18,
+      "water_tiles": 435
+    },
+    "ridge_overlook_public_steps": 36
+  },
+  "review_outcome": {
+    "targeted_visual_corrections": "accepted in six ordinary stills and the separate normal-rendered obstructed ridge-arrival diagnostic",
+    "independent_referee_review": true,
+    "source_and_controlled_vm_focus_review": true,
+    "live_browser_focus_acceptance": false,
+    "production_art_approved": false,
+    "human_playtest": false,
+    "target_gpu_performance_accepted": false,
+    "native_executable_export_accepted": false,
+    "new_expedition_deployed": false,
+    "open_gates": [
+      "Production character/creature locomotion and work animation",
+      "Materials, scenery variety/density, interiors and environmental storytelling",
+      "Human traversal, return routes, adverse-weather readability and balance",
+      "Actual WebGL movement, focus, fullscreen, midtask save/load and portable import/export",
+      "Target-GPU CPU/GPU frame time, VRAM and streaming budgets",
+      "Audio listening and mix",
+      "Accessibility and controller/remapping coverage",
+      "Native executable and cross-platform acceptance"
+    ]
+  },
+  "raw_reports": [
+    {
+      "path": "reports/expedition-validation.json",
+      "bytes": 9729,
+      "sha256": "8de6f476f8cfccef47b8c73f28b1191c3f586fb94bad48c3694f4707af823b61",
+      "artifact": "native",
+      "original_member": "reports/local/validation.json",
+      "unaltered": true
+    },
+    {
+      "path": "reports/expedition-tests.json",
+      "bytes": 154,
+      "sha256": "22c07751c78453361d4e3cd3714f16da1371ea58d338dbfa6b230696ab1973ca",
+      "artifact": "native",
+      "original_member": "reports/local/expedition-tests.json",
+      "unaltered": true
+    },
+    {
+      "path": "reports/expedition-environment.json",
+      "bytes": 1955,
+      "sha256": "14f22bc07465f619a129229558d78181a0799071235ba209017446543583705f",
+      "artifact": "native",
+      "original_member": "reports/local/expedition-environment.json",
+      "unaltered": true
+    },
+    {
+      "path": "reports/expedition-render.json",
+      "bytes": 33849,
+      "sha256": "0bec412cfea74cf0c028fe2816a9c875c9eaf9573dd3f6b4897e10f9c1abcb05",
+      "artifact": "native",
+      "original_member": "reports/local/expedition-render/expedition-render.json",
+      "unaltered": true
+    },
+    {
+      "path": "reports/expedition-web-build.json",
+      "bytes": 3693,
+      "sha256": "da809c4378cc019cf404a689edbcdf8461a63e8fe055b3bd41615d3d7e575b25",
+      "artifact": "web",
+      "original_member": "reports/local/web-build.json",
+      "unaltered": true
+    },
+    {
+      "path": "reports/expedition-shadow-diagnostic.json",
+      "bytes": 22308,
+      "sha256": "574bf4e8e05661f9cd2653c1e66bb3ad16bf2d2f2d0c18d279956c4cf256b231",
+      "artifact": "shadow",
+      "original_member": "shadow-diagnostic.json",
+      "unaltered": true
+    }
+  ],
+  "retained_images": [
+    {
+      "path": "docs/media/expedition-opening.png",
+      "bytes": 719173,
+      "sha256": "f5111a38781b67ca95398d991dbdc150ba7f2c4dfb22636027dfcd445a65533c",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-map.png",
+      "bytes": 586905,
+      "sha256": "6f2a75f81194372e5fb1b4083a87ebd5509432da79f2540ce1204016e71ccc4f",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-dusk.png",
+      "bytes": 532681,
+      "sha256": "8cca00097c1cc83c9ff3d1ea7c7a42c77798b1c82f08d6a4b4698407f821b258",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-night.png",
+      "bytes": 512022,
+      "sha256": "6ddec611f511efe090565f1008405ccd0ab234228d413bb4dd966219e865e84f",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-rain.png",
+      "bytes": 570849,
+      "sha256": "e6eb5b47ce26f7689b0e40ef571cce02d6af158ca692a297ac347b54efd778aa",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-ridge.png",
+      "bytes": 668751,
+      "sha256": "f560d9f442b762c642f96bd508f23ea1940ed43ad780f53a80efb5dd3f534bb5",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": null,
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-opening-shadows-disabled-diagnostic.png",
+      "bytes": 604690,
+      "sha256": "f30e94f54b1b43ea76d0e6351c6bcd1545db6e2d0fc4db0c4c7ed5f11cc791ee",
+      "artifact": "native",
+      "normal_build_appearance": false,
+      "diagnostic_purpose": "shadow_isolation",
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/expedition-ridge-arrival-obstruction-diagnostic.png",
+      "bytes": 652037,
+      "sha256": "4bf701c005cab3b3e802017ba3eed78316c19d6eea0b1a741a2be6ab6763022d",
+      "artifact": "native",
+      "normal_build_appearance": true,
+      "diagnostic_purpose": "ridge_arrival_camera_obstruction",
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/shadow-review/shadow-A-reference.png",
+      "bytes": 1119489,
+      "sha256": "b78d16101eaa09963d36b91b34c2f5fa7a554e50afa0681f66785ad42b155b06",
+      "artifact": "shadow",
+      "diagnostic_only": true,
+      "candidate": "A-reference",
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/shadow-review/shadow-B-normal-4.png",
+      "bytes": 719239,
+      "sha256": "6f23653660f38c10b4c6100d15288e85eb968e1af6345ff56580fa8d994e1aaa",
+      "artifact": "shadow",
+      "diagnostic_only": true,
+      "candidate": "B-normal-4",
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/shadow-review/shadow-F-terrain-casters-off.png",
+      "bytes": 722243,
+      "sha256": "b2812fed7966367f8322268ca29dd40d000451485006188c2e352e3da353e464",
+      "artifact": "shadow",
+      "diagnostic_only": true,
+      "candidate": "F-terrain-casters-off",
+      "unaltered": true
+    },
+    {
+      "path": "docs/media/shadow-review/shadow-H-plain-ground.png",
+      "bytes": 979349,
+      "sha256": "4db37260ca0429138d5284c8157190d1510739837f098091a872334c26a23939",
+      "artifact": "shadow",
+      "diagnostic_only": true,
+      "candidate": "H-plain-ground",
+      "unaltered": true
+    }
+  ],
+  "review_history": {
+    "path": "reports/expedition-review-history.json",
+    "bytes": 7230,
+    "sha256": "6d17fcdd317f57491ec78f5759a06ac3e3aa759a092fc17cc444376353996e50"
+  },
+  "design_plan": "docs/OPEN_WORLD_PRODUCTION_PLAN.md",
+  "spatial_plot": "docs/media/rill-basin-expedition-plan.svg",
+  "human_readable_validation": "docs/EXPEDITION_VALIDATION.md"
+}

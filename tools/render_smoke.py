@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Exercise native presentation and capture actual game frames; needs a display."""
+"""Exercise the historical M1 presentation; needs a display.
+
+The current expedition uses tools/render_expedition.py for rendered browser
+acceptance. This retained harness explicitly opens the legacy benchmark scene.
+"""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +33,7 @@ def main() -> int:
         # Reconcile resources before accepting native evidence from this checkout.
         run_engine(engine, ["--headless", "--path", str(ROOT), "--editor", "--import"],
                    "Render resource import", output / "render-import.log")
-        command = [str(engine), "--path", str(ROOT), "--resolution", "1600x1000",
+        command = [str(engine), "--path", str(ROOT), "res://scenes/legacy_benchmark.tscn", "--resolution", "1600x1000",
                    "--audio-driver", "Dummy", "--rendering-method", args.renderer,
                    "--", "--smoke-test", f"--output={output}"]
         started = time.monotonic()
