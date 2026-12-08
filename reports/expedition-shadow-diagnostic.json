@@ -1,0 +1,693 @@
+{
+  "captures": [
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "A-reference",
+        "normal_bias": 2.2,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-A-reference.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 207,
+        "objects": 757,
+        "primitives": 384055
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 2.20000004768372,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "b78d16101eaa09963d36b91b34c2f5fa7a554e50afa0681f66785ad42b155b06"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "B-normal-4",
+        "normal_bias": 4.0,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-B-normal-4.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 207,
+        "objects": 757,
+        "primitives": 384055
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 4.0,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "6f23653660f38c10b4c6100d15288e85eb968e1af6345ff56580fa8d994e1aaa"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "C-normal-8",
+        "normal_bias": 8.0,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-C-normal-8.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 207,
+        "objects": 757,
+        "primitives": 384055
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 8.0,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "400b56c2bff4ea75bf6e82c3addf6908b8cc84ec7010ed341909d3173c79a5db"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.6,
+        "id": "D-depth-0p60",
+        "normal_bias": 4.0,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-D-depth-0p60.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 207,
+        "objects": 757,
+        "primitives": 384055
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.600000023841858,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 4.0,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "d725aa3b6e59f24ae87a416dab953c364364ea082b31365cacc582d6565b56c8"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "E-range-60",
+        "normal_bias": 4.0,
+        "range_m": 60.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-E-range-60.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 193,
+        "objects": 743,
+        "primitives": 359635
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 60.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 4.0,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "91e54cec9019eb70b84f290d6b8204a7272cc5df7d297357fd02fb206f389de6"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "F-terrain-casters-off",
+        "normal_bias": 2.2,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": false
+      },
+      "diagnostic_only": true,
+      "file": "shadow-F-terrain-casters-off.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 188,
+        "objects": 738,
+        "primitives": 275127
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 2.20000004768372,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 0,
+      "visual_acceptance": false,
+      "sha256": "b2812fed7966367f8322268ca29dd40d000451485006188c2e352e3da353e464"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "G-sun-shadows-off",
+        "normal_bias": 2.2,
+        "range_m": 100.0,
+        "sun_shadows": false,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-G-sun-shadows-off.png",
+      "ground_material_treatment": {
+        "kind": "source_material",
+        "plain_albedo_rgb": [],
+        "plain_roughness": null,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 119,
+        "objects": 669,
+        "primitives": 172101
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": false,
+        "shadow_normal_bias": 2.20000004768372,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "4d1717d4fbde1960caa92749681bee5556eddffe6280ce1f61b4f5ad6b5522d5"
+    },
+    {
+      "camera": {
+        "actual_distance_m": 9.0,
+        "focus": [
+          -4.0,
+          1.87782621383667,
+          6.0
+        ],
+        "fov_degrees": 62.0,
+        "position": [
+          0.894100666046143,
+          5.04829406738281,
+          12.8553562164307
+        ],
+        "requested_distance_m": 9.0,
+        "rotation": [
+          -0.360000014305115,
+          0.620000064373016,
+          0.0
+        ]
+      },
+      "camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+      "candidate": {
+        "depth_bias": 0.14,
+        "id": "H-plain-ground",
+        "normal_bias": 2.2,
+        "plain_ground_material": true,
+        "range_m": 100.0,
+        "sun_shadows": true,
+        "terrain_casting": true
+      },
+      "diagnostic_only": true,
+      "file": "shadow-H-plain-ground.png",
+      "ground_material_treatment": {
+        "kind": "plain_rough_standard",
+        "plain_albedo_rgb": [
+          0.2,
+          0.22,
+          0.15
+        ],
+        "plain_roughness": 0.9,
+        "scope": "resident terrain ground and distant terrain horizon"
+      },
+      "pixels": [
+        1600,
+        1000
+      ],
+      "render_counters": {
+        "draw_calls": 207,
+        "objects": 757,
+        "primitives": 384055
+      },
+      "state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+      "sun_energy": 0.728062152862549,
+      "sun_rotation": [
+        -0.418443560600281,
+        -1.09083080291748,
+        0.0
+      ],
+      "sun_settings": {
+        "directional_shadow_blend_splits": false,
+        "directional_shadow_fade_start": 0.800000011920929,
+        "directional_shadow_max_distance": 100.0,
+        "directional_shadow_mode": 1,
+        "directional_shadow_pancake_size": 20.0,
+        "directional_shadow_split_1": 0.100000001490116,
+        "directional_shadow_split_2": 0.200000002980232,
+        "directional_shadow_split_3": 0.5,
+        "shadow_bias": 0.140000000596046,
+        "shadow_blur": 1.0,
+        "shadow_caster_mask": 4294967295,
+        "shadow_enabled": true,
+        "shadow_normal_bias": 2.20000004768372,
+        "shadow_opacity": 1.0,
+        "shadow_reverse_cull_face": false,
+        "shadow_transmittance_bias": 0.0500000007450581
+      },
+      "terrain_casters_enabled": 25,
+      "visual_acceptance": false,
+      "sha256": "4db37260ca0429138d5284c8157190d1510739837f098091a872334c26a23939"
+    }
+  ],
+  "checks": 45,
+  "completed_draws_per_candidate": 2,
+  "composition_process_frozen": true,
+  "cosmetic_shader_time_frozen": false,
+  "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "directional_shadow_project_settings": {
+    "rendering/lights_and_shadows/directional_shadow/16_bits": false,
+    "rendering/lights_and_shadows/directional_shadow/size": 4096,
+    "rendering/lights_and_shadows/directional_shadow/size.mobile": 2048,
+    "rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality": 2,
+    "rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile": 0
+  },
+  "display": "X11",
+  "engine": "4.5.1-stable (official)",
+  "failures": [],
+  "fixed_camera_sha256": "c383c1284bb99813ed1c7a204e9cd0c84742adc59b973fe04b08565a72291a2d",
+  "fixed_state_sha256": "fffc43405d2f5338acfa3958ef38233ee7a53d8a530728d237c0cda669d2f7c0",
+  "limitations": "Fixed-pose software/runner-specific visual comparison. Shader TIME may animate vegetation. Counters can lag and include render passes. Not gameplay acceptance or a target GPU benchmark.",
+  "minute": 0,
+  "production_source_modified": false,
+  "purpose": "Directional-shadow diagnosis only; no candidate is selected or accepted by this report.",
+  "renderer": "gl_compatibility",
+  "resolution": [
+    1600.0,
+    1000.0
+  ],
+  "run_id": "78ac1d6a444e49a28b7d40f0fad02c45",
+  "seconds": 75.636296,
+  "seed": 81733,
+  "sky_warmed_once": true,
+  "source_sun_settings": {
+    "directional_shadow_blend_splits": false,
+    "directional_shadow_fade_start": 0.800000011920929,
+    "directional_shadow_max_distance": 100.0,
+    "directional_shadow_mode": 1,
+    "directional_shadow_pancake_size": 20.0,
+    "directional_shadow_split_1": 0.100000001490116,
+    "directional_shadow_split_2": 0.200000002980232,
+    "directional_shadow_split_3": 0.5,
+    "shadow_bias": 0.140000000596046,
+    "shadow_blur": 1.0,
+    "shadow_caster_mask": 4294967295,
+    "shadow_enabled": true,
+    "shadow_normal_bias": 2.20000004768372,
+    "shadow_opacity": 1.0,
+    "shadow_reverse_cull_face": false,
+    "shadow_transmittance_bias": 0.0500000007450581
+  },
+  "status": "completed",
+  "surveyor_idle_animation_seconds": 0.0,
+  "terrain_caster_count": 25,
+  "tick": 0,
+  "visual_acceptance": false,
+  "weather": {
+    "cloud": 0.18,
+    "fog": 0.0014,
+    "kind": "clear",
+    "name": "Clearing skies",
+    "rain": 0.0,
+    "temperature_c": 15.1084786145322,
+    "wind_angle": 3.16602726311771,
+    "wind_mps": 2.5
+  },
+  "git_commit": "b7dfe4cf6c69794bfb9a1a9eac4cf3a696db01d0",
+  "requested_renderer": "gl_compatibility",
+  "launcher_seconds": 89.15049151699998,
+  "timeout_seconds": 300,
+  "source_sha256": {
+    "project.godot": "4d488b74192ab2e08812f61a6559ba5c76b5ce24d7dc5313bc30743ab99099c3",
+    "tests/expedition_shadow_diagnostic.gd": "6376b506dd9bb2dace9e617b0deb91d3c45bb0bffc99669adf6bdc1abc62407d",
+    "tools/render_shadow_diagnostic.py": "9e066ef2de4f9de8dd55312f227ddc3f39d86e40131dd4941fcc0278b96a8e30",
+    "src/presentation/expedition_view.gd": "aa5deebf585e1b04f4636dcd0efab7519056b5614c32ec9d0f662e5193ee426b",
+    "src/presentation/expedition_terrain.gd": "3e0f453ebbf116f04e65e229466561eb01c37866ee5bd281054442857f110194",
+    "src/presentation/expedition_camera.gd": "837696138f289556345a65b8aa7cb2f5f871a4625158a17ef5350d74aeeabd04",
+    "src/presentation/shaders/expedition_ground.gdshader": "789301849fb6a9cd98738e37fe51aef1178f65f44d0b481748a04a5b1f8c8d33"
+  }
+}

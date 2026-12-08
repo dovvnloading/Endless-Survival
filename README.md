@@ -10,6 +10,10 @@ This is a substantial playable systems increment toward the requested production
 
 **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Spatial plot](docs/media/rill-basin-expedition-plan.svg)** · **[Expedition validation](docs/EXPEDITION_VALIDATION.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
+![Actual real-time expedition opening at Witness Nine](docs/media/expedition-opening.png)
+
+The current opening at Witness Nine: an actual native engine capture at 1600 × 1000, using Godot 4.5.1 Compatibility on software OpenGL, seed 81733, day 1 at 16:10. The [capture manifest](reports/expedition-render.json) records the image hash, scene state, camera and renderer. The [validation record](docs/EXPEDITION_VALIDATION.md) includes the reviewed scenes, corrections and remaining art, hardware and browser acceptance work.
+
 ![Coordinate-accurate plan of the Rill Basin expedition](docs/media/rill-basin-expedition-plan.svg)
 
 The plot places the eight sites, four authored outward routes, exact region extent and station footprint. Its dashed western connection is proposed and remains outside the verified routes. It is a design diagram, not a game screenshot.
@@ -119,7 +123,7 @@ The old simulation and `scenes/legacy_benchmark.tscn` remain explicit historical
 
 ## Next production gates
 
-The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, actual browser acceptance, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are separately costed in the plan.
+The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, actual browser acceptance, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are sequenced with acceptance gates in the plan. Staffing and schedule estimates depend on measured production throughput.
 
 ## Rights
 

@@ -1,0 +1,9 @@
+{
+	"checks": 181,
+	"failures": [],
+	"human_playtest": false,
+	"renderer": "headless",
+	"status": "passed",
+	"tick_hz": 20,
+	"ticks_per_world_minute": 40
+}

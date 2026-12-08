@@ -6,11 +6,11 @@
 
 Choose **Enter Witness Nine** on the launch screen. In the game, use **WASD / arrows** to walk, **Shift** to sprint, **right drag** to orbit and the **wheel** to zoom. Approach a site and press **E** to interact or **B** for its work list. **1 / 2 / 3** drink, eat or dress a wound. **X** or movement cancels work. Time continues during movement, idling and work; there is no Enter-to-commit step.
 
-**M** opens the field map, **J** the journal, **H** the guide and **Escape** the pause menu. These reading menus stop time. The site-work list remains live. Focus leaving the game canvas, a hidden tab or an excessive frame gap requests an explicit pause and clears movement. Resume starts without accumulated unattended time. Native input tests cover the shared policy; actual browser lifecycle acceptance remains a separate gate.
+**M** opens the field map, **J** the journal and **H** the guide. These reading menus stop time. **Escape** closes site work, pauses, or resumes; closing the live site-work list does not pause the world. Focus leaving the game canvas, a hidden tab or an excessive frame gap requests an explicit pause and clears movement. Resume starts without accumulated unattended time. Native input tests cover the shared policy; actual browser lifecycle acceptance remains a separate gate.
 
 The browser startup boundary holds simulation and input until the page has revealed a visible, focused game canvas. Focus observation runs before fixed-step delivery. The page retains a read-only count of focus-loss events so a blur and refocus between frames is still observable; the five persistence/help requests remain unchanged. A resumed or restored scene discards the first frame interval, which may have begun before that transition. Returning focus by itself does not resume play.
 
-Browser shortcuts retain their usual behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
+**F5 / F9** and **Ctrl/Cmd+R** retain their browser behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
 ## Saved expeditions
 
@@ -48,7 +48,7 @@ The exporter stages the full page, validates WASM/PCK signatures, compares runti
 
 The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather and selected condition/storage values for accessibility and inspection. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
 
-Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is a presentation policy, not a performance claim. The existing launch artwork remains a labeled historical native inspection capture until a new accepted composition replaces it.
+Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is a presentation policy, not a performance claim. The launch artwork uses the current [real-time expedition opening](media/expedition-opening.png), copied unchanged from `docs/media/expedition-opening.png` to the exported `cover.png`. Its [native capture manifest](../reports/expedition-render.json) records the scene, renderer and image hash. Browser rendering and interaction retain their separate acceptance gate.
 
 ## Distribution and acceptance
 

@@ -47,7 +47,7 @@ SUPPORT_FILES = {
     "site.css": ROOT / "web/site.css",
     "site.js": ROOT / "web/site.js",
     "favicon.svg": ROOT / "web/favicon.svg",
-    "cover.png": ROOT / "docs/media/m1-witness-nine-detail.png",
+    "cover.png": ROOT / "docs/media/expedition-opening.png",
 }
 RUNTIME_FILES = {
     "index.js": "godot.js",
