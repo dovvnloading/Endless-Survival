@@ -12,6 +12,7 @@ var frame_times: Array[float] = []
 var milestones: Array = []
 var streaming_frames: Array = []
 var streaming_transitions: Array = []
+var review_traversals: Array = []
 var output := "res://reports/local/expedition-render"
 var started_usec := 0
 var run_id := ""
@@ -132,7 +133,35 @@ func run(composition: Node3D) -> void:
 	game.camera.elevation = 0.28
 	game.camera.target_distance = 18.0
 	game.camera.follow(game.simulation.position_m(), 0, true)
-	await _capture("expedition-ridge.png", "Cairn Ridge after public walking route; camera rotated for landscape review")
+	await _capture("expedition-ridge-arrival-obstruction-diagnostic.png",
+		"Actual Cairn Ridge arrival after the public route. Nearby cairns force a higher camera at the unchanged requested bearing; normal build rendering with no treatment.",
+		true, {"normal_build_appearance": true, "treatment": {}, "purpose": "ridge_arrival_camera_obstruction"})
+	var arrival_tick: int = int(game.simulation.state.minute) * 40 + int(game.simulation.state.exploration.tick)
+	var overlook_trace := {"id": "ridge_arrival_to_overlook", "normal_capture": "expedition-ridge.png",
+		"from_diagnostic": "expedition-ridge-arrival-obstruction-diagnostic.png", "requested_waypoint_m": [-101, -78],
+		"start_fixed_tick": arrival_tick, "public_step_count": 0,
+		"positions_mm": [[game.simulation.state.exploration.x_mm, game.simulation.state.exploration.z_mm]],
+		"camera_request_unchanged": true, "camera_settled_immediately_for_capture": true}
+	_milestone("ridge_overlook_walk_started")
+	var overlook_reached: bool = await _walk_to(Vector2(-101, -78), overlook_trace)
+	var overlook_tick: int = int(game.simulation.state.minute) * 40 + int(game.simulation.state.exploration.tick)
+	overlook_trace["end_fixed_tick"] = overlook_tick
+	review_traversals.append(overlook_trace)
+	_check(overlook_reached and int(overlook_trace.public_step_count) > 0
+		and overlook_tick - arrival_tick == int(overlook_trace.public_step_count),
+		"public fixed-step return along the ridge route reaches the overlook with every step recorded")
+	_check(is_equal_approx(game.camera.azimuth, -2.4) and is_equal_approx(game.camera.elevation, 0.28)
+		and is_equal_approx(game.camera.target_distance, 18.0), "ridge arrival and overlook retain identical requested camera settings")
+	## The traversal is accelerated. Settle the unchanged camera request for a
+	## fixed review pose without moving or otherwise changing the simulation.
+	game.camera.follow(game.simulation.position_m(), 0, true)
+	var overlook_offset: Vector3 = game.camera.position - game.camera.focus
+	_check(overlook_offset.length() > 17.9
+		and absf(atan2(overlook_offset.y, Vector2(overlook_offset.x, overlook_offset.z).length()) - 0.28) < 0.01,
+		"publicly reached overlook supports the requested full-length lower camera")
+	_milestone("ridge_overlook_reached", {"public_steps": overlook_trace.public_step_count,
+		"position_mm": [game.simulation.state.exploration.x_mm, game.simulation.state.exploration.z_mm]})
+	await _capture("expedition-ridge.png", "Ridge overlook reached by public walking back to the preceding route waypoint (-101,-78); same requested camera as the separately retained obstructed arrival.")
 	var budget: Dictionary = game.view.metrics()
 	_check(int(budget.resident_chunks) <= 25 and int(budget.scenery_chunks) <= 9, "rendered traversal maintains bounded resident chunks")
 	game._pause("guide")
@@ -153,7 +182,7 @@ func run(composition: Node3D) -> void:
 		"timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
 		"monitor_scope": "Godot Performance samples at capture; some monitors may lag by up to one second. Primitives include render passes, not unique scene triangles.",
 		"streaming_timing_scope": "Rendered frame wall time when pending or newly built terrain/scenery was observed; not isolated streaming CPU time.",
-		"streaming_frames": streaming_frames, "streaming_transitions": streaming_transitions, "milestones": milestones,
+		"streaming_frames": streaming_frames, "streaming_transitions": streaming_transitions, "milestones": milestones, "review_traversals": review_traversals,
 		"seconds": float(Time.get_ticks_usec() - started_usec) / 1000000.0, "residency": budget, "captures": captures, "diagnostics": diagnostics}
 	var file := FileAccess.open(output.path_join("expedition-render.json"), FileAccess.WRITE)
 	if file == null:
@@ -172,7 +201,7 @@ func run(composition: Node3D) -> void:
 	for failure in failures: print("FAIL: " + failure)
 	get_tree().quit(0 if failures.is_empty() else 1)
 
-func _walk_to(target: Vector2) -> bool:
+func _walk_to(target: Vector2, trace: Dictionary = {}) -> bool:
 	var stalled := 0
 	var steps_since_frame := 0
 	var projected_chunk: Vector2i = game.view.terrain.centre
@@ -186,6 +215,9 @@ func _walk_to(target: Vector2) -> bool:
 			return true
 		game.previous_position = point
 		var result: Dictionary = game.simulation.step(delta.normalized(), false)
+		if not trace.is_empty():
+			trace.public_step_count = int(trace.public_step_count) + 1
+			trace.positions_mm.append([game.simulation.state.exploration.x_mm, game.simulation.state.exploration.z_mm])
 		game.moving = bool(result.get("moved", false))
 		stalled = 0 if bool(result.get("moved", false)) else stalled + 1
 		if stalled >= 30 or not game.simulation.state.player.alive:
@@ -308,14 +340,15 @@ func _shadow_diagnostic() -> void:
 	var shadows_before: bool = game.view.sun.shadow_enabled
 	game.view.sun.shadow_enabled = false
 	await _capture("expedition-opening-shadows-disabled-diagnostic.png",
-		"Diagnostic only: opening pose and authoritative clock with sun shadows disabled to isolate terrain banding; not normal build appearance.", false, true)
+		"Diagnostic only: opening pose and authoritative clock with sun shadows disabled to isolate terrain banding; not normal build appearance.",
+		false, {"normal_build_appearance": false, "treatment": {"sun_shadows_enabled": false}, "purpose": "shadow_isolation"})
 	game.view.sun.shadow_enabled = shadows_before
 	_check(game.simulation.snapshot() == before and game.camera.transform.is_equal_approx(camera_before)
 		and game.view.sun.shadow_enabled == shadows_before,
 		"shadow diagnostic preserves the opening pose and world state and restores the normal shadow setting")
 	_milestone("shadow_diagnostic_restored", {"sun_shadows_enabled": shadows_before})
 
-func _capture(filename: String, note: String, settle_sky: bool = true, diagnostic: bool = false) -> void:
+func _capture(filename: String, note: String, settle_sky: bool = true, diagnostic: Dictionary = {}) -> void:
 	_milestone("capture_started", {"file": filename})
 	await _wait_for_world(filename, settle_sky)
 	var frame: Image = game.get_viewport().get_texture().get_image()
@@ -331,13 +364,18 @@ func _capture(filename: String, note: String, settle_sky: bool = true, diagnosti
 		"weather": game.simulation.weather(), "camera_position": [game.camera.position.x, game.camera.position.y, game.camera.position.z],
 		"camera_rotation": [game.camera.rotation.x, game.camera.rotation.y, game.camera.rotation.z], "camera_fov_degrees": game.camera.fov,
 		"camera_focus": [game.camera.focus.x, game.camera.focus.y, game.camera.focus.z],
+		"camera_requested_azimuth_radians": game.camera.azimuth,
 		"camera_requested_distance_m": game.camera.target_distance, "camera_actual_distance_m": camera_offset.length(),
 		"camera_requested_elevation_degrees": rad_to_deg(game.camera.elevation),
 		"camera_effective_elevation_degrees": rad_to_deg(atan2(camera_offset.y, Vector2(camera_offset.x, camera_offset.z).length())),
-		"pixels": [frame.get_width(), frame.get_height()], "render_counters": _render_monitors(), "residency": game.view.metrics()}
-	if diagnostic:
-		record["normal_build_appearance"] = false
-		record["treatment"] = {"sun_shadows_enabled": game.view.sun.shadow_enabled}
+		"pixels": [frame.get_width(), frame.get_height()], "render_counters": _render_monitors(), "residency": game.view.metrics(),
+		"sun_shadow_settings": {"enabled": game.view.sun.shadow_enabled, "depth_bias": game.view.sun.shadow_bias,
+			"normal_bias": game.view.sun.shadow_normal_bias, "range_m": game.view.sun.directional_shadow_max_distance,
+			"mode": game.view.sun.directional_shadow_mode}}
+	if not diagnostic.is_empty():
+		record["normal_build_appearance"] = bool(diagnostic.normal_build_appearance)
+		record["treatment"] = diagnostic.treatment.duplicate(true)
+		record["diagnostic_purpose"] = diagnostic.purpose
 		diagnostics.append(record)
 	else:
 		captures.append(record)

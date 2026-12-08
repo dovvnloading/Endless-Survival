@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -82,7 +83,13 @@ def main() -> int:
     engine = args.godot.resolve() if args.godot else cached_engine()
     names = ("opening", "dusk", "night", "rain", "ridge", "map")
     expected_files = {f"expedition-{name}.png" for name in names}
-    diagnostic_files = {"expedition-opening-shadows-disabled-diagnostic.png"}
+    diagnostic_contracts = {
+        "expedition-opening-shadows-disabled-diagnostic.png": {
+            "normal_build_appearance": False, "treatment": {"sun_shadows_enabled": False}, "purpose": "shadow_isolation"},
+        "expedition-ridge-arrival-obstruction-diagnostic.png": {
+            "normal_build_appearance": True, "treatment": {}, "purpose": "ridge_arrival_camera_obstruction"},
+    }
+    diagnostic_files = set(diagnostic_contracts)
     report_path = output / "expedition-render.json"
     run_id = uuid.uuid4().hex
     try:
@@ -116,10 +123,37 @@ def main() -> int:
             raise ValidationError("Capture manifest does not contain exactly the required views")
         if ({capture["file"] for capture in report["diagnostics"]} != diagnostic_files
                 or len(report["diagnostics"]) != len(diagnostic_files)):
-            raise ValidationError("Diagnostic manifest does not contain the separately labelled shadow comparison")
+            raise ValidationError("Diagnostic manifest does not contain both the shadow and original ridge-arrival comparisons")
         for entry in report["diagnostics"]:
-            if entry["normal_build_appearance"] is not False or entry["treatment"] != {"sun_shadows_enabled": False}:
-                raise ValidationError("Shadow diagnostic must disclose its nonstandard rendering treatment")
+            contract = diagnostic_contracts[entry["file"]]
+            if (entry["normal_build_appearance"] is not contract["normal_build_appearance"]
+                    or entry["treatment"] != contract["treatment"] or entry["diagnostic_purpose"] != contract["purpose"]):
+                raise ValidationError(f"Diagnostic must disclose its actual rendering treatment: {entry['file']}")
+        if len(report["review_traversals"]) != 1:
+            raise ValidationError("The ridge overlook must retain its public movement trace")
+        traversal = report["review_traversals"][0]
+        arrival = next(entry for entry in report["diagnostics"] if entry["file"] == "expedition-ridge-arrival-obstruction-diagnostic.png")
+        overlook = next(entry for entry in report["captures"] if entry["file"] == "expedition-ridge.png")
+        if (traversal["public_step_count"] <= 0
+                or traversal["public_step_count"] != traversal["end_fixed_tick"] - traversal["start_fixed_tick"]
+                or len(traversal["positions_mm"]) != traversal["public_step_count"] + 1
+                or traversal["positions_mm"][0] != arrival["position_mm"]
+                or traversal["positions_mm"][-1] != overlook["position_mm"]):
+            raise ValidationError("Ridge overlook evidence does not match its recorded continuous public-step walk")
+        if (traversal["start_fixed_tick"] != arrival["minute"] * 40 + arrival["tick"]
+                or traversal["end_fixed_tick"] != overlook["minute"] * 40 + overlook["tick"]
+                or traversal["requested_waypoint_m"] != [-101, -78]
+                or math.dist(traversal["positions_mm"][-1], [-101000, -78000]) > 220.01):
+            raise ValidationError("Ridge overlook trace does not reach the published waypoint at the captured times")
+        positions = traversal["positions_mm"]
+        for point in positions:
+            if len(point) != 2 or any(type(value) is not int for value in point):
+                raise ValidationError("Ridge movement trace must preserve integer millimetre coordinates")
+        if any(math.dist(previous, current) > 181.0 for previous, current in zip(positions, positions[1:])):
+            raise ValidationError("Ridge movement trace contains a jump larger than one unsprinted fixed step")
+        for key in ("camera_requested_azimuth_radians", "camera_requested_elevation_degrees", "camera_requested_distance_m", "sun_shadow_settings"):
+            if arrival[key] != overlook[key]:
+                raise ValidationError(f"Ridge arrival and overlook changed review settings: {key}")
         for entry in (*report["captures"], *report["diagnostics"]):
             capture = output / entry["file"]
             if not capture.is_file() or capture.stat().st_size < 1000:

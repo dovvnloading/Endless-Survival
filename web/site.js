@@ -20,6 +20,17 @@
   let failed = false;
   let busy = false;
   let toastTimer = null;
+  let focusLossEpoch = 0;
+
+  // Retain short focus losses even when no game frame runs between blur and
+  // refocus. The engine only reads this observation; it remains the authority
+  // for pausing and explicit resume. Loading losses are absorbed by its gate.
+  const recordFocusLoss = () => { focusLossEpoch += 1; };
+  window.addEventListener('blur', recordFocusLoss);
+  canvas.addEventListener('blur', recordFocusLoss);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) recordFocusLoss();
+  });
 
   function resizeCanvas() {
     // Policy 0 keeps the game inside its stage, without hiding HUD under chrome.
@@ -86,6 +97,7 @@
   // A narrow UI bridge: no arbitrary commands, time edits or mutable state API.
   // Import validation and live-state replacement are exclusively in ExpeditionStore.
   window.endlessSurvival = Object.freeze({
+    get focusLossEpoch() { return focusLossEpoch; },
     ready(callback, persistent) {
       if (typeof callback !== 'function') return;
       gameCallback = callback;

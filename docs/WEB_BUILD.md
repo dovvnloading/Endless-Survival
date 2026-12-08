@@ -8,6 +8,8 @@ Choose **Enter Witness Nine** on the launch screen. In the game, use **WASD / ar
 
 **M** opens the field map, **J** the journal, **H** the guide and **Escape** the pause menu. These reading menus stop time. The site-work list remains live. Focus leaving the game canvas, a hidden tab or an excessive frame gap requests an explicit pause and clears movement. Resume starts without accumulated unattended time. Native input tests cover the shared policy; actual browser lifecycle acceptance remains a separate gate.
 
+The browser startup boundary holds simulation and input until the page has revealed a visible, focused game canvas. Focus observation runs before fixed-step delivery. The page retains a read-only count of focus-loss events so a blur and refocus between frames is still observable; the five persistence/help requests remain unchanged. A resumed or restored scene discards the first frame interval, which may have begun before that transition. Returning focus by itself does not resume play.
+
 Browser shortcuts retain their usual behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
 ## Saved expeditions
@@ -52,7 +54,7 @@ Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is
 
 `.github/workflows/pages.yml` validates and exports pull requests, preserving their artifacts. Only `main` deploys to GitHub Pages; opening a draft PR does not publish. Runtime paths are relative to support `/Endless-Survival/`. Actions are pinned to immutable revisions, and deployment permissions are separate from read-only build permissions.
 
-For this expedition, an actual browser review must cover walking and sprinting, camera control, work cancellation/completion, map/journal pause, canvas/tab focus changes, resize/fullscreen, midtask save/reload/load, portable-file round-trip and invalid-import preservation. Record browser, viewport, revision and console errors. The current [expedition validation](EXPEDITION_VALIDATION.md) identifies completed and pending gates.
+For this expedition, an actual browser review must cover walking and sprinting, camera control, work cancellation/completion, map/journal pause, resize/fullscreen, midtask save/reload/load, portable-file round-trip and invalid-import preservation. The focus sequence must include zero ticks before the first revealed/focused canvas; a quick canvas-to-toolbar-to-canvas interaction; browser-window blur/refocus between rendered frames; a hidden-tab return; preservation of an already open map/guide; and an explicit resume whose first frame spans 750 ms without charging that interval or immediately pausing again. Source and headless transition checks support these obligations but do not complete browser execution. Record browser, viewport, revision and console errors. The current [expedition validation](EXPEDITION_VALIDATION.md) identifies completed and pending gates.
 
 Production art, target-GPU performance, human balance/playtesting, audio listening, accessibility and broader browser/OS coverage remain separate acceptance work.
 
@@ -61,4 +63,6 @@ Production art, target-GPU performance, human balance/playtesting, audio listeni
 - [Godot 4.5: exporting for the Web](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html)
 - [Godot 4.5: custom HTML shell](https://docs.godotengine.org/en/4.5/tutorials/platform/web/customizing_html5_shell.html)
 - [Godot 4.5: JavaScriptBridge](https://docs.godotengine.org/en/4.5/tutorials/platform/web/javascript_bridge.html)
+- [Godot 4.5.1: browser and canvas event adapters](https://github.com/godotengine/godot/blob/4.5.1-stable/platform/web/js/libs/library_godot_display.js)
+- [Godot 4.5.1: Web display notification mapping](https://github.com/godotengine/godot/blob/4.5.1-stable/platform/web/display_server_web.cpp)
 - [GitHub: custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

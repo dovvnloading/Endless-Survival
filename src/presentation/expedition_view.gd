@@ -169,11 +169,11 @@ func _lighting() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 100.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	## Low-angle continuous terrain exposed severe self-shadow bands in the
-	## first real Compatibility captures. Keep contact shadows while increasing
-	## normal bias; the next same-pose shadow diagnostic must verify this tuning.
+	## Fixed-pose native diagnostic B removed terrain self-shadow bands at 4.0
+	## while keeping avatar/house contact. The 2.2 reference and plain-material
+	## control retained bands; higher depth bias and shorter range were unnecessary.
 	sun.shadow_bias = 0.14
-	sun.shadow_normal_bias = 2.2
+	sun.shadow_normal_bias = 4.0
 	sun.light_angular_distance = 0.8
 	add_child(sun)
 	moon = DirectionalLight3D.new()

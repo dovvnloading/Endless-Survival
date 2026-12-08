@@ -35,8 +35,13 @@ var _last_frame_msec := 0
 var _controlled_test := false
 var _last_job := ""
 var _last_alive := true
+var _awaiting_web_focus := false
+var _web_focus_armed := false
+var _web_focus_epoch := 0
+var _discard_next_frame := false
 
 func _ready() -> void:
+	_awaiting_web_focus = OS.has_feature("web")
 	simulation.new_game(81733)
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--watch="):
@@ -71,6 +76,7 @@ func _ready() -> void:
 	_refresh_hud()
 	_project(0.0, 1.0)
 	hud.show_notice("Walk with WASD. Read the country, keep your provisions, and follow the high ground. H opens the guide.")
+	_discard_next_frame = true
 	_last_frame_msec = Time.get_ticks_msec()
 	if OS.has_feature("web"):
 		_activate_web.call_deferred()
@@ -91,7 +97,19 @@ func _process(delta: float) -> void:
 	var wall_gap: int = now - _last_frame_msec
 	_last_frame_msec = now
 	var alpha := 1.0
-	if not paused and not _controlled_test and simulation.state.player.alive:
+	var may_deliver := true
+	if OS.has_feature("web"):
+		## The page reveals and focuses the canvas only after its engine and bridge
+		## are ready. Observe that boundary before delivering any authoritative time.
+		var active: bool = bool(JavaScriptBridge.eval("document.body.dataset.game === 'ready' && !document.hidden && document.hasFocus() && document.activeElement === document.getElementById('canvas')"))
+		may_deliver = _observe_web_focus(active, int(JavaScriptBridge.eval("window.endlessSurvival.focusLossEpoch")))
+	if _discard_next_frame:
+		## The engine delta can begin while loading or paused even when a resume
+		## input arrived just before this callback. Discard that complete delivery.
+		_discard_next_frame = false
+		clock_driver.reset()
+		may_deliver = false
+	if may_deliver and not _awaiting_web_focus and not paused and not _controlled_test and simulation.state.player.alive:
 		if wall_gap > int(Clock.MAX_FRAME_SECONDS * 1000.0):
 			_pause("pause", "Paused after a long frame")
 			hud.show_notice("The watch paused after a long frame. Resume when you are ready; no unattended time was spent.")
@@ -112,14 +130,34 @@ func _process(delta: float) -> void:
 	_web_elapsed += delta
 	if OS.has_feature("web") and _web_elapsed >= 0.25:
 		_web_elapsed = 0.0
-		## A fixed read-only query handles canvas focus and hidden tabs without
-		## expanding the page's five-request gameplay/persistence allowlist.
-		if not paused and bool(JavaScriptBridge.eval("document.hidden || document.activeElement !== document.getElementById('canvas')")):
-			_pause("pause", "Paused while you were away")
 		_publish_web()
 
+func _observe_web_focus(active: bool, focus_loss_epoch: int) -> bool:
+	## The page-owned epoch is read-only: no new command or authoritative write.
+	## Unlike polling alone, it remembers a blur/refocus between rendered frames.
+	var lost_focus: bool = focus_loss_epoch != _web_focus_epoch
+	_web_focus_epoch = focus_loss_epoch
+	if not _web_focus_armed:
+		_awaiting_web_focus = not active
+		held.clear()
+		looking = false
+		moving = false
+		clock_driver.reset()
+		if active:
+			_web_focus_armed = true
+			_discard_next_frame = true
+		return false
+	## Absorb focus events while already paused, preserving the chosen modal.
+	## Neither a focused sample nor a new epoch can automatically resume play.
+	if paused:
+		return false
+	if lost_focus or not active:
+		_pause("pause", "Paused while you were away")
+		return false
+	return true
+
 func _step() -> void:
-	if paused or not simulation.state.player.alive:
+	if _awaiting_web_focus or paused or not simulation.state.player.alive:
 		return
 	previous_position = simulation.position_m()
 	var direction: Vector2 = camera.movement_direction(_movement_input())
@@ -156,7 +194,7 @@ func _movement_input() -> Vector2:
 	return Vector2(x, z).limit_length(1.0)
 
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(hud):
+	if not is_instance_valid(hud) or _awaiting_web_focus:
 		return
 	if event is InputEventKey:
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
@@ -212,7 +250,7 @@ func _input(event: InputEvent) -> void:
 		camera.rotate_view(event.relative)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if paused:
+	if paused or _awaiting_web_focus:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -221,7 +259,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera.zoom(1)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(hud) and not _controlled_test:
+	## Godot 4.5.1's Web display adapter maps canvas blur to WINDOW_FOCUS_OUT;
+	## APPLICATION_FOCUS_OUT alone only covers the native application path.
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and is_instance_valid(hud) and not _controlled_test and not paused and not _awaiting_web_focus:
 		_pause("pause", "Paused while you were away")
 
 func _pause(kind: String, title: String = "The watch is paused") -> void:
@@ -237,11 +277,16 @@ func _pause(kind: String, title: String = "The watch is paused") -> void:
 	_refresh_hud()
 
 func _resume() -> void:
+	if OS.has_feature("web"):
+		## An explicit resume acknowledges focus events accumulated while paused,
+		## including a return to the canvas immediately before this input event.
+		_web_focus_epoch = int(JavaScriptBridge.eval("window.endlessSurvival.focusLossEpoch"))
 	paused = false
 	pause_kind = ""
 	held.clear()
 	looking = false
 	clock_driver.reset()
+	_discard_next_frame = true
 	_last_frame_msec = Time.get_ticks_msec()
 	previous_position = simulation.position_m()
 	hud.close_panels()
@@ -265,7 +310,7 @@ func _interact() -> void:
 		hud.show_notice(str(nearest.get("description", "A place recorded in your field journal.")))
 
 func _start_action(kind: String, duration: int = 0) -> void:
-	if paused:
+	if paused or _awaiting_web_focus:
 		return
 	var result: Dictionary = simulation.start_action(kind, duration)
 	if bool(result.ok):
@@ -305,6 +350,7 @@ func _after_restore() -> void:
 	looking = false
 	moving = false
 	clock_driver.reset()
+	_discard_next_frame = true
 	previous_position = simulation.position_m()
 	rendered_position = previous_position
 	_last_job = str(simulation.state.exploration.job.get("kind", ""))
