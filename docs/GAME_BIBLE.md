@@ -1,15 +1,57 @@
 # Endless Survival — Game Bible
 
-**Status:** founding creative direction and gameplay contract.
+**Status:** current real-time exploration direction, updated 2026-12-08. The owner superseded the founding long-turn product model; historical rule descriptions below remain explicitly labeled.
 **Setting:** The Sounding · **Region:** the Rill Basin · **Benchmark:** Witness Nine.
 **Audience:** adults. Violence, bodily injury, scarcity and disturbing discoveries are consequential parts of the world.
-**Authority:** this document defines the intended game. The README and validation records describe what the current build actually proves. A feature appearing here is not evidence that it is implemented.
+**Authority:** this document defines the intended game. The [open-world production plan](OPEN_WORLD_PRODUCTION_PLAN.md) maps the current region, routes, implementation and quality gates. The README and validation records describe what the build actually proves. A feature appearing here is not evidence that it is implemented.
 
 > The country is sold in hours, not acres.
 
+## Current play contract — the Rill Basin expedition
+
+The game now defaults to **continuous, directly controlled exploration** in a 512 × 512 m authored region. The player walks or sprints through a shared continuous landscape, orbits a perspective camera, approaches a physical site and starts work that progresses while weather, tide and survival needs continue. There is no Enter-to-commit step, turn-ending button or synchronous travel animation after already-resolved consequences.
+
+The simulation runs at 20 fixed ticks per active real second. Forty ticks make one world minute: a day takes 48 active real minutes, and the pressure tide takes eight. Time progresses while standing still or inspecting the live nearby-work panel. Escape pause, map, journal, guide, focus loss and a frame stall greater than 500 ms stop the clock; resume spends no unattended time. Closing the game never advances it offline.
+
+### What exploration currently means
+
+Witness Nine remains the provisioning and return anchor. Four outward destinations—Cairn Ridge, North Relay, White Saltmarsh and Old Quarry—extend the landscape with authored approaches, discovered-site memory and environmental descriptions. The [coordinate plot and route plan](OPEN_WORLD_PRODUCTION_PLAN.md#2-plot-the-region-before-populating-it) distinguish implemented corridors from future route hypotheses. These destinations are the beginning of regional content, not completed quest hubs, NPC settlements or a dense final open world.
+
+Direct movement is authoritative, in integer millimetres, with normalized diagonal speed, stamina-limited sprinting, solid footprints, slope limits and restricted wading. The nearby detailed terrain and collision use the same one-metre triangle field. A worksite must be within 3.2 m and reachable without passing through solid geometry. A visual marker does not authorize work through a wall.
+
+Seeded weather fronts blend clear skies, overcast, rain, squalls and mist. Their precipitation supplies repaired catchment, wets clothing and leaves damp ground; wind, cold and wet clothing affect heat loss. Daylight changes the sun, moon, sky, local light and visibility. These are implemented regional approximations. Seasons, connected water flow, lightning hazards, detailed clothing/material thermodynamics and a complete climate are not present.
+
+### Work, supplies and persistence
+
+The existing finite salvage, forage, repair, catchment, harvest, cooking, consumption, treatment and rest rules remain useful. Work now takes fixed ticks: ten world minutes of surveying takes twenty active real seconds, and forty-five minutes of repair takes ninety. Costs and risks remain visible before starting. Starting consumables are spent once; completion materials and rewards are applied only when work finishes. Walking away, cancelling, rising brine or a dangerous interruption cannot refund spent supplies, rewind elapsed consequences or grant unfinished rewards. The historical `prepare_watch` batch is not an expedition action.
+
+Physiology still uses conservative completed-minute updates. Any movement charges that minute's exertion, and recovery requires a complete protected resting minute. A rest begun between boundaries can therefore forgo at most one recovery minute while keeping its exact tick duration. This is explicit game tuning, not precise body simulation. The two existing grazers also retain their coarse 15-minute ecological cadence.
+
+Schema 3 stores fine position, tick phase, active work, pending exposure, wetness, stamina, discoveries, resources and RNG in `user://rill-expedition.json`. Invalid saves/imports preserve the live expedition. Historical schema-1/2 watches remain separate and deliberately incompatible with the changed geography and time semantics. There is no silent defaulting of missing current fields, automatic load, autosave or offline progression.
+
+### Current controls
+
+| Control | Expedition behavior |
+| --- | --- |
+| WASD / arrow keys | Walk relative to the exploration camera. |
+| Shift while moving | Sprint while stamina permits. |
+| Right drag / mouse wheel | Orbit / zoom the follow camera. |
+| E | Interact at a reachable site; scenic discoveries provide their description. |
+| B | Toggle the nearby-work panel; the world remains live. |
+| 1 / 2 / 3 | Start drinking / eating / wound dressing when valid. |
+| X | Cancel active work; consequences remain. |
+| M / J / H | Open the paused field map / journal / guide. |
+| Escape | Close the work panel, or pause/resume. |
+| Home | Restore default camera framing. |
+| F5 / F9, native | Save / restore an expedition; browser buttons provide the browser equivalents. |
+| F10 / F11 | Hide the interface / mute sound. |
+| N after death | Begin a new expedition. |
+
+The first-session question is now **how far to range, what to secure or discover, and which way to return as conditions change**. The production bar remains demanding: meaningful journeys, credible contact/animation, clear consequences, coherent materials and measured performance. The current original assets remain provisional; a larger map and working weather do not certify AAA production quality.
+
 ## 1. The promise
 
-Endless Survival is a top-down, partially isometric survival sandbox about inhabiting a place that will continue without you. You commit to work that takes time; pressure, weather, animals and other people spend that time too. A good plan creates options. A bad decision can leave a useful shelter inaccessible, a wound neglected, a relationship damaged or a familiar route underwater.
+Endless Survival is a real-time exploration and survival sandbox about inhabiting a place that will continue without you. You move directly through the country and choose work that takes time; pressure, weather and animals spend that time too. People with persistent obligations remain a production goal. A good plan creates options. A bad decision can leave a useful shelter inaccessible, a wound neglected, a relationship damaged or a familiar route underwater.
 
 The player should remember circumstances and decisions: the hour spent carrying a stranger uphill, the equipment left behind to keep a promise, the shelter built where yesterday's map said it was safe. Resource bars support those stories. They are not the central experience.
 
@@ -92,7 +134,9 @@ The first scene should tell one small, interpretable story: Witness Nine was mai
 
 Discovery should revise assumptions. A structure presented as natural drainage may incorporate an older human intervention; a supposedly irresponsible keeper may have recorded a real change that the regional registry ignored. These are future story opportunities, not implemented branching quests.
 
-## 5. Long-turn simulation
+## 5. Historical founding long-turn simulation
+
+**Historical reference only:** sections 5.1–5.6 describe the retained M0/M1 command model and economy evidence. Free planning, synchronous dispatch, grid travel, binary rain and schema-1/2 behavior here do not govern the default expedition. The current contract above and [ADR-018 onward](DECISIONS.md#adr-018-owner-direction-changes-the-game-to-continuous-exploration) supersede them.
 
 ### 5.1 An intent, not a universal round
 
@@ -215,7 +259,9 @@ Represent cause, vulnerability and consequence. Do not use interchangeable gore 
 
 The founding environment can establish dread through exposure, silence, material evidence and difficult timing. It does not need gratuitous violence to prove the audience target.
 
-## 8. Witness Nine: founding playable environment
+## 8. Witness Nine: historical founding playable environment
+
+This section preserves the small original benchmark brief and its acceptance questions. Witness Nine now sits inside the larger expedition region; its old 66 × 58 m logical footprint is not the current world boundary.
 
 ### Spatial brief
 
@@ -253,11 +299,11 @@ The founding short loop is to inspect the place, survey pressure, choose between
 
 ## 9. Scope discipline
 
-The founding slice establishes the camera, terrain, materials, representative procedural assets, interaction boundary, initial pressure/exposure/resource loop, deterministic state and persistence. It is not proof of a production open world, final character art, human AI, deep ecology, complex wounds, multiplayer or indefinite content.
+The current increment establishes real-time traversal, a plotted bounded region, seeded weather, diurnal lighting, persistent exposure and tick-progressed work around an existing finite survival economy. It does not establish a finished AAA world, unlimited content, production character art, enterable buildings, human encounters, deep ecology, complex wounds, multiplayer or an unloaded-region simulation.
 
-The first M1 mechanical pass demonstrates two public-command policies surviving beyond seven simulated days, with finite resource accounting and mid-run save continuation. It does not establish seven days of engaging authored play. After repair, the safe-refuge routine remains dominant; recurring provision commands, incentives to leave shelter and the small ecology model still require playtesting. Rain/catchment projection, a saved-clock day/night art curve, contextual actions and recipe/store UI are presentation work whose final rendered evidence must be assessed separately.
+Historical M1 policies demonstrate that the retained command economy can survive beyond seven simulated days with resource accounting and save continuation. They do not demonstrate seven days of engaging expedition play. The earlier safe-refuge strategy and repetitive provision burden remain design risks; continuous travel changes the context and needs its own human session review.
 
-Future expansion should first strengthen this place: improve one creature, make a second meaningful route, introduce one human with a schedule and obligation, or add a material interaction that changes the current decisions. A new biome or feature is justified only when the existing slice cannot answer the next design question.
+The [production plan](OPEN_WORLD_PRODUCTION_PLAN.md) sequences authored route/content review, locomotion and contact, a stronger shelter/shoreline benchmark, target hardware, and later physical/social depth. Improve complete journeys and visible causes before multiplying biome, recipe or mission counts. Rendering residency is implemented; a second persistent simulation region still needs its own conservation and catch-up design.
 
 ## 10. How this bible changes
 

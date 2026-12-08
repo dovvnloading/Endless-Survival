@@ -1,5 +1,7 @@
 # Browser and preparation pass — validation record
 
+> Historical turn-based checkpoint. The default expedition now uses continuous real-time movement and schema-3 saves. See [current expedition validation](EXPEDITION_VALIDATION.md) and [production plan](OPEN_WORLD_PRODUCTION_PLAN.md); results below remain evidence for their original revision only.
+
 **Date:** 2026-12-07. **Engine:** official Godot Standard 4.5.1, `f62fdbde1`. **Content:** `sounding-basin-v2`. **Save schema:** 2. **Seed:** 81733.
 
 This pass adds a static browser edition and a bounded preparation command. It preserves the native scene, save format, rates and resource budgets. M1 remains open: production art, target-hardware performance and engaging first-week human play remain unaccepted. The [earlier provisioning record](VALIDATION.md) remains historical evidence.

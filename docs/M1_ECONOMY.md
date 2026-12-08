@@ -1,5 +1,7 @@
 # M1 — Witness Nine Provisioning Economy
 
+> Historical turn-based checkpoint. The default expedition now uses continuous real-time movement and schema-3 saves. See [current expedition validation](EXPEDITION_VALIDATION.md) and [production plan](OPEN_WORLD_PRODUCTION_PLAN.md); results below remain evidence for their original revision only.
+
 **Status:** first mechanical pass and bounded watch preparation verified locally, 2026-12-07. M1 remains open.
 
 **Executable sources:** [world constants](../src/content/world_definition.gd), [simulation](../src/simulation/simulation.gd), [provisioning](../src/simulation/provisioning.gd), [first-week scenario](../tests/first_week.gd).

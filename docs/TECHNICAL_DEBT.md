@@ -1,6 +1,22 @@
 # Endless Survival — Technical Debt and Open Gates
 
-**Updated:** 2026-12-07. This register includes deliberate foundation limits as well as defects. An item is not a promise to add a system; it records why the present implementation has a boundary and what would justify changing it.
+**Current expedition update: 2026-12-08.** The real-time production plan supersedes the founding turn-based scope. This section records the current interpretation of affected debt; the older detailed register below preserves its historical context.
+
+| Area | Expedition status and next acceptance |
+| --- | --- |
+| Clock, travel and streaming | Continuous 20 Hz traversal, bounded terrain/scenery residency and exact local collision are implemented. Validate native target-hardware latency and streaming frame costs; there is no unloaded-region simulation or persistent terrain editing. |
+| Weather and wetness | Seeded blended fronts, clothing saturation, ground dampness and shared precipitation effects replace the old fixed rain schedule in the default runtime. They remain regional approximations; cloud/air/fluid physics and spatial rain shadows are unimplemented. |
+| Survival precision | Survival resolves conservatively by completed minute. Pending wet/exertion exposure survives saves; a midminute rest can forgo at most one minute of recovery. Fractional physiology and meaningful human expedition balance require further work. |
+| Persistence | Strict schema 3 stores continuous position and work progress in a separate expedition slot. Historical turn saves are rejected rather than silently migrated. Multi-slot backup/recovery and a cross-platform replay matrix remain open. |
+| Visual craft | New procedural terrain, atmospheric shaders, wet response and wind are integrated. The 13 retained GLBs, animal motion, work animation, interiors and environmental audio remain provisional; no production art approval follows from shader or import success. |
+| World content | Four outward routes and discoveries are implemented. Distinct distant work, encounters, shared ecological resources and the proposed western connecting leg require authored content and acceptance. |
+| Platform | Headless deterministic/application coverage and web structural export are distinct from actual rendered and browser acceptance. See EXPEDITION_VALIDATION.md for observed evidence. Target-GPU and exported native executable gates remain open. |
+
+See [OPEN_WORLD_PRODUCTION_PLAN](OPEN_WORLD_PRODUCTION_PLAN.md) for ownership, sequencing and measurable exit criteria.
+
+## Historical foundation register
+
+**Updated at the founding checkpoint:** 2026-12-07. This register includes deliberate foundation limits as well as defects. An item is not a promise to add a system; it records why the present implementation has a boundary and what would justify changing it.
 
 **Priority:** P0 blocks the next milestone's acceptance; P1 is needed for the next complete gameplay slice; P2 is deferred until a specific scale or content need exists. No item is closed by adding a feature flag or declaring an engine capability.
 

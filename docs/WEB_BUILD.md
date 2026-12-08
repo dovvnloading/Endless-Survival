@@ -1,89 +1,60 @@
-# Witness Nine — browser edition
+# Endless Survival — Browser expedition
 
-**Play:** https://dovvnloading.github.io/Endless-Survival/
+**Current branch contract: 2026-12-08.** The default game is continuous real-time exploration. Earlier browser evidence in [WEB_VALIDATION](WEB_VALIDATION.md) belongs to the historical turn-based build; it does not certify this new runtime. The public Pages URL follows `main`, so an unmerged branch does not replace the published game.
 
-The browser edition packages the same Godot scene, deterministic simulation and schema-2 saves as the native project. GitHub Pages serves static files. There are no game accounts, backend services or remote save uploads. Desktop keyboard and mouse are the current interaction target; a responsive launch screen does not establish touch-game support.
+## Controls and clock
 
-## Keep the first watch
+Choose **Enter Witness Nine** on the launch screen. In the game, use **WASD / arrows** to walk, **Shift** to sprint, **right drag** to orbit and the **wheel** to zoom. Approach a site and press **E** to interact or **B** for its work list. **1 / 2 / 3** drink, eat or dress a wound. **X** or movement cancels work. Time continues during movement, idling and work; there is no Enter-to-commit step.
 
-Choose **Enter Witness Nine** and wait for the loading bar and first rendered frame. Select **Sounding** in the game to plan a crossing to the mast. Inspect the duration, then press **Enter**. Select it again to read the tables. The pressure forecast gives you a basis for judging the exposed cargo and reed ground.
+**M** opens the field map, **J** the journal, **H** the guide and **Escape** the pause menu. These reading menus stop time. The site-work list remains live. Focus leaving the game canvas, a hidden tab or an excessive frame gap requests an explicit pause and clears movement. Resume starts without accumulated unattended time. Native input tests cover the shared policy; actual browser lifecycle acceptance remains a separate gate.
 
-Recover the cargo's fittings and gather reed bundles. At the gauge-house, repair the roof so rain can replenish its finite cistern. Drawing water transfers stored measures into your carried supply. Harvest roots, then cook them at shelter using a reed bundle. These are finite resources and time-consuming jobs; planning them does not stop their consequences once committed.
+Browser shortcuts retain their usual behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
-**Prepare + rest** is available at shelter for 30 minutes, two hours or six hours. It quotes the minimum carried drinks and meal needed to finish with at least 18% water and food, then the rest itself. A drink costs two minutes; a meal costs four. The quoted total includes them. Review the supply cost and warnings, then commit once. The sequence stops on danger, preserves elapsed consequences and never spends items for steps that did not begin. It does not draw from the tank, harvest, cook, dress wounds or repeat itself.
+## Saved expeditions
 
-| Control | Effect |
-| --- | --- |
-| Left click ground / landmark | Inspect or plan; no time passes. |
-| Enter / Commit | Resolve the reviewed intent. |
-| 1–4 | Select shelter, sounding mast, cargo or reeds. |
-| Middle / right drag | Pan the camera. |
-| Q / E; mouse wheel | Orbit; zoom. |
-| F / Home | Follow the surveyor / reset the view. |
-| Space | Plan a 15-minute wait; Enter still commits. |
-| J / H | Field notes / field guide. |
-| M | Toggle foundation audio. |
-| N after death | Start a new watch. |
-| Fullscreen in the page toolbar | Expand the game and its tools. |
-| Shift + Tab from the game | Move keyboard focus to the browser watch tools; Tab navigates those buttons. |
+**Save** writes the current expedition, including active work, to the schema-3 browser-local slot `user://rill-expedition.json`. **Load** validates and restores that slot. Reloading the page begins a fresh expedition until Load is chosen; it does not erase the saved slot. There is no offline progression.
 
-Browser reload shortcuts retain their browser behavior. Use on-screen Save and Load in the web build. Click the game to return keyboard focus after using browser controls. The initial engine load is substantially larger than the launch page; a slow connection may need time.
+**Export** downloads `endless-survival-expedition.json`. **Import** selects a portable file, validates its size, schema, content identity, complete state and integrity, then replaces the live expedition in one operation. Rejected input leaves live state unchanged. A successful import does not overwrite the saved slot until Save is selected. Historical turn-based watches are rejected explicitly; their format describes different time and movement semantics.
 
-## Saved watches
+The picker rejects files above 256 KiB before reading them, and the decoder has its own byte cap. Browser storage may be unavailable or cleared. A portable export is a separate copy; confirm its download before relying on it. Native and web use the same decoder, but cross-platform replay and actual browser picker/download behavior require explicit acceptance.
 
-**Save** writes the current watch to one browser-local slot through Godot's `user://` storage. **Load** explicitly restores that slot. Starting or reloading the page begins a fresh watch and does not erase the saved one. There is no background or offline simulation.
+## Build and serve
 
-**Export** downloads `endless-survival-watch.json`. **Import** opens a selected file, checks its entire schema, values, content identity and integrity digest, then replaces the live watch in one operation. A rejected file leaves the live watch and pending plan unchanged. A valid import clears the old plan but does not replace the saved browser slot until you choose Save. The native and web editions use the same format; cross-platform deterministic replay is a separate, unaccepted gate.
-
-The picker rejects files above 256 KiB before reading them, and the shared decoder enforces its own byte cap. File contents stay on the player's device. Browser storage can be unavailable or cleared; portable exports are the separate path for carrying a watch between browser profiles or preserving it outside that storage. Confirm that the file is present before relying on it. The [current validation record](WEB_VALIDATION.md) distinguishes tested browser-local restoration from the still-open browser-file round-trip. A successful browser-storage capability check is not a guarantee against later eviction or data clearing.
-
-## Reproduce a web build
-
-From a fresh checkout with Python 3.10+:
-
-```sh
+```bash
 python3 tools/bootstrap.py
 python3 tools/validate.py
 python3 tools/export_web.py
 python3 -m http.server 8000 --directory build/web
 ```
 
-Open `http://localhost:8000/`. Serve the files over HTTP; opening `index.html` through a filesystem URL is not supported. An existing exact-version engine can be passed with `--godot /absolute/path/to/godot` to each project tool.
+Open `http://localhost:8000/`. The game needs HTTP serving, WebAssembly and WebGL 2. The pinned exporter uses **Godot 4.5.1 Standard**, the single-threaded Compatibility template, no native extensions and no service worker. It does not require cross-origin-isolation headers. The launch page reports missing capabilities and load failures.
 
-The exporter uses **Godot 4.5.1 Standard**, the single-threaded Compatibility template, no native extensions, and no service worker. It does not need cross-origin-isolation headers. WebGL 2 and WebAssembly must be available. The launcher checks the official engine's missing-feature list and reports failures instead of leaving an empty canvas.
+First acquisition verifies the pinned official release manifest and full upstream export-template archive, extracts the two single-threaded web templates, verifies their hashes, then removes the large archive. The initial upstream archive is approximately 1.36 GB; retained templates total approximately 19.4 MB. Subsequent builds recheck their compact hashes. Caches, profiles and generated output are ignored by Git.
 
-First acquisition verifies Godot's pinned official release manifest and the full **1.36 GB** upstream export-template archive. It extracts and verifies only the two single-threaded Web ZIPs, totaling approximately **19.4 MB**, then removes the large archive. Subsequent builds recheck both compact hashes. Templates, engine downloads, profiles and output are ignored by Git. The release build is the default; `--debug` selects the separately pinned debug template.
+The exporter stages the full page, validates WASM/PCK signatures, compares runtime files with the verified template, checks relative asset references and records exact hashes/sizes before replacing `build/web`. An unsuccessful export preserves previous output. `reports/local/web-build.json` is structural evidence, not browser-play acceptance.
 
-The exporter stages the complete page, checks the WASM header and PCK, compares the actual runtime files against the verified official template, validates generated file sizes and relative asset references, and only then replaces `build/web`. An unsuccessful export keeps the previous output. Do not rename individual Godot outputs or move `index.pck` away from its generated siblings.
-
-`reports/local/web-build.json` records exact file hashes and sizes, the contract, official references and build result. This is structural evidence; it explicitly does not certify browser interaction or deployment.
-
-## Source boundaries
+## Boundaries
 
 | Source | Responsibility |
 | --- | --- |
-| `web/shell.html`, `site.css`, `site.js` | Launch/load/error presentation, canvas sizing, browser controls and file picker/download. |
-| `src/presentation/web_bridge.gd` | Web-only adapter retaining one JS callback; allowlisted requests and read-only UI summary. |
-| `src/main.gd` | Connect browser requests to the existing save/load/help operations and refresh presentation. |
-| `src/persistence/save_store.gd` | Validate portable or disk text before replacing the live state. |
-| `src/simulation/` | All authoritative rules, command costs, time, resources and RNG. |
-| `tools/export_web.py`, `export_presets.cfg` | Pinned template acquisition and reproducible static release. |
+| `web/shell.html`, `site.css`, `site.js` | Loading/error UI, canvas sizing, accessible page tools and portable-file controls. |
+| `src/presentation/web_bridge.gd` | Web-only adapter with five allowlisted requests and a read-only summary. |
+| `src/expedition_main.gd` | Requests, explicit focus/hidden-tab pause, restore projection and summary publication. |
+| `src/persistence/expedition_store.gd` | Whole-state validation, schema-3 integrity and atomic replacement. |
+| `src/simulation/` | Authoritative time, travel, work, survival and seeded weather. |
+| `tools/export_web.py`, `export_presets.cfg` | Reproducible static build and pinned templates. |
 
-The page exposes only save, load, export, import and help requests. Its status output mirrors the clock, turn and selected visible condition/storage values for accessibility and inspection; it cannot dispatch arbitrary simulation commands or mutate state. Startup waits for both engine startup and the bridge's first-rendered-frame readiness. Native builds never obtain a JavaScript interface.
+The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather and selected condition/storage values for accessibility and inspection. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
 
-Canvas resize policy 0 lets the page reserve space for its toolbar without covering the in-game HUD. Backing resolution follows the stage, with device pixel ratio capped at 1.5. This is a browser presentation setting, not a simulation change or a frame-rate claim. The launch image is the retained native neutral inspection capture and is labeled as such.
+Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is a presentation policy, not a performance claim. The existing launch artwork remains a labeled historical native inspection capture until a new accepted composition replaces it.
 
-## GitHub Pages deployment
+## Distribution and acceptance
 
-Repository **Settings → Pages → Source** is set to **GitHub Actions**. `.github/workflows/pages.yml` runs full validation and a release Web export, uploads the verified static directory, and deploys it from `main`. Pull requests build and preserve evidence without deploying. Actions are pinned to immutable commits; build has read-only repository contents, while the separate deployment job receives only Pages write and identity-token permissions.
+`.github/workflows/pages.yml` validates and exports pull requests, preserving their artifacts. Only `main` deploys to GitHub Pages; opening a draft PR does not publish. Runtime paths are relative to support `/Endless-Survival/`. Actions are pinned to immutable revisions, and deployment permissions are separate from read-only build permissions.
 
-The project path is `/Endless-Survival/`; runtime assets use relative URLs, with no assumption that the game is at the domain root. There is no service-worker cache to update or purge. Use the **Build and deploy browser edition** Actions run to inspect build/deployment failures; an uploaded artifact alone does not prove the public URL works.
+For this expedition, an actual browser review must cover walking and sprinting, camera control, work cancellation/completion, map/journal pause, canvas/tab focus changes, resize/fullscreen, midtask save/reload/load, portable-file round-trip and invalid-import preservation. Record browser, viewport, revision and console errors. The current [expedition validation](EXPEDITION_VALIDATION.md) identifies completed and pending gates.
 
-## Acceptance boundaries
-
-Preserve the native interaction suite and deterministic policy tests. After a browser-facing change, inspect the actual published render, plan and commit commands, exercise preparation, save/reload/load, and portable-file failure behavior. Inspect browser errors and test resize/fullscreen. Record the actual browser, viewport, deployment revision and any unresolved limitation in the validation record.
-
-Desktop GPU performance, production art, a human first-week playtest, touch controls, broad browser coverage, audio listening and comprehensive accessibility remain separate gates. The shared simulation's success does not close them.
+Production art, target-GPU performance, human balance/playtesting, audio listening, accessibility and broader browser/OS coverage remain separate acceptance work.
 
 ## Primary platform references
 

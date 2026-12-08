@@ -2,179 +2,125 @@
 
 ### A country borrowed in hours.
 
-**Endless Survival is a mature, long-turn sandbox survival game in development.** Its first playable foundation is **Witness Nine**, a public sounding station in the Rill Basin. Cold mineral brine rises through the ground on pressure tides. Communities still trade, govern and dispute the country; safe passage is measured in hours. You are one person keeping a neglected watch.
+**Endless Survival is now a directly controlled, real-time exploration and survival game in development.** Walk through a 512 × 512 metre region of the Rill Basin, follow the high ground, watch daylight and weather change, and return to Witness Nine before exposure and dwindling provisions make the journey harder.
 
-This repository establishes a native game, deterministic simulation, original asset workshop and living design authority. It is an early foundation with an ambitious quality target. It is **not a completed survival game or an approved AAA art benchmark**. Known limitations and failed or pending production gates are part of the project record.
+The expedition is the default scene. **WASD moves immediately. There is no turn-ending or Enter-to-commit interaction.** The world continues while you walk, stand still, gather, repair, drink or rest. The map, journal, guide and pause menu stop the clock; focus loss also pauses it.
 
-**[Play Witness Nine in your browser](https://dovvnloading.github.io/Endless-Survival/)** · Desktop keyboard and mouse. Choose **Enter Witness Nine**, select a landmark or ground, then press **Enter** to commit a reviewed plan. The browser edition runs the same simulation and original scene. [Browser controls, saves and build instructions](docs/WEB_BUILD.md).
+This is a substantial playable systems increment toward the requested production standard. The existing characters, buildings, wildlife and audio remain provisional. Current evidence does not certify AAA art, finished motion, target-hardware performance or a complete open-world game.
 
-![Witness Nine at the opening low tide, captured from the running game](docs/media/m1-witness-nine-low.png)
+**[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Spatial plot](docs/media/rill-basin-expedition-plan.svg)** · **[Expedition validation](docs/EXPEDITION_VALIDATION.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
-Actual native Compatibility game capture, seed 81733. [The same place at high water](docs/media/m1-witness-nine-high.png) · [Repaired shelter in the rain](docs/media/m1-witness-nine-rain.png) · [Neutral shelter inspection](docs/media/m1-witness-nine-detail.png) · [Measured validation and art critique](docs/VALIDATION.md).
+![Coordinate-accurate plan of the Rill Basin expedition](docs/media/rill-basin-expedition-plan.svg)
 
-## Play the founding scene
+The plot places the eight sites, four authored outward routes, exact region extent and station footprint. Its dashed western connection is proposed and remains outside the verified routes. It is a design diagram, not a game screenshot.
 
-### Browser edition
+## Play the expedition
 
-The [GitHub Pages build](https://dovvnloading.github.io/Endless-Survival/) uses the Compatibility renderer with WebGL 2. Its first load downloads the engine and game assets; the launch screen reports progress. Use a current desktop browser with hardware acceleration. Mobile/touch controls and broad browser/device acceptance remain open.
-
-The published Chrome build has been exercised through movement, surveying, long preparation, fullscreen, the field guide and browser save/reload/load, including a 1280×800 layout check. Portable-file transfer remains a separate open browser gate. [Observed browser results and captures](docs/WEB_VALIDATION.md#published-browser-acceptance).
-
-**Save** keeps one watch in this browser. **Load** restores it after returning or reloading; the game starts a fresh watch until you explicitly load. **Export** downloads a portable JSON watch, and **Import** validates and opens that file without overwriting the saved browser slot. Save again to replace that slot. Browser storage may be cleared or unavailable, so keep portable copies of watches you want to retain. Time advances only through committed actions, including after returning to the page.
-
-At shelter, **Prepare + rest** quotes the carried water and meal needed before a 30-minute, two-hour or six-hour rest. Inspect its full duration and supplies before committing. It uses the same physical actions as manual drinking, eating and resting; it cannot draw water, cook, or treat bleeding for you.
-
-### Requirements
-
-- **Godot 4.5.1 Standard**, exact official build `4.5.1.stable.official.f62fdbde1`. No .NET runtime, asset-store package, account, backend or paid service is required.
-- **Python 3.10+** for the standard-library-only development tools.
-- A desktop display and OpenGL 3.3-capable driver for the validated Compatibility renderer. Forward+ is an opt-in development tier requiring appropriate hardware; its production acceptance remains pending.
-- Blender **4.3.2** only if rebuilding original meshes and texture sources. Import-ready assets are committed.
+The current work lives on `codex/realtime-open-world` until integrated. The existing [public Pages site](https://dovvnloading.github.io/Endless-Survival/) follows `main`; a branch or pull-request build does not update it.
 
 ```bash
 git clone https://github.com/dovvnloading/Endless-Survival.git
 cd Endless-Survival
+git checkout codex/realtime-open-world
 python3 tools/bootstrap.py
 python3 tools/play.py
 ```
 
-On Windows, use `python` if `python3` is not available. Bootstrap verifies the official release manifest and archive hashes before extracting the editor. Engine, import data and development-profile saves stay outside tracked source.
+### Requirements
 
-If you already have the pinned editor:
+- **Godot 4.5.1 Standard**, exact official build `4.5.1.stable.official.f62fdbde1`. Bootstrap acquires and verifies it. No .NET runtime, asset-store package, backend or paid service is needed.
+- **Python 3.10+** for the standard-library development tools. On Windows, use `python` when `python3` is unavailable.
+- A desktop display and OpenGL 3.3-capable driver for the default Compatibility renderer. Forward+ is available for development with `python3 tools/play.py --renderer forward_plus`; its production and hardware acceptance remains open.
+- Blender **4.3.2** only to rebuild the existing original asset recipe. Import-ready models are committed.
 
-```bash
-python3 tools/bootstrap.py --godot /absolute/path/to/godot
-python3 tools/play.py --godot /absolute/path/to/godot
-```
+For an existing pinned editor, pass `--godot /absolute/path/to/godot` to the tools. `python3 tools/play.py --editor` opens the project editor. Bootstrap supports Linux x86_64/arm64 and Windows x64 acquisition; the exercised automated environment is Linux x86_64. Other platforms need their own acceptance runs.
 
-Open the project editor with `python3 tools/play.py --editor`, or import `project.godot` in the pinned Godot editor and press **F5** to run. Native macOS bootstrap/validation automation has not been verified; use the official 4.5.1 macOS editor manually. Automated acquisition supports Linux x86_64/arm64 and Windows x64; only Linux x86_64 has been exercised in the founding validation environment.
+### Your first expedition
 
-For a hardware review of the intended advanced lighting tier:
+You begin beside Witness Nine at 16:10 with carried provisions. Walk to the sounding mast and press **E** to read it. Surveying takes 20 active real seconds at the current clock scale. You can look around while the task proceeds; moving or pressing **X** stops it.
 
-```bash
-python3 tools/play.py --renderer forward_plus
-```
+Use **M** to inspect the terrain-derived field map. Select a waypoint, return to the world and follow the compass bearing. Cairn Ridge lies northwest, the relay northeast, the saltmarsh southeast and the quarry southwest. Their authored approach routes are approximately 169–184 metres long. Discoveries are recorded as you reach them; the distant sites currently provide exploration and orientation, with additional work and encounters planned.
 
-Compatibility is the reproducible default. Switching renderers is an experiment, not evidence that the Forward+ art gate has passed.
+The original survival loop remains physical and finite. Recover the cargo fittings, gather reeds, repair the catchment, draw water from its cistern, harvest roots and cook at the refuge. Approach a site and press **B** for its available work, duration, costs and warnings. Inventory shortcuts begin real work immediately. Completed work grants its reward once; cancelled work keeps elapsed consequences and items already spent.
 
-The play and rendered-validation launchers refresh incremental imports before starting the game, including newly added GLBs after a repository update. A sidecar file alone does not guarantee that its imported scene exists in a particular checkout.
-
-### Your first watch
-
-Start by choosing **Sounding**. The first selection plans a route to the mast. Review its duration, then press **Enter** to commit. Select the mast again when you arrive to read its pressure and weather tables. Consider whether you have time to recover the stranded cargo before returning to the gauge-house. Try another watch in which you delay first: the same geography becomes a different decision as the brine rises.
-
-The shelter now has a repairable catchment and a sealed cistern with two measures of clean water. Recover the cargo's three fittings and gather reed bindings to repair it. Each completed 90 minutes of rain then yields one water, up to six stored. At the reeds, **Harvest roots** supplies food that must be cooked at the shelter using a reed bundle. Select a landmark to expose its work controls; each button previews the job before Enter commits it. Prepare food and water before choosing a longer rest.
-
-Planning and camera movement are free. Committing an action advances the world minute by minute. The tide, physiology and grazers continue during that time. The simulation does not punish time spent reading the interface or time away from the game.
+Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
 
 | Control | Effect |
 | --- | --- |
-| Left click ground | Preview a route; no time passes. |
-| Enter | Commit the selected valid intent. |
-| 1 / 2 / 3 / 4 | Select shelter / sounding mast / cargo / reeds; travel if distant, work if nearby. |
-| Space | Plan a 15-minute wait. |
-| Mouse wheel | Zoom. |
-| Middle or right drag | Pan. |
-| Q / E | Rotate the camera. |
-| F / Home | Center on the surveyor / restore the benchmark camera. |
-| Escape | Cancel the plan without spending time. |
-| J / H | Toggle field notes / open the field guide. At compact window sizes, notes and site work share the left panel area. |
-| Tab | Move keyboard focus between interface controls. |
-| F5 / F9 (native) | Save / restore the recorded watch. Use the page Save / Load controls in the browser edition. |
-| M / F10 | Mute sound / hide the interface. |
-| N after death | Begin a new watch. |
+| WASD / arrow keys | Walk relative to the camera. |
+| Shift while moving | Sprint while stamina permits. |
+| Hold right mouse button and drag | Orbit the follow camera. |
+| Mouse wheel / Home | Change camera distance / restore the default camera. |
+| E | Begin the nearby site's main work, or read a discovered landmark. |
+| B | Open site work. The world continues while this panel is open. |
+| X / movement | Cancel active work; already spent supplies remain spent. |
+| 1 / 2 / 3 | Drink / eat / dress a wound. |
+| M | Field map and waypoint; world paused. |
+| J / H | Journal / field guide; world paused. |
+| Escape | Close site work, pause, or resume. |
+| F5 / F9 in native build | Save / restore the expedition. Browser builds use the page controls. |
+| F10 / F11 | Hide the interface / mute provisional audio. |
+| N after death | Begin a new expedition. |
 
-The action panel also offers waiting, eating, drinking and dressing a wound. Actions report their costs, spending time and invalidity before commitment. Surveying takes 10 minutes; salvage 20; gathering reeds 15; roof repair 45; drawing water 5; harvesting roots 20; cooking 15; eating 4; drinking 2; dressing a wound 5. Sheltered rest offers 30 minutes, two hours or six hours. Food and water needs continue during rest; falling reserves can interrupt a long rest. Movement cost follows distance and ascent. If conditions interrupt work, elapsed consequences and consumed supplies remain; unfinished work does not grant completion rewards.
+## What is implemented
 
-### Save behavior
+| System | Current behavior |
+| --- | --- |
+| Continuous traversal | Fixed 20 Hz simulation, millimetre position, normalized camera-relative input, stamina-limited sprint, swept solid/slope/depth checks and terrain-following feet. |
+| Regional geography | A bounded 0.262144 km² authored region, eight sites, four verified outward routes, a shared height/collision definition, and a terrain-derived navigation map. |
+| Terrain and scenery residency | A 5 × 5 terrain window with near detail, coarse outer coverage and a horizon; a bounded 3 × 3 scenery window. New coverage exists before its detailed replacement is queued. |
+| Day and night | Authoritative clock drives sun, moon, sky, stars, ambient light and fog. Loading snaps the environment to saved time. |
+| Weather | Seeded, blended clear/overcast/rain/storm/fog fronts; wind, cloud cover and precipitation project into sky, vegetation and rain. The same rain sample affects exposure and collection. |
+| Wetness and water | Persistent clothing and ground wetness, drying, depth-aware water coloring, and pressure-tide movement constraints. This is a regional approximation, not fluid simulation. |
+| Survival work | Tick-progressed tasks, finite supplies, conserved transfers, interruption, completion feedback, and exact midtask save continuation. |
+| Lifecycle | Explicit pause/focus policy, cleared input on resume, bounded catch-up, no offline progression and separate expedition saves. |
 
-The game uses one explicit watch slot, `user://sounding-watch.json`. In the native edition, F5 replaces that slot through a validated staging write and atomic rename; F9 validates the entire envelope before replacing live state. The browser uses its page Save / Load buttons. There is no automatic load, autosave or offline time advancement in this foundation.
+These features establish testable relationships between the visible world and its rules. They do not imply enterable buildings, convincing animal motion, physical clouds, fully simulated ecology or production animation. The [production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md) specifies those later gates and the engineering needed for them.
 
-The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch.
+## Save behavior
 
-Save schema **2** accepts the current `sounding-basin-v2` terrain and upgrades fully valid schema-1 saves from that same terrain revision. Migration preserves existing time, conditions, inventory, journal and RNG, then initializes the new provisioning fields: nutrition 80%, no raw roots, a broken catchment, two stored water, zero collection progress and one accessible root patch. It does not grant retroactive rain or harvests. The older `sounding-basin-v1` terrain and unknown future schemas remain incompatible.
+The expedition uses schema **3**, content identity `rill-basin-expedition-v1`, and the explicit native slot `user://rill-expedition.json`. It saves fine position, subminute time, pending exposure, active-work progress, discoveries, stamina, saturation and the inherited survival state. Loading validates the complete snapshot before replacing live state. Disk writes stage and atomically replace the slot.
 
-## What is established
+Historical schema-1/2 turn-based watches are deliberately rejected by the expedition decoder. Their separate `user://sounding-watch.json` slot remains available to the historical scene. It is unsafe to relabel an old save as an expedition: movement, clock and action contracts changed. No autosave, automatic load or offline catch-up is implied.
 
-- Native 3D orthographic presentation with pan, orbit and zoom; continuous terrain and physical elevation shared with navigation; changing water height and wet ground response.
-- An original gauge-house with visible broken/repaired guttering, cistern gauge and mounted lantern; sounding mast, cargo, geological forms, reeds, tree, surveyor and grazer; embedded PBR maps, meter-scale provenance and reproducible Blender source. The surveyor has an original rig with idle/walk clips.
-- Integer-minute command resolution, deterministic A*, persistent RNG, a 240-minute pressure tide, exposure, cold, hydration, nutrition, fatigue, bleeding, health, shelter effects, finite storage, replenishing harvest stock and autonomous grazer relocation.
-- Catchment repair, scheduled rain collection, water transfer, root harvesting/cooking, meals and longer rests. Saved world time drives the rain and day/night presentation; the weather schedule is an authored benchmark, not a climate simulation.
-- Preview/commit interaction, contextual work controls, scrollable field notes, forecast discovery, safe failure paths, strict save/load validation with a tested historical migration, and a bounded state journal.
-- Headless behavioral tests, a CPU simulation benchmark, asset integrity gates, standalone resource-pack validation and an actual rendered interaction smoke procedure.
-- Original procedural ambient/feedback audio as a provisional acoustic sketch. Automated visual runs use a Dummy audio driver and do not establish listening quality.
+The Python launcher isolates development preferences and saves under `tools/.cache/userdata`. In the browser, **Save / Load** use browser-local storage; **Export / Import** transfer a portable expedition file. Import validates before replacing live state and does not overwrite the saved slot until Save is chosen. See [WEB_BUILD](docs/WEB_BUILD.md) for precise behavior and current platform limits.
 
-The seed and content are fixed for this benchmark. It is a deliberately small authored place, with roughly 66 × 58 m of logical ground and surrounding decorative geography. It is not a procedural infinite world.
-
-## Validate and reproduce
+## Verify and review
 
 ```bash
-# Import/parse, asset integrity, simulation regressions, seven-day policies, CPU benchmark,
-# export a data pack, and launch that pack from an empty resource root.
 python3 tools/validate.py
-
-# Actual native rendering and injected input; requires a working display.
-python3 tools/render_smoke.py
-
-# Asset hashes, provenance, real GLB geometry and declared bounds only.
-python3 tools/validate.py --assets-only
-
-# Rebuild original art sources; ordinary play does not require Blender.
-blender --background --factory-startup --python tools/generate_assets.py
+python3 tools/render_expedition.py
+python3 tools/export_web.py
 ```
 
-All engine-facing tools accept `--godot /absolute/path/to/godot`. Machine-readable reports and logs go to `reports/local/`. `render_smoke.py` captures low water, high water and a repaired rainy watch. It injects mouse/keyboard input, exercises the provisioning loop and integrated save/load, checks HUD bounds and visible infrastructure, and records the renderer, device, resolution and frame distribution. A headless test does not substitute for viewing those images.
+The first command verifies original asset integrity, imports resources, runs historical and expedition regression suites, exercises first-week conservation policies, measures the historical command workload, exports a resource pack and launches that pack from an isolated resource root. The expedition checks cover time delivery, movement, weather, exposure, jobs, strict saves, world geometry and actual application input.
 
-The seven-day policies use public commands without state grants. They test two viable opening orders, a roof-neglect control and save/reload continuation; their repeated invariant observations are not separate human playtests. Read [M1_ECONOMY](docs/M1_ECONOMY.md) for the measured resource budget and the still-dominant safe-refuge routine.
+The second command needs a real display or Linux `xvfb-run`. It runs the default scene with an actual renderer, injects input, delivers declared accelerated fixed-step scenarios, and writes opening, map, dusk, night, rain and ridge PNGs alongside a machine-readable report. Its software-runner frame times are not a target-GPU performance result. Inspect the images independently of the test count.
 
-The validation pack is `build/EndlessSurvival.pck`. Successful [GitHub Actions runs](https://github.com/dovvnloading/Endless-Survival/actions/workflows/validate.yml) attach that pack and their validation evidence. Run the pack with the matching Standard engine:
+The web exporter builds a static Compatibility/WebGL 2 edition. Structural export success does not establish browser interaction, background-tab behavior or portable-file transfer. The [current expedition validation record](docs/EXPEDITION_VALIDATION.md) distinguishes completed checks from remaining acceptance. Earlier [M1](docs/VALIDATION.md) and [browser](docs/WEB_VALIDATION.md) reports describe the historical turn-based revision.
 
-```bash
-/absolute/path/to/godot --main-pack /absolute/path/to/EndlessSurvival.pck
-```
+GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests. Pages deployment is restricted to `main`. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 
-Native Linux/Windows export presets are present. A distributable executable also needs the official matching export templates and a separate exported-build review; the resource-pack gate does not claim those executable exports have been exercised.
+## Architecture and production authority
 
-GitHub Actions runs the same content/core/pack gates, with checksum-pinned tooling and immutable action references. Art acceptance and target-GPU profiling require separate evidence. See [validation evidence](docs/VALIDATION.md) for the observed run, renderer and limitations.
-
-## Architecture at a glance
-
-| Boundary | Responsibility |
+| Source or document | Responsibility |
 | --- | --- |
-| `src/simulation/` | Authoritative command validation, integer time, physiology, ecology and routing. No scene/input/audio dependencies. |
-| `src/content/` | Shared terrain, world constants, sites and collision footprint. |
-| `src/persistence/` | Versioned envelopes, strict validation, integrity and atomic save replacement. |
-| `src/presentation/` | Terrain/asset projection, animation, camera, UI and audio. Reads state and emits intent. |
-| `src/main.gd` | Composition, input orchestration and integrated rendered smoke scenario. |
-| `assets/`, `tools/generate_assets.py` | Import-ready art, editable deterministic recipe, material sources and provenance. |
-| `tests/`, `tools/`, `.github/workflows/` | Regression evidence, reproducible workspace and build gates. |
+| `src/expedition_main.gd`, `src/application/` | Input, focus/pause lifecycle, fixed clock delivery and composition. |
+| `src/simulation/expedition.gd`, `weather.gd` | Authoritative continuous travel, work, time, weather and survival consequences. |
+| `src/content/expedition_world.gd` | Shared terrain, sites, routes, scenery records and physical boundaries. |
+| `src/persistence/expedition_store.gd` | Strict versioned snapshots, integrity and transactional restoration. |
+| `src/presentation/expedition_*`, `field_map.gd` | Read-only projection, bounded terrain/scenery, atmosphere, camera and field UI. |
+| [AGENTS](AGENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md) | Operating contract and current implementation boundaries. |
+| [Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md), [ROADMAP](docs/ROADMAP.md) | Spatial scope, file-level execution plan, production sequence and measurable acceptance. |
+| [GAME_BIBLE](docs/GAME_BIBLE.md), [ART_BIBLE](docs/ART_BIBLE.md) | World intent, craft standards and provisional-versus-accepted asset status. |
+| [DECISIONS](docs/DECISIONS.md), [TECHNICAL_DEBT](docs/TECHNICAL_DEBT.md) | Rationale, known limits and exit conditions. |
 
-Read [ARCHITECTURE](docs/ARCHITECTURE.md) before changing those boundaries. Native optimization, region streaming and additional infrastructure must follow a measured need.
+The old simulation and `scenes/legacy_benchmark.tscn` remain explicit historical regression tools. They are not the default play flow. The new scene reuses tested survival and provisioning rules without exposing synchronous turn dispatch to the player.
 
-## Living authority
+## Next production gates
 
-| Document | Purpose |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Operating contract for people and future coding agents. |
-| [GAME_BIBLE](docs/GAME_BIBLE.md) | Vision, four premise candidates, selected culture, world rules and system intent. |
-| [ART_BIBLE](docs/ART_BIBLE.md) | Craft standards, scale, materials, hybrid terrain and measurable review gates. |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | Dependencies, interfaces, state and technical constraints. |
-| [ROADMAP](docs/ROADMAP.md) | Milestones, dependencies and acceptance criteria. |
-| [DECISIONS](docs/DECISIONS.md) | Consequential choices, evidence and rejected alternatives. |
-| [TECHNICAL_DEBT](docs/TECHNICAL_DEBT.md) | Tracked limitations with exit conditions. |
-| [VALIDATION](docs/VALIDATION.md) | What was actually exercised and observed. |
-| [M1_ECONOMY](docs/M1_ECONOMY.md) | Provisioning rules, week-policy measurements and remaining balance problems. |
-| [WEB_BUILD](docs/WEB_BUILD.md) | Browser play, portable saves, reproducible export and Pages publishing. |
-| [WEB_VALIDATION](docs/WEB_VALIDATION.md) | Browser/preparation pass evidence and separate live-platform acceptance. |
-
-## Current limits and next gate
-
-The founding scene now supports a renewable provisioning loop with finite stores. Two scripted policies survive beyond seven days, but that does not establish balanced indefinite survival: once repaired and stocked, shelter maintenance dominates their decisions. M1 remains open pending varied pressures, a human first-week playtest and production visual acceptance. The current daily harvest schedule represents newly accessible patches, not roots growing overnight.
-
-Stress is recorded but does not yet affect perception or decisions. Combat, human encounters, a general crafting system, regional streaming, a dynamic weather model and a complete injury model are future systems. Grazers have no locomotion rig or predation behavior. Character deformation, work animations, broader material refinement, depth/reflection treatment and accessibility all need further work. Rain wetness is currently a visual response to the schedule, without persistent drying or wet clothing.
-
-The next milestone must earn a production visual benchmark and a sustainable survival loop before expanding the map. The ambitious target is enforced through evidence and rejection, not by describing foundation assets as finished.
+The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, actual browser acceptance, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are separately costed in the plan.
 
 ## Rights
 
-No project-wide reuse license has been selected. Do not assume that public hosting grants permission to redistribute code or artwork. Original asset provenance and limitations are recorded in [ASSET_LICENSE](assets/ASSET_LICENSE.md); the bundled Noto font retains its SIL Open Font License in `assets/fonts/OFL.txt`. Godot and other tools retain their own licenses. No third-party asset pack is used.
+No project-wide reuse license has been selected. Public hosting does not grant a new reuse license. Original asset provenance is recorded in [ASSET_LICENSE](assets/ASSET_LICENSE.md); Noto retains its SIL Open Font License in `assets/fonts/OFL.txt`. The new terrain and environment shaders are original project source. No new third-party asset pack is included.

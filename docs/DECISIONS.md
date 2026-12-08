@@ -1,6 +1,6 @@
 # Endless Survival — Decision Log
 
-**Updated:** 2026-12-07. Entries separate an accepted architectural direction from a feature being fully implemented or visually approved. Supersede entries with a new record; preserve the reason for the earlier choice.
+**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–021 establish the current real-time expedition and explicitly supersede conflicting founding choices. Earlier entries retain their historical rationale and evidence; they do not override the owner’s new direction. See the [plotted production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
 
@@ -37,7 +37,7 @@
 
 ## ADR-003: Variable-duration intent with integer minute substeps
 
-**Date:** 2026-12-07 · **Status:** implemented and behaviorally tested.
+**Date:** 2026-12-07 · **Status:** historical command model; superseded for default play by ADR-018/019. Retained for shared-rule regressions.
 
 **Decision:** Actions commit different amounts of world time, processed one minute at a time. Planning and camera controls spend no time. Ecology advances during any accepted action; there is no offline wall-clock punishment.
 
@@ -103,7 +103,7 @@
 
 ## ADR-009: Measured milestones before more systems
 
-**Date:** 2026-12-07 · **Status:** accepted production policy.
+**Date:** 2026-12-07 · **Status:** evidence/quality principle retained; former map-expansion sequencing superseded by the owner’s regional exploration directive in ADR-018.
 
 **Decision:** Complete and critique Witness Nine before adding biomes, a large recipe catalogue or a generated open world. Keep implemented features, measured acceptance and planned directions distinct. Track technical debt with a triggering need and an acceptance condition.
 
@@ -121,7 +121,7 @@
 
 ## ADR-011: Gameplay shortcuts own their input before focused GUI controls
 
-**Date:** 2026-12-07 · **Status:** implemented with native interaction regression coverage.
+**Date:** 2026-12-07 · **Status:** historical preview/commit controls. Default expedition bindings supersede Enter/Space planning; explicit input ownership remains required.
 
 **Problem:** A focusable HUD button can consume Enter or Space before `_unhandled_input`, either swallowing a selected commitment or activating the wrong control. Tab is also standard keyboard focus navigation, making an unconditional journal shortcut unreliable.
 
@@ -147,7 +147,7 @@
 
 ## ADR-013: Preserve valid historical watches with one explicit migration
 
-**Date:** 2026-12-07 · **Status:** implemented with historical-fixture, corruption and continuation regressions.
+**Date:** 2026-12-07 · **Status:** retained within the historical schema-1/2 store only. Expedition schema 3 follows ADR-020.
 
 **Decision:** Write schema 2 and read schema 1 only for the unchanged `sounding-basin-v2` content. Validate the old exact schema and its original canonical digest before adding provisioning defaults; then validate the new whole state. Preserve every existing field, including elapsed time, inventory, journal and RNG. Initialize nutrition 800, raw roots zero, broken catchment, two cistern water, zero collection progress and one accessible root patch. Never infer past rain yields.
 
@@ -167,7 +167,7 @@
 
 ## ADR-015: Bounded preparation reuses the existing minute contract
 
-**Date:** 2026-12-07 · **Status:** implemented with core and paired first-week evidence; human-playtest acceptance remains open.
+**Date:** 2026-12-07 · **Status:** retained for historical command-policy tests; the default expedition exposes primitive real-time work rather than `prepare_watch`.
 
 **Problem:** Each original successful week policy spent 67 intents on provisions/treatment, including 33 separate drinks. Repeating routine consumption before a known sheltered rest demanded decisions without changing the underlying work.
 
@@ -204,3 +204,55 @@ The shell owns launch/loading/error UI and browser file interactions. A narrow W
 **Rejected alternatives:** A separate JavaScript game, generated-video mockup, remote streaming server, account-backed saves, threaded export requiring unavailable Pages response headers, or a service worker that complicates deployment freshness without an offline-play requirement.
 
 **Consequences:** The initial payload includes the native scene and WebAssembly engine. Desktop keyboard/mouse remains the interaction target. A passing export or deployment does not prove rendering, saving, gameplay, cross-platform replay or hardware performance. Verify the published site and retain the environment, revision and remaining defects in the validation record. Native executable exports, production art and broader browser/device support remain separate gates. See [Web build](WEB_BUILD.md) for reproducible operations and primary platform references.
+
+## ADR-018: Owner direction changes the game to continuous exploration
+
+**Date:** 2026-12-08 · **Status:** accepted owner direction; implemented default runtime, with art/platform acceptance tracked separately.
+
+**Problem:** The owner explicitly rejected turn-based play and requested open-world exploration, weather, day/night and a thoroughly plotted production path toward high-fidelity realism. The founding contract’s long-turn flow and small scene were therefore no longer the product authority.
+
+**Decision:** Make `scenes/main.tscn` run the real-time `expedition_main.gd` composition. Use direct movement, a perspective camera, nearby interaction, work progressing during world time and explicit pause. Expand Witness Nine into a bounded 512 × 512 m authored region with four outward destinations. Preserve the setting, finite economy, deterministic rules, original assets and validation discipline. Plot coordinates, approaches, scope and dependent gates in `OPEN_WORLD_PRODUCTION_PLAN.md` before further content expansion.
+
+**Supersedes:** ADR-003’s default preview/commit interaction, ADR-009’s former requirement to defer this regional work, and the old Enter/Space controls. Keep `legacy_benchmark.tscn`, the historical command model and its policy tests as clearly labeled regression tools, not the main player flow.
+
+**Consequences:** The region is a substantial exploration foundation, not an infinite world or completed AAA title. Character, work contact, interiors, distinctive regional content, audio and hardware acceptance remain explicit production gates. The new owner direction authorizes this bounded regional increment without weakening evidence or rights requirements.
+
+## ADR-019: Fixed exploration ticks with persisted work and exposure
+
+**Date:** 2026-12-08 · **Status:** implemented; replay, offset-work, cancellation and continuation regressions exercised.
+
+**Decision:** `FixedStepClock` delivers 20 fixed 50 ms steps per active real second; `Expedition.step` owns their gameplay changes. Forty ticks equal one world minute. Store position as integer millimetres and persist tick phase, heading, stamina, wetness, discoveries, active work and partial-minute activity/exposure. Render only accepted state, interpolating position onto the shared terrain surface.
+
+`start_action` revalidates without advancing time, spends starting supplies once and records a known primitive job. Fixed ticks advance it. Movement/cancellation/hazards preserve elapsed effects and withhold completion rewards. Exact segment depth includes endpoints and all relevant triangle-boundary crossings; pending exposure survives save/load. Synchronous `dispatch` rejects in the expedition so legacy execution cannot silently bypass the new clock.
+
+Manual/modal pause, focus loss and a frame gap above 500 ms clear held input and clock remainder. Maximum accepted catch-up is ten steps per frame. The OS clock is used only to detect a stall, never to create survival debt. Resume has no offline catch-up.
+
+**Precision boundary:** Shared physiology remains a conservative whole-minute model. Any movement charges that interval’s exertion; sheltered rest recovery requires a complete resting interval. A 30-minute rest begun between minute boundaries earns 29 whole recovery updates while retaining exactly 1,200 work ticks. The tick-39 start, no-early-completion and midtask-save cases are tested. Fractional body rates remain later tuning work.
+
+**Rejected approach:** Repeatedly dispatching a synchronous wait from a render loop would preserve teleporting turn semantics and make timing authority ambiguous. Distributing authority into character/render nodes would weaken replay and persistence.
+
+## ADR-020: One bounded region and an explicit expedition save format
+
+**Date:** 2026-12-08 · **Status:** implemented; geography, strict decoding and continuation gates exercised.
+
+**Decision:** `expedition_world.gd` owns the ±256 m region, authored route anchors, one-metre piecewise triangle height field, scenery footprints and swept traversal. Terrain presentation uses 64 m chunks with bounded 25-chunk residency and detailed local coverage. Chunk residency controls rendering only; it does not recreate or unload simulation history.
+
+Write schema **3**, content **`rill-basin-expedition-v1`**, to `user://rill-expedition.json`. Validate exact fields, integer ranges, fine-position/cell agreement, solids, tide/time, finite resources, bounded history and active-job consistency before one state replacement. Persist the job’s original transfer quote and already-started progress; loading cannot consume its starting supplies again or erase a wet crossing. Preserve staged writes and validated text import.
+
+Historical schema-1/2 watches deliberately reject in the expedition. Their small geography and synchronous action semantics do not specify fine position, tick phase or in-progress work. Keep their separate old slot and historical reader; do not invent current fields as a silent migration.
+
+**Review correction:** Correctly hashed JSON could bypass the historical blocked-cell checks because parsed numeric arrays contained floats while the exclusion arrays contained integers. Normalize validated coordinate components before solid membership in both the expedition wildlife validator and historical player/wildlife validator. Wire-decoder regressions cover this structural failure independently of the integrity digest.
+
+**Limits:** A render ring is not a persistent multi-region scheduler. The digest detects accidental corruption, not malicious editing. Concurrent writers, backups, power-loss durability and universal historical-save migration remain unclaimed.
+
+## ADR-021: Weather and daylight are shared systems; art approval stays separate
+
+**Date:** 2026-12-08 · **Status:** implemented regional environment; production fidelity and target-hardware acceptance remain separate gates.
+
+**Decision:** Sample seeded 120-world-minute weather fronts from saved time. Blend precipitation, cloud cover, fog, wind and temperature; use the same precipitation for collection/exposure and presentation. Persist clothing and ground dampness so a passing front has consequences. Derive sun/moon/sky/ambient/refuge-light changes from fractional world time, with cosmetic shader motion isolated from gameplay.
+
+The pressure tide remains the founding triangular level approximation. Weather profiles are an authored regional model, not a physical climate. The displayed profile switches at the dominant blend while actual interpolated precipitation stays authoritative. The two grazers retain coarse ecology. Seasons, connected hydraulics, lightning hazards and detailed thermal/material simulation remain future work.
+
+**Quality policy:** Current original assets remain provisional. Perspective motion and close views must expose, not conceal, anatomy, joint, material and contact defects. Current expedition captures require the new scene/harness; historical orthographic captures do not prove new traversal or weather quality. Distinguish native/software rendering, actual WebGL interaction, Forward+ hardware review and headless tests. A shader feature, a passing export or a visually appealing wide frame is not AAA certification.
+
+**Next gate:** Inspect full outward/return journeys through daylight, dusk, night and rain; improve the largest concrete visual/play defect; then measure the named desktop target. The roadmap and production plan define further gates without inventing completed work or release dates.

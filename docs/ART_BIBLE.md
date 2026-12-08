@@ -1,12 +1,12 @@
 # Endless Survival — Art Bible
 
-**Setting:** The Sounding · **Benchmark scene:** Witness Nine, Rill Basin.
-**Status:** founding direction and measurable acceptance gates.
+**Setting:** The Sounding · **Current benchmark:** the real-time Rill Basin expedition, anchored at Witness Nine.
+**Status:** current exploration art direction and measurable acceptance gates, updated 2026-12-08. See the [production plan and region plot](OPEN_WORLD_PRODUCTION_PLAN.md). Historical M0/M1 captures remain evidence of their own compositions.
 **Important distinction:** procedural foundation assets are original development assets. They do not become production quality merely because they render correctly. The first build must report its observed quality and failed gates.
 
 ## 1. Visual thesis
 
-A cold inhabited landscape, mineral water and weathered working structures, seen from a patient elevated camera. Warmth is scarce and local. Every built object should suggest its weight, maker, use and exposure history.
+A cold inhabited landscape, mineral water and weathered working structures, seen through a controllable perspective exploration camera. Warmth is scarce and local. Every built object should suggest its weight, maker, use and exposure history.
 
 The direction is sophisticated, physically grounded and voxel-inspired. Broad forms may retain deliberate planar construction and stepped geological strata. Silhouettes, scale, materials and lighting must remain convincing. Minecraft-like cubic landscapes, toy anatomy, cartoon saturation and interchangeable low-poly asset packs do not serve this project.
 
@@ -22,7 +22,13 @@ The scene uses three connected visual groups:
 
 At the default camera, the player should locate refuge, crossing, mast and exposed work without interface arrows covering the environment. Use silhouette, light, path wear and negative space. Do not make every prop a bright interaction beacon.
 
-The camera is elevated and partially isometric. Orthographic projection is acceptable for the foundation, provided it preserves scale and height readability. Camera rotation and zoom must not reveal unmodeled backs on supposedly complete assets. Perspective can be evaluated later with direct scene comparisons.
+The default expedition uses a perspective follow camera with orbit, zoom and terrain/solid clearance. Judge silhouettes, foot contact, horizon composition and material scale while walking, not only from the former fixed orthographic benchmark. Camera rotation and close approach must not expose unmodeled backs, implausible joints or floating scenery. The old orthographic camera remains a historical inspection tool, not the current play direction.
+
+### Regional composition
+
+The 512 × 512 m region extends the station composition toward Cairn Ridge, North Relay, White Saltmarsh and Old Quarry. Each destination needs a distinct silhouette and believable approach; repeated founding rocks/trees are provisional coverage, not evidence that those places have completed art direction. The coordinate plot defines anchors and routes, while actual engine motion determines whether the geography reads.
+
+Review both outward and return journeys. The station should remain a useful orientation/return anchor, but route knowledge must not depend entirely on HUD markers. Daylight, mist and rainfall must preserve readable ground and danger. Sparse content, an abrupt region boundary, repetitive scatter or a visible mesh transition remains a defect even when the view has atmospheric appeal.
 
 ## 3. Palette and material hierarchy
 
@@ -50,7 +56,7 @@ Use one engine unit as one meter. The following dimensions are review references
 | Ordinary door clear width | Approximately 0.80–1.05 m. |
 | Stair rise | Approximately 0.14–0.20 m. |
 | Work surface height | Approximately 0.80–1.00 m. |
-| Logical terrain cell | 2.00 m in the foundation; visible surfaces need not expose that grid. |
+| Terrain and traversal | One-metre detailed triangle surface; continuous millimetre player position. The retained two-metre rule cell is not a visible movement grid. |
 | Traversable slope | Must agree with the movement rule; a visual ramp cannot conceal an impassable simulation wall. |
 
 Characters need a plausible pelvis, rib cage, shoulder width, limb length and joint placement. Clothing must drape around those forms. A narrow head attached to rectangular blocks is not a final human asset, even if its total height is correct.
@@ -61,7 +67,7 @@ Creature review requires an anatomical reference sheet, a supported weight distr
 
 ### Intended construction
 
-- Represent traversable ground as continuous elevation sampled independently of the rendered triangles.
+- Represent traversable ground with one authoritative continuous surface. The expedition samples the same one-metre triangles used for detailed rendering; coarse distant geometry must resolve before it can contradict visible foot contact.
 - Combine broad terracing with interpolated slopes so levels connect organically.
 - Break contour regularity with authored masks or seeded low-frequency variation.
 - Use irregular beveled rock forms for exposed strata, overhang suggestions and local silhouette breakup.
@@ -110,7 +116,7 @@ Keep importer settings and generated resource parameters under version control. 
 
 ## 7. Lighting, atmosphere and water
 
-The benchmark uses an overcast/cool ambient field with directional shape and one warm refuge source. Shadows must communicate contact, elevation and structure. Fog should establish depth without concealing unfinished assets or erasing the playable routes.
+The expedition changes its cool ambient field and directional shape through daylight and weather, with a warm local refuge source. The overcast founding composition remains one inspection condition. Shadows must communicate contact, elevation and structure. Fog should establish depth without concealing unfinished assets or erasing the playable routes.
 
 Material evaluation happens under both benchmark lighting and neutral lighting. An object that works only under extreme fog or darkness is not accepted.
 
@@ -118,13 +124,19 @@ For the founding scene, prioritize stable shadows, correct color/exposure, belie
 
 Water needs restrained motion and a readable shoreline. A planar implementation is acceptable as a stated foundation limit, provided it responds coherently to simulated level and does not imply implemented fluid flow. Future depth absorption, foam, wetness and reflection work must be judged against still frames and motion, not feature names.
 
+### Current atmosphere implementation and limits
+
+Saved fractional game time drives sun/moon direction and diurnal color; the seeded front sample drives cloud cover, mist, wind and precipitation. Ground dampness persists after rain, brine response follows the tide and shared terrain, and the refuge lamp changes its relative prominence through the day. Procedural sky, rain, foliage and water shaders are authored presentation systems; their existence does not approve realism.
+
+Compatibility and Forward+ must be reviewed separately. The richer tier conditionally enables SSAO, glow and volumetric fog, but a toggle is not an art result. Check moving cloud/water detail for shimmer, rain for coverage and plausible direction, night for playable visibility, wetness for material-specific response, and chunk transitions for uninterrupted ground. The single water plane, authored light curve and front profiles are explicit approximations. No generated concept image or headless launch substitutes for an engine capture.
+
 ## 8. Animation and audio direction
 
 ### Animation
 
 Movement must express mass, footing and purpose. Feet should plant, bodies should respond to slope, carried items should attach convincingly, and contact should precede reaction. Procedural transform interpolation is appropriate for early movement feedback; it is not a production locomotion set.
 
-Long actions need readable progress and a clear interruption response. Do not play a thirty-minute task as an unchanging idle. Production animation should combine purposeful work cycles with changes in posture, effort and environment.
+Real-time work needs readable tick-driven progress and a clear interruption response. Do not accept an unchanging idle as finished treatment, repair, harvesting or cooking animation. Production animation should combine purposeful work cycles with changes in posture, effort and environment.
 
 ### Sound
 
@@ -134,13 +146,13 @@ Threat information must remain available visually for players who cannot hear it
 
 ## 9. Interface and feedback
 
-- Give action duration, requirements, failure reason and relevant consequences priority over decorative panels.
+- Give direct traversal, nearby context, exact work duration, requirements, failure reason and consequences priority over decorative panels. Do not restore an Enter-to-commit dashboard.
 - Use stable spatial hierarchy. Keep the environment visible while inspecting a site.
 - Text should remain comfortably readable at 1920 × 1080; target body text of at least 16 px at the benchmark scale and verify the actual render.
 - Status cannot rely on color alone. Pair color with words, symbols or shape.
 - Distinguish selection, hover, valid destination and blocked destination.
 - Preserve keyboard access for essential commands and document controls.
-- A pressure forecast should display what the player knows. Debug state belongs in a developer overlay.
+- A pressure forecast should display what the player knows. Make live work panels distinguishable from paused map/journal/guide overlays. Debug state belongs in a developer overlay.
 - No “AAA,” “photoreal,” “production ready” or similar quality labels inside the playable interface.
 
 ## 10. Measurable quality gates
@@ -174,7 +186,7 @@ An asset cannot be promoted to production with a score below 3 in any relevant c
 
 ## 11. Benchmark capture protocol
 
-Use the version-controlled Witness Nine scene and the documented default seed. Record commit, engine version, rendering backend, hardware or software renderer, resolution, graphics settings, simulation minute and camera transform.
+Use the version-controlled default expedition scene and the documented default seed. Label the explicit legacy benchmark separately if it is used for historical comparison. Record commit, engine version, rendering backend, hardware or software renderer, resolution, graphics settings, simulation minute and camera transform.
 
 Required captures:
 
@@ -183,6 +195,8 @@ Required captures:
 3. A closer view of the gauge-house, mast and player reference.
 4. The channel at an advanced pressure state.
 5. A neutral material/geometry inspection when a hero asset is proposed for acceptance.
+6. Outward and return route views at a regional landmark, including a chunk boundary and the authored region edge.
+7. Current daylight, dusk, night and rain views with their actual time/weather and a readable HUD/map capture.
 
 Use 1920 × 1080 as the target review resolution. A smaller or software-rendered automated capture is still useful evidence, but label it and retain the target-hardware review as an open gate. Do not pass an absent screenshot, a headless launch or a generated concept image off as an inspected in-engine result.
 
@@ -207,3 +221,9 @@ The shelter now has closed boarded gables, grain aligned with construction, loca
 Close inspection rejected continuous rust striping and limestone that read as marble veins. The revised source localizes fastener wear and uses granular, pitted stone. Neutral captures establish geometry/material inspection; ordinary saved-clock captures establish the actual play lighting. Keep those contexts labeled and preserve the comparison in [VALIDATION](VALIDATION.md).
 
 This increment does not approve the whole scene. Repeated masonry, a closed decorative entrance, limited interior evidence, character deformation, grazer locomotion and work animation remain visible or documented deficiencies. The original human and grazer retain provisional status. A successful state-driven gutter switch is an interaction achievement, not a substitute for the production craft gate.
+
+### Real-time expedition classification
+
+The new regional terrain, perspective framing, seeded atmosphere, wet surface response, bounded scenery residency and direct character projection are an implemented exploration foundation. The original GLBs retain their existing provisional classification. The larger scope does not approve human deformation, grazer motion, work contact, interiors, acoustic depth, biome variety or target-GPU performance.
+
+`tools/render_expedition.py` captures opening, dusk, night, rain, ridge and map evidence from the current runtime. Keep automated accelerated scenarios distinct from human playtests, software-rendered timing distinct from target hardware, and technical success distinct from an art score. The production benchmark stays open until the relevant close-view, motion, material and performance gates actually pass.

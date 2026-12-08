@@ -1,5 +1,7 @@
 # M1 provisioning increment — validation record
 
+> Historical turn-based checkpoint. The default expedition now uses continuous real-time movement and schema-3 saves. See [current expedition validation](EXPEDITION_VALIDATION.md) and [production plan](OPEN_WORLD_PRODUCTION_PLAN.md); results below remain evidence for their original revision only.
+
 **Date:** 2026-12-07. **Engine:** Godot Standard 4.5.1, official build `f62fdbde1`. **Content:** `sounding-basin-v2`. **Save schema:** 2. **Scene:** Witness Nine.
 
 The provisioning increment passes the functional gates below. It gives the existing station a renewable supply loop with finite stores and makes that infrastructure visible. **M1 remains open, and the production visual benchmark is not approved.** The earlier [M0 validation record](VALIDATION_M0.md), reports and captures remain available for comparison.
