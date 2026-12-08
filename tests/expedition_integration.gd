@@ -2,6 +2,7 @@ extends SceneTree
 ## Headless application integration. Actual InputEvents traverse the composition
 ## root; fixed steps are delivered explicitly. This does not claim visual review.
 const Store = preload("res://src/persistence/expedition_store.gd")
+const World = preload("res://src/content/expedition_world.gd")
 var checks := 0
 var failures: Array[String] = []
 var game: Node3D
@@ -66,6 +67,28 @@ func _run() -> void:
 	game.hud.update_navigation(0.0, Vector3.ZERO, Vector2(100, 0), true)
 	_check("100 m" in game.hud.navigation_label.text and "090° E" in game.hud.navigation_label.text,
 		"waypoint reports actual east bearing and metres independently of camera")
+	var ridge: Vector3 = World.site_position("ridge")
+	game.camera.azimuth = -2.4
+	game.camera.elevation = 0.28
+	game.camera.target_distance = 18.0
+	game.camera.follow(ridge, 0.0, true)
+	_check(game.camera.position.distance_to(game.camera.focus) >= 3.5
+		and game.camera.position.y >= World.solid_height_m(game.camera.position.x, game.camera.position.z) + 0.50,
+		"ridge camera finds higher clearance instead of collapsing into the character")
+	for point in [Vector2(-8, -2.24), Vector2(-11.46, -6), Vector2(-4.54, -6), Vector2(-8, -8.66)]:
+		var clear := World.can_stand(roundi(point.x * 1000.0), roundi(point.y * 1000.0))
+		for angle in [0.0, PI / 2.0, PI, -PI / 2.0]:
+			for zoom in [13.0, 30.0]:
+				game.camera.azimuth = angle
+				game.camera.elevation = 0.20
+				game.camera.target_distance = zoom
+				game.camera.follow(Vector3(point.x, World.height_m(point.x, point.y), point.y), 0.0, true)
+				for sample in range(1, 101):
+					var ray: Vector3 = game.camera.focus.lerp(game.camera.position, float(sample) / 100.0)
+					clear = clear and ray.y >= World.solid_height_m(ray.x, ray.z) + 0.54
+		_check(clear, "entire camera sightline stays outside refuge solids at %s across orbit/zoom" % point)
+	game.camera.reset_view()
+	game.camera.follow(game.simulation.position_m(), 0.0, true)
 	game._pause("pause", "Focus lost")
 	var before_focus: Dictionary = game.simulation.snapshot()
 	game._step()

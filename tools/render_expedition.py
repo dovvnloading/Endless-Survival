@@ -13,10 +13,57 @@ import re
 import struct
 import subprocess
 import sys
+import threading
+import time
 import uuid
 
 from bootstrap import ROOT, FATAL, ValidationError, cached_engine, check_version, digest, run_engine
 from play import graphical_environment
+
+
+def run_rendered(command: list[str], output: Path, timeout: int) -> tuple[subprocess.CompletedProcess[str], float]:
+    """Keep a complete log while forwarding stage markers during a slow render."""
+    started = time.monotonic()
+    log_path = output / "render.log"
+    reader_errors: list[Exception] = []
+    progress: list[str] = []
+    with log_path.open("w", encoding="utf-8") as log:
+        with subprocess.Popen(command, cwd=ROOT, env=graphical_environment(),
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, encoding="utf-8", errors="replace", bufsize=1) as process:
+            def read_output() -> None:
+                try:
+                    assert process.stdout is not None
+                    for line in process.stdout:
+                        log.write(line)
+                        log.flush()
+                        if line.startswith("EXPEDITION PROGRESS:"):
+                            progress.append(line.rstrip())
+                            print(line, end="", flush=True)
+                        elif line.startswith("EXPEDITION RENDER:"):
+                            print(line, end="", flush=True)
+                except Exception as error:
+                    reader_errors.append(error)
+                    process.kill()
+
+            reader = threading.Thread(target=read_output, name="expedition-render-output", daemon=True)
+            reader.start()
+            try:
+                returncode = process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired as error:
+                process.kill()
+                process.wait(timeout=10)
+                reader.join(timeout=10)
+                last_stage = progress[-1] if progress else "No harness milestone was reached (scene startup or display initialization)."
+                log.write(f"\nTIMEOUT after {timeout} seconds\n{last_stage}\n")
+                log.flush()
+                raise ValidationError(f"Rendered expedition timed out after {timeout} seconds. {last_stage}; see render.log") from error
+            reader.join(timeout=10)
+            if reader.is_alive():
+                raise ValidationError("Rendered process exited but its output reader did not finish")
+            if reader_errors:
+                raise ValidationError(f"Could not preserve rendered evidence output: {reader_errors[0]}")
+    return subprocess.CompletedProcess(command, returncode, log_path.read_text(encoding="utf-8")), time.monotonic() - started
 
 
 def main() -> int:
@@ -24,7 +71,9 @@ def main() -> int:
     parser.add_argument("--godot", type=Path)
     parser.add_argument("--renderer", choices=("gl_compatibility", "forward_plus"), default="gl_compatibility")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/local/expedition-render")
-    parser.add_argument("--timeout", type=int, default=360)
+    # A passing 1600x1000 llvmpipe CI run took 359.8 s end to end. Give the
+    # unchanged-quality acceptance workload one third of that budget as margin.
+    parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout must be a positive number of seconds")
@@ -32,13 +81,14 @@ def main() -> int:
     engine = args.godot.resolve() if args.godot else cached_engine()
     names = ("opening", "dusk", "night", "rain", "ridge", "map")
     expected_files = {f"expedition-{name}.png" for name in names}
+    diagnostic_files = {"expedition-opening-shadows-disabled-diagnostic.png"}
     report_path = output / "expedition-render.json"
     run_id = uuid.uuid4().hex
     try:
         output.mkdir(parents=True, exist_ok=True)
         # Only replace this tool's known outputs. Old captures or a successful
         # report must never satisfy a later run that failed to produce evidence.
-        for filename in (*expected_files, "expedition-render.json", "render.log"):
+        for filename in (*expected_files, *diagnostic_files, "expedition-render.json", "render.log"):
             (output / filename).unlink(missing_ok=True)
         check_version(engine, output / "version.log")
         run_engine(engine, ["--headless", "--path", str(ROOT), "--editor", "--import"],
@@ -47,31 +97,29 @@ def main() -> int:
                    "--audio-driver", "Dummy", "--rendering-method", args.renderer,
                    "--", "--expedition-smoke", f"--output={output}", f"--run-id={run_id}"]
         print("ARGV: " + json.dumps(command), flush=True)
-        try:
-            result = subprocess.run(command, cwd=ROOT, env=graphical_environment(),
-                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    text=True, encoding="utf-8", errors="replace", timeout=args.timeout, check=False)
-        except subprocess.TimeoutExpired as error:
-            text = error.stdout or b""
-            if isinstance(text, bytes):
-                text = text.decode("utf-8", errors="replace")
-            (output / "render.log").write_text(text + "\nTIMEOUT\n", encoding="utf-8")
-            raise ValidationError("Rendered expedition timed out; see render.log") from error
-        (output / "render.log").write_text(result.stdout, encoding="utf-8")
+        result, render_seconds = run_rendered(command, output, args.timeout)
         if result.returncode or FATAL.search(result.stdout):
             raise ValidationError(f"Rendered expedition failed ({result.returncode}):\n{result.stdout[-6000:]}")
         summary = re.search(r"EXPEDITION RENDER: (\d+) checks, 0 failures", result.stdout)
         if summary is None:
             raise ValidationError("Rendered run did not report completed passing checks")
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        if (report["status"] != "passed" or report["failures"] or report["checks"] < 20
+        if (report["status"] != "passed" or report["failures"] or report["checks"] < 43
                 or report["checks"] != int(summary.group(1)) or report["run_id"] != run_id):
             raise ValidationError("Rendered behavioral checks did not pass")
         if report["renderer"] != args.renderer or report["display"] == "headless":
             raise ValidationError("Observed display/renderer does not match the requested graphical review")
+        if report["resolution"] != [1600, 1000]:
+            raise ValidationError("Rendered acceptance must preserve the requested 1600x1000 resolution")
         if {capture["file"] for capture in report["captures"]} != expected_files or len(report["captures"]) != len(expected_files):
             raise ValidationError("Capture manifest does not contain exactly the required views")
-        for entry in report["captures"]:
+        if ({capture["file"] for capture in report["diagnostics"]} != diagnostic_files
+                or len(report["diagnostics"]) != len(diagnostic_files)):
+            raise ValidationError("Diagnostic manifest does not contain the separately labelled shadow comparison")
+        for entry in report["diagnostics"]:
+            if entry["normal_build_appearance"] is not False or entry["treatment"] != {"sun_shadows_enabled": False}:
+                raise ValidationError("Shadow diagnostic must disclose its nonstandard rendering treatment")
+        for entry in (*report["captures"], *report["diagnostics"]):
             capture = output / entry["file"]
             if not capture.is_file() or capture.stat().st_size < 1000:
                 raise ValidationError(f"Rendered capture missing: {capture.name}")
@@ -86,6 +134,8 @@ def main() -> int:
                                   capture_output=True, text=True, timeout=10, check=False)
         report["git_commit"] = revision.stdout.strip() if revision.returncode == 0 else "unavailable"
         report["requested_renderer"] = args.renderer
+        report["launcher_render_seconds"] = render_seconds
+        report["timeout_seconds"] = args.timeout
         report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"[pass] {report['checks']} rendered expedition checks")
         print(f"Renderer: {report['renderer']} / {report['device']}")

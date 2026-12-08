@@ -22,6 +22,8 @@ var _sky_material: ShaderMaterial
 var _rain_material: ShaderMaterial
 var _grass_material: ShaderMaterial
 var _grass_mesh: ArrayMesh
+var _reed_material: ShaderMaterial
+var _reed_mesh: ArrayMesh
 var _models: Dictionary = {}
 var _model_meshes: Dictionary = {}
 var _scenery: Dictionary = {}
@@ -32,6 +34,9 @@ var _last_minute := -1
 var _light_timer := 0.0
 var _pending_scenery: Array[Vector2i] = []
 var _scatter_instances := 0
+var _last_sky_clock := -INF
+var _sky_updates := 0
+const SKY_UPDATE_MINUTES := 0.5
 
 func build(state: Dictionary) -> void:
 	var start := Vector3(World.START_POSITION.x, World.height_m(World.START_POSITION.x, World.START_POSITION.y), World.START_POSITION.y)
@@ -44,6 +49,7 @@ func build(state: Dictionary) -> void:
 	_lighting()
 	_landmarks()
 	_grass_mesh = _make_grass()
+	_reed_mesh = _make_reeds()
 	_scatter_centre = _chunk_at(start)
 	for z in range(_scatter_centre.y - 1, _scatter_centre.y + 2):
 		for x in range(_scatter_centre.x - 1, _scatter_centre.x + 2):
@@ -75,9 +81,10 @@ func update_world(state: Dictionary, position: Vector3, weather: Dictionary, clo
 	_stream_scenery(position)
 	var wind := Vector2(cos(float(weather.wind_angle)), sin(float(weather.wind_angle)))
 	var wind_strength: float = clampf(float(weather.wind_mps) / 15.0, 0.0, 1.0)
-	_grass_material.set_shader_parameter("wind_direction", wind)
-	_grass_material.set_shader_parameter("wind_strength", wind_strength)
-	_grass_material.set_shader_parameter("ground_wetness", wetness)
+	for material in [_grass_material, _reed_material]:
+		material.set_shader_parameter("wind_direction", wind)
+		material.set_shader_parameter("wind_strength", wind_strength)
+		material.set_shader_parameter("ground_wetness", wetness)
 	rainfall.position = position
 	rainfall.visible = float(weather.rain) > 0.01
 	_rain_material.set_shader_parameter("rain_intensity", float(weather.rain))
@@ -107,7 +114,7 @@ func update_world(state: Dictionary, position: Vector3, weather: Dictionary, clo
 
 func metrics() -> Dictionary:
 	var result: Dictionary = terrain.residency()
-	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size()})
+	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size(), "sky_updates": _sky_updates})
 	return result
 
 func restore_projection(state: Dictionary, weather: Dictionary, clock_minutes: float) -> void:
@@ -122,7 +129,7 @@ func restore_projection(state: Dictionary, weather: Dictionary, clock_minutes: f
 		destination.y = World.height_m(destination.x, destination.z)
 		wildlife[animal.id].position = destination
 	update_world(state, point, weather, clock_minutes, 0.0, false)
-	_atmosphere(clock_minutes, weather)
+	_atmosphere(clock_minutes, weather, true)
 	_light_timer = 0.0
 	terrain.ensure_destination(point)
 
@@ -140,6 +147,7 @@ func _lighting() -> void:
 	environment.fog_density = 0.002
 	environment.fog_light_color = Color("81938d")
 	environment.fog_sun_scatter = 0.15
+	environment.fog_sky_affect = 0.08
 	_sky_material = ShaderMaterial.new()
 	_sky_material.shader = preload("res://src/presentation/shaders/expedition_sky.gdshader")
 	var sky := Sky.new()
@@ -159,10 +167,13 @@ func _lighting() -> void:
 	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 125.0
+	sun.directional_shadow_max_distance = 100.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.shadow_bias = 0.08
-	sun.shadow_normal_bias = 1.2
+	## Low-angle continuous terrain exposed severe self-shadow bands in the
+	## first real Compatibility captures. Keep contact shadows while increasing
+	## normal bias; the next same-pose shadow diagnostic must verify this tuning.
+	sun.shadow_bias = 0.14
+	sun.shadow_normal_bias = 2.2
 	sun.light_angular_distance = 0.8
 	add_child(sun)
 	moon = DirectionalLight3D.new()
@@ -176,7 +187,7 @@ func _lighting() -> void:
 	lantern.omni_range = 9.0
 	add_child(lantern)
 
-func _atmosphere(clock_minutes: float, weather: Dictionary) -> void:
+func _atmosphere(clock_minutes: float, weather: Dictionary, force_sky: bool = false) -> void:
 	## Caller passes elapsed fractional minutes; local opening clock is16:10.
 	var hour: float = fposmod(float(FoundingWorld.START_CLOCK_MINUTES) + clock_minutes, 1440.0) / 60.0
 	var solar_height: float = sin((hour - 6.0) * PI / 12.0)
@@ -197,15 +208,27 @@ func _atmosphere(clock_minutes: float, weather: Dictionary) -> void:
 	environment.ambient_light_energy = lerpf(0.25, 0.66, daylight) * (1.0 - float(weather.cloud) * 0.18)
 	environment.fog_light_color = Color("233344").lerp(Color("94a297"), daylight)
 	environment.fog_density = clampf(float(weather.fog), 0.0012, 0.014)
+	## Sky distance is effectively infinite. The default sky-affect of one
+	## replaces the entire sky with fog color even during the clear-weather case.
+	environment.fog_sky_affect = lerpf(0.08, 0.72, smoothstep(0.0014, 0.009, float(weather.fog)))
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
 		environment.volumetric_fog_density = environment.fog_density * 0.45
-	_sky_material.set_shader_parameter("daylight", daylight)
-	_sky_material.set_shader_parameter("sunset", dusk)
-	_sky_material.set_shader_parameter("cloud_cover", float(weather.cloud))
-	_sky_material.set_shader_parameter("sun_direction", sun_direction)
-	_sky_material.set_shader_parameter("moon_direction", moon_direction)
-	_sky_material.set_shader_parameter("wind_direction", Vector2(cos(float(weather.wind_angle)), sin(float(weather.wind_angle))))
-	_sky_material.set_shader_parameter("wind_strength", float(weather.wind_mps) / 15.0)
+		environment.volumetric_fog_sky_affect = environment.fog_sky_affect * 0.5
+	## Changing any sky uniform invalidates the reflection cubemap. Lighting
+	## still follows the fractional saved clock at 10 Hz; the background and its
+	## radiance update at most once per half world minute (one active second).
+	## A restored snapshot always projects exactly, including its solar disc.
+	if force_sky or absf(clock_minutes - _last_sky_clock) >= SKY_UPDATE_MINUTES:
+		_sky_material.set_shader_parameter("daylight", daylight)
+		_sky_material.set_shader_parameter("sunset", dusk)
+		_sky_material.set_shader_parameter("cloud_cover", float(weather.cloud))
+		_sky_material.set_shader_parameter("sun_direction", sun_direction)
+		_sky_material.set_shader_parameter("moon_direction", moon_direction)
+		_sky_material.set_shader_parameter("wind_direction", Vector2(cos(float(weather.wind_angle)), sin(float(weather.wind_angle))))
+		_sky_material.set_shader_parameter("wind_strength", float(weather.wind_mps) / 15.0)
+		_sky_material.set_shader_parameter("cloud_phase", fposmod(clock_minutes * 2.0, 3600.0))
+		_last_sky_clock = clock_minutes
+		_sky_updates += 1
 	lantern.light_energy = lerpf(3.8, 1.4, daylight)
 
 func _landmarks() -> void:
@@ -321,7 +344,7 @@ func _scatter_chunk(key: Vector2i) -> void:
 				grasses.append(transform)
 	for id in groups:
 		_scatter_model(node, id, groups[id])
-	_scatter_model(node, "reed_clump", reeds)
+	_batch(node, _reed_mesh, reeds, Transform3D.IDENTITY, false)
 	_batch(node, _grass_mesh, grasses, Transform3D.IDENTITY, false)
 	count += grasses.size() + reeds.size()
 	_scatter_instances += count
@@ -344,6 +367,50 @@ func _make_grass() -> ArrayMesh:
 	var mesh: ArrayMesh = surface.commit()
 	mesh.surface_set_material(0, _grass_material)
 	return mesh
+
+func _make_reeds() -> ArrayMesh:
+	## Original runtime geometry: slender bent stems and narrow drooping blades.
+	## The founding 772-triangle GLB remains unchanged for the historical scene.
+	## Fine foliage receives light but does not repeat dense shadow-map passes.
+	_reed_material = ShaderMaterial.new()
+	_reed_material.shader = GRASS_SHADER
+	_reed_material.set_shader_parameter("blade_height", 1.1)
+	_reed_material.set_shader_parameter("root_color", Vector3(0.13, 0.15, 0.09))
+	_reed_material.set_shader_parameter("tip_color", Vector3(0.28, 0.275, 0.17))
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(8):
+		var angle: float = i * 2.4
+		var radial := Vector3(cos(angle), 0.0, sin(angle))
+		var side: Vector3 = radial * 0.009
+		var bend := Vector3(-sin(angle), 0.0, cos(angle)) * (0.08 + i * 0.006)
+		var base: Vector3 = radial * (0.06 + float(i % 3) * 0.075)
+		var height: float = 0.64 + float(i % 5) * 0.09
+		for segment in range(3):
+			var a: float = float(segment) / 3.0
+			var b: float = float(segment + 1) / 3.0
+			var lower: Vector3 = base + Vector3.UP * height * a + bend * a * a
+			var upper: Vector3 = base + Vector3.UP * height * b + bend * b * b
+			_reed_quad(surface, lower - side, lower + side, upper - side * 0.6, upper + side * 0.6)
+		for leaf in range(2):
+			var fraction: float = 0.34 + leaf * 0.23
+			var stem: Vector3 = base + Vector3.UP * height * fraction + bend * fraction * fraction
+			var reach: Vector3 = radial * (0.15 if leaf == 0 else -0.13)
+			var middle: Vector3 = stem + reach * 0.55 + Vector3.UP * 0.085
+			var tip: Vector3 = stem + reach + Vector3.UP * 0.02
+			var width: Vector3 = bend.normalized() * 0.012
+			_reed_quad(surface, stem, middle - width, middle + width, tip)
+		var head: Vector3 = base + Vector3.UP * height + bend
+		_reed_quad(surface, head - side, head + side, head + Vector3.UP * 0.09 - side * 0.7, head + Vector3.UP * 0.09 + side * 0.7)
+	var mesh: ArrayMesh = surface.commit()
+	mesh.surface_set_material(0, _reed_material)
+	return mesh
+
+func _reed_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	var normal: Vector3 = (c - a).cross(b - a).normalized()
+	for vertex in [a, b, c, b, d, c]:
+		surface.set_normal(normal)
+		surface.add_vertex(vertex)
 
 func _make_rain() -> void:
 	var rng := RandomNumberGenerator.new()

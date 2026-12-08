@@ -7,11 +7,16 @@ var game: Node3D
 var checks := 0
 var failures: Array[String] = []
 var captures: Array = []
+var diagnostics: Array = []
 var frame_times: Array[float] = []
+var milestones: Array = []
+var streaming_frames: Array = []
+var streaming_transitions: Array = []
 var output := "res://reports/local/expedition-render"
 var started_usec := 0
 var run_id := ""
-const WALK_STEPS_PER_FRAME := 8
+const WALK_STEPS_PER_FRAME := 12
+const MAX_READY_FRAMES := 32
 
 func run(composition: Node3D) -> void:
 	game = composition
@@ -26,10 +31,15 @@ func run(composition: Node3D) -> void:
 		push_error("Cannot create rendered evidence directory (error %d)." % directory_error)
 		get_tree().quit(2)
 		return
-	await _frames(20)
+	_milestone("started")
 	_check(game.view.player.visible, "player is visible in the actual scene")
 	_check(DisplayServer.get_name() != "headless", "capture uses a graphical display")
+	if DisplayServer.get_name() == "headless":
+		push_error("Rendered acceptance requires a graphical display.")
+		get_tree().quit(2)
+		return
 	await _capture("expedition-opening.png", "Opening daylight; seed 81733; normal perspective camera")
+	await _shadow_diagnostic()
 	var first: Vector3 = game.simulation.position_m()
 	await _key(KEY_W, true)
 	for frame in range(20):
@@ -38,13 +48,13 @@ func run(composition: Node3D) -> void:
 	await _key(KEY_W, false)
 	_check(game.simulation.position_m().distance_to(first) > 2.0, "injected walking input moves the displayed surveyor")
 	_check(game.view.player.position.distance_to(game.simulation.position_m()) < 0.10, "rendered feet follow authoritative terrain position")
+	_milestone("walking_input_verified")
 	await _key(KEY_M, true)
 	_check(game.paused and game.hud.map_panel.visible, "rendered field map pauses the world")
 	var stopped: Dictionary = game.simulation.snapshot()
 	for tick in range(40): game._step()
-	await _frames(3)
 	_check(game.simulation.snapshot() == stopped, "map reading consumes no world time")
-	await _capture("expedition-map.png", "Terrain-derived navigation chart; game paused")
+	await _capture("expedition-map.png", "Terrain-derived navigation chart; game paused", false)
 	await _key(KEY_M, true)
 	_check(not game.paused, "map shortcut returns to exploration")
 	await _key(KEY_1, true)
@@ -60,8 +70,10 @@ func run(composition: Node3D) -> void:
 	_check(game.simulation.snapshot() == checkpoint, "rendered restore preserves partial work exactly")
 	await _key(KEY_X, true)
 	_check(game.simulation.state.exploration.job.is_empty(), "injected cancellation stops work")
+	_milestone("midtask_restore_and_cancel_verified")
 	game.simulation.new_game(81733)
 	game._after_restore()
+	_milestone("refuge_walk_started")
 	_check(await _walk_to(Vector2(-8, -2)), "surveyor reaches the refuge through continuous movement")
 	game._after_restore()
 	await _key(KEY_B, true)
@@ -87,20 +99,18 @@ func run(composition: Node3D) -> void:
 	_check(int(game.simulation.state.player.inventory.water) == carried_before + 2
 		and int(game.simulation.state.world.cistern_water) == stored_before - 2,
 		"the following tick cannot repeat the transfer reward")
+	_milestone("finite_water_transfer_verified")
 	_advance_to(100)
 	game._after_restore()
-	await _frames(12)
 	await _capture("expedition-dusk.png", "Saved-clock dusk after public idle steps at shelter")
 	_advance_to(240)
 	game._after_restore()
-	await _frames(12)
 	_check(game.view.sun.light_energy < 0.15 and not game.view.sun.visible
 		and game.view.moon.visible and game.view.moon.light_energy > 0.0,
 		"night lighting follows the authoritative clock with moonlight and no visible sun")
 	await _capture("expedition-night.png", "Night at refuge; same seed and environment")
 	_advance_to(360)
 	game._after_restore()
-	await _frames(12)
 	_check(float(game.simulation.weather().rain) > 0.6 and game.view.rainfall.visible, "visible rain agrees with weather used by the simulation")
 	_check(is_equal_approx(float(game.view._rain_material.get_shader_parameter("rain_intensity")), float(game.simulation.weather().rain)),
 		"rain shader intensity matches the authoritative weather sample")
@@ -108,26 +118,28 @@ func run(composition: Node3D) -> void:
 	await _capture("expedition-rain.png", "Coastal rain at night after 360 elapsed world minutes")
 	game.simulation.new_game(81733)
 	game._after_restore()
+	_milestone("ridge_route_started")
 	var route: Array = World.ROUTES[0]
 	var route_ok := true
 	for index in range(1, route.size()):
 		if not await _walk_to(Vector2(route[index][0], route[index][1])):
 			route_ok = false
 			break
+		_milestone("ridge_waypoint_reached", {"waypoint": index, "position_mm": [game.simulation.state.exploration.x_mm, game.simulation.state.exploration.z_mm]})
 	_check(route_ok and "ridge" in game.simulation.state.exploration.discovered, "continuous expedition reaches and records Cairn Ridge")
 	game._after_restore()
 	game.camera.azimuth = -2.4
 	game.camera.elevation = 0.28
 	game.camera.target_distance = 18.0
 	game.camera.follow(game.simulation.position_m(), 0, true)
-	await _frames(35)
 	await _capture("expedition-ridge.png", "Cairn Ridge after public walking route; camera rotated for landscape review")
 	var budget: Dictionary = game.view.metrics()
 	_check(int(budget.resident_chunks) <= 25 and int(budget.scenery_chunks) <= 9, "rendered traversal maintains bounded resident chunks")
 	game._pause("guide")
-	await _frames(5)
+	await _frames(1)
 	_check(game.hud.help_panel.get_global_rect().size.y < game.get_viewport().get_visible_rect().size.y, "field guide fits the review viewport")
 	game._resume()
+	_milestone("acceptance_complete", {"checks": checks, "failures": failures.size()})
 	frame_times.sort()
 	var p50: float = frame_times[int(frame_times.size() * 0.5)] if not frame_times.is_empty() else 0.0
 	var p95: float = frame_times[mini(frame_times.size() - 1, int(frame_times.size() * 0.95))] if not frame_times.is_empty() else 0.0
@@ -138,8 +150,11 @@ func run(composition: Node3D) -> void:
 		"seed": 81733, "accelerated_fixed_step_scenarios": true, "route_steps_per_rendered_frame": WALK_STEPS_PER_FRAME,
 		"automatic_frame_driver_exercised": false, "human_playtest": false, "production_art_approved": false,
 		"frame_samples": frame_times.size(), "observed_frame_p50_ms": p50, "observed_frame_p95_ms": p95,
-		"timing_scope": "Software/runner-specific rendered smoke including capture and streaming; not a target GPU benchmark.",
-		"seconds": float(Time.get_ticks_usec() - started_usec) / 1000000.0, "residency": budget, "captures": captures}
+		"timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+		"monitor_scope": "Godot Performance samples at capture; some monitors may lag by up to one second. Primitives include render passes, not unique scene triangles.",
+		"streaming_timing_scope": "Rendered frame wall time when pending or newly built terrain/scenery was observed; not isolated streaming CPU time.",
+		"streaming_frames": streaming_frames, "streaming_transitions": streaming_transitions, "milestones": milestones,
+		"seconds": float(Time.get_ticks_usec() - started_usec) / 1000000.0, "residency": budget, "captures": captures, "diagnostics": diagnostics}
 	var file := FileAccess.open(output.path_join("expedition-render.json"), FileAccess.WRITE)
 	if file == null:
 		push_error("Cannot write rendered acceptance report (error %d)." % FileAccess.get_open_error())
@@ -159,11 +174,15 @@ func run(composition: Node3D) -> void:
 
 func _walk_to(target: Vector2) -> bool:
 	var stalled := 0
+	var steps_since_frame := 0
+	var projected_chunk: Vector2i = game.view.terrain.centre
 	for attempt in range(6000):
 		var point: Vector3 = game.simulation.position_m()
 		var delta := target - Vector2(point.x, point.z)
 		if delta.length() < 0.22:
 			game.moving = false
+			if steps_since_frame > 0:
+				await _frames(1)
 			return true
 		game.previous_position = point
 		var result: Dictionary = game.simulation.step(delta.normalized(), false)
@@ -172,14 +191,27 @@ func _walk_to(target: Vector2) -> bool:
 		if stalled >= 30 or not game.simulation.state.player.alive:
 			game.moving = false
 			return false
-		## Exercise intermediate rendered terrain/scenery transitions. This is
-		## accelerated scripted walking, not a real-time performance benchmark.
-		if (attempt + 1) % WALK_STEPS_PER_FRAME == 0:
+		steps_since_frame += 1
+		var current: Vector3 = game.simulation.position_m()
+		var current_chunk := Vector2i(floori(current.x / World.CHUNK_SIZE), floori(current.z / World.CHUNK_SIZE))
+		## Twelve unsprinted ticks cover at most about 2.17 m including millimetre
+		## rounding, far below a 64 m chunk. Additionally render every actual key
+		## change immediately, including a near-corner crossing, before continuing.
+		if steps_since_frame >= WALK_STEPS_PER_FRAME or current_chunk != projected_chunk:
 			await _frames(1)
+			steps_since_frame = 0
+			if current_chunk != projected_chunk:
+				var transition := {"from": [projected_chunk.x, projected_chunk.y], "to": [current_chunk.x, current_chunk.y]}
+				streaming_transitions.append(transition)
+				_check(game.view.terrain.centre == current_chunk and game.view._scatter_centre == current_chunk
+					and bool(game.view.metrics().complete_visible_coverage), "walking chunk transition reaches the rendered terrain and scenery with complete coverage")
+				_milestone("chunk_transition_rendered", transition)
+			projected_chunk = current_chunk
 	game.moving = false
 	return false
 
 func _advance_to(minute: int) -> void:
+	_milestone("clock_advance_started", {"target_minute": minute})
 	var remaining: int = maxi(0, (minute - int(game.simulation.state.minute)) * 40 - int(game.simulation.state.exploration.tick))
 	for tick in range(remaining):
 		game._step()
@@ -220,12 +252,72 @@ func _click(button: Button) -> void:
 
 func _frames(count: int) -> void:
 	for i in range(count):
+		var before: Dictionary = game.view.metrics()
 		var began: int = Time.get_ticks_usec()
 		await get_tree().process_frame
-		frame_times.append(float(Time.get_ticks_usec() - began) / 1000.0)
+		## Finish the same rendered frame before delivering another scripted batch.
+		## A process_frame signal alone fires before the root's _process projection.
+		await RenderingServer.frame_post_draw
+		var elapsed_ms: float = float(Time.get_ticks_usec() - began) / 1000.0
+		frame_times.append(elapsed_ms)
+		var after: Dictionary = game.view.metrics()
+		var built: int = int(after.terrain_mesh_builds) - int(before.terrain_mesh_builds)
+		if built > 0 or int(before.pending_chunks) > 0 or int(before.pending_scenery) > 0:
+			streaming_frames.append({"wall_ms": elapsed_ms, "terrain_meshes_built": built,
+				"pending_chunks_after": after.pending_chunks, "pending_scenery_after": after.pending_scenery,
+				"reported_process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0})
 
-func _capture(filename: String, note: String) -> void:
-	await RenderingServer.frame_post_draw
+func _wait_for_world(stage: String, settle_sky: bool) -> void:
+	var minimum_frames := 1
+	if settle_sky and game.view.environment.sky.process_mode == Sky.PROCESS_MODE_INCREMENTAL:
+		## Godot 4.5 Sky documents an incremental radiance pass per roughness layer:
+		## https://docs.godotengine.org/en/4.5/classes/class_sky.html
+		## Preserve that quality budget after a clock jump; do not reduce sky quality.
+		minimum_frames = maxi(1, int(ProjectSettings.get_setting("rendering/reflections/sky_reflections/roughness_layers", 8)))
+	var observed: Dictionary = {}
+	for frame in range(maxi(MAX_READY_FRAMES, minimum_frames)):
+		await _frames(1)
+		observed = game.view.metrics()
+		var ready: bool = int(observed.pending_chunks) == 0 and int(observed.pending_scenery) == 0 \
+			and bool(observed.complete_visible_coverage) and int(observed.resident_chunks) == 25 and int(observed.scenery_chunks) == 9
+		if ready and frame + 1 >= minimum_frames:
+			_check(true, "%s has settled terrain and scenery before capture" % stage)
+			_milestone("capture_ready", {"file": stage, "rendered_wait_frames": frame + 1, "sky_budget_frames": minimum_frames})
+			return
+	_check(false, "%s did not settle its terrain and scenery queues" % stage)
+	_milestone("capture_not_ready", {"file": stage, "residency": observed})
+
+func _render_monitors() -> Dictionary:
+	## These engine counters can lag; they describe observed render work rather
+	## than unique mesh complexity or a benchmark on the intended target GPU.
+	return {"objects": int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
+		"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		"reported_process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		"reported_physics_process_ms": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0}
+
+func _milestone(stage: String, details: Dictionary = {}) -> void:
+	var entry := {"stage": stage, "seconds": float(Time.get_ticks_usec() - started_usec) / 1000000.0}
+	entry.merge(details)
+	milestones.append(entry)
+	print("EXPEDITION PROGRESS: " + JSON.stringify(entry))
+
+func _shadow_diagnostic() -> void:
+	var before: Dictionary = game.simulation.snapshot()
+	var camera_before: Transform3D = game.camera.transform
+	var shadows_before: bool = game.view.sun.shadow_enabled
+	game.view.sun.shadow_enabled = false
+	await _capture("expedition-opening-shadows-disabled-diagnostic.png",
+		"Diagnostic only: opening pose and authoritative clock with sun shadows disabled to isolate terrain banding; not normal build appearance.", false, true)
+	game.view.sun.shadow_enabled = shadows_before
+	_check(game.simulation.snapshot() == before and game.camera.transform.is_equal_approx(camera_before)
+		and game.view.sun.shadow_enabled == shadows_before,
+		"shadow diagnostic preserves the opening pose and world state and restores the normal shadow setting")
+	_milestone("shadow_diagnostic_restored", {"sun_shadows_enabled": shadows_before})
+
+func _capture(filename: String, note: String, settle_sky: bool = true, diagnostic: bool = false) -> void:
+	_milestone("capture_started", {"file": filename})
+	await _wait_for_world(filename, settle_sky)
 	var frame: Image = game.get_viewport().get_texture().get_image()
 	if frame == null or frame.is_empty():
 		_check(false, "capture %s has rendered pixels" % filename)
@@ -233,11 +325,23 @@ func _capture(filename: String, note: String) -> void:
 	_check(true, "capture %s has rendered pixels" % filename)
 	var error: Error = frame.save_png(output.path_join(filename))
 	_check(error == OK, "capture %s writes successfully" % filename)
-	captures.append({"file": filename, "note": note, "minute": game.simulation.state.minute, "tick": game.simulation.state.exploration.tick,
+	var camera_offset: Vector3 = game.camera.position - game.camera.focus
+	var record := {"file": filename, "note": note, "minute": game.simulation.state.minute, "tick": game.simulation.state.exploration.tick,
 		"position_mm": [game.simulation.state.exploration.x_mm, game.simulation.state.exploration.z_mm],
 		"weather": game.simulation.weather(), "camera_position": [game.camera.position.x, game.camera.position.y, game.camera.position.z],
 		"camera_rotation": [game.camera.rotation.x, game.camera.rotation.y, game.camera.rotation.z], "camera_fov_degrees": game.camera.fov,
-		"pixels": [frame.get_width(), frame.get_height()]})
+		"camera_focus": [game.camera.focus.x, game.camera.focus.y, game.camera.focus.z],
+		"camera_requested_distance_m": game.camera.target_distance, "camera_actual_distance_m": camera_offset.length(),
+		"camera_requested_elevation_degrees": rad_to_deg(game.camera.elevation),
+		"camera_effective_elevation_degrees": rad_to_deg(atan2(camera_offset.y, Vector2(camera_offset.x, camera_offset.z).length())),
+		"pixels": [frame.get_width(), frame.get_height()], "render_counters": _render_monitors(), "residency": game.view.metrics()}
+	if diagnostic:
+		record["normal_build_appearance"] = false
+		record["treatment"] = {"sun_shadows_enabled": game.view.sun.shadow_enabled}
+		diagnostics.append(record)
+	else:
+		captures.append(record)
+	_milestone("capture_written", {"file": filename, "error": error})
 
 func _check(ok: bool, message: String) -> void:
 	checks += 1

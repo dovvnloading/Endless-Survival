@@ -105,3 +105,19 @@ and windows are fixed scenery; no enterable building system is implied.
 
 Quality acceptance is governed by `docs/ART_BIBLE.md`, including actual in-engine
 renders at the gameplay camera and a close inspection of representative assets.
+
+## Expedition runtime geometry and materials
+
+The real-time expedition adds original procedural source in
+`src/presentation/expedition_view.gd`, `expedition_terrain.gd` and the
+`expedition_*.gdshader` files. These sources generate bounded terrain meshes,
+height-clipped water, route stakes, grass blades, bent winter-reed stems, local
+rain and the changing sky. Their deterministic construction is their editable
+source; no new downloaded textures, external meshes or binary asset pack is used.
+
+The expedition's fine reed scatter uses a 96-triangle procedural stem-and-blade
+mesh with muted, wind-driven material response. The original 772-triangle
+`reed_clump.glb` and its generator remain unchanged for the historical scene.
+Replacing that scatter corrects a bright angular silhouette and redundant shadow
+passes observed in the first expedition captures; it does not promote the new
+geometry or any existing asset to production approval.

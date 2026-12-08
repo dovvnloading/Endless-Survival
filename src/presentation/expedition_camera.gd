@@ -4,15 +4,16 @@ extends Camera3D
 
 const World = preload("res://src/content/expedition_world.gd")
 var azimuth := 0.62
-var elevation := 0.52
-var distance := 13.0
-var target_distance := 13.0
+var elevation := 0.36
+var distance := 9.0
+var target_distance := 9.0
 var focus := Vector3.ZERO
 var initialized := false
+var _clearance_elevation := 0.36
 
 func _ready() -> void:
 	projection = Camera3D.PROJECTION_PERSPECTIVE
-	fov = 59.0
+	fov = 62.0
 	near = 0.12
 	far = 440.0
 	current = true
@@ -24,20 +25,58 @@ func follow(point: Vector3, delta: float, immediate: bool = false) -> void:
 		distance = target_distance
 		initialized = true
 	else:
-		focus = focus.lerp(desired, 1.0 - exp(-delta * 12.0))
+		## The application already interpolates accepted travel. A second lagging
+		## focus can cut through the inside corner of an otherwise valid route.
+		focus = desired
 		distance = lerpf(distance, target_distance, 1.0 - exp(-delta * 9.0))
-	var offset := Vector3(sin(azimuth) * cos(elevation), sin(elevation), cos(azimuth) * cos(elevation))
-	var desired_position: Vector3 = focus + offset * distance
-	## Shorten the camera boom if it crosses terrain or a solid scenery footprint.
-	## This is presentation clearance; it does not become a second player collider.
-	for i in range(1, 25):
-		var sample: Vector3 = focus.lerp(desired_position, float(i) / 24.0)
+	## Keep the requested bearing. When rising ground or a nearby prop would
+	## collapse the boom into the character, find a higher clear viewing angle.
+	## Every candidate still uses the same physical footprint/height definition.
+	var resolved_elevation: float = elevation
+	var endpoint: Vector3 = _clear_endpoint(elevation)
+	var clearance: float = endpoint.distance_to(focus)
+	var comfortable_distance: float = minf(8.0, distance * 0.70)
+	if clearance < comfortable_distance:
+		for attempt in range(1, 7):
+			var candidate_elevation: float = minf(1.30, elevation + float(attempt) * 0.15)
+			var candidate: Vector3 = _clear_endpoint(candidate_elevation)
+			var candidate_clearance: float = candidate.distance_to(focus)
+			if candidate_clearance > clearance:
+				clearance = candidate_clearance
+				resolved_elevation = candidate_elevation
+			if clearance >= comfortable_distance:
+				break
+	var resolved_distance: float = distance
+	if clearance < minf(3.5, comfortable_distance):
+		## A wall immediately behind the surveyor can leave no useful diagonal
+		## boom. A vertical view stays on the accepted player's clear X/Z column.
+		resolved_elevation = PI * 0.5
+		resolved_distance = minf(distance, 6.0)
+	if immediate:
+		_clearance_elevation = resolved_elevation
+	else:
+		_clearance_elevation = lerpf(_clearance_elevation, resolved_elevation, 1.0 - exp(-delta * 8.0))
+	position = _clear_endpoint(_clearance_elevation, resolved_distance)
+	if position.distance_to(focus) < 1.0:
+		_clearance_elevation = PI * 0.5
+		position = _clear_endpoint(_clearance_elevation, minf(distance, 6.0))
+	## Never lift an obstructed endpoint independently: that can put the lens
+	## above a roof while its sightline still passes through the wall below.
+	var planar_distance := Vector2(position.x - focus.x, position.z - focus.z).length()
+	var up_direction := Vector3(-sin(azimuth), 0.0, -cos(azimuth)) if planar_distance < 0.001 else Vector3.UP
+	if position.distance_squared_to(focus) > 0.000001:
+		look_at(focus, up_direction)
+
+func _clear_endpoint(angle: float, requested_length: float = -1.0) -> Vector3:
+	var boom_length: float = distance if requested_length < 0.0 else requested_length
+	var offset := Vector3(sin(azimuth) * cos(angle), sin(angle), cos(azimuth) * cos(angle))
+	var desired_position: Vector3 = focus + offset * boom_length
+	var samples: int = maxi(24, int(ceil(boom_length / 0.40)))
+	for i in range(1, samples + 1):
+		var sample: Vector3 = focus.lerp(desired_position, float(i) / float(samples))
 		if sample.y < World.solid_height_m(sample.x, sample.z) + 0.55:
-			desired_position = focus.lerp(desired_position, maxf(0.1, float(i - 1) / 24.0))
-			break
-	position = desired_position
-	position.y = maxf(position.y, World.height_m(position.x, position.z) + 0.65)
-	look_at(focus, Vector3.UP)
+			return focus.lerp(desired_position, float(i - 1) / float(samples))
+	return desired_position
 
 func rotate_view(relative: Vector2) -> void:
 	azimuth -= relative.x * 0.004
@@ -53,5 +92,5 @@ func movement_direction(input: Vector2) -> Vector2:
 
 func reset_view() -> void:
 	azimuth = 0.62
-	elevation = 0.52
-	target_distance = 13.0
+	elevation = 0.36
+	target_distance = 9.0

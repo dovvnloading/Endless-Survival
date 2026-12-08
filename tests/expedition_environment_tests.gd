@@ -137,6 +137,13 @@ func _bounded_residency() -> void:
 	view.build(sim.state)
 	var initial: Dictionary = view.metrics()
 	_check(int(initial.resident_chunks) == 25 and int(initial.scenery_chunks) == 9, "Initial scene has the declared bounded terrain/scenery residency")
+	_water_coverage(view.terrain)
+	var retained_key := Vector2i(-1, 0)
+	var water_before: MeshInstance3D = view.terrain.chunks[retained_key].water
+	var water_builds_before: int = int(view.metrics().water_resource_builds)
+	view.terrain._make_chunk(retained_key, 4)
+	view.terrain._make_chunk(retained_key, 1)
+	_check(view.terrain.chunks[retained_key].water == water_before and int(view.metrics().water_resource_builds) == water_builds_before, "Terrain LOD changes retain invariant water resources")
 	var target := Vector3(72, Region.height_m(72, -84), -84)
 	for frame in range(30):
 		view.update_world(sim.state, target, Weather.sample(0, 81733), 0, 0.05, false)
@@ -162,12 +169,41 @@ func _bounded_residency() -> void:
 	_check(view.sun.global_basis.z.dot(shader_sun) > 0.9999, "Visible solar disc and directional shadows share one direction")
 	_check(int(view.terrain.chunks[Vector2i(-1, 0)].step) == 1, "Restored destination has its exact detailed terrain immediately")
 	_check(view._scenery.has(Vector2i(-1, 0)), "Restored current scenery chunk is visible before control returns")
+	var sky_before: int = int(view.metrics().sky_updates)
+	for frame in range(8):
+		view.update_world(sim.state, sim.position_m(), sim.weather(), 0.0, 0.2, false)
+	_check(int(view.metrics().sky_updates) == sky_before, "Paused or repeated projection frames do not invalidate the sky radiance")
+	view.update_world(sim.state, sim.position_m(), Weather.sample(0.24, 81733), 0.24, 0.2, false)
+	_check(int(view.metrics().sky_updates) == sky_before, "Sub-interval atmospheric lighting does not rebuild sky radiance")
+	view.update_world(sim.state, sim.position_m(), Weather.sample(0.5, 81733), 0.5, 0.2, false)
+	_check(int(view.metrics().sky_updates) == sky_before + 1 and is_equal_approx(float(view._sky_material.get_shader_parameter("cloud_phase")), 1.0), "Sky updates once at its bounded saved-clock cadence")
+	_check(view.environment.fog_sky_affect < 0.15, "Clear weather preserves the visible sky instead of replacing it with fog color")
 	var salvaged: Dictionary = sim.snapshot()
 	salvaged.world.cargo_salvaged = true
 	view.restore_projection(salvaged, sim.weather(), sim.clock_minutes())
 	_check(view.cargo.visible and not view.cargo_tally.visible and not Region.can_stand(8000, 9700), "Salvage removes the tally while the visible crate shell retains its solid footprint")
 	view.queue_free()
 	await process_frame
+
+func _water_coverage(terrain: Node3D) -> void:
+	var covered := true
+	var dry_nodes := 0
+	var candidates := 0
+	for key in terrain.chunks:
+		var record: Dictionary = terrain.chunks[key]
+		if record.water == null:
+			dry_nodes += 1
+		for z in range(64):
+			for x in range(64):
+				## Every wet canonical vertex, including interior vertices between
+				## the coarse water corners, must have its containing water tile.
+				var height: float = Region.height_m(key.x * 64.0 + x, key.y * 64.0 + z)
+				if height <= terrain.MAX_WATER_LEVEL:
+					var tile := Vector2i(x / 4, z / 4)
+					covered = covered and record.water != null and tile in record.water_tiles
+		candidates += record.water_tiles.size()
+	_check(covered, "Conservative water tiles cover every high-tide 1 m vertex, including interior depressions")
+	_check(dry_nodes > 0 and candidates < 25 * 16 * 16, "Wholly dry terrain omits water nodes and avoids full-region discarded water fragments")
 
 func _check(condition: bool, message: String) -> void:
 	checks += 1

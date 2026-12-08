@@ -24,20 +24,26 @@ void vertex() {
 }
 void fragment() {
 	vec2 p = world_position.xz;
+	// Fade detail before its wavelength falls below the pixel footprint. MSAA
+	// cannot filter a procedural material's interior high-frequency pattern.
+	float footprint = max(length(dFdx(p)),length(dFdy(p)));
 	float broad = noise(p*0.075)*0.65 + noise(p*0.35)*0.35;
-	float grain = noise(p*3.8);
+	float detail_weight = 1.0-smoothstep(0.25,0.85,footprint*2.2);
+	float grain = mix(0.5,noise(p*2.2),detail_weight);
 	float slope = smoothstep(0.14,0.43,1.0-world_normal.y);
 	vec3 earth = mix(vec3(0.115,0.137,0.088),vec3(0.25,0.245,0.157),broad);
 	vec3 strata = mix(vec3(0.14,0.159,0.157),vec3(0.235,0.245,0.22),broad);
-	strata *= 0.93 + 0.07*sin(world_position.y*8.0 + noise(p*0.07)*4.0);
+	// Large mineral patches carry the rock face; regular contour stripes read
+	// as a rendering artifact at the exploration camera's grazing angles.
+	strata *= mix(0.94,1.03,noise(p*0.13+world_position.y*0.17));
 	vec3 surface = mix(earth,strata,slope);
 	float trail = trail_mask * (1.0-slope) * mix(0.90,1.0,grain);
 	surface = mix(surface,vec3(0.235,0.206,0.147),trail*0.72);
 	float salt = (1.0-smoothstep(0.02,0.30,abs(world_position.y-1.38))) * smoothstep(0.35,0.78,grain);
-	surface = mix(surface,vec3(0.39,0.40,0.31),salt*0.48);
+	surface = mix(surface,vec3(0.32,0.33,0.27),salt*0.28);
 	float wet = max(ground_wetness*0.8,1.0-smoothstep(water_level+0.04,water_level+0.38,world_position.y));
 	surface *= mix(1.0,0.63,wet);
-	ALBEDO = surface*mix(0.93,1.05,grain);
+	ALBEDO = surface*mix(0.96,1.04,grain);
 	ROUGHNESS = mix(0.94,0.35,wet);
 	SPECULAR = 0.34;
 }

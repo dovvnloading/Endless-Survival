@@ -12,8 +12,8 @@ The complete `python3 tools/validate.py` run passed on Linux x86_64 using an iso
 | Historical survival regression | 252 checks, 0 failures | Preserves inherited provisioning, conservation, legacy save and turn simulation contracts. |
 | Expedition core | 181 checks, 0 failures | Continuous movement, normalized input, deterministic weather, exposure, asynchronous jobs and strict schema-3 persistence. |
 | Fixed-step clock | 12 checks, 0 failures | Equivalent state under 30/60/144 Hz frame partitions, bounded catch-up, reset and stall behavior. |
-| Shared geography and projection | 113 checks, 0 failures | Swept traversal, actual public-step journeys, exact depth sampling, collision, restoration and bounded complete terrain/scenery residency. |
-| Application integration | 26 checks, 0 failures | Default composition and injected input, movement, modal pause, held-key clearing, idle progression, quick use, midtask disk save/load, rejected import, cancellation and cardinal compass/waypoint correctness. |
+| Shared geography and projection | 120 checks, 0 failures | Swept traversal, actual public-step journeys, exact depth sampling, collision, restoration and bounded complete terrain/scenery residency. |
+| Application integration | 31 checks, 0 failures | Default composition and injected input, movement, modal pause, held-key clearing, idle progression, quick use, midtask disk save/load, rejected import, cancellation, cardinal navigation and camera sightlines around the refuge. |
 | Historical first-week policies | 10,497 repeated invariant observations | Existing successful and neglect policies; not an expedition human playtest. |
 | Resource pack | Export and isolated headless launch passed | Default expedition runs from its PCK without relying on loose project resources. |
 | Python / page JavaScript syntax | Passed | Launcher and validator parse; `node --check web/site.js`. |
@@ -54,7 +54,13 @@ Crest trials begin in a flooded opening and retain the consequences of escaping 
 
 The native harness `tools/render_expedition.py` launches an actual renderer and captures six declared scenes: opening daylight, paused map, dusk, night, rain and a walked ridge destination. It exercises application input and public simulation steps. Some time delivery is accelerated deliberately to reach atmospheric conditions without an unattended session; the report records that fact.
 
-The isolated workspace cannot provide a native display, and its local preview was unreachable from the available browser. Rendered execution therefore runs on the independent GitHub Actions Ubuntu runner with a virtual display and software OpenGL. Capture inspection and results are pending the first remote run. Software-runner timing must not be represented as a target-GPU benchmark.
+The isolated workspace cannot provide a native display, and its local preview was unreachable from the available browser. Rendered execution therefore runs on the independent GitHub Actions Ubuntu runner with a virtual display and software OpenGL.
+
+The first actual run at `ae89b65d9656bb3582abfe39bb8d633f5f6e642b` passed 43 rendered checks and wrote all six images. It used X11, Compatibility and llvmpipe (LLVM 20.1.2), at 1600 × 1000. The scenario took 352.46 seconds over 259 sampled frames; the observed frame median was 1,109.054 ms and p95 was 2,316.688 ms. These are software-runner observations, not a target-GPU benchmark. A second run of the same code exceeded its 360-second limit during the ridge sequence; its earlier captures and timeout log were preserved.
+
+Inspection identified ground shadow banding, oversized pale reeds, a flat fog-colored clear sky, and a camera collapsing too close to the character beside ridge rocks. The corrective pass uses greater shadow depth precision and reviewed bias, original procedural reeds, conservative wet-tile water geometry, saved-clock sky updates, reduced clear-sky fog influence and safer camera clearance. A separate referee then found and fixed a first-sample camera overshoot near the refuge: the final sightline is now tested around all four building sides, with no independent endpoint lift through a wall.
+
+The capture harness now waits on actual terrain/scenery readiness, retains the sky's required settling frames, renders every chunk transition, records live progress and allows 480 seconds. Its six normal captures stay at full resolution. A seventh explicitly separate shadows-disabled diagnostic isolates the banding; it does not represent the normal game appearance. Revised capture inspection is pending the next remote run.
 
 ## Browser and distribution boundary
 

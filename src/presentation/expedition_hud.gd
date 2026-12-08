@@ -46,7 +46,6 @@ var work_hint: Label
 var work_buttons: Dictionary = {}
 var modal_panels: Array[PanelContainer] = []
 var _notice_seconds := 0.0
-var _last_site := ""
 
 func _ready() -> void:
 	root = Control.new()
@@ -243,7 +242,7 @@ func _build_menus() -> void:
 	help_column.add_child(guide)
 	help_column.add_child(_button("Return to the basin", func(): resume_requested.emit()))
 	map_panel = _modal(820, 660)
-	var map_column := _column(map_panel, "The Rill Basin", "North is −Z  ·  Click to mark a destination  ·  World paused")
+	var map_column := _column(map_panel, "The Rill Basin", "North at top  ·  Click to mark a destination  ·  World paused")
 	map_view = FieldMap.new()
 	map_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	map_view.waypoint_selected.connect(func(point: Vector2): waypoint_selected.emit(point))
@@ -281,6 +280,7 @@ func _build_menus() -> void:
 
 func show_modal(which: String, message: String = "The watch is paused") -> void:
 	close_panels()
+	notice.hide()
 	match which:
 		"map": map_panel.show()
 		"guide": help_panel.show()
@@ -293,6 +293,7 @@ func close_panels() -> void:
 	for panel in modal_panels:
 		panel.hide()
 	work_panel.hide()
+	notice.show()
 
 func show_notice(message: String) -> void:
 	notice.text = message
@@ -327,8 +328,12 @@ func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, n
 		job_label.text = "%ds remaining  ·  X or movement cancels" % seconds
 	elif float(nearest.get("distance", 999.0)) <= 3.2 and bool(nearest.get("reachable", false)):
 		var kind: String = str(nearest.get("action", ""))
-		prompt.text = "E  %s" % str(ACTION_LABELS.get(kind, nearby_name)) if kind in ACTION_LABELS else nearby_name
-		job_label.text = "B  Site work  ·  Review supplies and conditions"
+		if kind in ACTION_LABELS:
+			prompt.text = "E  %s" % str(ACTION_LABELS[kind])
+			job_label.text = "B  Site work  ·  Review supplies and conditions"
+		else:
+			prompt.text = "E  Inspect %s" % nearby_name
+			job_label.text = "J  Field journal  ·  M  Field map"
 	else:
 		prompt.text = "Explore the Rill Basin"
 		job_label.text = "WASD  Walk  ·  Shift  Sprint  ·  Right-drag  Look"
