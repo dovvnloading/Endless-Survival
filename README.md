@@ -103,7 +103,7 @@ The second command needs a real display or Linux `xvfb-run`. It runs the default
 
 The web exporter builds a static Compatibility/WebGL 2 edition. Structural export success does not establish browser interaction, background-tab behavior or portable-file transfer. The [current expedition validation record](docs/EXPEDITION_VALIDATION.md) distinguishes completed checks from remaining acceptance. Earlier [M1](docs/VALIDATION.md) and [browser](docs/WEB_VALIDATION.md) reports describe the historical turn-based revision.
 
-GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests. Pages deployment is restricted to `main`. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
+GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests and `main`. Pages publication requires an explicit manual dispatch on `main` naming the exact browser-accepted commit; merging does not publish. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 
 ## Architecture and production authority
 

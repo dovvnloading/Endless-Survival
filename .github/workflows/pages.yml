@@ -6,11 +6,22 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish after the browser acceptance session has passed'
+        required: true
+        type: boolean
+        default: false
+      accepted_revision:
+        description: 'Full main commit SHA exercised in the recorded browser acceptance session'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
-# Let a running deployment finish; a newer main build replaces queued work.
+# Builds never publish automatically. A release is an explicit, revision-bound
+# dispatch after browser acceptance; merge and public release are separate.
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
@@ -55,7 +66,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Upload the validated Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && inputs.accepted_revision == github.sha
         # Official release tags resolved to these commit SHAs on 2026-12-07.
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -63,7 +74,7 @@ jobs:
           retention-days: 1
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && inputs.accepted_revision == github.sha
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15

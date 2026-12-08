@@ -1,5 +1,15 @@
 # Endless Survival — Decision Log
 
+## ADR-022: Separate integration from browser publication
+
+**Date:** 2026-12-08 · **Status:** implemented release gate.
+
+**Problem:** PR #1 changes the default runtime and browser lifecycle, while actual WebGL acceptance remains open. Automatically publishing every merge would treat structural export as browser-play acceptance.
+
+**Decision:** Continue validation and browser artifact builds on pull requests and `main` pushes. Publish only through a manual workflow dispatch on `main`, with `publish=true` and the full `accepted_revision` equal to the checked-out commit. Retain browser acceptance as an explicit release obligation, with its environment and exercised paths recorded before dispatch.
+
+**Consequences:** The reviewed regional runtime can integrate without replacing the public build. This gate makes no claim that browser performance, portable-file interaction or hardware acceptance has passed. It supersedes ADR-017's automatic main-branch publication behavior.
+
 **Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–021 establish the current real-time expedition and explicitly supersede conflicting founding choices. Earlier entries retain their historical rationale and evidence; they do not override the owner’s new direction. See the [plotted production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
