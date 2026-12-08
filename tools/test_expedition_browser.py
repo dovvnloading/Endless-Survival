@@ -53,6 +53,8 @@ def main() -> int:
     parser.add_argument("--directory", type=Path, default=ROOT / "build/web")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/local/atlas-browser")
     parser.add_argument("--chromium", type=Path, help="Optional executable override; otherwise use Playwright's installed browser")
+    parser.add_argument("--quality", choices=("quality", "balanced", "performance"), default="quality",
+                        help="Select the ordinary session graphics preset with G while paused; default: quality")
     parser.add_argument("--timeout", type=int, default=180)
     args = parser.parse_args()
     if args.timeout <= 0:
@@ -65,6 +67,7 @@ def main() -> int:
         "progress": [], "frame_samples": [], "pending_condition": "initialize runner",
         "started_at": datetime.now(timezone.utc).isoformat(),
         "viewport": {"width": 1280, "height": 800},
+        "requested_quality": args.quality, "quality_selections": [],
         "scope": "Automated Chromium software-WebGL interaction, not human or target-GPU acceptance.",
         "open_acceptance": [
             "Human expedition balance and sustained target-hardware frame delivery",
@@ -119,7 +122,7 @@ def main() -> int:
                 evidence["status_text"] = status.inner_text(timeout=2000)
                 evidence["status_attributes"] = {
                     key: status.get_attribute("data-" + key, timeout=2000)
-                    for key in ("paused", "minute", "position", "alive", "mode")
+                    for key in ("paused", "minute", "position", "alive", "mode", "graphics-quality")
                 }
                 evidence["body_game"] = page.locator("body").get_attribute("data-game", timeout=2000)
                 evidence["focused_element_id"] = page.locator(":focus").get_attribute("id", timeout=2000)
@@ -215,6 +218,7 @@ def main() -> int:
                             gaps_over_500ms: samples.filter(value => value > 500).length,
                             game: document.body ? document.body.dataset.game : null,
                             published_paused: status ? status.dataset.paused : null,
+                            published_graphics_quality: status ? status.dataset.graphicsQuality : null,
                             document_has_focus: document.hasFocus(), document_hidden: document.hidden,
                             active_element: active ? (active.id || active.tagName) : null
                         }));
@@ -345,6 +349,36 @@ def main() -> int:
             def state_ticks(state: dict) -> int:
                 return state["minute"] * 40 + state["exploration"]["tick"]
 
+            def select_quality(name: str, before: dict) -> None:
+                order = ("quality", "balanced", "performance")
+                status = published_status()
+                current = status.get("graphicsQuality", "")
+                check(current in order and status.get("paused") == "true",
+                      "Graphics selection begins from a recognized paused browser state", current_quality=current)
+                check(current == "quality", "A fresh browser session retains the default Quality preset", stage=name)
+                initial_quality = current
+                presses = 0
+                for _ in range(len(order)):
+                    if current == args.quality:
+                        break
+                    expected = order[(order.index(current) + 1) % len(order)]
+                    focus_canvas()
+                    progress("Press ordinary G to select graphics preset " + expected)
+                    page.keyboard.press("g")
+                    presses += 1
+                    progress("Await published graphics preset " + expected)
+                    page.wait_for_function("tier => document.querySelector('#watch-status').dataset.graphicsQuality === tier", arg=expected)
+                    status = published_status()
+                    current = status.get("graphicsQuality", "")
+                    check(status.get("paused") == "true", "Changing the graphics preset through G retains pause", selected_quality=current)
+                check(current == args.quality and status.get("paused") == "true",
+                      "The ordinary graphics controls select the requested tier while paused", requested_quality=args.quality, selected_quality=current)
+                if presses:
+                    after = export_snapshot(name + "-after-graphics")
+                    check(after["state"] == before["state"], "Graphics selection preserves the entire exported expedition")
+                report["quality_selections"].append({"stage": name, "initial_quality": initial_quality,
+                                                     "selected_quality": current, "g_key_presses": presses, "paused": True})
+
             def launch() -> None:
                 progress("Click Begin on the ordinary launch page")
                 page.locator("#begin").click()
@@ -371,6 +405,7 @@ def main() -> int:
             }""")
             pause()
             initial = export_snapshot("01-opening")
+            select_quality("01-opening", initial)
             screenshot("01-opening.png")
             check(initial["state"]["exploration"]["x_mm"] == -4000 and initial["state"]["exploration"]["z_mm"] == 6000,
                   "Startup preserves the authored opening position")
@@ -469,6 +504,8 @@ def main() -> int:
             page.reload(wait_until="networkidle")
             launch()
             pause()
+            reloaded_opening = export_snapshot("12-reloaded-opening")
+            select_quality("12-reloaded-opening", reloaded_opening)
             progress("Load the saved partial task through the browser toolbar")
             page.locator('[data-action="load"]').click()
             progress("Await the saved-watch restore response")

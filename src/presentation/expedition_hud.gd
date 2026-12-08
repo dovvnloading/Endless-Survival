@@ -7,11 +7,13 @@ signal save_requested
 signal load_requested
 signal restart_requested
 signal waypoint_selected(point: Vector2)
+signal graphics_quality_selected(index: int)
 
 const World = preload("res://src/content/expedition_world.gd")
 const Atlas = preload("res://src/content/expedition_atlas.gd")
 const LegacyWorld = preload("res://src/content/world_definition.gd")
 const FieldMap = preload("res://src/presentation/field_map.gd")
+const Graphics = preload("res://src/presentation/graphics_quality.gd")
 const INK := Color("e4e6d8")
 const MUTED := Color("a7b8b0")
 const ACCENT := Color("d4bb86")
@@ -40,6 +42,8 @@ var inventory_label: Label
 var vitals: Dictionary = {}
 var pause_panel: PanelContainer
 var pause_title: Label
+var graphics_selector: OptionButton
+var graphics_detail: Label
 var help_panel: PanelContainer
 var map_panel: PanelContainer
 var journal_panel: PanelContainer
@@ -248,13 +252,26 @@ func _button(text: String, callback: Callable) -> Button:
 	return button
 
 func _build_menus() -> void:
-	pause_panel = _modal(460, 410)
+	pause_panel = _modal(460, 570)
 	var pause_column := _column(pause_panel, "The watch is paused", "Time stops here. Your place in the country is held.")
 	pause_title = pause_column.get_child(0)
 	pause_column.add_child(_button("Return to the basin  ·  Esc", func(): resume_requested.emit()))
 	pause_column.add_child(_button("Save expedition", func(): save_requested.emit()))
 	pause_column.add_child(_button("Load saved expedition", func(): load_requested.emit()))
 	pause_column.add_child(_button("Begin again after death", func(): restart_requested.emit()))
+	pause_column.add_child(HSeparator.new())
+	pause_column.add_child(_label("Graphics  ·  G cycles while paused", 16, ACCENT))
+	graphics_selector = OptionButton.new()
+	graphics_selector.custom_minimum_size.y = 42
+	graphics_selector.tooltip_text = "Choose presentation quality for this session. Interface text stays at full resolution."
+	for settings in Graphics.PRESETS:
+		graphics_selector.add_item(str(settings.label))
+	graphics_selector.item_selected.connect(func(index: int): graphics_quality_selected.emit(index))
+	pause_column.add_child(graphics_selector)
+	graphics_detail = _label("", 14, MUTED)
+	graphics_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pause_column.add_child(graphics_detail)
+	set_graphics_quality(Graphics.QUALITY)
 	pause_column.add_child(_label("F5 Save · F9 Load (native) · F10 Hide interface", 14, MUTED))
 	help_panel = _modal(760, 600)
 	var help_column := _column(help_panel, "Field guide", "Rill Basin expedition  ·  World paused while reading")
@@ -263,6 +280,7 @@ func _build_menus() -> void:
 	guide.bbcode_enabled = true
 	guide.text = "[color=#d4bb86]MOVE THROUGH THE COUNTRY[/color]\nWASD or arrow keys walk in the camera's direction. Hold Shift to sprint; stamina recovers while walking or resting. Right-drag looks around. Mouse wheel changes distance. Home restores the camera.\n\n[color=#d4bb86]WORK WHERE YOU STAND[/color]\nE starts the nearby site's main task. B opens its work choices with time, supplies and risks. Work takes time while weather and needs continue. Walk away or press X to cancel. Consumed supplies and elapsed effects remain; unfinished work grants no reward.\n\n[color=#d4bb86]KEEP YOURSELF SUPPLIED[/color]\n1 drinks carried clean water, 2 eats a prepared ration, 3 dresses bleeding. Recover cargo and gather reeds to repair the gauge-house catchment. Harvest roots, cook with reeds, and draw collected rainwater. B at the gauge-house opens these tasks. Wet clothes and wind increase cooling; dry shelter helps you recover.\n\n[color=#d4bb86]LOOK BEYOND WITNESS NINE[/color]\nM opens the terrain-derived map. Click a point to place a waypoint; it guides you without moving you. Explore five districts across 1,536 metres of country. The atlas shows public trails and destinations; scroll to zoom, right-drag to pan, or choose a location from its catalog. A waypoint is a bearing, not a promise that a straight line is safe. Visit the four outer waystations, recover finite field supplies, and record the distant benchmarks. Repair each waystation with one fitting and two reeds to unlock shelter, cooking, and its rain cistern. Complete all four outer observations and restore all four refuges, then file the basin survey at the Witness Nine mast. J records your commission and persistent progress. High routes are longer; low ground changes with the pressure tide.\n\n[color=#d4bb86]TIME & SAFETY[/color]\nThe world runs continuously: one world minute takes two real seconds. Esc, the map, journal, guide and loss of focus pause the watch. Returning never spends unattended time. Save preserves unfinished work and sub-minute progress. Earlier turn-based watches use a different format and remain separate.\n\n[color=#d4bb86]CONTROLS[/color]\nJ journal · H guide · M map · Esc pause/resume\nF5/F9 native save/load · F10 interface · F11 sound\nBrowser toolbar handles Save, Load, Export and Import."
 	help_column.add_child(guide)
+	help_column.add_child(_label("G opens graphics from play; G again cycles presets. Settings last for this session.", 14, MUTED))
 	help_column.add_child(_button("Return to the basin", func(): resume_requested.emit()))
 	map_panel = _modal(1060, 700)
 	var map_column := _column(map_panel, "The Rill Basin · Expedition atlas", "1,536 × 1,536 metres  ·  Five districts  ·  Public trails are guides; read conditions on the ground  ·  World paused")
@@ -347,6 +365,13 @@ func show_modal(which: String, message: String = "The watch is paused") -> void:
 		_:
 			pause_title.text = message
 			pause_panel.show()
+
+func set_graphics_quality(index: int) -> void:
+	if not Graphics.valid(index):
+		return
+	var settings: Dictionary = Graphics.preset(index)
+	graphics_selector.select(index)
+	graphics_detail.text = str(settings.detail) + " Interface text stays at full resolution. This session only."
 
 func close_panels() -> void:
 	for panel in modal_panels:

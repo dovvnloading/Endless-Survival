@@ -12,6 +12,7 @@ const Camera = preload("res://src/presentation/expedition_camera.gd")
 const Hud = preload("res://src/presentation/expedition_hud.gd")
 const Sound = preload("res://src/presentation/audio_controller.gd")
 const WebBridge = preload("res://src/presentation/web_bridge.gd")
+const Graphics = preload("res://src/presentation/graphics_quality.gd")
 
 var simulation = Expedition.new()
 var clock_driver = Clock.new()
@@ -66,6 +67,7 @@ func _ready() -> void:
 	hud.load_requested.connect(_load)
 	hud.restart_requested.connect(_restart)
 	hud.waypoint_selected.connect(_set_waypoint)
+	hud.graphics_quality_selected.connect(_set_graphics_quality)
 	sound = Sound.new()
 	add_child(sound)
 	web_bridge.action_requested.connect(_web_action)
@@ -221,6 +223,11 @@ func _input(event: InputEvent) -> void:
 			KEY_M: _toggle_menu("map")
 			KEY_J: _toggle_menu("journal")
 			KEY_H: _toggle_menu("guide")
+			KEY_G:
+				if not paused:
+					_pause("pause")
+				else:
+					_set_graphics_quality((int(view.graphics_quality) + 1) % Graphics.PRESETS.size())
 			KEY_F5:
 				if not OS.has_feature("web"): _save()
 			KEY_F9:
@@ -300,6 +307,17 @@ func _toggle_menu(kind: String) -> void:
 		_resume()
 	else:
 		_pause(kind)
+
+func _set_graphics_quality(index: int) -> void:
+	if not Graphics.valid(index):
+		return
+	## Changing render targets can itself take a frame. Keep the ordinary pause
+	## and input boundary around this presentation choice; resume stays explicit.
+	_pause("pause")
+	if index != int(view.graphics_quality):
+		view.set_graphics_quality(index)
+	hud.set_graphics_quality(index)
+	_publish_web()
 
 func _interact() -> void:
 	var nearest: Dictionary = simulation.nearest_site()
@@ -411,4 +429,5 @@ func _publish_web() -> void:
 		"cistern_water": int(state.world.cistern_water), "roof_repaired": bool(state.world.roof_repaired),
 		"cell": "%d, %d" % [state.player.cell[0], state.player.cell[1]], "alive": bool(state.player.alive),
 		"busy": false, "paused": paused, "mode": "exploration", "weather": str(simulation.weather().name),
+		"graphics_quality": str(Graphics.PRESETS[int(view.graphics_quality)].id),
 		"position": [int(state.exploration.x_mm), int(state.exploration.z_mm)]})

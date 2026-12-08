@@ -1,5 +1,17 @@
 # Endless Survival — Decision Log
 
+## ADR-025: Offer explicit rendering tiers without changing time or geography
+
+**Date:** 2026-12-08 · **Status:** implemented player choice; runtime/browser outcomes remain separately measured.
+
+**Problem:** Actual software-renderer evidence at the reference graphics settings exceeded the 500 ms long-frame guard, including settled native views. Lowering the guard or granting extra simulation steps would compromise the unattended-time policy. Players on slower devices need an explicit way to reduce rendering cost.
+
+**Decision:** Add session-only Quality, Balanced and Performance presets to the pause menu, with ordinary G keyboard selection. Preserve the default 100% 3D scale, 4× MSAA and 4,096-pixel directional shadow map. Balanced uses 75% scale, 2× MSAA and 2,048 pixels; Performance uses 50% scale, no MSAA and 1,024 pixels. Godot's bilinear 3D scaling leaves the 2D interface at full resolution. Keep 32-bit shadow depth, light range, cascades, bias, geometry and scenery unchanged. Selection remains paused and clears held input; only an explicit resume restarts ordinary delivery.
+
+**Boundary:** Presentation owns this setting. It neither reads nor writes expedition state or saves. The browser receives only an additional read-only summary field; its five-request command allowlist remains unchanged. A fresh application/browser session restores Quality. CI may select Performance through the same ordinary controls, with the chosen tier recorded; no testing-only render switch or mutable gameplay bridge is introduced.
+
+**Evidence and limits:** The pinned engine's viewport and shadow-atlas API/defaults were inspected directly. Regression checks require unchanged complete snapshots, paused input cleanup, invalid-selection rejection, preset restoration and actual GUI/keyboard routing. The earlier slow native report and the failed browser runs remain recorded. A faster lower tier, if observed, does not certify the default tier on software rendering, hardware performance or AAA presentation.
+
 ## ADR-024: Preserve schema-3 expeditions through a strict fieldwork migration
 
 **Date:** 2026-12-08 · **Status:** implemented; authentic earlier fixture and continuation regressions are part of the expansion gate.
@@ -36,7 +48,7 @@
 
 **Consequences:** The reviewed regional runtime can integrate without replacing the public build. This gate makes no claim that browser performance, portable-file interaction or hardware acceptance has passed. It supersedes ADR-017's automatic main-branch publication behavior.
 
-**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–024 establish the current real-time expedition, expanded basin, migration and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
+**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–025 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
 

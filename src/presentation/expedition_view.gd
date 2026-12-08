@@ -5,6 +5,8 @@ const FoundingWorld = preload("res://src/content/world_definition.gd")
 const Terrain = preload("res://src/presentation/expedition_terrain.gd")
 const Atlas = preload("res://src/content/expedition_atlas.gd")
 const Landmarks = preload("res://src/presentation/expedition_landmarks.gd")
+const Graphics = preload("res://src/presentation/graphics_quality.gd")
+var graphics_quality := Graphics.QUALITY
 var field_landmarks: Node3D
 const GRASS_SHADER = preload("res://src/presentation/shaders/expedition_grass.gdshader")
 var terrain: Node3D
@@ -42,6 +44,9 @@ var _sky_updates := 0
 const SKY_UPDATE_MINUTES := 0.5
 
 func build(state: Dictionary) -> void:
+	## A new session begins with the existing reference presentation. This also
+	## restores the global shadow atlas if another scene previously changed it.
+	set_graphics_quality(Graphics.QUALITY)
 	var start := Vector3(World.START_POSITION.x, World.height_m(World.START_POSITION.x, World.START_POSITION.y), World.START_POSITION.y)
 	if state.has("exploration"):
 		start = Vector3(float(state.exploration.x_mm) / 1000.0, 0.0, float(state.exploration.z_mm) / 1000.0)
@@ -122,7 +127,16 @@ func update_world(state: Dictionary, position: Vector3, weather: Dictionary, clo
 func metrics() -> Dictionary:
 	var result: Dictionary = terrain.residency()
 	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size(), "sky_updates": _sky_updates, "field_landmarks": field_landmarks.metrics()})
+	var settings: Dictionary = Graphics.preset(graphics_quality)
+	result["graphics"] = {"preset": settings.id, "scale": get_viewport().scaling_3d_scale,
+		"msaa": get_viewport().msaa_3d, "requested_shadow_size": settings.shadow_size, "shadow_16_bits": false}
 	return result
+
+func set_graphics_quality(index: int) -> bool:
+	if not Graphics.apply(get_viewport(), index):
+		return false
+	graphics_quality = index
+	return true
 
 func restore_projection(state: Dictionary, weather: Dictionary, clock_minutes: float) -> void:
 	## A restore is a discontinuity, not a movement to animate from a future state.

@@ -89,6 +89,18 @@ Original runtime-generated landmark meshes use shared content dimensions for con
 
 The district terrain palette blends outside the old basin: ash, mineral, wetland and basalt character comes from the same shared ground and bounded material variations. This is an authored regional art pass with provisional assets. It is not new production character animation, a populated NPC society, interior simulation or a fluid climate model.
 
+### Graphics choices
+
+The pause menu exposes three session-only rendering presets. G opens the pause menu from play and cycles presets while paused. Every change clears held input through the ordinary pause boundary and requires an explicit resume. The UI remains at full resolution, and saves contain no graphics setting.
+
+| Preset | 3D width/height scale | Multisample antialiasing | Directional shadow map |
+| --- | ---: | ---: | ---: |
+| Quality, the existing default | 100% | 4× | 4,096 px |
+| Balanced | 75% | 2× | 2,048 px |
+| Performance | 50% | Off | 1,024 px |
+
+All presets retain the same world, terrain, collision, scenery, sun range, two shadow splits, bias and 32-bit shadow depth. Lower resolution trades fine image detail for reduced rendering cost; it is not a change to the fixed simulation rate or long-frame safeguard. Actual frame delivery still depends on the device and requires measured acceptance.
+
 ## Acceptance and remaining production work
 
 The exact results, corrections and execution environments belong in [BASIN_EXPANSION_VALIDATION](BASIN_EXPANSION_VALIDATION.md). The new gates exercise every route in both directions at three pressure levels, deterministic cache eviction, distant rendering restores, finite supplies, malformed saves, authentic migration, UI interaction and a complete public-step journey. The native gallery records actual pixels with declared fixture provenance; the browser harness uses real input and portable files in the exported runtime.

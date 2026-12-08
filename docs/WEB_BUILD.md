@@ -12,6 +12,8 @@ The browser startup boundary holds simulation and input until the page has revea
 
 **F5 / F9** and **Ctrl/Cmd+R** retain their browser behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
+The pause menu includes **Quality**, **Balanced** and **Performance** graphics; **G** opens it from play and cycles the presets while paused. The lighter choices lower 3D resolution, edge smoothing and shadow-map resolution while keeping the interface at full resolution. They leave collision, simulation time and long-frame pauses unchanged. The setting lasts for this session; select it again after reloading the browser. Quality remains the default. See the [preset values](BASIN_EXPANSION.md#graphics-choices).
+
 ## Saved expeditions
 
 The current source is the expanded Basin Circuit: five districts, 20 destinations and 24 routes. Its full geographic and persistence contract is in [BASIN_EXPANSION](BASIN_EXPANSION.md). The launch image remains a correctly labeled native capture from reviewed PR #1 until a newer inspected cover is promoted; it is not browser-frame evidence.
@@ -48,7 +50,7 @@ The exporter stages the full page, validates WASM/PCK signatures, compares runti
 | `src/simulation/` | Authoritative time, travel, work, survival and seeded weather. |
 | `tools/export_web.py`, `export_presets.cfg` | Reproducible static build and pinned templates. |
 
-The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather and selected condition/storage values for accessibility and inspection. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
+The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather, selected graphics preset and selected condition/storage values for accessibility and inspection. Graphics selection uses ordinary in-game input; it adds no page command. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
 
 Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is a presentation policy, not a performance claim. The launch artwork uses the current [real-time expedition opening](media/expedition-opening.png), copied unchanged from `docs/media/expedition-opening.png` to the exported `cover.png`. Its [native capture manifest](../reports/expedition-render.json) records the scene, renderer and image hash. Browser rendering and interaction retain their separate acceptance gate.
 
@@ -69,6 +71,8 @@ python3 -m pip install playwright==1.62.0
 python3 -m playwright install --with-deps chromium
 python3 tools/test_expedition_browser.py
 ```
+
+The runner defaults to the normal Quality preset. `--quality performance` selects the same public Performance option through paused G input, including after a reload. Software-WebGL CI requests that option explicitly and records it in the report; this is evidence for that tier, not a passing result for Quality on software rendering. Default Quality native captures remain separate.
 
 The harness starts an isolated local HTTP server/profile and records browser/device/build hashes, screenshots, console errors and complete exported states under `reports/local/atlas-browser`. It checks walking, manual/map pause, toolbar focus loss, a real 750 ms main-thread stall, portable round-trip, browser-local mid-drink restoration after page reload, one-time supply consumption and invalid-import preservation. It adds no mutable gameplay testing API. A supplied `--chromium /path/to/browser` overrides the matched Playwright executable.
 

@@ -51,6 +51,8 @@ The original survival loop remains physical and finite. Recover the cargo fittin
 
 Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
 
+Open the pause menu to choose **Quality**, **Balanced** or **Performance** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the original presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
+
 | Control | Effect |
 | --- | --- |
 | WASD / arrow keys | Walk relative to the camera. |
@@ -65,6 +67,7 @@ Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation 
 | Mouse wheel / right-drag while the atlas is open | Zoom around the cursor / pan the chart. |
 | J / H | Journal / field guide; world paused. |
 | Escape | Close site work, pause, or resume. |
+| G | Open the pause menu from play; cycle graphics presets while paused. |
 | F5 / F9 in native build | Save / restore the expedition. Browser builds use the page controls. |
 | F10 / F11 | Hide the interface / mute provisional audio. |
 | N after death | Begin a new expedition. |

@@ -59,10 +59,11 @@ jobs:
         run: |
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
-      - name: Exercise the actual exported expedition in Chromium
+      - name: Exercise exported Performance graphics in Chromium
         # Real input, portable files, local storage and pause boundaries. This
-        # software-WebGL session does not establish target-hardware performance.
-        run: python3 tools/test_expedition_browser.py
+        # software-WebGL session selects the public paused graphics option. It
+        # does not certify default Quality or target-hardware performance.
+        run: python3 tools/test_expedition_browser.py --quality performance
       - name: Preserve browser build and validation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 / Node24
