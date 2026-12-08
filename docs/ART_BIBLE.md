@@ -26,7 +26,11 @@ The default expedition uses a perspective follow camera with orbit, zoom and ter
 
 ### Regional composition
 
-The 512 × 512 m region extends the station composition toward Cairn Ridge, North Relay, White Saltmarsh and Old Quarry. Each destination needs a distinct silhouette and believable approach; repeated founding rocks/trees are provisional coverage, not evidence that those places have completed art direction. The coordinate plot defines anchors and routes, while actual engine motion determines whether the geography reads.
+The expanded 1,536 × 1,536 m region retains Witness Nine and its original approaches inside a larger, continuous landscape. Ash Uplands, Glasswash, the Reed Sea and Basalt Reach each have a repairable waystation, a finite provision reserve and an outer survey witness. The [expanded coordinate plot](media/expanded-basin-plan.svg) comes directly from the atlas's 20 site anchors and 24 route polylines. It is a design diagram; actual engine views and motion determine whether the geography reads.
+
+Four outer silhouettes give the circuits different destinations: a ring of weathered basalt needles, an iron triangulation tower, paired suspended pressure bells, and a lintelled archive of marked stone tablets. Camps use braced posts, boarded wind walls, a sheltered open floor, missing/repaired roof bays, supported cisterns, level marks and local watch lights. Their visible structure and the authoritative collision parts share one data source. The camera uses the actual underside and top of elevated roofs so their sheltered volume remains accessible.
+
+The old enclosed Witness Nine model remains distinct from these open field shelters. The new shelters do not imply a generalized enterable-building system or production interiors. Repeated founding rocks/trees remain provisional coverage, and all new runtime-built forms require the same neutral, close-view and motion review as imported assets.
 
 Review both outward and return journeys. The station should remain a useful orientation/return anchor, but route knowledge must not depend entirely on HUD markers. Daylight, mist and rainfall must preserve readable ground and danger. Sparse content, an abrupt region boundary, repetitive scatter or a visible mesh transition remains a defect even when the view has atmospheric appeal.
 
@@ -227,3 +231,11 @@ This increment does not approve the whole scene. Repeated masonry, a closed deco
 The new regional terrain, perspective framing, seeded atmosphere, wet surface response, bounded scenery residency and direct character projection are an implemented exploration foundation. The original GLBs retain their existing provisional classification. The larger scope does not approve human deformation, grazer motion, work contact, interiors, acoustic depth, biome variety or target-GPU performance.
 
 `tools/render_expedition.py` captures opening, dusk, night, rain, ridge and map evidence from the current runtime. Keep automated accelerated scenarios distinct from human playtests, software-rendered timing distinct from target hardware, and technical success distinct from an art score. The production benchmark stays open until the relevant close-view, motion, material and performance gates actually pass.
+
+### Expanded basin field architecture
+
+`src/presentation/expedition_landmarks.gd` is the editable deterministic source for the new field structures and four outer witnesses. It reuses the original named materials and compressed embedded textures from the committed gauge-house, rock and surveyor GLBs. The source PNG archive remains excluded from runtime import. Static construction pieces are joined by material; distant sites are hidden beyond their fixed visibility distance. These measures bound render work without claiming a measured target-GPU result.
+
+Repair state closes the visibly missing roof bays, removes torn lashings and enables a local watch lamp at night. Cistern level markers follow each camp's finite saved water. Reserve seals break when supplies are taken, and the remaining provision silhouette disappears when that cache is empty. A completed survey leaves a small ground tally. Restoration projects these saved states immediately; no render node can grant supplies or perform a repair.
+
+The new field structures are **original foundation assets**, not approved production art. Current limitations include simple planar construction, repeated material families, no contact work animation, no animated cloth or doors, simplified rock profiles, and no full interior-acoustic model. Acceptance still requires actual daytime/night/rain views, neutral close inspection of joints and material scale, walking beneath restored roofs, camera motion around the tower and archive, and a named hardware performance run. No generated illustration substitutes for those checks.

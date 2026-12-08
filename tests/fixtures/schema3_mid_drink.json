@@ -1,0 +1,107 @@
+{
+	"content_id": "rill-basin-expedition-v1",
+	"sha256": "ace86efa8dd7c9d32aca8de1366740fb7ed26784ea0967cb7243b6572e73980c",
+	"state": {
+		"exploration": {
+			"discovered": [
+				"shelter",
+				"mast",
+				"reeds"
+			],
+			"ground_wetness": 0,
+			"heading_mdeg": 180000,
+			"job": {
+				"duration_ticks": 80,
+				"elapsed_ticks": 37,
+				"kind": "drink",
+				"started_tick": 0,
+				"transfer_count": 0
+			},
+			"max_depth_mm": 0,
+			"moving_ticks": 0,
+			"rain_units": 0,
+			"rest_ticks": 0,
+			"sheltered_ticks": 0,
+			"sprint_recovery": false,
+			"stamina": 1000,
+			"tick": 37,
+			"wetness": 0,
+			"x_mm": -4000,
+			"z_mm": 6000
+		},
+		"log": [
+			{
+				"kind": "discovery",
+				"minute": 0,
+				"text": "Witness Nine. Follow the upland paths; the basin keeps its own time."
+			},
+			{
+				"kind": "discovery",
+				"minute": 0,
+				"text": "Discovered Sounding mast. Pressure marks and weather tables record a country measured in hours."
+			},
+			{
+				"kind": "discovery",
+				"minute": 0,
+				"text": "Discovered Salt reed bed. Pale stems grow along the mineral shore. Roots and binding fibres can be gathered here."
+			}
+		],
+		"minute": 0,
+		"player": {
+			"alive": true,
+			"bleeding": 0,
+			"cell": [
+				-2,
+				3
+			],
+			"fatigue": 180,
+			"health": 1000,
+			"hydration": 820,
+			"inventory": {
+				"dressing": 2,
+				"ration": 1,
+				"raw_roots": 0,
+				"reed": 0,
+				"scrap": 0,
+				"water": 1
+			},
+			"nutrition": 800,
+			"stress": 140,
+			"warmth": 800
+		},
+		"rng_state": 81733,
+		"seed": 81733,
+		"turn": 1,
+		"world": {
+			"brine_mm": -150,
+			"cargo_salvaged": false,
+			"catchment_progress": 0,
+			"cistern_water": 2,
+			"mast_surveyed": false,
+			"reeds_remaining": 4,
+			"roof_repaired": false,
+			"roots_remaining": 1,
+			"wildlife": [
+				{
+					"behavior": "grazing",
+					"cell": [
+						2,
+						8
+					],
+					"id": "grazer-01",
+					"reserve": 700
+				},
+				{
+					"behavior": "grazing",
+					"cell": [
+						0,
+						9
+					],
+					"id": "grazer-02",
+					"reserve": 620
+				}
+			]
+		}
+	},
+	"version": 3
+}

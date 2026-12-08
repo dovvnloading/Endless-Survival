@@ -14,9 +14,25 @@ Local tests, remote CI, exported builds and rendered art review are separate evi
 
 ## Current expedition sequence
 
-The [open-world production plan](OPEN_WORLD_PRODUCTION_PLAN.md) provides the geographic plot, authored routes, file ownership, dependency map and detailed quality gates. The current region is 512 × 512 m with direct exploration, seeded weather and a saved day/night cycle. These systems establish a regional foundation; they do not certify AAA art, a dense inhabited world or target hardware.
+The [Basin Circuit contract](BASIN_EXPANSION.md) provides the current geographic plot, authored routes and persistent fieldwork. The current region is 1,536 × 1,536 m with direct exploration, seeded weather, a saved day/night cycle and five purposeful districts. The [initial open-world plan](OPEN_WORLD_PRODUCTION_PLAN.md) retains the reviewed PR #1 design and broader production gates. These systems do not certify AAA art, a dense inhabited world or target-hardware performance.
 
-### E0 — Replace turn-based play with a coherent regional expedition
+### E0.5 — The Basin Circuit expansion
+
+**Owner request:** review/merge PR #1, then build a large exploration increment. PR #1 is merged; expansion implementation and observed acceptance are tracked in [BASIN_EXPANSION_VALIDATION](BASIN_EXPANSION_VALIDATION.md).
+
+| Workstream | Implemented expansion | Remaining acceptance |
+| --- | --- | --- |
+| Geography | Nine times the previous area, 20 sites, 24 routes, four outer circuits and four connecting roads; original inner terrain preserved | Review route readability and landscape density through human exploration, including shortcuts and boundaries. |
+| Useful destinations | Four repaired waystations, seven finite caches, eight observations and the nine-part return-and-report commission | Observe alternative route choices, reserve value, shelter duration and maintenance burden. |
+| Persistence | Strict schema 4, authentic schema-3 midtask migration, finite quotes, distant rain collection and exact save checkpoints | Broader platform replay, backups, crash recovery and long-duration human saves. |
+| Navigation and environment | Full atlas with filter/zoom/pan/progress, contextual fieldwork, distinct outer structures, stateful repairs and bounded horizon | Production character/work animation, close-view materials, controller/remapping/text scale and sound design. |
+| Evidence | Automated fieldwork, routes, residency, camera, UI and full public-step expedition; native/browser harnesses | Promote only the exact observed runs; target-GPU performance and external human acceptance remain separate. |
+
+The complete automated circuit is feasible from normal starting resources, but its conservative policy uses many shelter rests and retains a large survival margin. Treat that as a balance question to investigate, not evidence of an engaging final economy. The next production work remains the E1/E2 quality and consequence gates below, now exercised across the larger basin.
+
+### Recorded E0 — Replace turn-based play with a coherent regional expedition
+
+The following table and native captures describe the original PR #1 runtime. Their counts, geography and schema are historical evidence, not the expanded release's current totals.
 
 | Workstream | Current implementation status | Acceptance obligation |
 | --- | --- | --- |

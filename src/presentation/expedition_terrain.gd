@@ -3,6 +3,9 @@ extends Node3D
 const World = preload("res://src/content/expedition_world.gd")
 const DETAIL_RADIUS := 1
 const VISIBLE_RADIUS := 2
+const HORIZON_RADIUS := 6
+const HORIZON_SPACING := 16
+const MAX_HORIZON_CHUNKS := 144
 const GROUND_SHADER = preload("res://src/presentation/shaders/expedition_ground.gdshader")
 const WATER_SHADER = preload("res://src/presentation/shaders/expedition_brine.gdshader")
 const MAX_WATER_LEVEL: float = World.FoundingWorld.HIGH_WATER_MM / 1000.0
@@ -11,6 +14,8 @@ var ground_material: ShaderMaterial
 var chunks: Dictionary = {}
 var centre := Vector2i(100000, 100000)
 var horizon: MeshInstance3D
+var horizon_tiles: Dictionary = {}
+var _horizon_builds := 0
 var _water_level := -0.15
 var _wetness := 0.0
 var _weather: Dictionary = {"wind_mps": 3.0, "wind_angle": 0.0, "rain": 0.0}
@@ -71,7 +76,7 @@ func residency() -> Dictionary:
 	for record in chunks.values():
 		water_chunks += 1 if record.water != null else 0
 		water_tiles += record.water_tiles.size()
-	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": 4}
+	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": 4, "horizon_chunks": horizon_tiles.size(), "maximum_horizon_chunks": MAX_HORIZON_CHUNKS, "complete_horizon_coverage": _horizon_complete(), "horizon_tile_builds": _horizon_builds}
 
 func ensure_destination(position: Vector3) -> void:
 	## Loading a distant save must have the collision-matching surface under the
@@ -236,26 +241,70 @@ func _grid_mesh(origin: Vector2, size: int, spacing: int) -> ArrayMesh:
 	return mesh
 
 func _build_horizon() -> void:
-	if horizon:
-		horizon.queue_free()
-	horizon = MeshInstance3D.new()
-	horizon.name = "DistantBasin"
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var low := Vector2((centre.x - VISIBLE_RADIUS) * 64.0, (centre.y - VISIBLE_RADIUS) * 64.0)
-	var high: Vector2 = low + Vector2(320.0, 320.0)
-	for z in range(-384, 384, 8):
-		for x in range(-384, 384, 8):
-			if x >= low.x and x < high.x and z >= low.y and z < high.y:
+	## Keep a fixed local ring, reusing canonical coarse tiles as the player moves.
+	## World area no longer controls a synchronous full-horizon terrain resample.
+	for key in horizon_tiles.keys():
+		var radius: int = maxi(absi(key.x - centre.x), absi(key.y - centre.y))
+		if radius > HORIZON_RADIUS or radius <= VISIBLE_RADIUS:
+			horizon_tiles.erase(key)
+	for z in range(centre.y - HORIZON_RADIUS, centre.y + HORIZON_RADIUS + 1):
+		for x in range(centre.x - HORIZON_RADIUS, centre.x + HORIZON_RADIUS + 1):
+			if maxi(absi(x - centre.x), absi(z - centre.y)) <= VISIBLE_RADIUS:
 				continue
-			for corner in [Vector2(0, 0), Vector2(8, 0), Vector2(0, 8), Vector2(8, 0), Vector2(8, 8), Vector2(0, 8)]:
-				var px: float = x + corner.x
-				var pz: float = z + corner.y
-				surface.set_normal(World.normal_at(px, pz))
-				surface.set_color(Color(0.0, 0.0, 0.0, 1.0))
-				surface.add_vertex(Vector3(px, World.height_m(px, pz), pz))
-	surface.index()
-	horizon.mesh = surface.commit()
-	horizon.material_override = ground_material
-	horizon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(horizon)
+			var key := Vector2i(x, z)
+			if not horizon_tiles.has(key):
+				horizon_tiles[key] = _horizon_tile(key)
+				_horizon_builds += 1
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	for tile in horizon_tiles.values():
+		var offset: int = vertices.size()
+		vertices.append_array(tile.vertices)
+		normals.append_array(tile.normals)
+		for index in tile.indices:
+			indices.append(int(index) + offset)
+	colors.resize(vertices.size())
+	colors.fill(Color(0.0, 0.0, 0.0, 1.0))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if not is_instance_valid(horizon):
+		horizon = MeshInstance3D.new()
+		horizon.name = "DistantBasin"
+		horizon.material_override = ground_material
+		horizon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(horizon)
+	horizon.mesh = mesh
+
+func _horizon_tile(key: Vector2i) -> Dictionary:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var width: int = 64 / HORIZON_SPACING + 1
+	for z in range(width):
+		for x in range(width):
+			var px: float = key.x * World.CHUNK_SIZE + x * HORIZON_SPACING
+			var pz: float = key.y * World.CHUNK_SIZE + z * HORIZON_SPACING
+			vertices.append(Vector3(px, World.height_m(px, pz), pz))
+			normals.append(World.normal_at(px, pz))
+	for z in range(width - 1):
+		for x in range(width - 1):
+			var a: int = z * width + x
+			indices.append_array(PackedInt32Array([a, a + 1, a + width, a + 1, a + width + 1, a + width]))
+	return {"vertices": vertices, "normals": normals, "indices": indices}
+
+func _horizon_complete() -> bool:
+	for z in range(centre.y - HORIZON_RADIUS, centre.y + HORIZON_RADIUS + 1):
+		for x in range(centre.x - HORIZON_RADIUS, centre.x + HORIZON_RADIUS + 1):
+			if maxi(absi(x - centre.x), absi(z - centre.y)) <= VISIBLE_RADIUS:
+				continue
+			if not horizon_tiles.has(Vector2i(x, z)):
+				return false
+	return true

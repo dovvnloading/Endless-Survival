@@ -75,7 +75,7 @@ func _ready() -> void:
 	camera.follow(rendered_position, 0, true)
 	_refresh_hud()
 	_project(0.0, 1.0)
-	hud.show_notice("Walk with WASD. Read the country, keep your provisions, and follow the high ground. H opens the guide.")
+	hud.show_notice("Four waystations have fallen silent. Reopen the field circuit, survey the outer country, and bring your findings home. M opens the atlas.")
 	_discard_next_frame = true
 	_last_frame_msec = Time.get_ticks_msec()
 	if OS.has_feature("web"):
@@ -199,6 +199,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
 		if key in [KEY_W, KEY_A, KEY_S, KEY_D, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SHIFT]:
+			if paused:
+				held.erase(key)
+				return # Paused menus retain arrow-key and focus navigation.
 			if event.pressed and not paused:
 				held[key] = true
 			else:
@@ -307,7 +310,8 @@ func _interact() -> void:
 	if action in Hud.ACTION_LABELS:
 		_start_action(action, 30 if action == "rest" else 0)
 	else:
-		hud.show_notice(str(nearest.get("description", "A place recorded in your field journal.")))
+		var status: Dictionary = nearest.get("status", {})
+		hud.show_notice(str(status.get("detail", nearest.get("description", "A place recorded in your field journal."))))
 
 func _start_action(kind: String, duration: int = 0) -> void:
 	if paused or _awaiting_web_focus:
@@ -328,7 +332,11 @@ func _refresh_hud() -> void:
 	if hud.work_panel.visible:
 		for kind in Hud.ACTION_LABELS:
 			previews[kind] = simulation.preview_action(kind, 30 if kind == "rest" else 0)
-	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), simulation.nearest_site(), previews)
+	var statuses: Dictionary = {}
+	if hud.map_panel.visible:
+		for id in World.SITES:
+			statuses[id] = simulation.site_status(id)
+	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), simulation.nearest_site(), previews, simulation.exploration_objectives(), statuses)
 
 func _set_waypoint(point: Vector2) -> void:
 	waypoint = point

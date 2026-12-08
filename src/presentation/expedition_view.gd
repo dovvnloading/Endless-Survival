@@ -3,6 +3,9 @@ extends Node3D
 const World = preload("res://src/content/expedition_world.gd")
 const FoundingWorld = preload("res://src/content/world_definition.gd")
 const Terrain = preload("res://src/presentation/expedition_terrain.gd")
+const Atlas = preload("res://src/content/expedition_atlas.gd")
+const Landmarks = preload("res://src/presentation/expedition_landmarks.gd")
+var field_landmarks: Node3D
 const GRASS_SHADER = preload("res://src/presentation/shaders/expedition_grass.gdshader")
 var terrain: Node3D
 var player: Node3D
@@ -48,6 +51,9 @@ func build(state: Dictionary) -> void:
 	terrain.build(start)
 	_lighting()
 	_landmarks()
+	field_landmarks = Landmarks.new()
+	add_child(field_landmarks)
+	field_landmarks.build(state)
 	_grass_mesh = _make_grass()
 	_reed_mesh = _make_reeds()
 	_scatter_centre = _chunk_at(start)
@@ -79,6 +85,7 @@ func update_world(state: Dictionary, position: Vector3, weather: Dictionary, clo
 	var wetness: float = float(state.exploration.get("ground_wetness", 0)) / 1000.0
 	terrain.update_environment(position, float(state.world.brine_mm) / 1000.0, wetness, weather)
 	_stream_scenery(position)
+	field_landmarks.update_state(state, position, clock_minutes)
 	var wind := Vector2(cos(float(weather.wind_angle)), sin(float(weather.wind_angle)))
 	var wind_strength: float = clampf(float(weather.wind_mps) / 15.0, 0.0, 1.0)
 	for material in [_grass_material, _reed_material]:
@@ -114,7 +121,7 @@ func update_world(state: Dictionary, position: Vector3, weather: Dictionary, clo
 
 func metrics() -> Dictionary:
 	var result: Dictionary = terrain.residency()
-	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size(), "sky_updates": _sky_updates})
+	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size(), "sky_updates": _sky_updates, "field_landmarks": field_landmarks.metrics()})
 	return result
 
 func restore_projection(state: Dictionary, weather: Dictionary, clock_minutes: float) -> void:
@@ -327,7 +334,7 @@ func _scatter_chunk(key: Vector2i) -> void:
 	var reeds: Array[Transform3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = posmod(key.x * 73856093 + key.y * 19349663 + 928441, 2147483647)
-	if key.x >= -4 and key.x <= 3 and key.y >= -4 and key.y <= 3:
+	if World.playable_chunk(key):
 		for i in range(650):
 			var x: float = (key.x + rng.randf()) * 64.0
 			var z: float = (key.y + rng.randf()) * 64.0
@@ -338,7 +345,8 @@ func _scatter_chunk(key: Vector2i) -> void:
 				continue
 			var scale_factor: float = rng.randf_range(0.7, 1.35)
 			var transform := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * scale_factor), Vector3(x, h, z))
-			if h < 1.5 and i % 4 == 0:
+			var district: String = Atlas.district_at(x, z)
+			if (h < 1.5 and i % 4 == 0) or (district == "reed" and h < 3.2 and i % 2 == 0):
 				reeds.append(transform)
 			elif h > 0.65 and sin(x * 0.12) + cos(z * 0.1) > -0.8:
 				grasses.append(transform)

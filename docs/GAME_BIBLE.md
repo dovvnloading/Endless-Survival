@@ -9,15 +9,26 @@
 
 ## Current play contract — the Rill Basin expedition
 
-The game now defaults to **continuous, directly controlled exploration** in a 512 × 512 m authored region. The player walks or sprints through a shared continuous landscape, orbits a perspective camera, approaches a physical site and starts work that progresses while weather, tide and survival needs continue. There is no Enter-to-commit step, turn-ending button or synchronous travel animation after already-resolved consequences.
+The game now defaults to **continuous, directly controlled exploration** in a **1,536 × 1,536 m authored region**, nine times the area of the preceding 512 m expedition. The player walks or sprints through a shared continuous landscape, orbits a perspective camera, approaches a physical site and starts work that progresses while weather, tide and survival needs continue. There is no Enter-to-commit step, turn-ending button or synchronous travel animation after already-resolved consequences.
 
 The simulation runs at 20 fixed ticks per active real second. Forty ticks make one world minute: a day takes 48 active real minutes, and the pressure tide takes eight. Time progresses while standing still or inspecting the live nearby-work panel. Escape pause, map, journal, guide, focus loss and a frame stall greater than 500 ms stop the clock; resume spends no unattended time. Closing the game never advances it offline.
 
 ### What exploration currently means
 
-Witness Nine remains the provisioning and return anchor. Four outward destinations—Cairn Ridge, North Relay, White Saltmarsh and Old Quarry—extend the landscape with authored approaches, discovered-site memory and environmental descriptions. The [coordinate plot and route plan](OPEN_WORLD_PRODUCTION_PLAN.md#2-plot-the-region-before-populating-it) distinguish implemented corridors from future route hypotheses. These destinations are the beginning of regional content, not completed quest hubs, NPC settlements or a dense final open world.
+Witness Nine remains the provisioning and return anchor. The original outward destinations—Cairn Ridge, North Relay, White Saltmarsh and Old Quarry—now support recorded field observations; the relay, marsh and quarry also hold finite public survey stores. Beyond them, four districts add a damaged waystation, a supply reserve and an outer observation destination each. The basin contains 20 named sites and 24 authored trail segments, including district circuits and routes between waystations. The [coordinate plot and route plan](OPEN_WORLD_PRODUCTION_PLAN.md#2-plot-the-region-before-populating-it) documents their geography. Districts share one continuous world and one clock.
 
-Direct movement is authoritative, in integer millimetres, with normalized diagonal speed, stamina-limited sprinting, solid footprints, slope limits and restricted wading. The nearby detailed terrain and collision use the same one-metre triangle field. A worksite must be within 3.2 m and reachable without passing through solid geometry. A visual marker does not authorize work through a wall.
+| District | Restorable waystation | Outer observation | Geographic identity |
+| --- | --- | --- | --- |
+| Ash Uplands, northwest | Ashbound Refuge | The Ash Crown | Wind-cut ridges and weathered basalt pressure witnesses. |
+| Glasswash, northeast | Glasswash House | Glasswash Spire | Pale mineral fans and a narrow triangulation tower. |
+| Reed Sea, southeast | Reedwatch Shelter | Tidal Observatory | Wet reed islands, raised embankments and suspended pressure bells. |
+| Basalt Reach, southwest | Haul Road Refuge | Basalt Archive | Worked strata, quarry approaches and dated stone records. |
+
+The **Basin Circuit** gives these journeys a persistent purpose: restore all four waystations, record the four outer observations, and bring the completed record to Witness Nine's sounding mast. The journal tracks those nine obligations. Merely discovering a place does not complete its repair or observation. The original four landmarks offer useful observations but are not additional final-report requirements. Filing the report records the completed circuit; restored refuges remain usable and exploration continues. This is an environmental field commission in a functioning society, with no claim of implemented NPC conversations, branching quests or settlement life.
+
+Travel remains physical. A waypoint provides a bearing and direct distance without moving the player; there is no instant travel. The paused atlas shows public destinations and trails, allows zoom and pan, and offers a keyboard-accessible filtered catalog. It separates the original chart notes from the player's current repair, observation and supply records. Trail lines and objective suggestions help planning but do not promise that a straight shortcut is safe under the current tide. The outer wetlands deliberately reward following visible raised ground.
+
+Direct movement is authoritative, in integer millimetres, with normalized diagonal speed, stamina-limited sprinting, solid footprints, slope limits and restricted wading. The nearby detailed terrain and collision use the same one-metre triangle field. A worksite must ordinarily be within 3.2 m and reachable without passing through solid geometry. Rest, cooking and drawing at a remote waystation require its actual 3.0 m roof-protected area. A visual marker does not authorize work through a wall.
 
 Seeded weather fronts blend clear skies, overcast, rain, squalls and mist. Their precipitation supplies repaired catchment, wets clothing and leaves damp ground; wind, cold and wet clothing affect heat loss. Daylight changes the sun, moon, sky, local light and visibility. These are implemented regional approximations. Seasons, connected water flow, lightning hazards, detailed clothing/material thermodynamics and a complete climate are not present.
 
@@ -25,9 +36,15 @@ Seeded weather fronts blend clear skies, overcast, rain, squalls and mist. Their
 
 The existing finite salvage, forage, repair, catchment, harvest, cooking, consumption, treatment and rest rules remain useful. Work now takes fixed ticks: ten world minutes of surveying takes twenty active real seconds, and forty-five minutes of repair takes ninety. Costs and risks remain visible before starting. Starting consumables are spent once; completion materials and rewards are applied only when work finishes. Walking away, cancelling, rising brine or a dangerous interruption cannot refund spent supplies, rewind elapsed consequences or grant unfinished rewards. The historical `prepare_watch` batch is not an expedition action.
 
+Restoring a waystation takes **30 world minutes / 60 active seconds** and consumes **one fitting and two reed bundles at completion**. Its repaired roof permits protected rest and the ordinary cooking and clean-water tasks. Each camp begins with three clean water in a sealed cistern, released for use by the repair. Rain replenishes restored cisterns at one unit per 90 qualifying rainy minutes up to six, including while the player explores elsewhere. A full cistern cannot bank additional invisible water, and unrepaired roofs collect nothing. The repaired roof bays, working lamp and cistern gauge project that persistent condition visibly.
+
+Recovering a cache takes **eight world minutes / 16 active seconds**. The four outer reserves and three original-landmark reserves have finite water, food and repair supplies. Recovery transfers only its quoted stock once. The six-water carrying allowance leaves excess water at the source for a later visit; cancellation, save/load and leaving the area cannot duplicate supplies. A broken seal shows that a reserve has been accessed, while its provision cover remains until the stock is completely empty. The nearby-work panel states costs and outcomes before the player commits.
+
+An observation takes **ten world minutes / 20 active seconds** and is recorded once. Filing the completed circuit takes **12 world minutes / 24 active seconds** at the home mast. Finite stores, shelter repair and time spent recovering create decisions between travel legs; the commission does not grant a renewable loot reward. Its final record and small one-time stress relief preserve the same resource economy.
+
 Physiology still uses conservative completed-minute updates. Any movement charges that minute's exertion, and recovery requires a complete protected resting minute. A rest begun between boundaries can therefore forgo at most one recovery minute while keeping its exact tick duration. This is explicit game tuning, not precise body simulation. The two existing grazers also retain their coarse 15-minute ecological cadence.
 
-Schema 3 stores fine position, tick phase, active work, pending exposure, wetness, stamina, discoveries, resources and RNG in `user://rill-expedition.json`. Invalid saves/imports preserve the live expedition. Historical schema-1/2 watches remain separate and deliberately incompatible with the changed geography and time semantics. There is no silent defaulting of missing current fields, automatic load, autosave or offline progression.
+Schema **4**, content **`rill-basin-expedition-v2`**, stores fine position, tick phase, active work and its physical site, pending exposure, wetness, stamina, discoveries, resources, all field progress and RNG in `user://rill-expedition.json`. A valid schema-3 expedition migrates explicitly: its old geography and digest are checked first, its existing position/history/resources/unfinished work are preserved, and only the new field sites begin unused. Already-spent drinks or cooking inputs are not charged again. Malformed or incompatible saves/imports preserve the live expedition. Historical schema-1/2 watches remain separate and deliberately incompatible with expedition geography and time semantics. There is no silent defaulting of missing current fields, automatic load, autosave or offline progression.
 
 ### Current controls
 
@@ -35,12 +52,14 @@ Schema 3 stores fine position, tick phase, active work, pending exposure, wetnes
 | --- | --- |
 | WASD / arrow keys | Walk relative to the exploration camera. |
 | Shift while moving | Sprint while stamina permits. |
-| Right drag / mouse wheel | Orbit / zoom the follow camera. |
-| E | Interact at a reachable site; scenic discoveries provide their description. |
+| Right drag / mouse wheel | Orbit / zoom the follow camera; pan / zoom when the paused atlas is open. |
+| E | Start the nearby site's primary work, or inspect an already completed place. |
 | B | Toggle the nearby-work panel; the world remains live. |
 | 1 / 2 / 3 | Start drinking / eating / wound dressing when valid. |
 | X | Cancel active work; consequences remain. |
 | M / J / H | Open the paused field map / journal / guide. |
+| Atlas click / catalog selection | Mark a waypoint / inspect a destination; the Track button uses the visible selection. |
+| Arrow keys in a focused paused catalog | Navigate destinations without moving the survivor. |
 | Escape | Close the work panel, or pause/resume. |
 | Home | Restore default camera framing. |
 | F5 / F9, native | Save / restore an expedition; browser buttons provide the browser equivalents. |
@@ -299,9 +318,9 @@ The founding short loop is to inspect the place, survey pressure, choose between
 
 ## 9. Scope discipline
 
-The current increment establishes real-time traversal, a plotted bounded region, seeded weather, diurnal lighting, persistent exposure and tick-progressed work around an existing finite survival economy. It does not establish a finished AAA world, unlimited content, production character art, enterable buildings, human encounters, deep ecology, complex wounds, multiplayer or an unloaded-region simulation.
+The current increment establishes real-time traversal across five plotted districts, seeded weather, diurnal lighting, persistent exposure, finite regional supplies, functional remote shelter repair and a complete observation-and-return circuit. Those systems use the existing survival economy and one authoritative clock. It does not establish a finished AAA world, unlimited content, production character art, enterable buildings, human encounters, deep ecology, complex wounds, multiplayer or an unloaded-region simulation.
 
-Historical M1 policies demonstrate that the retained command economy can survive beyond seven simulated days with resource accounting and save continuation. They do not demonstrate seven days of engaging expedition play. The earlier safe-refuge strategy and repetitive provision burden remain design risks; continuous travel changes the context and needs its own human session review.
+Historical M1 policies demonstrate that the retained command economy can survive beyond seven simulated days with resource accounting and save continuation. They do not demonstrate seven days of engaging expedition play. The expanded expedition has a separate public-action journey policy that walks the circuit, manages finite carried supplies, restores and uses the refuges, resumes saves and files the report. Its recorded result establishes the tested route policy's feasibility; it does not establish that the journey is engaging or that every route/seed is balanced. The earlier safe-refuge strategy and repetitive provision burden remain design risks that need human session review.
 
 The [production plan](OPEN_WORLD_PRODUCTION_PLAN.md) sequences authored route/content review, locomotion and contact, a stronger shelter/shoreline benchmark, target hardware, and later physical/social depth. Improve complete journeys and visible causes before multiplying biome, recipe or mission counts. Rendering residency is implemented; a second persistent simulation region still needs its own conservation and catch-up design.
 

@@ -31,6 +31,7 @@ func _run() -> void:
 	_check(int(game.simulation.state.exploration.tick) == 20, "movement accumulates real-time ticks")
 	await _key(KEY_M, true)
 	_check(game.paused and game.hud.map_panel.visible, "M opens map and pauses")
+	await _verify_atlas_controls()
 	var paused_state: Dictionary = game.simulation.snapshot()
 	for tick in range(80): game._step()
 	_check(game.simulation.snapshot() == paused_state, "paused main blocks all authoritative steps")
@@ -104,6 +105,7 @@ func _run() -> void:
 	_verify_focus_pause()
 	_verify_web_focus_lifecycle()
 	_verify_restored_clock_boundary()
+	await _verify_field_context()
 	await _key(KEY_B, true)
 	_check(game.hud.work_panel.visible and not game.paused, "site work remains a live-world panel")
 	var encoded: Dictionary = Store.encode(game.simulation.snapshot())
@@ -115,6 +117,142 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func _verify_atlas_controls() -> void:
+	## Mouse fixtures use control-local InputEvents at the chart's actual layout;
+	## keyboard fixtures traverse the application's input and Godot GUI dispatch.
+	## These are composition checks, not evidence of browser gesture acceptance.
+	var before: Dictionary = game.simulation.snapshot()
+	var hud: CanvasLayer = game.hud
+	var chart: Control = hud.map_view
+	_check(hud.site_list.item_count == World.SITES.size(), "atlas catalog exposes every authored destination")
+	hud._select_chart_site("glass_cache")
+	hud.site_filter.select(1)
+	hud.site_filter.item_selected.emit(1)
+	var selected: String = hud._selected_site
+	_check(hud._listed_sites.size() == 5 and selected in hud._listed_sites
+		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find(selected)])
+		and chart.selected_site == selected and hud.site_title.text == str(World.SITES[selected].name),
+		"changing catalog filter synchronizes selected row, title and chart instead of retaining a hidden destination")
+	var tracked := false
+	for button in hud.map_panel.find_children("*", "Button", true, false):
+		if button.text == "Track this destination":
+			button.pressed.emit()
+			tracked = true
+	var selected_point := Vector2(World.SITES[selected].position[0], World.SITES[selected].position[1])
+	_check(tracked and game.has_waypoint and game.waypoint.is_equal_approx(selected_point),
+		"Track button targets the visible filtered selection through the application signal")
+	hud._select_chart_site("glass_cache")
+	_check(hud.site_filter.selected == 0 and hud._selected_site == "glass_cache"
+		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find("glass_cache")]),
+		"chart selection outside a filter opens the all-destinations catalog and shows that row")
+	hud._select_chart_site(hud._listed_sites[0])
+	hud.site_list.grab_focus()
+	await _key(KEY_DOWN, true)
+	await _key(KEY_DOWN, false)
+	_check(hud.site_list.get_selected_items() == PackedInt32Array([1])
+		and hud._selected_site == hud._listed_sites[1] and game.held.is_empty(),
+		"paused Down key navigates the focused catalog without latching player movement")
+	_check(chart.map_rect.size.x > 0.0 and chart.map_rect.size.y > 0.0,
+		"chart input uses a nonempty resolved layout")
+	if chart.map_rect.size.x > 0.0 and chart.map_rect.size.y > 0.0:
+		chart.reset_chart()
+		var anchor: Vector2 = chart.map_rect.position + chart.map_rect.size * Vector2(0.6, 0.4)
+		var anchor_world: Vector2 = chart._unproject(anchor)
+		_chart_button(chart, MOUSE_BUTTON_WHEEL_UP, true, anchor)
+		_check(is_equal_approx(chart.zoom, 1.25) and chart._unproject(anchor).is_equal_approx(anchor_world),
+			"atlas zoom keeps the terrain coordinate beneath the cursor")
+		for repeat in range(20): _chart_button(chart, MOUSE_BUTTON_WHEEL_UP, true, anchor)
+		_check(is_equal_approx(chart.zoom, 5.0), "atlas wheel zoom has a finite maximum")
+		_chart_button(chart, MOUSE_BUTTON_RIGHT, true, anchor)
+		var motion := InputEventMouseMotion.new()
+		motion.position = anchor
+		motion.relative = Vector2(100000.0, -100000.0)
+		motion.button_mask = MOUSE_BUTTON_MASK_RIGHT
+		chart._gui_input(motion)
+		var limit: float = World.BOUND * (1.0 - 1.0 / float(chart.zoom))
+		_check(chart.chart_center.is_equal_approx(Vector2(-limit, limit)),
+			"atlas drag clamps both axes to the authored map extent")
+		_chart_button(chart, MOUSE_BUTTON_RIGHT, false, anchor)
+		var settled: Vector2 = chart.chart_center
+		motion.relative = Vector2(24.0, 24.0)
+		motion.button_mask = 0
+		chart._gui_input(motion)
+		_check(chart.chart_center == settled and not chart._panning, "released right-drag cannot leave the atlas panning")
+		chart.reset_chart()
+		var camp: Vector2 = Vector2(World.SITES.ash_waystation.position[0], World.SITES.ash_waystation.position[1])
+		_chart_button(chart, MOUSE_BUTTON_LEFT, true, chart._project(camp))
+		_check(hud._selected_site == "ash_waystation" and game.waypoint.is_equal_approx(camp)
+			and chart.has_waypoint and chart.waypoint.is_equal_approx(camp),
+			"clicking a chart marker selects its record and emits the same precise waypoint to the application")
+		var country_point := Vector2(710.0, -690.0)
+		_chart_button(chart, MOUSE_BUTTON_LEFT, true, chart._project(country_point))
+		_check(game.waypoint.is_equal_approx(country_point), "an empty chart location sets a precise free waypoint")
+		for repeat in range(20): _chart_button(chart, MOUSE_BUTTON_WHEEL_DOWN, true, anchor)
+		_check(is_equal_approx(chart.zoom, 1.0) and chart.chart_center == Vector2.ZERO,
+			"zooming out stops at the full basin without exposing nonexistent terrain")
+	_check(game.simulation.snapshot() == before and game.paused,
+		"catalog, keyboard, zoom, drag and waypoint interactions preserve the entire paused simulation")
+
+func _chart_button(chart: Control, button: MouseButton, pressed: bool, point: Vector2) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	event.pressed = pressed
+	event.position = point
+	chart._gui_input(event)
+
+func _verify_field_context() -> void:
+	## This validated position/inventory fixture isolates UI composition. The
+	## separate expedition_journey suite establishes travel without teleporting.
+	var original: Dictionary = Store.encode(game.simulation.snapshot())
+	var fixture := Expedition.new()
+	fixture.new_game(81733)
+	fixture.state.exploration.x_mm = roundi(float(World.SITES.ash_waystation.position[0]) * 1000.0)
+	fixture.state.exploration.z_mm = roundi(float(World.SITES.ash_waystation.position[1]) * 1000.0)
+	fixture._project_cell()
+	fixture.state.exploration.discovered.append("ash_waystation")
+	fixture.state.player.inventory.scrap = 1
+	fixture.state.player.inventory.reed = 2
+	var encoded: Dictionary = Store.encode(fixture.snapshot())
+	_check(original.ok and encoded.ok, "field interface fixture and original expedition both pass the actual save boundary")
+	if not original.ok or not encoded.ok: return
+	_check(Store.restore_text(game.simulation, encoded.text).ok, "field interface fixture enters through validated restore")
+	game._after_restore()
+	game._resume()
+	await _key(KEY_B, true)
+	_check(not game.paused and game.hud.work_panel.visible
+		and game.hud.work_buttons.repair_camp.visible and not game.hud.work_buttons.repair_camp.disabled
+		and game.hud.work_buttons.rest.visible and game.hud.work_buttons.rest.disabled,
+		"unrepaired camp exposes repair and explains unavailable shelter work in a live panel")
+	var before: Dictionary = game.simulation.snapshot()
+	game._refresh_hud()
+	_check(game.simulation.snapshot() == before, "live contextual work quotes and objective projection are read-only")
+	game.hud.work_buttons.repair_camp.pressed.emit()
+	_check(not game.hud.work_panel.visible and game.simulation.state.exploration.job.get("site_id", "") == "ash_waystation",
+		"repair button starts the actual nearby asynchronous camp job through the composition root")
+	for tick in range(30 * 40): game._step()
+	await _key(KEY_B, true)
+	_check(game.simulation.state.fieldwork.camps.ash_waystation.repaired
+		and game.hud.work_buttons.repair_camp.disabled and not game.hud.work_buttons.rest.disabled
+		and not game.hud.work_buttons.draw_water.disabled,
+		"completed restoration immediately refreshes live rest and finite-cistern actions")
+	_check("1 / 9" in game.hud.objective_detail.text and "Ash Uplands" in game.hud.district_label.text,
+		"HUD progress and district use the authoritative completed camp and current position")
+	game._pause("map")
+	game.hud._select_chart_site("ash_waystation")
+	var description: String = game.hud.site_description.text
+	_check("Shelter, hearth and cistern ready" in description and "Original chart note:" in description
+		and description.find("Shelter, hearth and cistern ready") < description.find("Original chart note:"),
+		"restored camp description shows current functions before its clearly historical damaged-roof chart note")
+	_check(game.hud.map_view.fieldwork == game.simulation.state.fieldwork,
+		"atlas receives the actual top-level persistent fieldwork state")
+	game._pause("journal")
+	var first_label: String = str(game.simulation.exploration_objectives().rows[0].label)
+	_check(("✓  " + first_label) in game.hud.journal_text.text,
+		"paused journal marks the restored waystation's persistent objective complete")
+	_check(Store.restore_text(game.simulation, original.text).ok, "UI fixture restores the complete original expedition afterward")
+	game._after_restore()
+	game._resume()
 
 func _verify_focus_pause() -> void:
 	## Deliver the actual application/window notifications. The Web adapter uses

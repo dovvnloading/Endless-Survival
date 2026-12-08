@@ -9,6 +9,7 @@ signal restart_requested
 signal waypoint_selected(point: Vector2)
 
 const World = preload("res://src/content/expedition_world.gd")
+const Atlas = preload("res://src/content/expedition_atlas.gd")
 const LegacyWorld = preload("res://src/content/world_definition.gd")
 const FieldMap = preload("res://src/presentation/field_map.gd")
 const INK := Color("e4e6d8")
@@ -18,11 +19,15 @@ const DANGER := Color("eea28b")
 const ACTION_LABELS := {
 	"survey": "Read the sounding", "salvage": "Recover cargo", "forage": "Gather reeds",
 	"harvest": "Harvest roots", "repair_roof": "Repair catchment", "draw_water": "Draw clean water",
-	"cook": "Cook two rations", "rest": "Rest for 30 minutes", "drink": "Drink", "eat": "Eat", "bandage": "Dress wound"
+	"cook": "Cook two rations", "rest": "Rest for 30 minutes", "drink": "Drink", "eat": "Eat", "bandage": "Dress wound",
+	"recover_cache": "Recover field supplies", "repair_camp": "Restore waystation", "survey_landmark": "Record field observation", "file_report": "File the basin survey"
 }
 
 var root: Control
 var location_label: Label
+var district_label: Label
+var objective_label: Label
+var objective_detail: Label
 var clock_label: Label
 var weather_label: Label
 var compass_label: Label
@@ -40,6 +45,16 @@ var map_panel: PanelContainer
 var journal_panel: PanelContainer
 var work_panel: PanelContainer
 var map_view: Control
+var site_list: ItemList
+var site_filter: OptionButton
+var site_title: Label
+var site_description: RichTextLabel
+var map_progress: Label
+var _listed_sites: Array[String] = []
+var _selected_site := "shelter"
+var _latest_state: Dictionary = {}
+var _site_statuses: Dictionary = {}
+var _objectives: Dictionary = {}
 var journal_text: RichTextLabel
 var work_title: Label
 var work_hint: Label
@@ -123,7 +138,15 @@ func _build_instruments() -> void:
 	location_label = _label("Witness Nine", 26)
 	location_label.add_theme_font_override("font", preload("res://assets/fonts/NotoSerif-Regular.ttf"))
 	place.add_child(location_label)
-	place.add_child(_label("An open watch", 14, MUTED))
+	district_label = _label("Rill Basin · Public witness country", 14, MUTED)
+	place.add_child(district_label)
+	var expedition := _instrument(24, 151, 346, 255, Vector2.ZERO)
+	expedition.add_child(_label("FIELD COMMISSION  /  J", 12, ACCENT))
+	objective_label = _label("Reconnect the basin", 18)
+	expedition.add_child(objective_label)
+	objective_detail = _label("Restore waystations. Survey the outer country.", 14, MUTED)
+	objective_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	expedition.add_child(objective_detail)
 	var sky := _instrument(-330, 24, -24, 143, Vector2(1, 0))
 	clock_label = _label("DAY 01   16:10", 22)
 	sky.add_child(clock_label)
@@ -182,8 +205,8 @@ func _build_instruments() -> void:
 	notice.anchor_right = 0.5
 	notice.offset_left = -360
 	notice.offset_right = 360
-	notice.offset_top = 144
-	notice.offset_bottom = 210
+	notice.offset_top = 266
+	notice.offset_bottom = 340
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -238,15 +261,49 @@ func _build_menus() -> void:
 	var guide := RichTextLabel.new()
 	guide.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	guide.bbcode_enabled = true
-	guide.text = "[color=#d4bb86]MOVE THROUGH THE COUNTRY[/color]\nWASD or arrow keys walk in the camera's direction. Hold Shift to sprint; stamina recovers while walking or resting. Right-drag looks around. Mouse wheel changes distance. Home restores the camera.\n\n[color=#d4bb86]WORK WHERE YOU STAND[/color]\nE starts the nearby site's main task. B opens its work choices with time, supplies and risks. Work takes time while weather and needs continue. Walk away or press X to cancel. Consumed supplies and elapsed effects remain; unfinished work grants no reward.\n\n[color=#d4bb86]KEEP YOURSELF SUPPLIED[/color]\n1 drinks carried clean water, 2 eats a prepared ration, 3 dresses bleeding. Recover cargo and gather reeds to repair the gauge-house catchment. Harvest roots, cook with reeds, and draw collected rainwater. B at the gauge-house opens these tasks. Wet clothes and wind increase cooling; dry shelter helps you recover.\n\n[color=#d4bb86]LOOK BEYOND WITNESS NINE[/color]\nM opens the terrain-derived map. Click a point to place a waypoint; it guides you without moving you. Discover the ridge, relay, marsh and quarry on foot. High routes are longer; low crossings change with the pressure tide. This authored region ends at its marked survey boundary.\n\n[color=#d4bb86]TIME & SAFETY[/color]\nThe world runs continuously: one world minute takes two real seconds. Esc, the map, journal, guide and loss of focus pause the watch. Returning never spends unattended time. Save preserves unfinished work and sub-minute progress. Earlier turn-based watches use a different format and remain separate.\n\n[color=#d4bb86]CONTROLS[/color]\nJ journal · H guide · M map · Esc pause/resume\nF5/F9 native save/load · F10 interface · F11 sound\nBrowser toolbar handles Save, Load, Export and Import."
+	guide.text = "[color=#d4bb86]MOVE THROUGH THE COUNTRY[/color]\nWASD or arrow keys walk in the camera's direction. Hold Shift to sprint; stamina recovers while walking or resting. Right-drag looks around. Mouse wheel changes distance. Home restores the camera.\n\n[color=#d4bb86]WORK WHERE YOU STAND[/color]\nE starts the nearby site's main task. B opens its work choices with time, supplies and risks. Work takes time while weather and needs continue. Walk away or press X to cancel. Consumed supplies and elapsed effects remain; unfinished work grants no reward.\n\n[color=#d4bb86]KEEP YOURSELF SUPPLIED[/color]\n1 drinks carried clean water, 2 eats a prepared ration, 3 dresses bleeding. Recover cargo and gather reeds to repair the gauge-house catchment. Harvest roots, cook with reeds, and draw collected rainwater. B at the gauge-house opens these tasks. Wet clothes and wind increase cooling; dry shelter helps you recover.\n\n[color=#d4bb86]LOOK BEYOND WITNESS NINE[/color]\nM opens the terrain-derived map. Click a point to place a waypoint; it guides you without moving you. Explore five districts across 1,536 metres of country. The atlas shows public trails and destinations; scroll to zoom, right-drag to pan, or choose a location from its catalog. A waypoint is a bearing, not a promise that a straight line is safe. Visit the four outer waystations, recover finite field supplies, and record the distant benchmarks. Repair each waystation with one fitting and two reeds to unlock shelter, cooking, and its rain cistern. Complete all four outer observations and restore all four refuges, then file the basin survey at the Witness Nine mast. J records your commission and persistent progress. High routes are longer; low ground changes with the pressure tide.\n\n[color=#d4bb86]TIME & SAFETY[/color]\nThe world runs continuously: one world minute takes two real seconds. Esc, the map, journal, guide and loss of focus pause the watch. Returning never spends unattended time. Save preserves unfinished work and sub-minute progress. Earlier turn-based watches use a different format and remain separate.\n\n[color=#d4bb86]CONTROLS[/color]\nJ journal · H guide · M map · Esc pause/resume\nF5/F9 native save/load · F10 interface · F11 sound\nBrowser toolbar handles Save, Load, Export and Import."
 	help_column.add_child(guide)
 	help_column.add_child(_button("Return to the basin", func(): resume_requested.emit()))
-	map_panel = _modal(820, 660)
-	var map_column := _column(map_panel, "The Rill Basin", "North at top  ·  Click to mark a destination  ·  World paused")
+	map_panel = _modal(1060, 700)
+	var map_column := _column(map_panel, "The Rill Basin · Expedition atlas", "1,536 × 1,536 metres  ·  Five districts  ·  Public trails are guides; read conditions on the ground  ·  World paused")
+	var map_body := HBoxContainer.new()
+	map_body.add_theme_constant_override("separation", 20)
+	map_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_column.add_child(map_body)
 	map_view = FieldMap.new()
 	map_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_view.waypoint_selected.connect(func(point: Vector2): waypoint_selected.emit(point))
-	map_column.add_child(map_view)
+	map_view.site_selected.connect(_select_chart_site)
+	map_body.add_child(map_view)
+	var catalog := VBoxContainer.new()
+	catalog.custom_minimum_size.x = 310
+	catalog.add_theme_constant_override("separation", 8)
+	map_body.add_child(catalog)
+	map_progress = _label("", 14, ACCENT)
+	catalog.add_child(map_progress)
+	site_filter = OptionButton.new()
+	for title in ["All destinations", "Waystations & refuge", "Survey locations", "Field supplies"]:
+		site_filter.add_item(title)
+	site_filter.item_selected.connect(func(_index: int): _refresh_catalog())
+	catalog.add_child(site_filter)
+	site_list = ItemList.new()
+	site_list.custom_minimum_size.y = 140
+	site_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	site_list.add_theme_font_size_override("font_size", 16)
+	site_list.item_selected.connect(func(index: int): _select_chart_site(_listed_sites[index]))
+	catalog.add_child(site_list)
+	site_title = _label("Witness Nine", 20, ACCENT)
+	site_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	catalog.add_child(site_title)
+	site_description = RichTextLabel.new()
+	site_description.custom_minimum_size = Vector2(300, 128)
+	site_description.bbcode_enabled = false
+	site_description.add_theme_font_size_override("normal_font_size", 15)
+	catalog.add_child(site_description)
+	catalog.add_child(_button("Track this destination", func(): map_view.select_site(_selected_site, true)))
+	catalog.add_child(_button("Show the whole basin", func(): map_view.reset_chart()))
+	_refresh_catalog()
 	map_column.add_child(_button("Continue exploring  ·  M", func(): resume_requested.emit()))
 	journal_panel = _modal(740, 570)
 	var journal_column := _column(journal_panel, "Field journal", "Observed events and discoveries  ·  World paused")
@@ -303,12 +360,20 @@ func advance_presentation(delta: float) -> void:
 	_notice_seconds = maxf(0.0, _notice_seconds - delta)
 	notice.modulate.a = minf(1.0, _notice_seconds)
 
-func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, nearest: Dictionary, previews: Dictionary) -> void:
+func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, nearest: Dictionary, previews: Dictionary, objectives: Dictionary = {}, statuses: Dictionary = {}) -> void:
+	_latest_state = state
+	_site_statuses = statuses
+	_objectives = objectives
 	var minute: int = int(state.minute)
 	clock_label.text = "DAY %02d   %s" % [1 + int((LegacyWorld.START_CLOCK_MINUTES + minute) / 1440), LegacyWorld.clock_text(minute)]
 	weather_label.text = "%s · %.0f°C · Wind %.0f m/s\n%s tide · Clothing %d%% wet" % [weather.name, weather.temperature_c, weather.wind_mps, LegacyWorld.tide_phase(minute).capitalize(), int(state.exploration.wetness) / 10]
 	var nearby_name: String = str(nearest.get("name", "Open country"))
-	location_label.text = nearby_name if float(nearest.get("distance", 999.0)) < 20.0 else "Open country"
+	var district: String = Atlas.district_at(position_m.x, position_m.z)
+	var district_name: String = str(Atlas.DISTRICTS[district].name)
+	location_label.text = nearby_name if float(nearest.get("distance", 999.0)) < 20.0 else district_name
+	district_label.text = district_name + " · %d / %d places visited" % [state.exploration.discovered.size(), World.SITES.size()]
+	objective_label.text = str(objectives.get("title", "Reconnect the basin"))
+	objective_detail.text = "%d / %d field objectives · J for your commission\n%s" % [int(objectives.get("completed", 0)), int(objectives.get("total", 8)), str(objectives.get("detail", "Restore waystations and record the outer stations."))]
 	for key in vitals:
 		var value: int = int(state.exploration.stamina) if key == "stamina" else int(state.player[key])
 		vitals[key].bar.value = value
@@ -337,9 +402,17 @@ func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, n
 	else:
 		prompt.text = "Explore the Rill Basin"
 		job_label.text = "WASD  Walk  ·  Shift  Sprint  ·  Right-drag  Look"
-	map_view.update_map(position_m, state.exploration.discovered)
+	map_view.update_map(position_m, state.exploration.discovered, state.get("fieldwork", {}))
+	if map_panel.visible:
+		map_progress.text = "%d / %d discovered  ·  %d / %d objectives" % [state.exploration.discovered.size(), World.SITES.size(), int(objectives.get("completed", 0)), int(objectives.get("total", 8))]
+		_update_site_details()
 	if journal_panel.visible:
 		var lines := PackedStringArray()
+		lines.append("FIELD COMMISSION — " + str(objectives.get("title", "Reconnect the basin")))
+		lines.append(str(objectives.get("detail", "Restore four waystations, observe the outer country, and file your findings at Witness Nine.")))
+		for row in objectives.get("rows", []):
+			lines.append(("✓  " if bool(row.complete) else "○  ") + str(row.label))
+		lines.append("OBSERVED EVENTS")
 		for entry in state.log:
 			lines.append("%s   %s" % [LegacyWorld.clock_text(int(entry.minute)), str(entry.text)])
 		journal_text.text = "\n\n".join(lines)
@@ -347,9 +420,11 @@ func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, n
 		work_title.text = nearby_name + " · Work"
 		var relevant: Array = ["drink", "eat", "bandage"]
 		var site_id: String = str(nearest.get("id", ""))
+		if nearest.has("actions"):
+			relevant.append_array(nearest.actions)
 		match site_id:
 			"shelter": relevant.append_array(["rest", "draw_water", "repair_roof", "cook"])
-			"mast": relevant.append("survey")
+			"mast": relevant.append_array(["survey", "file_report"])
 			"cargo": relevant.append("salvage")
 			"reeds": relevant.append_array(["forage", "harvest"])
 		for kind in work_buttons:
@@ -360,7 +435,10 @@ func update_state(state: Dictionary, weather: Dictionary, position_m: Vector3, n
 			var duration: int = int(plan.get("duration", 0))
 			button.text = "%s  ·  %ds\n%s" % [ACTION_LABELS[kind], duration * 2, str(plan.get("cost_text", ""))] if plan.ok else "%s\n%s" % [ACTION_LABELS[kind], str(plan.reason)]
 			button.tooltip_text = str(plan.get("risk", "")) + "\n" + str(plan.get("outcome_text", ""))
-		work_hint.text = "Cistern %d/6 · %s\nWork stops if you move or conditions become unsafe." % [state.world.cistern_water, "Catchment repaired" if state.world.roof_repaired else "Catchment needs 3 fittings + 2 reeds"]
+		if site_id == "shelter":
+			work_hint.text = "Cistern %d/6 · %s\nWork stops if you move or conditions become unsafe." % [state.world.cistern_water, "Catchment repaired" if state.world.roof_repaired else "Catchment needs 3 fittings + 2 reeds"]
+		else:
+			work_hint.text = str(nearest.get("status", {}).get("detail", nearest.get("description", ""))) + "\nWork stops if you move or conditions become unsafe."
 
 func update_navigation(azimuth: float, position_m: Vector3, waypoint: Vector2, active: bool) -> void:
 	## North is -Z. The camera looks along (-sin(azimuth), -cos(azimuth)),
@@ -373,4 +451,50 @@ func update_navigation(azimuth: float, position_m: Vector3, waypoint: Vector2, a
 		var bearing: float = fposmod(rad_to_deg(atan2(delta.x, -delta.y)), 360.0)
 		navigation_label.text = "Waypoint  %d m  ·  %03d° %s" % [int(delta.length()), int(bearing), labels[int(round(bearing / 45.0)) % 8]]
 	else:
-		navigation_label.text = "M  Field map  ·  512 m survey"
+		navigation_label.text = "M  Expedition atlas  ·  1.54 km"
+
+func _refresh_catalog() -> void:
+	if not is_instance_valid(site_list): return
+	site_list.clear()
+	_listed_sites.clear()
+	for id in World.SITES:
+		var filter: int = site_filter.selected
+		if filter == 1 and not (id in Atlas.WAYSTATIONS or id == "shelter"): continue
+		if filter == 2 and not (id in Atlas.SURVEYS or id == "mast"): continue
+		if filter == 3 and not (Atlas.CACHES.has(id) or id in ["cargo", "reeds"]): continue
+		_listed_sites.append(id)
+		site_list.add_item(str(World.SITES[id].name))
+	if _listed_sites.is_empty(): return
+	if not _selected_site in _listed_sites:
+		_selected_site = _listed_sites[0]
+	_select_chart_site(_selected_site)
+
+func _select_chart_site(id: String) -> void:
+	if not World.SITES.has(id): return
+	_selected_site = id
+	# A chart click can name a destination excluded by the current catalog. Show
+	# that selection in the all-sites list so Track never targets a hidden row.
+	if not id in _listed_sites:
+		site_filter.select(0)
+		_refresh_catalog()
+		return
+	map_view.select_site(id)
+	var index: int = _listed_sites.find(id)
+	if index >= 0:
+		site_list.select(index)
+		site_list.ensure_current_is_visible()
+	_update_site_details()
+
+func _update_site_details() -> void:
+	if not World.SITES.has(_selected_site) or _latest_state.is_empty(): return
+	var site: Dictionary = World.SITES[_selected_site]
+	site_title.text = str(site.name)
+	var known: bool = _selected_site in _latest_state.exploration.discovered
+	var status: Dictionary = _site_statuses.get(_selected_site, {})
+	var px: float = float(_latest_state.exploration.x_mm) / 1000.0
+	var pz: float = float(_latest_state.exploration.z_mm) / 1000.0
+	var distance: int = roundi(Vector2(px, pz).distance_to(Vector2(site.position[0], site.position[1])))
+	var detail: String = str(status.get("detail", "Visited; recorded in your field journal.")) if known else "Unvisited · A location marked on the public chart. Inspect its condition on arrival."
+	# The authored chart describes conditions before this expedition. Keep its
+	# history, but label it separately from current repaired/depleted site state.
+	site_description.text = "%d m direct distance\n%s\n\nOriginal chart note:\n%s" % [distance, detail, str(site.description)]
