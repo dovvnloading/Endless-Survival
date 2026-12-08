@@ -122,7 +122,7 @@ static func _validate_state(raw: Dictionary, version: int = VERSION) -> Dictiona
 		player_fields.append("nutrition")
 	if not _exact_keys(p, player_fields):
 		return _bad("Player fields do not match this save version.")
-	if not _valid_cell(p.cell) or World.is_solid(p.cell):
+	if not _valid_cell(p.cell) or World.is_solid([int(p.cell[0]), int(p.cell[1])]):
 		return _bad("Invalid player position.")
 	for key in (STAT_KEYS if version == VERSION else LEGACY_STAT_KEYS):
 		if not _int_in(p[key], 0, 1000):
@@ -161,7 +161,7 @@ static func _validate_state(raw: Dictionary, version: int = VERSION) -> Dictiona
 		if not animal.id in ["grazer-01", "grazer-02"] or animal.id in ids:
 			return _bad("Invalid or duplicate wildlife identity.")
 		ids.append(animal.id)
-		if not _valid_cell(animal.cell) or World.is_solid(animal.cell) or not _int_in(animal.reserve, 0, 1000):
+		if not _valid_cell(animal.cell) or World.is_solid([int(animal.cell[0]), int(animal.cell[1])]) or not _int_in(animal.reserve, 0, 1000):
 			return _bad("Invalid wildlife state.")
 		if not animal.behavior in ["grazing", "seeking high ground"]:
 			return _bad("Invalid wildlife behavior.")
