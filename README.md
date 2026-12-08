@@ -10,9 +10,9 @@ This is a substantial playable systems increment toward the requested production
 
 **[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
-![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-circuit/atlas-refuge-restored.png)
+![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-189da83a/atlas-refuge-restored.png)
 
-Ashbound Refuge after a completed 1,200-tick repair: an actual native engine capture from expansion source `533267ad`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The gallery uses declared distant-position fixtures; the separate complete journey verifies travel from the ordinary opening. [Compare the damaged refuge and visit the four outer landmarks](docs/BASIN_GALLERY.md). The [evidence manifest](reports/basin-expansion-ci.json) binds the original reports and image hashes to their exact runs.
+Ashbound Refuge after a completed 1,200-tick repair: an actual native engine capture from expansion source `189da83a`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The gallery uses declared distant-position fixtures; the separate complete journey verifies travel from the ordinary opening. [Compare the damaged refuge and visit the four outer landmarks](docs/BASIN_GALLERY.md). The [evidence manifest](reports/basin-minimum-ci.json) binds the original reports and image hashes to their exact runs.
 
 ![Coordinate-accurate plan of the expanded Rill Basin](docs/media/expanded-basin-plan.svg)
 
@@ -116,21 +116,21 @@ The web exporter builds a static Compatibility/WebGL 2 edition. `python3 tools/t
 
 ### Observed expansion results
 
-The reviewed runtime baseline is `533267ad5cfba1cccb1c05fd7d35d69f942e6f0b`. The [retained evidence](reports/basin-expansion-ci.json) records exact source revisions, artifact digests and unchanged report/image copies. The subsequent Minimum fallback and shader/camera cost reductions require their own native/browser results; the table below retains the baseline's measured scope.
+Reviewed runtime source **`189da83aa1c997eb733d587a246a4845a3c805b1`** passed the native and actual Minimum-browser gates. The [evidence manifest](reports/basin-minimum-ci.json) records exact checkouts, artifact digests and unchanged report/image copies. The [full local report](reports/basin-expansion-minimum.json) preserves 191 validated input hashes matched to this source.
 
 | Gate | Observed result |
 | --- | --- |
-| Full local validator | **5,053 expedition checks**, 252 historical checks and 10,497 historical first-week invariant observations passed; isolated exported-pack startup passed. |
-| Complete Basin Circuit | **7.624 km walked**, all four waystations restored, all four required outer observations and return report completed, eight exact save/restore checkpoints, using ordinary starting supplies and public actions. |
-| Native input/render scenario | **63 checks passed** on the final source. This scenario uses accelerated fixed-step sequences. |
-| Native expanded-world gallery | **49 checks passed; all seven actual images reviewed**, at default Quality. The sampled terrain cracks, scenery bands and offscreen selection were corrected. |
-| Actual Chromium / software WebGL | **30 checks passed** in public **Performance** mode on clean PR merge `354416b1`, including ordinary movement, pause/focus/stall handling, portable files, real browser-local save/reload and exact unfinished-task continuation. |
+| Full local validator | **5,055 expedition checks**, including 103 application/UI checks; 252 historical checks and 10,497 historical first-week invariant observations passed. The 19,494,904-byte pack launched from an isolated resource root. |
+| Complete Basin Circuit | **7.624 km walked**, all four waystations restored, all required outer observations and return report completed, eight exact save/restore checkpoints, using ordinary starting supplies and public actions. |
+| Native input/render scenario | **63 checks passed**, with six normal captured views reviewed. This scenario uses accelerated fixed-step sequences. |
+| Native expanded-world gallery | **49 checks passed; seven actual images reviewed**, at default Quality. Terrain boundaries, scenery distribution, atlas selection and persistent repairs remain coherent after the shader/camera changes. |
+| Actual Chromium / software WebGL | **32 checks passed** in public **Minimum** mode on clean PR merge `b6fc3c34`, including movement, pause/focus/stall handling, portable files, actual browser-local save/reload and exact unfinished-task continuation. |
 
-The browser's post-selection software-rendered windows averaged **2.70 FPS**. This proves the listed functional interactions in that environment; smooth gameplay and target-hardware frame budgets remain unaccepted. The earlier pre-preset reference configuration failed the software-WebGL movement gate because sustained frames exceeded the unchanged 500 ms pause threshold; that [failure report](reports/basin-browser-quality-failure.json) retains its own revision and dirty-checkout flag. It is not a measurement of the final source's Quality preset. Native Quality captures establish appearance and scenario behavior; Quality browser playability remains open. The walking policy retained full health and used 53 shelter rests, so human pacing and provisioning balance still need review.
+The browser's named post-selection windows averaged **3.67 FPS**, with a **350 ms** maximum gap. The deliberately induced stall is retained separately and correctly paused the game. This establishes the listed functional interactions in that software-renderer environment; it does **not** establish smooth play, Quality browser acceptance or target-hardware frame budgets. Different presets and runners also prevent attributing a measured speedup to the shader changes. All thirteen native Quality frames were reviewed at matching poses, time and weather, with no new rendering defect observed.
 
-A later [Performance run on the unchanged game source](reports/basin-browser-performance-failure-provenance.json) failed at first resume: every one of 334 frames in the recorded settled interval exceeded 500 ms, with median window-p50 583.2 ms. The game correctly paused; this result is retained alongside the earlier pass. [ADR-026](docs/DECISIONS.md#adr-026-retain-the-stall-safeguard-and-provide-an-explicit-software-fallback) explains the explicit Minimum fallback and rendering-cost work without claiming an unmeasured speedup.
+The earlier Performance run passed 30 checks, but an [unchanged-source rerun](reports/basin-browser-performance-failure-provenance.json) failed first resume when all 334 sampled settled frames exceeded 500 ms. Both results and the earlier [pre-preset failure](reports/basin-browser-quality-failure.json) retain their own revisions and scope. [ADR-026](docs/DECISIONS.md#adr-026-retain-the-stall-safeguard-and-provide-an-explicit-software-fallback) explains the public Minimum fallback and retained safeguards.
 
-The subsequent Minimum increment passed the [full local gate](reports/basin-expansion-minimum.json): **5,055 expedition checks**, including **103 application/UI checks**, the full public journey, retained historical suites and isolated startup of the 19,494,904-byte pack. Its report records 191 inputs unchanged during validation. Fresh native and actual-browser results remain separate from this local pass.
+The walking policy retained full health and used **53 shelter rests**. Human pacing, provisioning challenge and uncoached route choice still require review. Current characters, motion, materials, ecology and audio remain provisional.
 
 GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests and `main`. Pages publication requires an explicit manual dispatch on `main` naming the exact browser-accepted commit; merging does not publish. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 
