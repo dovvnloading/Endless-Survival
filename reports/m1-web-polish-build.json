@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "build_time_utc": "2026-12-08T00:04:08.710418+00:00",
+  "official_references": [
+    "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+    "https://docs.godotengine.org/en/4.5/tutorials/platform/web/customizing_html5_shell.html",
+    "https://github.com/godotengine/godot/blob/4.5.1-stable/platform/web/export/export_plugin.cpp"
+  ],
+  "published": false,
+  "templates": {
+    "web_nothreads_debug.zip": {
+      "sha256": "db624373952bdbffef4476b248fb70e89a483b525ac6de4438bee31ca2924728",
+      "bytes": 9992965
+    },
+    "web_nothreads_release.zip": {
+      "sha256": "7f6c5efc9952f6f02509adfb92298161c0152a1f6a81c0bf9b9f4f913676e9c8",
+      "bytes": 9436583
+    }
+  },
+  "contract": {
+    "preset": "Web",
+    "renderer": "gl_compatibility",
+    "threads": false,
+    "extensions": false,
+    "pwa": false,
+    "cross_origin_isolation_required": false
+  },
+  "asset_models": 13,
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "build": {
+    "files": [
+      {
+        "path": ".nojekyll",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "cover.png",
+        "bytes": 1040858,
+        "sha256": "60b97835deeceb6cc6d4d3e405f09f56a49e3878c1f7cf2a1ae9ddd9d6d63531"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 305,
+        "sha256": "bab1a31c1f4a6895ceae2e7c7f21971cf1e570edf2275a19695d7249aecd86fa"
+      },
+      {
+        "path": "index.audio.position.worklet.js",
+        "bytes": 2973,
+        "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+      },
+      {
+        "path": "index.audio.worklet.js",
+        "bytes": 7298,
+        "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+      },
+      {
+        "path": "index.html",
+        "bytes": 5551,
+        "sha256": "673b0b502e9705039f3c19f6505b0d31932884e6eb28c06a84dc674ccdce2561"
+      },
+      {
+        "path": "index.js",
+        "bytes": 305185,
+        "sha256": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f"
+      },
+      {
+        "path": "index.pck",
+        "bytes": 19298460,
+        "sha256": "d29b64af554e82527ed01cf53a63151f01e60fddcdcef4dbb5ef82bdc1247f6d"
+      },
+      {
+        "path": "index.png",
+        "bytes": 21443,
+        "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+      },
+      {
+        "path": "index.wasm",
+        "bytes": 38034280,
+        "sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+      },
+      {
+        "path": "site.css",
+        "bytes": 7210,
+        "sha256": "05c4a489fd5ed931e73be945d3f0f7f73bc75687e644bb9f2c23e1d087dc27e3"
+      },
+      {
+        "path": "site.js",
+        "bytes": 9712,
+        "sha256": "1b2f10937f6010714d39b013c332cb3f86be74178f16678a80445aa57ef69aec"
+      }
+    ],
+    "total_bytes": 58733275,
+    "validated_local_references": [
+      "cover.png",
+      "favicon.svg",
+      "index.js",
+      "site.css",
+      "site.js"
+    ],
+    "configuration": {
+      "args": [],
+      "canvasResizePolicy": 2,
+      "emscriptenPoolSize": 0,
+      "ensureCrossOriginIsolationHeaders": false,
+      "executable": "index",
+      "experimentalVK": false,
+      "fileSizes": {
+        "index.pck": 19298460,
+        "index.wasm": 38034280
+      },
+      "focusCanvas": true,
+      "gdextensionLibs": [],
+      "godotPoolSize": 0
+    },
+    "official_runtime_bytes_match": true,
+    "browser_playtest": false
+  },
+  "source_revision": "b1a263f36408c2dec857354af32ef00d6aa9c7b9",
+  "source_worktree_dirty": true,
+  "mode": "release",
+  "output": "build/web"
+}

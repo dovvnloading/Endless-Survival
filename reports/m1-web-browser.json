@@ -1,0 +1,225 @@
+{
+  "status": "passed_with_explicit_limits",
+  "observed_date": "2026-12-07",
+  "timezone": "America/New_York",
+  "url": "https://dovvnloading.github.io/Endless-Survival/",
+  "deployed_revision": "b1a263f36408c2dec857354af32ef00d6aa9c7b9",
+  "scope": "Agent-operated live browser interaction through normal controls; not a human first-week playtest or hardware performance acceptance.",
+  "remote_runs": {
+    "foundation": {
+      "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/47943709316",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "pages": {
+      "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/47943709461",
+      "status": "completed",
+      "conclusion": "success",
+      "total_web_bytes": 58731656
+    }
+  },
+  "environment": {
+    "browser": "Connected desktop Chrome",
+    "browser_version": "not measured",
+    "renderer": "Godot Compatibility / WebGL 2.0 Chromium",
+    "engine": "4.5.1.stable.official.f62fdbde1",
+    "emscripten": "4.0.10",
+    "threads": false,
+    "primary_viewport": [
+      1920,
+      855
+    ],
+    "compact_viewport": [
+      1280,
+      800
+    ],
+    "primary_canvas_css": [
+      1920,
+      779
+    ],
+    "game_aspect": "1600:1000, letterboxed",
+    "hardware_gpu": "not measured",
+    "frame_times": "not measured"
+  },
+  "method": "Screenshots, normal mouse/keyboard and toolbar controls, DOM-visible status projection and browser console. No arbitrary simulation calls or hidden game-state mutation.",
+  "checkpoints": {
+    "opening": {
+      "minute": 0,
+      "turn": 0,
+      "cell": "-2, 3",
+      "health": 1000,
+      "hydration": 820,
+      "nutrition": 800,
+      "carried_water": 2,
+      "cistern_water": 2,
+      "roof_repaired": false,
+      "alive": true
+    },
+    "after_crossing": {
+      "minute": 2,
+      "turn": 1,
+      "cell": "1, -1",
+      "hydration": 816,
+      "nutrition": 799
+    },
+    "after_survey": {
+      "minute": 12,
+      "turn": 2
+    },
+    "browser_saved_and_restored": {
+      "minute": 14,
+      "turn": 3,
+      "cell": "-4, -1",
+      "health": 1000,
+      "hydration": 802,
+      "nutrition": 793,
+      "carried_water": 2,
+      "cistern_water": 2,
+      "roof_repaired": false,
+      "alive": true,
+      "busy": false
+    },
+    "after_first_preparation": {
+      "minute": 374,
+      "turn": 4,
+      "hydration": 442,
+      "nutrition": 613,
+      "carried_water": 2
+    },
+    "after_second_preparation": {
+      "minute": 736,
+      "turn": 5,
+      "hydration": 380,
+      "nutrition": 432,
+      "carried_water": 1,
+      "cistern_water": 2,
+      "roof_repaired": false,
+      "health": 1000,
+      "alive": true
+    }
+  },
+  "checks": [
+    {
+      "id": "startup_render",
+      "status": "passed",
+      "observation": "Public launcher, official engine startup and actual 3D scene rendered."
+    },
+    {
+      "id": "free_plan_and_committed_movement",
+      "status": "passed",
+      "observation": "Selecting Sounding quoted a 14 m crossing / 2 min at minute 0; Enter reached minute 2, turn 1."
+    },
+    {
+      "id": "survey_and_return",
+      "status": "passed",
+      "observation": "10-minute mast survey reached minute 12 and revealed forecasts; shelter route reached minute 14."
+    },
+    {
+      "id": "bounded_preparation",
+      "status": "passed",
+      "observation": "At shelter, first six-hour preview cost 0 water / 0 meals / 360 min; next cost 1 water / 0 meals / 362 min. Previews held time; commits reached minutes 374 and 736 and spent one water."
+    },
+    {
+      "id": "browser_save_reload_load",
+      "status": "passed",
+      "observation": "Saved minute 14, advanced through two long rests, reloaded the page, entered a fresh minute-0 watch and used Load. Every recorded public UI field matched the minute-14 checkpoint. This does not compare hidden browser RNG state."
+    },
+    {
+      "id": "focus_escape",
+      "status": "passed",
+      "observation": "Shift+Tab from the canvas placed focus on the page Save button."
+    },
+    {
+      "id": "fullscreen",
+      "status": "passed",
+      "observation": "Entered and exited fullscreen using the toolbar; simulation time was unchanged."
+    },
+    {
+      "id": "guide_camera_compact_layout",
+      "status": "passed",
+      "observation": "Opened/closed the field guide; orbit and wheel zoom changed the view without advancing minute 14; inspected 1280x800 layout with game panels and page tools visible."
+    },
+    {
+      "id": "console",
+      "status": "passed",
+      "observation": "No captured error or warning entries in the checked live session.",
+      "entries": []
+    },
+    {
+      "id": "portable_export_request",
+      "status": "partially_observed",
+      "observation": "Export displayed 'Watch file download requested. Keep it to restore this watch.' Transfer completion and a real Chrome file import were not verified."
+    },
+    {
+      "id": "physical_reload_shortcuts",
+      "status": "unverified",
+      "observation": "A normal page reload was tested. A synthetic F5 key attempt did not establish a physical browser-shortcut result."
+    }
+  ],
+  "unsupported_environment": {
+    "browser": "Separate cloud Chrome",
+    "webgl2": false,
+    "http_status": 200,
+    "result": "Expected capability error displayed; no browser gameplay claimed for this environment."
+  },
+  "polish_findings": [
+    {
+      "issue": "Long mast notice reached the clock panel",
+      "resolution": "Constrain to 660 pixels and wrap inside a 64-pixel band; focused native render evidence retained separately."
+    },
+    {
+      "issue": "Return-arrow commit glyph absent in Web template",
+      "resolution": "Use plain 'COMMIT Enter'."
+    },
+    {
+      "issue": "Loader could retain stale byte percentage while scene initialized",
+      "resolution": "Separate downloading from an indeterminate preparing phase triggered by pinned engine startup output; retain the first-rendered-frame reveal handshake."
+    },
+    {
+      "issue": "Decorative diagonal arrows missing in one browser environment",
+      "resolution": "Use inline SVG paths rather than font glyphs."
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/media/m1-web-launch.jpg",
+      "bytes": 97461,
+      "sha256": "82831efc8ef5e886971211ebf9b052c2817ff155014f53482a9ff81bf97453af",
+      "resolution": [
+        1920,
+        855
+      ],
+      "description": "Published launcher before the SVG polish"
+    },
+    {
+      "path": "docs/media/m1-web-preparation.jpg",
+      "bytes": 98053,
+      "sha256": "5fa32cfa6c71d5fb4c6980d555297823dad94b7818c02d1331f0857d1b302894",
+      "resolution": [
+        1920,
+        855
+      ],
+      "description": "Minute 374: one-water, 362-minute preparation preview"
+    },
+    {
+      "path": "docs/media/m1-web-compact.jpg",
+      "bytes": 107720,
+      "sha256": "43a9d7610fb9cf3ab701e946617458ce1516e31d7a181a5a96f2d045b36eff36",
+      "resolution": [
+        1280,
+        800
+      ],
+      "description": "Restored minute-14 watch at compact desktop viewport"
+    }
+  ],
+  "not_accepted": [
+    "Portable browser file download/import roundtrip",
+    "Broad browser/device or mobile/touch support",
+    "Hardware frame-time/startup performance tier",
+    "Audio listening",
+    "Human first-week session",
+    "Production art, character or creature approval",
+    "Storage eviction, power-loss or crash recovery",
+    "Cross-platform deterministic replay"
+  ]
+}

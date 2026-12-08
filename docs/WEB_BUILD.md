@@ -35,7 +35,7 @@ Browser reload shortcuts retain their browser behavior. Use on-screen Save and L
 
 **Export** downloads `endless-survival-watch.json`. **Import** opens a selected file, checks its entire schema, values, content identity and integrity digest, then replaces the live watch in one operation. A rejected file leaves the live watch and pending plan unchanged. A valid import clears the old plan but does not replace the saved browser slot until you choose Save. The native and web editions use the same format; cross-platform deterministic replay is a separate, unaccepted gate.
 
-The picker rejects files above 256 KiB before reading them, and the shared decoder enforces its own byte cap. File contents stay on the player's device. Browser storage can be unavailable or cleared; portable exports are the dependable way to carry a watch between browser profiles or preserve it outside that storage. A successful browser-storage capability check is not a guarantee against later eviction or data clearing.
+The picker rejects files above 256 KiB before reading them, and the shared decoder enforces its own byte cap. File contents stay on the player's device. Browser storage can be unavailable or cleared; portable exports are the separate path for carrying a watch between browser profiles or preserving it outside that storage. Confirm that the file is present before relying on it. The [current validation record](WEB_VALIDATION.md) distinguishes tested browser-local restoration from the still-open browser-file round-trip. A successful browser-storage capability check is not a guarantee against later eviction or data clearing.
 
 ## Reproduce a web build
 

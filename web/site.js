@@ -15,6 +15,7 @@
   let gameCallback = null;
   let started = false;
   let engineStarted = false;
+  let preparingScene = false;
   let bridgeReady = false;
   let failed = false;
   let busy = false;
@@ -41,6 +42,14 @@
 
   function refreshTools() {
     actionButtons.forEach((button) => { button.disabled = !bridgeReady || failed || busy; });
+  }
+
+  function prepareScene() {
+    if (preparingScene || failed) return;
+    preparingScene = true;
+    progress.removeAttribute('value');
+    byId('load-status').textContent = 'Preparing Witness Nine…';
+    byId('load-detail').textContent = 'The engine is running. Preparing terrain, lighting, and the first watch.';
   }
 
   function revealGame() {
@@ -137,6 +146,8 @@
     started = true;
     begin.hidden = true;
     byId('loading').hidden = false;
+    byId('load-status').textContent = 'Downloading the game…';
+    byId('load-detail').textContent = 'Loading the engine and original assets. First load may take a moment.';
     document.body.dataset.game = 'loading';
     resizeCanvas();
     try {
@@ -149,21 +160,28 @@
         canvasResizePolicy: 0,
         focusCanvas: false,
         onProgress(current, total) {
+          // Byte progress ends at engine startup; it cannot measure scene work.
+          if (preparingScene || failed) return;
           if (total > 0) {
             const percent = Math.min(100, Math.floor(current * 100 / total));
             progress.value = percent;
-            byId('load-status').textContent = percent === 100 ? 'Opening Witness Nine…' : `Bringing the country into view… ${percent}%`;
+            byId('load-status').textContent = percent === 100 ? 'Download complete. Starting the game…' : `Downloading the game… ${percent}%`;
             byId('load-detail').textContent = `${(current / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB · First load may take a moment.`;
           } else {
             progress.removeAttribute('value');
-            byId('load-status').textContent = 'Opening Witness Nine…';
+            byId('load-status').textContent = 'Downloading the game…';
           }
+        },
+        onPrint(...args) {
+          console.log(...args);
+          // The pinned engine prints this after its engine and pack are loaded.
+          if (args.some((arg) => typeof arg === 'string' && arg.includes('Godot Engine v'))) prepareScene();
         },
         onPrintError(...args) { console.error(...args); },
         onExit(code) { fail(`The game stopped (code ${code}). Export your watch regularly, then reload to open a new session.`); },
       });
       engineStarted = true;
-      byId('load-status').textContent = 'Setting the first watch…';
+      prepareScene();
       revealGame();
     } catch (error) {
       console.error(error);

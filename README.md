@@ -18,6 +18,8 @@ Actual native Compatibility game capture, seed 81733. [The same place at high wa
 
 The [GitHub Pages build](https://dovvnloading.github.io/Endless-Survival/) uses the Compatibility renderer with WebGL 2. Its first load downloads the engine and game assets; the launch screen reports progress. Use a current desktop browser with hardware acceleration. Mobile/touch controls and broad browser/device acceptance remain open.
 
+The published Chrome build has been exercised through movement, surveying, long preparation, fullscreen, the field guide and browser save/reload/load, including a 1280×800 layout check. Portable-file transfer remains a separate open browser gate. [Observed browser results and captures](docs/WEB_VALIDATION.md#published-browser-acceptance).
+
 **Save** keeps one watch in this browser. **Load** restores it after returning or reloading; the game starts a fresh watch until you explicitly load. **Export** downloads a portable JSON watch, and **Import** validates and opens that file without overwriting the saved browser slot. Save again to replace that slot. Browser storage may be cleared or unavailable, so keep portable copies of watches you want to retain. Time advances only through committed actions, including after returning to the page.
 
 At shelter, **Prepare + rest** quotes the carried water and meal needed before a 30-minute, two-hour or six-hour rest. Inspect its full duration and supplies before committing. It uses the same physical actions as manual drinking, eating and resting; it cannot draw water, cook, or treat bleeding for you.
@@ -78,7 +80,7 @@ Planning and camera movement are free. Committing an action advances the world m
 | Escape | Cancel the plan without spending time. |
 | J / H | Toggle field notes / open the field guide. At compact window sizes, notes and site work share the left panel area. |
 | Tab | Move keyboard focus between interface controls. |
-| F5 / F9 | Save / restore the recorded watch while the game is running. |
+| F5 / F9 (native) | Save / restore the recorded watch. Use the page Save / Load controls in the browser edition. |
 | M / F10 | Mute sound / hide the interface. |
 | N after death | Begin a new watch. |
 
@@ -86,7 +88,7 @@ The action panel also offers waiting, eating, drinking and dressing a wound. Act
 
 ### Save behavior
 
-The game uses one explicit watch slot, `user://sounding-watch.json`. F5 replaces that slot through a validated staging write and atomic rename; F9 validates the entire envelope before replacing live state. There is no automatic load, autosave or offline time advancement in this foundation.
+The game uses one explicit watch slot, `user://sounding-watch.json`. In the native edition, F5 replaces that slot through a validated staging write and atomic rename; F9 validates the entire envelope before replacing live state. The browser uses its page Save / Load buttons. There is no automatic load, autosave or offline time advancement in this foundation.
 
 The Python launcher uses a project-local development profile. On Linux its save is under `tools/.cache/userdata/godot/app_userdata/Endless Survival/`; on Windows under `tools/.cache/userdata/Godot/app_userdata/Endless Survival/`. Launching directly from the Godot editor uses that editor's normal OS user-data directory instead. Do not delete your selected profile if you want to keep its watch.
 

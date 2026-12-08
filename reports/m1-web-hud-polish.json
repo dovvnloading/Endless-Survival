@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "commit_label_fits": true,
+    "commit_plain_label": true,
+    "notice_clear_of_clock_panel": true,
+    "notice_width_660": true,
+    "notice_within_vertical_band": true,
+    "notice_wraps_long_mast_description": true,
+    "planning_preserves_minute": true
+  },
+  "clock_panel_rect": [
+    1148.0,
+    24.0,
+    418.0,
+    134.0
+  ],
+  "commit_content_width": 146.0,
+  "commit_text_width": 112.0,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "notice": "Sounding mast \u2014 Read pressure marks. Ten minutes with the pressure gauge and weather tables calibrates local tide and rain forecasts.",
+  "notice_line_count": 2,
+  "notice_rect": [
+    470.0,
+    126.0,
+    660.0,
+    64.0
+  ],
+  "renderer": "gl_compatibility",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "status": "passed",
+  "checks_passed": 7,
+  "source_revision": "b1a263f36408c2dec857354af32ef00d6aa9c7b9",
+  "source_worktree_dirty": true,
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "seed": 81733,
+  "screenshot": "docs/media/m1-web-hud-polish.png",
+  "scope": "Focused native presentation verification; not a new browser or full integration-suite run."
+}

@@ -83,11 +83,14 @@ func _ready() -> void:
 	root.add_child(footer)
 	notice = _label("The ground is borrowed. Watch what the water gives back.",16,GOLD)
 	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	notice.offset_left = -400
-	notice.offset_right = 400
+	notice.offset_left = -330
+	notice.offset_right = 330
 	notice.offset_top = 126
-	notice.offset_bottom = 166
+	notice.offset_bottom = 190
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.clip_text = true
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	root.add_child(notice)
 	get_viewport().size_changed.connect(_layout_panels)
 	_layout_panels.call_deferred()
@@ -203,7 +206,7 @@ func _actions() -> void:
 	cost = _label("NO TIME COMMITTED",12,GOLD)
 	cost.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(cost)
-	commit = _button("COMMIT   ↵")
+	commit = _button("COMMIT Enter")
 	commit.custom_minimum_size = Vector2(174,40)
 	commit.disabled = true
 	commit.pressed.connect(func() -> void: commit_requested.emit())
