@@ -101,9 +101,18 @@ def main() -> int:
                         pass
                 raise BrowserFailure(description)
 
-        # Playwright's driver creates its own temporary artifacts before Chrome
-        # sees launch env. Keep both processes inside this test's writable area.
-        os.environ["TMPDIR"] = str(output)
+        # Chromium puts its Unix SingletonSocket below TMPDIR. The descriptive
+        # reports path exceeds Linux's 108-byte socket-address limit on CI, so
+        # both the Playwright driver and browser use this short ignored folder.
+        temporary = ROOT / "build/t"
+        socket_path = temporary / "org.chromium.Chromium.XXXXXX/SingletonSocket"
+        socket_bytes = len(os.fsencode(socket_path))
+        if sys.platform == "linux" and socket_bytes >= 108:
+            raise BrowserFailure(f"The checkout path is too long for Chromium's temporary socket ({socket_bytes} bytes); use a shorter checkout path.")
+        temporary.mkdir(parents=True, exist_ok=True)
+        report["temporary_directory"] = str(temporary)
+        report["expected_socket_path_bytes"] = socket_bytes
+        os.environ["TMPDIR"] = str(temporary)
         with sync_playwright() as playwright:
             executable = args.chromium.resolve() if args.chromium else Path(playwright.chromium.executable_path)
             if not executable.is_file():
@@ -114,7 +123,7 @@ def main() -> int:
             if profile.exists():
                 shutil.rmtree(profile)
             environment = isolated_environment()
-            environment["TMPDIR"] = str(output)
+            environment["TMPDIR"] = str(temporary)
             context = playwright.chromium.launch_persistent_context(
                 str(profile), executable_path=str(executable), headless=True,
                 accept_downloads=True, viewport=report["viewport"],

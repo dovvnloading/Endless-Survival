@@ -1,6 +1,6 @@
 # Endless Survival — Browser expedition
 
-**Current branch contract: 2026-12-08.** The default game is continuous real-time exploration. Earlier browser evidence in [WEB_VALIDATION](WEB_VALIDATION.md) belongs to the historical turn-based build; it does not certify this new runtime. The public Pages URL follows `main`, so an unmerged branch does not replace the published game.
+**Current branch contract: 2026-12-08.** The default game is continuous real-time exploration. Earlier browser evidence in [WEB_VALIDATION](WEB_VALIDATION.md) belongs to the historical turn-based build; it does not certify this new runtime. The public Pages URL serves the explicitly published, accepted revision of `main`; a branch build or merge does not replace the published game.
 
 ## Controls and clock
 

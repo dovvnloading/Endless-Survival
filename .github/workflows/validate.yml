@@ -9,11 +9,41 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve a source revision's rendered evidence while browser-only fixes
+  # proceed. PR merge-tree checks can still supersede an earlier PR attempt.
+  group: validate-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  native_scope:
+    runs-on: ubuntu-24.04
+    outputs:
+      render: ${{ steps.changed.outputs.render }}
+    steps:
+      - name: Inspect the source transition
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Determine whether native scene inputs changed
+        id: changed
+        env:
+          EVENT_KIND: ${{ github.event_name }}
+          PRIOR_REVISION: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_KIND" = "pull_request" ]; then
+            echo 'render=false' >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_KIND" = "workflow_dispatch" ] || ! git cat-file -e "$PRIOR_REVISION^{commit}" 2>/dev/null; then
+            echo 'render=true' >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$PRIOR_REVISION" HEAD -- src scenes assets project.godot export_presets.cfg tests tools/bootstrap.py tools/render_expedition.py tools/render_atlas.py tools/render_shadow_diagnostic.py; then
+            echo 'render=false' >> "$GITHUB_OUTPUT"
+            echo 'Native scene/scenario inputs are unchanged in this push. Full headless validation still runs; retain and review the earlier exact-source native evidence. This path comparison does not certify that an earlier run passed.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'render=true' >> "$GITHUB_OUTPUT"
+          fi
+
   deterministic-foundation:
+    needs: native_scope
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -31,7 +61,7 @@ jobs:
       - name: Validate content, simulation, first-week policies and resource pack
         run: python3 tools/validate.py
       - name: Render the real-time expedition and exercise input
-        if: github.event_name != 'pull_request'
+        if: needs.native_scope.outputs.render == 'true'
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/render_expedition.py
@@ -48,7 +78,7 @@ jobs:
             echo 'Native rendering of the merged tree is not established by this PR run; a source push or manual workflow run produces that separate evidence.'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Capture the expanded districts and waystation restoration
-        if: github.event_name != 'pull_request'
+        if: needs.native_scope.outputs.render == 'true'
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/render_atlas.py
@@ -65,7 +95,8 @@ jobs:
 
   shadow-diagnostic:
     name: Capture directional-shadow diagnostics
-    if: github.event_name != 'pull_request'
+    needs: native_scope
+    if: needs.native_scope.outputs.render == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

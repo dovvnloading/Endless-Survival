@@ -15,7 +15,7 @@ The simulation runs at 20 fixed ticks per active real second. Forty ticks make o
 
 ### What exploration currently means
 
-Witness Nine remains the provisioning and return anchor. The original outward destinations—Cairn Ridge, North Relay, White Saltmarsh and Old Quarry—now support recorded field observations; the relay, marsh and quarry also hold finite public survey stores. Beyond them, four districts add a damaged waystation, a supply reserve and an outer observation destination each. The basin contains 20 named sites and 24 authored trail segments, including district circuits and routes between waystations. The [coordinate plot and route plan](OPEN_WORLD_PRODUCTION_PLAN.md#2-plot-the-region-before-populating-it) documents their geography. Districts share one continuous world and one clock.
+Witness Nine remains the provisioning and return anchor. The original outward destinations—Cairn Ridge, North Relay, White Saltmarsh and Old Quarry—now support recorded field observations; the relay, marsh and quarry also hold finite public survey stores. Beyond them, four districts add a damaged waystation, a supply reserve and an outer observation destination each. The basin contains 20 named sites and 24 authored trail segments, including district circuits and routes between waystations. The [current geography and route plan](BASIN_EXPANSION.md#geography-with-a-purpose) and [generated coordinate plot](media/expanded-basin-plan.svg) document their geography. Districts share one continuous world and one clock.
 
 | District | Restorable waystation | Outer observation | Geographic identity |
 | --- | --- | --- | --- |

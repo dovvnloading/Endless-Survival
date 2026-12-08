@@ -120,7 +120,7 @@ GitHub Actions runs the machine gates and native rendered scenario, preserves ev
 | `src/expedition_main.gd`, `src/application/` | Input, focus/pause lifecycle, fixed clock delivery and composition. |
 | `src/simulation/expedition.gd`, `fieldwork.gd`, `weather.gd` | Authoritative travel, timed work, field supplies, persistent commission, weather and survival consequences. |
 | `src/content/expedition_atlas.gd`, `expedition_world.gd` | Shared site/route/supply data, terrain, structure/scenery records and physical boundaries. |
-| `src/content/expedition_world_v1.gd` | Frozen earlier geography used only to validate schema-3 migration. |
+| `src/content/expedition_world_v1.gd` | Frozen earlier geography validates schema-3 migration and preserves original route exclusions when regenerating scenery. |
 | `src/persistence/expedition_store.gd` | Strict versioned snapshots, integrity and transactional restoration. |
 | `src/presentation/expedition_*`, `field_map.gd` | Read-only projection, bounded terrain/scenery, atmosphere, camera and field UI. |
 | [AGENTS](AGENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md) | Operating contract and current implementation boundaries. |
