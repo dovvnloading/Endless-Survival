@@ -31,9 +31,22 @@ jobs:
       - name: Validate content, simulation, first-week policies and resource pack
         run: python3 tools/validate.py
       - name: Render the real-time expedition and exercise input
+        if: github.event_name != 'pull_request'
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/render_expedition.py
+      - name: Declare native graphics coverage on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          ACTIONS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/validate.yml
+        run: |
+          {
+            echo '### Native graphics coverage'
+            echo "Headless, import, and PCK checks ran against this pull request merge tree. Native graphical capture is intentionally not run twice."
+            echo "Review the source-branch push run for source commit \`$SOURCE_SHA\` in [validation runs]($ACTIONS_URL)."
+            echo 'Native rendering of the merged tree is not established by this PR run; a source push or manual workflow run produces that separate evidence.'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve validation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 / Node24
@@ -42,5 +55,34 @@ jobs:
           path: |
             reports/local/
             build/EndlessSurvival.pck
+          if-no-files-found: warn
+          retention-days: 14
+
+  shadow-diagnostic:
+    name: Capture directional-shadow diagnostics
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Acquire checksum-pinned Godot 4.5.1 Standard
+        run: python3 tools/bootstrap.py --no-import
+      - name: Capture the fixed-pose shadow matrix
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: xvfb-run -a -s "-screen 0 1600x1000x24" python3 tools/render_shadow_diagnostic.py
+      - name: Preserve diagnostic comparisons
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shadow-diagnostic-${{ github.sha }}
+          path: reports/local/shadow-diagnostic/
           if-no-files-found: warn
           retention-days: 14

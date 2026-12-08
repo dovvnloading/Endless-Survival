@@ -71,9 +71,10 @@ def main() -> int:
     parser.add_argument("--godot", type=Path)
     parser.add_argument("--renderer", choices=("gl_compatibility", "forward_plus"), default="gl_compatibility")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/local/expedition-render")
-    # A passing 1600x1000 llvmpipe CI run took 359.8 s end to end. Give the
-    # unchanged-quality acceptance workload one third of that budget as margin.
-    parser.add_argument("--timeout", type=int, default=480)
+    # Identical source produced a 399 s llvmpipe pass and a progressing 480 s
+    # timeout during the ridge route. Allow runner variability without reducing
+    # resolution or checks; this bounded allowance is not performance acceptance.
+    parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("--timeout must be a positive number of seconds")
