@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/dovvnloading/Endless-Survival",
+  "runtime_source_commit": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+  "browser_pr_merge_checkout": "354416b108b21107caa492193ea656eccf8854b8",
+  "evidence_scope": "CI results apply to the exact runtime source and merge checkouts recorded here. This manifest and later documentation/evidence commits are not represented as CI-tested heads.",
+  "file_preservation": "Retained raw reports and images are byte-exact copies. Relative capture paths inside raw reports retain their original CI meaning; use retained_files for available renamed paths. The ordinary native report references additional captures kept in its original verified artifact, not newly copied into this media directory.",
+  "artifacts": {
+    "native_final": {
+      "workflow_run_id": 48176965559,
+      "artifact_id": 16224324391,
+      "name": "foundation-validation-533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+      "source_commit": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+      "tested_checkout": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+      "zip_path": "reports/local/native-ci-533267ad/foundation-validation-533267ad.zip",
+      "bytes": 29822609,
+      "sha256": "44fde0b7d2f9564b642d72d2f5ad14ef4c045c755963a0da84b4edb6a9f6b746",
+      "matches_github_artifact_digest": true,
+      "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48176965559",
+      "artifact_api_url": "https://api.github.com/repos/dovvnloading/Endless-Survival/actions/artifacts/16224324391",
+      "source_dirty": null,
+      "source_dirty_note": "Not recorded by the raw native render reports; no clean-working-tree claim is inferred."
+    },
+    "browser_performance": {
+      "workflow_run_id": 48176978142,
+      "artifact_id": 16224843450,
+      "name": "browser-validation-354416b108b21107caa492193ea656eccf8854b8",
+      "source_commit": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+      "tested_checkout": "354416b108b21107caa492193ea656eccf8854b8",
+      "zip_path": "reports/local/browser-ci/run-48176978142.zip",
+      "bytes": 63926071,
+      "sha256": "218d8703b7bae3689b605eb4bef460bbf55b69e83668fa183c8508ce28fd8928",
+      "matches_github_artifact_digest": true,
+      "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48176978142",
+      "artifact_api_url": "https://api.github.com/repos/dovvnloading/Endless-Survival/actions/artifacts/16224843450",
+      "source_dirty": false
+    },
+    "browser_quality_failure": {
+      "workflow_run_id": 48174931583,
+      "artifact_id": 16225215310,
+      "source_commit": "ba25e31f63b48f23aaf5ecc18ed51a0d936a06b2",
+      "tested_checkout": "cac75e0f4267cf82162571870219ee11eb70db06",
+      "zip_path": "reports/local/browser-ci/run-48174931583.zip",
+      "bytes": 61751173,
+      "sha256": "7e306ac999ab80f6432329fcc6878cb7c4a672d1b7bb90dc9420b92627a924df",
+      "matches_github_artifact_digest": true,
+      "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48174931583",
+      "artifact_api_url": "https://api.github.com/repos/dovvnloading/Endless-Survival/actions/artifacts/16225215310",
+      "source_dirty": true
+    }
+  },
+  "validation": {
+    "ordinary_native": {
+      "report": "reports/basin-expedition-render.json",
+      "artifact": "native_final",
+      "status": "passed",
+      "passed_checks": 63,
+      "failures": [],
+      "normal_captures": 6,
+      "resolution": [
+        1600.0,
+        1000.0
+      ],
+      "renderer": "gl_compatibility",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "engine": "4.5.1-stable (official)",
+      "accelerated_fixed_step_scenarios": true,
+      "automatic_frame_driver_exercised": false,
+      "human_playtest": false,
+      "production_art_approved": false,
+      "timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+      "observed_frame_p50_ms": 1119.425,
+      "observed_frame_p95_ms": 2931.554,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false
+      }
+    },
+    "atlas_native": {
+      "report": "reports/basin-atlas-render.json",
+      "artifact": "native_final",
+      "status": "passed",
+      "passed_checks": 49,
+      "failures": [],
+      "retained_captures": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "renderer": "gl_compatibility",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "engine": "4.5.1-stable (official)",
+      "scope": "Actual native frames from declared position fixtures and one public timed repair. Normal game materials and lighting. Not a human journey, target-hardware frame benchmark, or production-art acceptance."
+    },
+    "browser_performance": {
+      "report": "reports/basin-browser-performance.json",
+      "artifact": "browser_performance",
+      "status": "passed",
+      "passed_checks": 30,
+      "elapsed_seconds": 452.034,
+      "requested_quality": "performance",
+      "quality_selections": [
+        {
+          "stage": "01-opening",
+          "initial_quality": "quality",
+          "selected_quality": "performance",
+          "g_key_presses": 2,
+          "paused": true
+        },
+        {
+          "stage": "12-reloaded-opening",
+          "initial_quality": "quality",
+          "selected_quality": "performance",
+          "g_key_presses": 2,
+          "paused": true
+        }
+      ],
+      "graphics": {
+        "webgl2": true,
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "backing_pixels": [
+          1280,
+          724
+        ],
+        "css_pixels": [
+          1280,
+          724
+        ],
+        "device_pixel_ratio": 1,
+        "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "persistent_save": {
+        "database": "/userfs",
+        "store": "FILE_DATA",
+        "file": "rill-expedition.json",
+        "sha256": "427ec1285c69d3c399fff5bc045b82dca01fe3042344be0c9bb33432edaf0e26",
+        "confirmed": true
+      },
+      "scope": "Automated Chromium software-WebGL interaction, not human or target-GPU acceptance.",
+      "open_acceptance": [
+        "Human expedition balance and sustained target-hardware frame delivery",
+        "Native exported executables and broader browser/OS coverage",
+        "Operating-system window focus and real hidden-tab throttling",
+        "Production animation, materials, audio and accessibility review"
+      ],
+      "page_errors": [],
+      "checks": [
+        {
+          "description": "Exported game reaches a live expedition through the launch page",
+          "passed": true
+        },
+        {
+          "description": "Graphics selection begins from a recognized paused browser state",
+          "passed": true,
+          "current_quality": "quality"
+        },
+        {
+          "description": "A fresh browser session retains the default Quality preset",
+          "passed": true,
+          "stage": "01-opening"
+        },
+        {
+          "description": "Changing the graphics preset through G retains pause",
+          "passed": true,
+          "selected_quality": "balanced"
+        },
+        {
+          "description": "Changing the graphics preset through G retains pause",
+          "passed": true,
+          "selected_quality": "performance"
+        },
+        {
+          "description": "The ordinary graphics controls select the requested tier while paused",
+          "passed": true,
+          "requested_quality": "performance",
+          "selected_quality": "performance"
+        },
+        {
+          "description": "Graphics selection preserves the entire exported expedition",
+          "passed": true
+        },
+        {
+          "description": "Startup preserves the authored opening position",
+          "passed": true
+        },
+        {
+          "description": "Real keyboard input moves the player while simulation time advances",
+          "passed": true,
+          "distance_mm": 1438.688291465528
+        },
+        {
+          "description": "Manual pause preserves the complete exported snapshot",
+          "passed": true
+        },
+        {
+          "description": "Reading the field map stops complete-state progression",
+          "passed": true
+        },
+        {
+          "description": "Returning canvas focus does not implicitly resume",
+          "passed": true
+        },
+        {
+          "description": "Toolbar focus loss retains zero unattended progression",
+          "passed": true
+        },
+        {
+          "description": "Explicit resume advances time without replaying movement held before focus loss",
+          "passed": true
+        },
+        {
+          "description": "An induced 750 ms browser stall pauses and remains stable",
+          "passed": true
+        },
+        {
+          "description": "Portable import restores the entire exported expedition",
+          "passed": true
+        },
+        {
+          "description": "A real inventory action produces an exportable partially completed task",
+          "passed": true,
+          "job": {
+            "duration_ticks": 80,
+            "elapsed_ticks": 56,
+            "kind": "drink",
+            "quoted_items": {},
+            "site_id": "",
+            "started_tick": 6,
+            "transfer_count": 0
+          }
+        },
+        {
+          "description": "Starting the task spends exactly one carried water",
+          "passed": true
+        },
+        {
+          "description": "The exact midtask save reaches persistent browser storage before reload",
+          "passed": true
+        },
+        {
+          "description": "Graphics selection begins from a recognized paused browser state",
+          "passed": true,
+          "current_quality": "quality"
+        },
+        {
+          "description": "A fresh browser session retains the default Quality preset",
+          "passed": true,
+          "stage": "12-reloaded-opening"
+        },
+        {
+          "description": "Changing the graphics preset through G retains pause",
+          "passed": true,
+          "selected_quality": "balanced"
+        },
+        {
+          "description": "Changing the graphics preset through G retains pause",
+          "passed": true,
+          "selected_quality": "performance"
+        },
+        {
+          "description": "The ordinary graphics controls select the requested tier while paused",
+          "passed": true,
+          "requested_quality": "performance",
+          "selected_quality": "performance"
+        },
+        {
+          "description": "Graphics selection preserves the entire exported expedition",
+          "passed": true
+        },
+        {
+          "description": "Browser save survives page reload and restores exact midtask state",
+          "passed": true
+        },
+        {
+          "description": "Restored real-time work completes through ordinary frames",
+          "passed": true
+        },
+        {
+          "description": "Restored work does not spend starting supplies a second time",
+          "passed": true
+        },
+        {
+          "description": "A rejected portable import preserves the live expedition",
+          "passed": true
+        },
+        {
+          "description": "The exercised browser session has no JavaScript or Godot runtime errors",
+          "passed": true,
+          "runtime_errors": []
+        }
+      ]
+    },
+    "preserved_quality_failure": {
+      "report": "reports/basin-browser-quality-failure.json",
+      "artifact": "browser_quality_failure",
+      "status": "failed",
+      "passed_checks": 2,
+      "failed_condition": "Assertion: Real keyboard input moves the player while simulation time advances",
+      "failure_observation": {
+        "pending_condition": "Assertion: Real keyboard input moves the player while simulation time advances",
+        "observed_at": "2026-12-08T22:24:58.806380+00:00",
+        "captured_before_browser_teardown": true,
+        "errors": [],
+        "status_text": "DAY 01 \u00b7 16:10 \u00b7 PAUSED",
+        "status_attributes": {
+          "paused": "true",
+          "minute": "0",
+          "position": "-4000,6000",
+          "alive": "true",
+          "mode": "exploration"
+        },
+        "body_game": "ready",
+        "focused_element_id": "canvas",
+        "latest_frame_sample": {
+          "navigation_id": 1796768549226,
+          "observed_at_ms": 1796768707149,
+          "since_navigation_ms": 157903.3,
+          "window_ms": 1183.3,
+          "frames": 1,
+          "p50_gap_ms": 1183.3,
+          "p95_gap_ms": 1183.3,
+          "max_gap_ms": 1183.3,
+          "gaps_over_500ms": 1,
+          "game": "ready",
+          "published_paused": "true",
+          "document_has_focus": true,
+          "document_hidden": false,
+          "active_element": "canvas"
+        },
+        "screenshot": "failure.png"
+      },
+      "interpretation": "The earlier pre-preset default configuration at the recorded ba25e31 merge checkout remained at the opening state under sustained SwiftShader frame gaps above the 500 ms safeguard. The report records source_dirty=true. This historical failure is preserved; it is not an exact-source measurement of the later 533267ad Quality preset, whose browser playability remains open. The later Performance success does not erase it."
+    }
+  },
+  "browser_frame_analysis": {
+    "report": "reports/basin-browser-frame-analysis.json",
+    "method": {
+      "timestamp_basis": "UTC epoch milliseconds from progress observed_at and frame sample observed_at_ms; window start is observed_at_ms - window_ms.",
+      "selection": "Include every complete sampling window whose start >= one stable interval start and whose end <= that same stable interval end. Exclude every window overlapping the closed deliberate-stall interval. No filter uses gap measurements, frame counts, graphics quality, focus, or pause values.",
+      "sample_index_basis": "Zero-based index into source_report.frame_samples.",
+      "stable_intervals": [
+        {
+          "name": "initial session after graphics selection and before reload",
+          "start": {
+            "condition": "Capture actual browser pixels: 01-opening.png",
+            "observed_at": "2026-12-08T22:35:46.626819+00:00",
+            "elapsed_seconds": 135.789,
+            "epoch_ms": 1796769346626.8188
+          },
+          "end": {
+            "condition": "Reload the real browser page after confirmed persistence",
+            "observed_at": "2026-12-08T22:38:23.839103+00:00",
+            "elapsed_seconds": 293.001,
+            "epoch_ms": 1796769503839.103
+          }
+        },
+        {
+          "name": "reloaded session after graphics selection and before context close",
+          "start": {
+            "condition": "Preserve downloaded snapshot 12-reloaded-opening-after-graphics",
+            "observed_at": "2026-12-08T22:40:17.550459+00:00",
+            "elapsed_seconds": 406.712,
+            "epoch_ms": 1796769617550.459
+          },
+          "end": {
+            "condition": "Close the completed isolated browser context",
+            "observed_at": "2026-12-08T22:41:02.385579+00:00",
+            "elapsed_seconds": 451.547,
+            "epoch_ms": 1796769662385.579
+          }
+        }
+      ],
+      "excluded_interval": {
+        "name": "deliberately induced 750 ms main-thread stall",
+        "start": {
+          "condition": "Induce a 750 ms browser main-thread stall",
+          "observed_at": "2026-12-08T22:37:35.612131+00:00",
+          "elapsed_seconds": 244.774,
+          "epoch_ms": 1796769455612.131
+        },
+        "end": {
+          "condition": "Download portable snapshot 08-stalled",
+          "observed_at": "2026-12-08T22:37:37.114748+00:00",
+          "elapsed_seconds": 246.277,
+          "epoch_ms": 1796769457114.748
+        }
+      },
+      "scope": "The intervals begin after explicit public graphics selection and its preserved snapshot, and end before reload or context close. Earlier startup and preset transitions are outside these bounds. This describes functional CI software rendering, not smooth gameplay or target-hardware acceptance."
+    },
+    "results": {
+      "windows": 177,
+      "frames": 531,
+      "observed_seconds": 196.8421,
+      "mean_observed_fps": 2.697593655015873,
+      "median_of_window_p50_gap_ms": 366.7,
+      "maximum_gap_ms": 483.4,
+      "gaps_over_500ms": 0,
+      "all_published_performance": true,
+      "all_document_visible": true
+    },
+    "scope": "Timestamp-selected complete post-preset windows exclude only the documented deliberate-stall interval. No gap, frame-count, focus, pause or quality threshold selected the samples. This approximately 2.70 fps SwiftShader observation supports functional automation only, not smooth gameplay or target-GPU performance."
+  },
+  "visual_review": {
+    "reviewer": "world_expansion agent",
+    "source_commit": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+    "basis": "All seven actual 1600 x 1000 final atlas PNGs, normal materials and lighting.",
+    "resolved_findings": [
+      "Earlier Glasswash and Reed sky cracks are closed.",
+      "Outer rock and tree diagonal scatter bands are absent.",
+      "The selected Ashbound catalog row is fully visible and agrees with its marker and title.",
+      "Damaged refuge lacks roof bays; restored refuge has the complete roof and cistern drain, with the player clear beneath the roof.",
+      "Repair-to-rest prompt, materials and objective 1/9 agree.",
+      "The four landmark forms ground correctly; no missing material or new camera blocker was observed."
+    ],
+    "remaining_craft_limits": [
+      "Sparse distant hills and low ecological variety.",
+      "Uniform material families.",
+      "Elementary Ash Crown forms.",
+      "Overly bright waystakes.",
+      "The spire apex is partially beneath the compass."
+    ],
+    "acceptance_scope": "Current expansion visual review only; not AAA art approval or performance acceptance."
+  },
+  "open_limitations": [
+    "Target GPU and broad-device smooth-play performance remain unmeasured.",
+    "The successful browser pass uses the explicit optional Performance preset on SwiftShader; Quality remains the fresh-session default.",
+    "Native capture uses llvmpipe and declared fixtures/accelerated fixed-step scenarios; it is not a human expedition or real-time native playthrough.",
+    "No human survival-balance playtest or production-art acceptance is established by these automated reports.",
+    "Published source coverage ends at the exact commits above; later evidence/documentation changes are not claimed to have these CI results."
+  ],
+  "retained_files": [
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-gallery.json",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-gallery.json",
+      "retained_path": "reports/basin-atlas-render.json",
+      "bytes": 29689,
+      "sha256": "008bd0c539cbf9710c780c74232c5cab2debef60d7e0d84dcfa40b84d84b20d2",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/expedition-render/expedition-render.json",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/expedition-render/expedition-render.json",
+      "retained_path": "reports/basin-expedition-render.json",
+      "bytes": 39825,
+      "sha256": "7b46d460014ab1481d2afa06f83b3967ff37285074e2528d8b1c850000205f93",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-overview.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-overview.png",
+      "retained_path": "docs/media/basin-circuit/atlas-overview.png",
+      "bytes": 733328,
+      "sha256": "bd53bba05e5c41a6190c410095e3deb9dfbe4c23ddea79233cc0ea20de27895f",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-refuge-damaged.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-refuge-damaged.png",
+      "retained_path": "docs/media/basin-circuit/atlas-refuge-damaged.png",
+      "bytes": 783268,
+      "sha256": "27d23cc43136986ac35c0f2348039b43cd090e133fb1155f866e6d4f90ca5790",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-refuge-restored.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-refuge-restored.png",
+      "retained_path": "docs/media/basin-circuit/atlas-refuge-restored.png",
+      "bytes": 705278,
+      "sha256": "627b4161669ca1c6430d2d49e0b30708ff12fdeb625704e4a341129e8ba83aab",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-ash-crown.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-ash-crown.png",
+      "retained_path": "docs/media/basin-circuit/atlas-ash-crown.png",
+      "bytes": 789942,
+      "sha256": "0eef97111ea6ccc2d97a7126f72697ce8c4118c530fff7708282588b8a77cb6f",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-glass-spire.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-glass-spire.png",
+      "retained_path": "docs/media/basin-circuit/atlas-glass-spire.png",
+      "bytes": 891779,
+      "sha256": "eb713372f5923563e2edcaa039bd12579b63e201db7309d512d8af1814a593cf",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-reed-observatory.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-reed-observatory.png",
+      "retained_path": "docs/media/basin-circuit/atlas-reed-observatory.png",
+      "bytes": 772547,
+      "sha256": "01a8c3bc92c3e5bb20aac902cbce281fadc6b154484d53b922491e3a21d64086",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "native_final",
+      "original_path": "reports/local/atlas-gallery/atlas-basalt-archive.png",
+      "extracted_source_path": "reports/local/native-ci-533267ad/reports/local/atlas-gallery/atlas-basalt-archive.png",
+      "retained_path": "docs/media/basin-circuit/atlas-basalt-archive.png",
+      "bytes": 719176,
+      "sha256": "771360b2185769a48b2f27c4af7caf3c9bfda6bd26ff65bab922a6aeb0ccf138",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "browser_performance",
+      "original_path": "reports/local/atlas-browser/browser-validation.json",
+      "extracted_source_path": "reports/local/browser-ci/run-48176978142/browser-validation.json",
+      "retained_path": "reports/basin-browser-performance.json",
+      "bytes": 209235,
+      "sha256": "16faa43df5e1b2f32938f23e7734e2f024f5b4e875631d8ee429ee92a9c495f2",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "browser_performance",
+      "original_path": "reports/local/atlas-browser/01-opening.png",
+      "extracted_source_path": "reports/local/browser-ci/run-48176978142/01-opening.png",
+      "retained_path": "docs/media/basin-circuit/browser-performance.png",
+      "bytes": 395045,
+      "sha256": "474d71064dd82751c1d03f3564f1f8c7b5cc16ea100c990a7119855856d919cb",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "browser_performance",
+      "original_path": "reports/local/atlas-browser/04-map.png",
+      "extracted_source_path": "reports/local/browser-ci/run-48176978142/04-map.png",
+      "retained_path": "docs/media/basin-circuit/browser-atlas.png",
+      "bytes": 452089,
+      "sha256": "0fafca28f6b696ccc61d9172a8d2156db1967ce69c2bf4cb6e50248b5e955c11",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "browser_performance",
+      "original_path": "reports/local/atlas-browser/15-final.png",
+      "extracted_source_path": "reports/local/browser-ci/run-48176978142/15-final.png",
+      "retained_path": "docs/media/basin-circuit/browser-final.png",
+      "bytes": 393539,
+      "sha256": "484d096ca4a7251b4753d69f6d574c24dc4024455514b08b2609daf5b3fdc592",
+      "byte_exact": true,
+      "preserved_existing": false
+    },
+    {
+      "artifact": "browser_quality_failure",
+      "original_path": "reports/local/atlas-browser/browser-validation.json",
+      "extracted_source_path": "reports/local/browser-ci/run-48174931583/browser-validation.json",
+      "retained_path": "reports/basin-browser-quality-failure.json",
+      "bytes": 66224,
+      "sha256": "388d5129d87dfb68e8c02073c440252094adc5b60377b43c247093594159b94c",
+      "byte_exact": true,
+      "preserved_existing": true
+    },
+    {
+      "artifact": null,
+      "source_kind": "local derived analysis of verified browser_performance artifact",
+      "original_path": "reports/local/browser-ci/run-48176978142/frame-analysis.json",
+      "retained_path": "reports/basin-browser-frame-analysis.json",
+      "bytes": 4790,
+      "sha256": "9adb626a1afd734258a46d07ccd28b9d0cf4b68dfadc5f0eaab00f54b6d90ac2",
+      "byte_exact": true,
+      "preserved_existing": false,
+      "source_report_basename": "browser-validation.json",
+      "source_report_resolves_to": "reports/basin-browser-performance.json",
+      "source_report_sha256": "16faa43df5e1b2f32938f23e7734e2f024f5b4e875631d8ee429ee92a9c495f2",
+      "resolution_note": "The derived JSON is copied unchanged. Its original source_report basename resolves through this mapping to the retained byte-exact browser report."
+    }
+  ]
+}

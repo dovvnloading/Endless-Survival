@@ -95,7 +95,7 @@ The pause menu exposes three session-only rendering presets. G opens the pause m
 
 | Preset | 3D width/height scale | Multisample antialiasing | Directional shadow map |
 | --- | ---: | ---: | ---: |
-| Quality, the existing default | 100% | 4× | 4,096 px |
+| Quality, the desktop reference default | 100% | 4× | 4,096 px |
 | Balanced | 75% | 2× | 2,048 px |
 | Performance | 50% | Off | 1,024 px |
 

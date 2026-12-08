@@ -8,11 +8,11 @@ The expedition is the default scene. **WASD moves immediately. There is no turn-
 
 This is a substantial playable systems increment toward the requested production standard. The existing characters, buildings, wildlife and audio remain provisional. Current evidence does not certify AAA art, finished motion, target-hardware performance or a complete open-world game.
 
-**[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Expanded spatial plot](docs/media/expanded-basin-plan.svg)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
+**[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
-![Actual real-time expedition opening at Witness Nine](docs/media/expedition-opening.png)
+![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-circuit/atlas-refuge-restored.png)
 
-The opening at Witness Nine from reviewed PR #1: an actual native engine capture at 1600 × 1000, using Godot 4.5.1 Compatibility on software OpenGL, seed 81733, day 1 at 16:10. This retained image documents that earlier revision. The [capture manifest](reports/expedition-render.json) records its hash, scene state, camera and renderer; the [expansion validation](docs/BASIN_EXPANSION_VALIDATION.md) records evidence for the enlarged world separately.
+Ashbound Refuge after a completed 1,200-tick repair: an actual native engine capture from expansion source `533267ad`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The gallery uses declared distant-position fixtures; the separate complete journey verifies travel from the ordinary opening. [Compare the damaged refuge and visit the four outer landmarks](docs/BASIN_GALLERY.md). The [evidence manifest](reports/basin-expansion-ci.json) binds the original reports and image hashes to their exact runs.
 
 ![Coordinate-accurate plan of the expanded Rill Basin](docs/media/expanded-basin-plan.svg)
 
@@ -20,7 +20,7 @@ The plot is generated from the same atlas used by the game. It places all 20 sit
 
 ## Play the expedition
 
-PR #1 is merged. The expanded Basin Circuit is developed on `codex/expanded-basin-waystations`. The [public Pages site](https://dovvnloading.github.io/Endless-Survival/) changes only after an explicit revision-bound release; merging or building a branch does not publish it.
+PR #1 is merged. The expanded Basin Circuit is available in [PR #2](https://github.com/dovvnloading/Endless-Survival/pull/2), on `codex/expanded-basin-waystations`. The [public Pages site](https://dovvnloading.github.io/Endless-Survival/) changes only after an explicit revision-bound release; merging or building a branch does not publish it.
 
 ```bash
 git clone https://github.com/dovvnloading/Endless-Survival.git
@@ -51,7 +51,7 @@ The original survival loop remains physical and finite. Recover the cargo fittin
 
 Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
 
-Open the pause menu to choose **Quality**, **Balanced** or **Performance** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the original presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
+Open the pause menu to choose **Quality**, **Balanced** or **Performance** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the desktop reference presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
 
 | Control | Effect |
 | --- | --- |
@@ -114,6 +114,20 @@ Both render commands need a real display or Linux `xvfb-run`. The original scena
 
 The web exporter builds a static Compatibility/WebGL 2 edition. `python3 tools/test_expedition_browser.py` then exercises the exported game using optional Playwright and its Chromium installation: real keyboard input, pause/focus, portable downloads/imports and browser-local midtask restoration. See [WEB_BUILD](docs/WEB_BUILD.md) for setup. Structural export and automated software-WebGL interaction do not establish human play, every background-tab path or target-device performance. The [expansion validation record](docs/BASIN_EXPANSION_VALIDATION.md) distinguishes observed results from open acceptance. Earlier [expedition](docs/EXPEDITION_VALIDATION.md), [M1](docs/VALIDATION.md) and [browser](docs/WEB_VALIDATION.md) reports retain their original scope.
 
+### Observed expansion results
+
+The final runtime source is `533267ad5cfba1cccb1c05fd7d35d69f942e6f0b`. The [retained evidence](reports/basin-expansion-ci.json) records exact source revisions, artifact digests and unchanged report/image copies.
+
+| Gate | Observed result |
+| --- | --- |
+| Full local validator | **5,053 expedition checks**, 252 historical checks and 10,497 historical first-week invariant observations passed; isolated exported-pack startup passed. |
+| Complete Basin Circuit | **7.624 km walked**, all four waystations restored, all four required outer observations and return report completed, eight exact save/restore checkpoints, using ordinary starting supplies and public actions. |
+| Native input/render scenario | **63 checks passed** on the final source. This scenario uses accelerated fixed-step sequences. |
+| Native expanded-world gallery | **49 checks passed; all seven actual images reviewed**, at default Quality. The sampled terrain cracks, scenery bands and offscreen selection were corrected. |
+| Actual Chromium / software WebGL | **30 checks passed** in public **Performance** mode on clean PR merge `354416b1`, including ordinary movement, pause/focus/stall handling, portable files, real browser-local save/reload and exact unfinished-task continuation. |
+
+The browser's post-selection software-rendered windows averaged **2.70 FPS**. This proves the listed functional interactions in that environment; smooth gameplay and target-hardware frame budgets remain unaccepted. The earlier pre-preset reference configuration failed the software-WebGL movement gate because sustained frames exceeded the unchanged 500 ms pause threshold; that [failure report](reports/basin-browser-quality-failure.json) retains its own revision and dirty-checkout flag. It is not a measurement of the final source's Quality preset. Native Quality captures establish appearance and scenario behavior; Quality browser playability remains open. The walking policy retained full health and used 53 shelter rests, so human pacing and provisioning balance still need review.
+
 GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests and `main`. Pages publication requires an explicit manual dispatch on `main` naming the exact browser-accepted commit; merging does not publish. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 
 ## Architecture and production authority
@@ -135,7 +149,7 @@ The old simulation and `scenes/legacy_benchmark.tscn` remain explicit historical
 
 ## Next production gates
 
-The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, actual browser acceptance, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are sequenced with acceptance gates in the plan. Staffing and schedule estimates depend on measured production throughput.
+The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, browser playability beyond the observed functional run, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are sequenced with acceptance gates in the plan. Staffing and schedule estimates depend on measured production throughput.
 
 ## Rights
 
