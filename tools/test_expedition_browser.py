@@ -53,7 +53,7 @@ def main() -> int:
     parser.add_argument("--directory", type=Path, default=ROOT / "build/web")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/local/atlas-browser")
     parser.add_argument("--chromium", type=Path, help="Optional executable override; otherwise use Playwright's installed browser")
-    parser.add_argument("--quality", choices=("quality", "balanced", "performance"), default="quality",
+    parser.add_argument("--quality", choices=("quality", "balanced", "performance", "minimum"), default="quality",
                         help="Select the ordinary session graphics preset with G while paused; default: quality")
     parser.add_argument("--timeout", type=int, default=180)
     args = parser.parse_args()
@@ -350,7 +350,7 @@ def main() -> int:
                 return state["minute"] * 40 + state["exploration"]["tick"]
 
             def select_quality(name: str, before: dict) -> None:
-                order = ("quality", "balanced", "performance")
+                order = ("quality", "balanced", "performance", "minimum")
                 status = published_status()
                 current = status.get("graphicsQuality", "")
                 check(current in order and status.get("paused") == "true",

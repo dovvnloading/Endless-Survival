@@ -158,6 +158,13 @@ func _verify_graphics_controls() -> void:
 		and is_equal_approx(viewport.scaling_3d_scale, 0.5) and viewport.msaa_3d == Viewport.MSAA_DISABLED
 		and int(game.view.metrics().graphics.requested_shadow_size) == 1024,
 		"paused G selects Performance with half-resolution 3D, no MSAA and 1024 shadows")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
+		and is_equal_approx(viewport.scaling_3d_scale, 0.25) and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and int(game.view.metrics().graphics.requested_shadow_size) == 512
+		and not game.view.metrics().graphics.shadow_16_bits,
+		"paused G selects Minimum with quarter-resolution 3D, no MSAA, 512 shadows and full depth precision")
 	_check(viewport.get_visible_rect().size == viewport_size and game.hud.root.size == hud_size
 		and "Interface text stays at full resolution" in game.hud.graphics_detail.text
 		and "This session only" in game.hud.graphics_detail.text,
@@ -175,14 +182,15 @@ func _verify_graphics_controls() -> void:
 		and encoded_before.ok and encoded_after.ok and encoded_before.text == encoded_after.text,
 		"all graphics changes remain paused and produce byte-identical saved expedition state")
 	game._set_graphics_quality(-1)
-	game._set_graphics_quality(3)
-	_check(game.view.graphics_quality == Graphics.PERFORMANCE and viewport.scaling_3d_scale == 0.5
+	game._set_graphics_quality(4)
+	_check(game.view.graphics_quality == Graphics.MINIMUM and viewport.scaling_3d_scale == 0.25
+		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
 		and game.simulation.snapshot() == before, "invalid graphics selections leave presentation and the expedition intact")
 	game.hud.graphics_selector.grab_focus()
 	await _key(KEY_SPACE, true)
 	await _key(KEY_SPACE, false)
 	_check(game.hud.graphics_selector.get_popup().visible, "focused graphics selector opens its real GUI popup from the keyboard")
-	for selection in range(2):
+	for selection in range(3):
 		await _key(KEY_UP, true)
 		await _key(KEY_UP, false)
 	await _key(KEY_ENTER, true)
@@ -193,11 +201,26 @@ func _verify_graphics_controls() -> void:
 		"ordinary GUI arrows and Enter restore the exact reference Quality rendering settings")
 	_check(game.paused and game.held.is_empty() and game.simulation.snapshot() == before,
 		"keyboard graphics navigation cannot resume, latch travel or alter unfinished work")
-	game._set_graphics_quality(Graphics.PERFORMANCE)
+	game.hud.graphics_selector.grab_focus()
+	await _key(KEY_SPACE, true)
+	await _key(KEY_SPACE, false)
+	for selection in range(3):
+		await _key(KEY_DOWN, true)
+		await _key(KEY_DOWN, false)
+	await _key(KEY_ENTER, true)
+	await _key(KEY_ENTER, false)
+	var encoded_gui: Dictionary = Store.encode(game.simulation.snapshot())
+	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
+		and viewport.scaling_3d_scale == 0.25 and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
+		and game.simulation.snapshot() == before and encoded_gui.ok and encoded_gui.text == encoded_before.text,
+		"ordinary GUI arrows and Enter select Minimum without changing paused midtask state or saved bytes")
 	await _key(KEY_G, true)
 	await _key(KEY_G, false)
-	_check(game.view.graphics_quality == Graphics.QUALITY and game.paused,
-		"G cycles Performance back to Quality and leaves explicit resume required")
+	_check(game.view.graphics_quality == Graphics.QUALITY and game.hud.graphics_selector.selected == Graphics.QUALITY
+		and game.view.metrics().graphics == before_metrics.graphics and game.paused and game.held.is_empty()
+		and game.simulation.snapshot() == before,
+		"G cycles Minimum back to exact Quality defaults and leaves explicit resume required")
 	_check(viewport.get_visible_rect().encloses(game.hud.pause_panel.get_global_rect()),
 		"graphics controls remain inside the resolved pause panel viewport")
 	game._resume()

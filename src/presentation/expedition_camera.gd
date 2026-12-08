@@ -56,7 +56,9 @@ func follow(point: Vector3, delta: float, immediate: bool = false) -> void:
 		_clearance_elevation = resolved_elevation
 	else:
 		_clearance_elevation = lerpf(_clearance_elevation, resolved_elevation, 1.0 - exp(-delta * 8.0))
-	position = _clear_endpoint(_clearance_elevation, resolved_distance)
+	## Reuse only this call's identical query. A changed angle or boom length
+	## still sweeps the complete shared geometry, with no cross-frame cache.
+	position = endpoint if _clearance_elevation == elevation and resolved_distance == distance else _clear_endpoint(_clearance_elevation, resolved_distance)
 	if position.distance_to(focus) < 1.0:
 		_clearance_elevation = PI * 0.5
 		position = _clear_endpoint(_clearance_elevation, minf(distance, 6.0))

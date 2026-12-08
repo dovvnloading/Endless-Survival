@@ -91,15 +91,16 @@ The district terrain palette blends outside the old basin: ash, mineral, wetland
 
 ### Graphics choices
 
-The pause menu exposes three session-only rendering presets. G opens the pause menu from play and cycles presets while paused. Every change clears held input through the ordinary pause boundary and requires an explicit resume. The UI remains at full resolution, and saves contain no graphics setting.
+The pause menu exposes four session-only rendering presets. G opens the pause menu from play and cycles presets while paused. Every change clears held input through the ordinary pause boundary and requires an explicit resume. The UI remains at full resolution, and saves contain no graphics setting.
 
 | Preset | 3D width/height scale | Multisample antialiasing | Directional shadow map |
 | --- | ---: | ---: | ---: |
 | Quality, the desktop reference default | 100% | 4× | 4,096 px |
 | Balanced | 75% | 2× | 2,048 px |
 | Performance | 50% | Off | 1,024 px |
+| Minimum, a coarse software-renderer fallback | 25% | Off | 512 px |
 
-All presets retain the same world, terrain, collision, scenery, sun range, two shadow splits, bias and 32-bit shadow depth. Lower resolution trades fine image detail for reduced rendering cost; it is not a change to the fixed simulation rate or long-frame safeguard. Actual frame delivery still depends on the device and requires measured acceptance.
+All presets retain the same world, terrain, collision, scenery, sun range, two shadow splits, bias and 32-bit shadow depth. Lower resolution trades fine image detail for reduced rendering cost; it is not a change to the fixed simulation rate or long-frame safeguard. Minimum visibly coarsens the 3D scene and exists because Performance still exceeded 500 ms per frame on a slower software renderer. Actual frame delivery still depends on the device and requires measured acceptance. [ADR-026](DECISIONS.md#adr-026-retain-the-stall-safeguard-and-provide-an-explicit-software-fallback) records the measured failure and fallback boundary.
 
 ## Acceptance and remaining production work
 

@@ -29,7 +29,12 @@ void fragment() {
 	float footprint = max(length(dFdx(p)),length(dFdy(p)));
 	float broad = noise(p*0.075)*0.65 + noise(p*0.35)*0.35;
 	float detail_weight = 1.0-smoothstep(0.25,0.85,footprint*2.2);
-	float grain = mix(0.5,noise(p*2.2),detail_weight);
+	float grain = 0.5;
+	// Derivatives stay outside this branch. Fully filtered detail contributes
+	// exactly its neutral value; partial blends retain the original noise.
+	if (detail_weight > 0.0) {
+		grain = mix(0.5,noise(p*2.2),detail_weight);
+	}
 	float slope = smoothstep(0.14,0.43,1.0-world_normal.y);
 	vec3 earth = mix(vec3(0.115,0.137,0.088),vec3(0.25,0.245,0.157),broad);
 	vec3 strata = mix(vec3(0.14,0.159,0.157),vec3(0.235,0.245,0.22),broad);
@@ -49,7 +54,9 @@ void fragment() {
 	strata = mix(strata,mix(north_stone,south_stone,south)*mix(0.80,1.12,broad),outer);
 	// Large mineral patches carry the rock face; regular contour stripes read
 	// as a rendering artifact at the exploration camera's grazing angles.
-	strata *= mix(0.94,1.03,noise(p*0.13+world_position.y*0.17));
+	if (slope > 0.0) {
+		strata *= mix(0.94,1.03,noise(p*0.13+world_position.y*0.17));
+	}
 	vec3 surface = mix(earth,strata,slope);
 	float trail = trail_mask * (1.0-slope) * mix(0.90,1.0,grain);
 	surface = mix(surface,vec3(0.235,0.206,0.147),trail*0.72);

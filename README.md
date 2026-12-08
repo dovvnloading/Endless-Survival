@@ -51,7 +51,7 @@ The original survival loop remains physical and finite. Recover the cargo fittin
 
 Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
 
-Open the pause menu to choose **Quality**, **Balanced** or **Performance** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the desktop reference presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
+Open the pause menu to choose **Quality**, **Balanced**, **Performance** or **Minimum** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the desktop reference presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. Minimum uses visibly coarse quarter-resolution 3D for software renderers and very slow devices. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
 
 | Control | Effect |
 | --- | --- |
@@ -116,7 +116,7 @@ The web exporter builds a static Compatibility/WebGL 2 edition. `python3 tools/t
 
 ### Observed expansion results
 
-The final runtime source is `533267ad5cfba1cccb1c05fd7d35d69f942e6f0b`. The [retained evidence](reports/basin-expansion-ci.json) records exact source revisions, artifact digests and unchanged report/image copies.
+The reviewed runtime baseline is `533267ad5cfba1cccb1c05fd7d35d69f942e6f0b`. The [retained evidence](reports/basin-expansion-ci.json) records exact source revisions, artifact digests and unchanged report/image copies. The subsequent Minimum fallback and shader/camera cost reductions require their own native/browser results; the table below retains the baseline's measured scope.
 
 | Gate | Observed result |
 | --- | --- |
@@ -127,6 +127,10 @@ The final runtime source is `533267ad5cfba1cccb1c05fd7d35d69f942e6f0b`. The [ret
 | Actual Chromium / software WebGL | **30 checks passed** in public **Performance** mode on clean PR merge `354416b1`, including ordinary movement, pause/focus/stall handling, portable files, real browser-local save/reload and exact unfinished-task continuation. |
 
 The browser's post-selection software-rendered windows averaged **2.70 FPS**. This proves the listed functional interactions in that environment; smooth gameplay and target-hardware frame budgets remain unaccepted. The earlier pre-preset reference configuration failed the software-WebGL movement gate because sustained frames exceeded the unchanged 500 ms pause threshold; that [failure report](reports/basin-browser-quality-failure.json) retains its own revision and dirty-checkout flag. It is not a measurement of the final source's Quality preset. Native Quality captures establish appearance and scenario behavior; Quality browser playability remains open. The walking policy retained full health and used 53 shelter rests, so human pacing and provisioning balance still need review.
+
+A later [Performance run on the unchanged game source](reports/basin-browser-performance-failure-provenance.json) failed at first resume: every one of 334 frames in the recorded settled interval exceeded 500 ms, with median window-p50 583.2 ms. The game correctly paused; this result is retained alongside the earlier pass. [ADR-026](docs/DECISIONS.md#adr-026-retain-the-stall-safeguard-and-provide-an-explicit-software-fallback) explains the explicit Minimum fallback and rendering-cost work without claiming an unmeasured speedup.
+
+The subsequent Minimum increment passed the [full local gate](reports/basin-expansion-minimum.json): **5,055 expedition checks**, including **103 application/UI checks**, the full public journey, retained historical suites and isolated startup of the 19,494,904-byte pack. Its report records 191 inputs unchanged during validation. Fresh native and actual-browser results remain separate from this local pass.
 
 GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests and `main`. Pages publication requires an explicit manual dispatch on `main` naming the exact browser-accepted commit; merging does not publish. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 

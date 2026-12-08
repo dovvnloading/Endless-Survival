@@ -1,5 +1,17 @@
 # Endless Survival — Decision Log
 
+## ADR-026: Retain the stall safeguard and provide an explicit software fallback
+
+**Date:** 2026-12-08 · **Status:** implemented fallback and bounded rendering-cost reductions; new renderer/browser results are recorded separately.
+
+**Problem:** Performance passed all 30 browser checks on one SwiftShader runner, but the evidence-only follow-up [run 48181110705](https://github.com/dovvnloading/Endless-Survival/actions/runs/48181110705) failed its first resume on the same game source. The clean PR checkout selected Performance through ordinary G input and preserved state, then all 334 frames in the named settled interval exceeded 500 ms: median window-p50 583.2 ms, maximum 616.7 ms. The focused, visible game correctly paused after a long frame. Waiting longer, retrying Escape or changing status publication would conceal the rendering limit. Both the [raw failure](../reports/basin-browser-performance-failure.json) and [exact provenance](../reports/basin-browser-performance-failure-provenance.json) are retained.
+
+**Decision:** Keep Quality, Balanced and Performance at their existing values and add a fourth public **Minimum** preset: 25% 3D width/height, MSAA off and a 512-pixel directional shadow map. It is a visibly coarse fallback for software renderers or very slow devices. Interface resolution, world geometry, simulation, collision, shadow range/cascades/bias/depth, saves and fresh-session Quality remain unchanged. Select it through the ordinary pause menu or G. Software CI explicitly requests `--quality minimum`; its reports identify that tier. There is no private rendering switch, automatic resume, extra simulation delivery or change to the 500 ms safeguard.
+
+**Rendering work:** Skip ground grain noise only when its exact blend weight is zero, and strata noise only when the rock contribution is zero. Keep derivative calculations outside branches and preserve partial blends. For below-horizon sky rays, compute the existing final ground-color result without first calculating clouds, discs and stars that will be overwritten. Reuse the camera's initial clearance endpoint only when the final request has exactly the same angle and length within that call; retain all other sweeps and avoid cross-frame caching. These are intended-output-preserving reductions, with actual shader compilation and matched-pose visual review still required.
+
+**Acceptance:** Test all four tiers through public GUI/keyboard controls, including byte-identical unfinished-task state and saves, invalid selections and explicit resume. Run the full validator and new native/browser gates. A Minimum functional pass does not certify Performance on every software runner, Quality browser playability, smooth hardware frame delivery or production art. The prior pass and failure keep their original scope.
+
 ## ADR-025: Offer explicit rendering tiers without changing time or geography
 
 **Date:** 2026-12-08 · **Status:** implemented player choice; runtime/browser outcomes remain separately measured.

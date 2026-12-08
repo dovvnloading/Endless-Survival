@@ -8,13 +8,16 @@ extends RefCounted
 const QUALITY := 0
 const BALANCED := 1
 const PERFORMANCE := 2
+const MINIMUM := 3
 const PRESETS := [
 	{"id": "quality", "label": "Quality", "scale": 1.0, "msaa": Viewport.MSAA_4X, "shadow_size": 4096,
 		"detail": "Full 3D resolution, smooth edges and detailed shadows."},
 	{"id": "balanced", "label": "Balanced", "scale": 0.75, "msaa": Viewport.MSAA_2X, "shadow_size": 2048,
 		"detail": "75% 3D resolution with lighter edge smoothing and softer shadows."},
 	{"id": "performance", "label": "Performance", "scale": 0.5, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 1024,
-		"detail": "50% 3D resolution with rougher edges and softer shadows for slower devices."}
+		"detail": "50% 3D resolution with rougher edges and softer shadows for slower devices."},
+	{"id": "minimum", "label": "Minimum", "scale": 0.25, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 512,
+		"detail": "25% 3D resolution with coarse scene detail and shadows for software renderers or very slow devices."}
 ]
 
 static func valid(index: int) -> bool:

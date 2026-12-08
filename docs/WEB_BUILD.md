@@ -12,7 +12,7 @@ The browser startup boundary holds simulation and input until the page has revea
 
 **F5 / F9** and **Ctrl/Cmd+R** retain their browser behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
-The pause menu includes **Quality**, **Balanced** and **Performance** graphics; **G** opens it from play and cycles the presets while paused. The lighter choices lower 3D resolution, edge smoothing and shadow-map resolution while keeping the interface at full resolution. They leave collision, simulation time and long-frame pauses unchanged. The setting lasts for this session; select it again after reloading the browser. Quality remains the default. See the [preset values](BASIN_EXPANSION.md#graphics-choices).
+The pause menu includes **Quality**, **Balanced**, **Performance** and **Minimum** graphics; **G** opens it from play and cycles the presets while paused. The lighter choices lower 3D resolution, edge smoothing and shadow-map resolution while keeping the interface at full resolution. Minimum is a visibly coarse quarter-resolution fallback for software renderers or very slow devices. They leave collision, simulation time and long-frame pauses unchanged. The setting lasts for this session; select it again after reloading the browser. Quality remains the default. See the [preset values](BASIN_EXPANSION.md#graphics-choices).
 
 ## Saved expeditions
 
@@ -72,7 +72,7 @@ python3 -m playwright install --with-deps chromium
 python3 tools/test_expedition_browser.py
 ```
 
-The runner defaults to the normal Quality preset. `--quality performance` selects the same public Performance option through paused G input, including after a reload. Software-WebGL CI requests that option explicitly and records it in the report; this is evidence for that tier, not a passing result for Quality on software rendering. Default Quality native captures remain separate.
+The runner defaults to the normal Quality preset. `--quality minimum` selects the public Minimum fallback through paused G input, including after a reload. Software-WebGL CI requests that option explicitly and records it in the report. The existing `--quality performance` option remains available, but the recorded Performance runs include both a complete functional pass and a slower runner's long-frame failure. Every result belongs to its actual revision, renderer and tier. Default Quality native captures remain separate from browser behavior and hardware performance acceptance.
 
 The harness starts an isolated local HTTP server/profile and records browser/device/build hashes, screenshots, console errors and complete exported states under `reports/local/atlas-browser`. It checks walking, manual/map pause, toolbar focus loss, a real 750 ms main-thread stall, portable round-trip, browser-local mid-drink restoration after page reload, one-time supply consumption and invalid-import preservation. It adds no mutable gameplay testing API. A supplied `--chromium /path/to/browser` overrides the matched Playwright executable.
 
