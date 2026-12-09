@@ -1,0 +1,56 @@
+name: Verify published expedition
+
+on:
+  workflow_dispatch:
+    inputs:
+      accepted_revision:
+        description: 'Exact 40-character revision already published to Pages'
+        required: true
+        type: string
+      expected_source_sha256:
+        description: 'Expected 64-character runtime source fingerprint of that publication'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-live-${{ github.ref }}
+  cancel-in-progress: false
+
+# A separate read-only delivery check. It neither replaces the 55-check browser
+# acceptance nor builds, publishes, changes the game, or reuses a user session.
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the smoke checker
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 / Node24
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 / Node24
+        with:
+          python-version: '3.12'
+      - name: Install the pinned browser runner
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify exact public identity and ordinary live play
+        env:
+          ACCEPTED_REVISION: ${{ inputs.accepted_revision }}
+          EXPECTED_SOURCE_SHA256: ${{ inputs.expected_source_sha256 }}
+        run: >-
+          python3 tools/check_live_expedition.py
+          --accepted-revision "$ACCEPTED_REVISION"
+          --expected-source-sha256 "$EXPECTED_SOURCE_SHA256"
+      - name: Preserve the observed live result and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 / Node24
+        with:
+          name: live-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/local/live-browser/
+          if-no-files-found: warn
+          retention-days: 14
