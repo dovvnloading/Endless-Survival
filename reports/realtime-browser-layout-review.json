@@ -1,0 +1,55 @@
+{
+  "review_date": "2026-12-08",
+  "tested_revision": "683ea8713f5dfabf6839518bb4ee6be8cba15c7d",
+  "workflow_run": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48207674805",
+  "artifact_id": 16239388533,
+  "automated_checks": 42,
+  "automated_result": "passed",
+  "visual_release_decision": "held; never published",
+  "observations": [
+    {
+      "image": "01-opening.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "sequence": [
+        [
+          1280,
+          800
+        ],
+        [
+          1024,
+          720
+        ],
+        [
+          1280,
+          800
+        ]
+      ],
+      "rendered_x_range": [
+        72,
+        1208
+      ],
+      "defect": "Stale engine screen attachment leaves black side gutters despite correct canvas DOM size."
+    },
+    {
+      "image": "04-map.png",
+      "toolbar_height_px": 58,
+      "defect": "Paused browser toolbar overlaps the Rill Basin map heading."
+    },
+    {
+      "image": "15-final.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "rendered_x_range": [
+        0,
+        1279
+      ],
+      "observation": "Full page reload removes gutters, isolating resize ordering."
+    }
+  ],
+  "correction": "Defer the Godot size_changed scaling listener until screen attachment completes; show browser chrome only for manual pause or explicit keyboard access; add actual PNG-edge and paused-map assertions."
+}
