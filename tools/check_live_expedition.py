@@ -8,6 +8,7 @@ imports, runtime overrides, automatic resume retries or user profile are used.
 from __future__ import annotations
 
 import argparse
+import base64
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import hashlib
@@ -165,6 +166,45 @@ def main() -> int:
             page.set_default_timeout(TIMEOUT_MS)
             page.on("pageerror", lambda exception: error("page_errors", str(exception)))
             page.on("console", lambda message: error("console_errors", message.text) if message.type == "error" else None)
+            # Inspector payload limits belong to their DevTools session. Observe
+            # and read the exact PCK through this same bounded session, installed
+            # before navigation; Playwright's separate Response.body cache may
+            # evict this 19.5 MB binary before the game has finished loading.
+            collector = context.new_cdp_session(page)
+            pack_url = BASE_URL + payload["path"]
+            observed = {"request_count": 0, "response_count": 0, "redirected": False,
+                        "max_total_buffer_bytes": 64 * 1024 * 1024, "max_resource_buffer_bytes": 32 * 1024 * 1024}
+            report["browser_payload_collection"] = observed
+
+            def requested(event: dict) -> None:
+                url = event["request"]["url"]
+                if url == pack_url:
+                    observed["request_count"] += 1
+                    if observed["request_count"] == 1:
+                        observed["request_id"] = event["requestId"]
+                if event.get("redirectResponse") and (url == pack_url or event["redirectResponse"]["url"] == pack_url):
+                    observed["redirected"] = True
+
+            def responded(event: dict) -> None:
+                response = event["response"]
+                if response["url"] == pack_url:
+                    observed["response_count"] += 1
+                    observed.update(response_id=event["requestId"], url=response["url"], status=response["status"])
+
+            def completed(event: dict) -> None:
+                if event["requestId"] == observed.get("request_id"):
+                    observed["loading_finished"] = True
+
+            def failed(event: dict) -> None:
+                if event["requestId"] == observed.get("request_id"):
+                    observed["loading_error"] = event.get("errorText", "Network loading failed")
+
+            collector.on("Network.requestWillBeSent", requested)
+            collector.on("Network.responseReceived", responded)
+            collector.on("Network.loadingFinished", completed)
+            collector.on("Network.loadingFailed", failed)
+            collector.send("Network.enable", {"maxTotalBufferSize": observed["max_total_buffer_bytes"],
+                                               "maxResourceBufferSize": observed["max_resource_buffer_bytes"]})
             report["runner"] = {"os": platform.platform(), "processor": platform.processor(), "logical_processors": os.cpu_count(),
                                 "playwright": version("playwright"), "browser": context.browser.version if context.browser else "Chromium persistent context",
                                 "executable": playwright.chromium.executable_path, "viewport": VIEWPORT, "isolated_profile": True}
@@ -178,15 +218,30 @@ def main() -> int:
                   and page.evaluate("GODOT_CONFIG.fileSizes[GODOT_CONFIG.mainPack]") == payload["bytes"],
                   "The actual public shell selects the accepted revision and pack")
             progress("Click the ordinary Begin button and verify the browser's actual pack response")
-            with page.expect_response(lambda response: response.url == BASE_URL + payload["path"]) as received:
-                page.locator("#begin").click()
-            loaded = received.value
-            body = loaded.body()
-            report["browser_payload"] = {"url": loaded.url, "status": loaded.status, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
-            check(loaded.status == 200 and loaded.request.redirected_from is None and len(body) == payload["bytes"]
+            page.locator("#begin").click()
+            deadline = time.monotonic() + TIMEOUT_MS / 1000
+            while not observed.get("loading_finished"):
+                if observed.get("loading_error"):
+                    raise RuntimeError(observed["loading_error"])
+                if time.monotonic() >= deadline:
+                    raise RuntimeError("The exact public PCK did not finish loading within the bounded wait")
+                page.wait_for_timeout(50)  # Dispatch CDP events; never repeat a request or input.
+            check(observed["request_count"] == 1 and observed["response_count"] == 1
+                  and observed.get("request_id") == observed.get("response_id") and observed.get("status") == 200
+                  and observed.get("url") == pack_url and not observed["redirected"] and not observed.get("loading_error"),
+                  "The bounded inspector session observed one completed exact public PCK request without redirect")
+            encoded = collector.send("Network.getResponseBody", {"requestId": observed["request_id"]})
+            check(encoded.get("base64Encoded") is True and isinstance(encoded.get("body"), str)
+                  and len(encoded["body"]) == 4 * ((payload["bytes"] + 2) // 3),
+                  "The same inspector session returned the complete bounded binary PCK body")
+            body = base64.b64decode(encoded["body"], validate=True)
+            report["browser_payload"] = {"url": observed["url"], "status": observed["status"], "request_id": observed["request_id"],
+                                         "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "collector": "same bounded CDP session"}
+            check(len(body) == payload["bytes"]
                   and report["browser_payload"]["sha256"] == payload["sha256"],
                   "The pack actually received by Chromium matches the hash-verified public pack")
-            del body
+            del body, encoded
+            collector.detach()
             page.wait_for_function("document.body.dataset.game === 'ready' && document.querySelector('#watch-status').dataset.minute !== undefined")
 
             def fresh_status() -> dict:
