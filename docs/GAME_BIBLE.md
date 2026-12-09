@@ -34,7 +34,7 @@ Seeded weather fronts blend clear skies, overcast, rain, squalls and mist. Their
 
 ### Work, supplies and persistence
 
-The existing finite salvage, forage, repair, catchment, harvest, cooking, consumption, treatment and rest rules remain useful. Work now takes fixed ticks: ten world minutes of surveying takes twenty active real seconds, and forty-five minutes of repair takes ninety. Costs and risks remain visible before starting. Starting consumables are spent once; completion materials and rewards are applied only when work finishes. Walking away, cancelling, rising brine or a dangerous interruption cannot refund spent supplies, rewind elapsed consequences or grant unfinished rewards. The historical `prepare_watch` batch is not an expedition action.
+The existing finite salvage, forage, repair, catchment, harvest, cooking, consumption, treatment and rest rules remain useful. Work now takes fixed ticks: ten world minutes of surveying takes twenty active real seconds, and forty-five minutes of repair takes ninety. Costs and risks remain visible before starting. Starting consumables are spent once; completion materials and rewards are applied only when work finishes. Walking away cancels physical site work and wound treatment. Carried drinking and eating continue while walking; holding sprint uses walking speed until the task ends. Explicit cancellation, rising brine or a dangerous interruption cannot refund spent supplies, rewind elapsed consequences or grant unfinished rewards. The historical `prepare_watch` batch is not an expedition action.
 
 Restoring a waystation takes **30 world minutes / 60 active seconds** and consumes **one fitting and two reed bundles at completion**. Its repaired roof permits protected rest and the ordinary cooking and clean-water tasks. Each camp begins with three clean water in a sealed cistern, released for use by the repair. Rain replenishes restored cisterns at one unit per 90 qualifying rainy minutes up to six, including while the player explores elsewhere. A full cistern cannot bank additional invisible water, and unrepaired roofs collect nothing. The repaired roof bays, working lamp and cistern gauge project that persistent condition visibly.
 
@@ -46,6 +46,14 @@ Physiology still uses conservative completed-minute updates. Any movement charge
 
 Schema **4**, content **`rill-basin-expedition-v2`**, stores fine position, tick phase, active work and its physical site, pending exposure, wetness, stamina, discoveries, resources, all field progress and RNG in `user://rill-expedition.json`. A valid schema-3 expedition migrates explicitly: its old geography and digest are checked first, its existing position/history/resources/unfinished work are preserved, and only the new field sites begin unused. Already-spent drinks or cooking inputs are not charged again. Malformed or incompatible saves/imports preserve the live expedition. Historical schema-1/2 watches remain separate and deliberately incompatible with expedition geography and time semantics. There is no silent defaulting of missing current fields, automatic load, autosave or offline progression.
 
+### Exploration presentation
+
+The camera now frames the survivor closer to eye level with a wider 72° view and a 7 m default follow distance. Looking, orbiting and zooming remain independent of movement. A 1,400 m far plane, shared-geography background and outer landmark silhouettes let the existing country remain visible beyond the local detail window. These changes do not enlarge the 1,536 m playable basin or change its saved geography.
+
+The normal HUD places condition, location, compass and supplies around the screen edges. The central prompt appears for reachable work or an active task and shows its real duration and requirements. Three clickable supply slots mirror the keyboard shortcuts. Site choices open in a narrow, live sidebar with costs, risks and outcomes; map, journal, guide and pause use fitted reading panels with the underlying HUD hidden. The atlas includes a player-heading arrow and progress legend.
+
+The browser game fills the available play area, with session controls available when paused or reached by keyboard. The release must serve this same real-time expedition. The public site was observed serving the historical command interface after real-time source had merged; a stamped export and explicit publication address that delivery mismatch. The [current release record](REALTIME_RELEASE_VALIDATION.md) owns publication status and observed platform results.
+
 ### Current controls
 
 | Control | Expedition behavior |
@@ -55,7 +63,7 @@ Schema **4**, content **`rill-basin-expedition-v2`**, stores fine position, tick
 | Right drag / mouse wheel | Orbit / zoom the follow camera; pan / zoom when the paused atlas is open. |
 | E | Start the nearby site's primary work, or inspect an already completed place. |
 | B | Toggle the nearby-work panel; the world remains live. |
-| 1 / 2 / 3 | Start drinking / eating / wound dressing when valid. |
+| 1 / 2 / 3, or the quick-use slots | Drink / eat while walking, or dress a wound while stationary, when valid. |
 | X | Cancel active work; consequences remain. |
 | M / J / H | Open the paused field map / journal / guide. |
 | Atlas click / catalog selection | Mark a waypoint / inspect a destination; the Track button uses the visible selection. |

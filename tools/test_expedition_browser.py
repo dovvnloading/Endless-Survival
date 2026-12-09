@@ -23,12 +23,12 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import sys
 import threading
 import time
 
 from bootstrap import ROOT, isolated_environment
+from export_web import read_build_info, shell_configuration, source_identity
 
 
 class BrowserFailure(RuntimeError):
@@ -87,9 +87,20 @@ def main() -> int:
             raise BrowserFailure("--chromium must point to an installed Chromium executable.")
         if not (folder / "index.html").is_file():
             raise BrowserFailure("No browser export exists. Run tools/export_web.py first.")
-        report["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        report["source_dirty"] = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
-        report["build_hashes"] = {name: sha256(folder / name) for name in ("index.pck", "index.wasm", "site.js", "index.html")}
+        current_source = source_identity()
+        report["revision"] = current_source["source_revision"]
+        report["source_dirty"] = current_source["dirty"]
+        report["source_sha256"] = current_source["source_sha256"]
+        build_info = read_build_info(folder)
+        if any(build_info[key] != value for key, value in current_source.items()):
+            raise BrowserFailure("Browser export source identity differs from this checkout; rebuild before acceptance.")
+        shell_config, _, _ = shell_configuration((folder / "index.html").read_text(encoding="utf-8"))
+        payload_name = build_info["payload"]["path"]
+        if shell_config.get("mainPack") != payload_name or (folder / "index.pck").exists():
+            raise BrowserFailure("Browser shell does not select its content-addressed real-time pack.")
+        report["build_info"] = build_info
+        report["build_hashes"] = {name: sha256(folder / name)
+                                  for name in (payload_name, "index.wasm", "site.js", "index.html", "build-info.json")}
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(folder)))
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -232,6 +243,13 @@ def main() -> int:
             })();""")
             progress("Load local export shell and finish its network requests")
             page.goto(url, wait_until="networkidle")
+            check(page.locator('meta[name="game-revision"]').get_attribute("content") == build_info["source_revision"]
+                  and page.locator('meta[name="game-source-dirty"]').get_attribute("content") == str(build_info["dirty"]).lower()
+                  and page.locator("#build-revision").inner_text() == build_info["source_revision"][:7] + (" · modified" if build_info["dirty"] else ""),
+                  "The launch page identifies the exact exported source revision and modified state")
+            check(page.evaluate("GODOT_CONFIG.mainPack") == payload_name
+                  and page.evaluate("GODOT_CONFIG.fileSizes[GODOT_CONFIG.mainPack]") == build_info["payload"]["bytes"],
+                  "The actual browser shell requests its content-addressed resource pack", payload=payload_name)
 
             def summary() -> dict:
                 progress("Read the accessible browser status")
@@ -243,10 +261,11 @@ def main() -> int:
 
             def focus_canvas() -> None:
                 # The centre of the canvas can contain Resume or a chart point.
-                # This corner is outside every in-game instrument/modal at this
-                # fixed viewport, so returning focus cannot activate game UI.
-                progress("Click the safe canvas corner to return focus")
-                page.locator("#canvas").click(position={"x": 8, "y": 8})
+                # Its left gutter is outside the game panels; halfway down also
+                # clears the paused browser toolbar now overlaying the top edge.
+                progress("Click the safe canvas gutter to return focus")
+                middle = page.locator("#canvas").evaluate("canvas => canvas.clientHeight / 2")
+                page.locator("#canvas").click(position={"x": 8, "y": middle})
                 progress("Await document focus with canvas as the active element")
                 page.wait_for_function("document.hasFocus() && document.activeElement === document.getElementById('canvas')")
 
@@ -391,8 +410,25 @@ def main() -> int:
                 progress("Capture actual browser pixels: " + name)
                 page.screenshot(path=str(output / name))
 
+            def check_play_surface(paused: bool, stage: str) -> None:
+                layout = page.evaluate("""() => {
+                    const canvas = document.getElementById('canvas').getBoundingClientRect();
+                    return {x: canvas.x, y: canvas.y, width: canvas.width, height: canvas.height,
+                        viewport: [innerWidth, innerHeight],
+                        toolbar: getComputedStyle(document.querySelector('.watch-bar')).display !== 'none',
+                        footer: getComputedStyle(document.querySelector('.watch-footer')).display !== 'none'};
+                }""")
+                check(abs(layout["x"]) <= 1 and abs(layout["y"]) <= 1
+                      and abs(layout["width"] - layout["viewport"][0]) <= 1
+                      and abs(layout["height"] - layout["viewport"][1]) <= 1,
+                      "The game canvas fills the browser viewport during " + stage, layout=layout)
+                check(layout["toolbar"] == paused and layout["footer"] == paused,
+                      "Browser session controls overlay paused play and disappear during exploration: " + stage)
+
             launch()
-            check(summary().get("alive") == "true", "Exported game reaches a live expedition through the launch page")
+            opening_status = summary()
+            check(opening_status.get("alive") == "true" and opening_status.get("mode") == build_info["runtime_mode"],
+                  "Exported game reaches the declared live real-time expedition through the launch page")
             progress("Observe WebGL renderer and actual canvas dimensions")
             report["graphics"] = page.locator("#canvas").evaluate("""canvas => {
                 const gl = canvas.getContext('webgl2');
@@ -404,6 +440,12 @@ def main() -> int:
                     device: extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : 'unavailable'};
             }""")
             pause()
+            check_play_surface(True, "paused desktop play")
+            for viewport in ({"width": 1024, "height": 720}, report["viewport"]):
+                progress("Resize the paused browser to %d × %d" % (viewport["width"], viewport["height"]))
+                page.set_viewport_size(viewport)
+                page.wait_for_function("document.getElementById('canvas').clientWidth === innerWidth && document.getElementById('canvas').clientHeight === innerHeight")
+                check_play_surface(True, "%d × %d paused layout" % (viewport["width"], viewport["height"]))
             initial = export_snapshot("01-opening")
             select_quality("01-opening", initial)
             screenshot("01-opening.png")
@@ -412,6 +454,7 @@ def main() -> int:
 
             # Direct continuous movement, followed by a full-state pause check.
             resume()
+            check_play_surface(False, "active exploration")
             progress("Hold ordinary S input for one second")
             page.keyboard.down("s")
             page.wait_for_timeout(1000)

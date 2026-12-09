@@ -6,6 +6,17 @@
 
 The new product direction is **continuous, directly controlled open-world exploration**. The earlier long-turn interaction model is superseded. The original setting, consequential survival, independent world evolution, finite resources and physically credible craft remain useful foundations. Historical bibles and validation reports describe their own revisions and must not be mistaken for current play instructions.
 
+## Current interaction and delivery increment
+
+The current basin remains 1,536 × 1,536 m with unchanged schema-4 geography and save identity. The latest increment improves how that country is played and delivered:
+
+- **Continuous use:** drinking and eating progress while walking; sprint is limited to walking speed until completion. Physical work and treatment still cancel on movement. Exact durations, start costs, hazards and saved unfinished progress remain authoritative.
+- **Exploration framing:** a 72° camera, 7 m default boom and 1,400 m far plane show the landscape beyond the local detail window. A fixed 10,368-triangle mesh samples the same geography behind the existing horizon, with bounded joined edges and no extra shadow pass. Four outer survey structures remain visible to 1,250 m.
+- **Interface:** compact edge information, contextual task feedback, clickable quick-use supplies, a live work sidebar and fitted reading/pause panels give the world more screen area. The atlas shows player heading and a progress legend.
+- **Delivery:** the public Pages shell was observed serving the historical command flow after the real-time source had merged. Revision-stamped exports, a content-addressed pack and explicit publication make the intended runtime and its delivery reviewable. Publication is pending until observed on the live site.
+
+The [current release validation](REALTIME_RELEASE_VALIDATION.md) records this increment's checks, images and publication result. Wider visibility and headless tests do not certify smooth device performance, denser ecology or production art. Sections 1–9 below retain the initial PR #1 design; the current contracts above and in the bibles take precedence where interaction or presentation has changed.
+
 ## 1. What changes, and why
 
 The starting M1 baseline provided a small working survival economy inside an approximately 64 × 56 m logical domain. Its authoritative command resolved every elapsed minute synchronously, then presentation animated the result. Its rain followed two repeating daily windows; saved time already changed the lighting. Those systems did not provide continuous exploration, regional weather, enterable interiors or production character motion. The current [architecture](ARCHITECTURE.md), [game bible](GAME_BIBLE.md) and [art bible](ART_BIBLE.md) describe the expedition contract; [historical M1 validation](VALIDATION.md) preserves the starting evidence.

@@ -1,5 +1,19 @@
 # Endless Survival — Decision Log
 
+## ADR-027: Make the real-time expedition visible, usable and identifiable in delivery
+
+**Date:** 2026-12-08 · **Status:** interaction/presentation source implemented; combined visual/browser acceptance and public publication are recorded separately.
+
+**Problem:** The owner again encountered a small command-based game and rejected its interface. Inspection of the public Pages shell found historical “Enter commits” and “Consequential turns” language even though the real-time, expanded-basin source had merged. The current source also retained large persistent HUD panels, a high/narrow camera, short distant visibility and consumption that cancelled on any movement. Source integration alone had not delivered the requested experience to the public page.
+
+**Decision:** Keep the continuous fixed-step expedition and its existing 1,536 m basin. Allow carried drinking/eating to finish while walking, at walking speed when sprint is held. Preserve exact task duration, starting costs, danger checks, cancellation, reward timing and unfinished-job saves; physical work and treatment still cancel on movement. Replace the persistent panel layout with compact edge instruments, contextual quotes/progress, supply buttons, a live work sidebar and window-fitted reading/pause overlays. Keep each control on the existing action and lifecycle boundaries.
+
+Use a 72° field of view, 7 m default camera boom, lower viewing angle and 1,400 m far plane. Add one immutable 10,368-triangle backdrop sampled from the shared geography behind the existing 144-tile moving horizon. Clip away its overlap and join the 16 m / 64 m edges with at most 832 triangles. The background casts no shadows and is not rebuilt while walking. Keep the four outer survey structures visible to 1,250 m. This changes presentation coverage, not playable bounds, collision, resources or save identity.
+
+Stamp exported builds with their full source revision and dirty-worktree flag, preserve payload size/digest in `build-info.json`, and give the game pack a content-addressed filename. Make the browser canvas occupy the play area while retaining accessible session controls. Publish the accepted revision explicitly, then inspect the live revision and actual direct movement. A merged branch, successful export or changed landing text cannot stand in for that observation. The public release is pending until the [current release record](REALTIME_RELEASE_VALIDATION.md) establishes it.
+
+**Evidence and consequences:** Moving-consumption checks cover spending, no early reward, walk-speed enforcement, explicit/stationary cancellation, brine interruption and exact midtask restoration. Distant-terrain checks cover canonical vertices, both seam directions, fixed geometry bounds and one-time mesh construction. Independent review found no conservation or coverage blocker; shader derivatives were moved before distant clipping. Actual combined images, compact-window behavior, browser interaction and publication remain their own recorded gates. The provisional art and target-hardware performance limits remain open; a wider camera and a corrected release do not complete them.
+
 ## ADR-026: Retain the stall safeguard and provide an explicit software fallback
 
 **Date:** 2026-12-08 · **Status:** implemented fallback and bounded rendering-cost reductions; new renderer/browser results are recorded separately.
@@ -60,7 +74,7 @@
 
 **Consequences:** The reviewed regional runtime can integrate without replacing the public build. This gate makes no claim that browser performance, portable-file interaction or hardware acceptance has passed. It supersedes ADR-017's automatic main-branch publication behavior.
 
-**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–025 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
+**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–027 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
 

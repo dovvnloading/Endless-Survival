@@ -14,6 +14,7 @@ const WALK_MM_PER_TICK := 180
 const SPRINT_MM_PER_TICK := 285
 const MAX_MINUTE := 10000000
 const JOB_KINDS := ["salvage", "survey", "rest", "forage", "bandage", "drink", "repair_roof", "draw_water", "harvest", "cook", "eat", "recover_cache", "repair_camp", "survey_landmark", "file_report"]
+const MOBILE_ACTIONS := ["drink", "eat"]
 
 func new_game(seed_value: int = DEFAULT_SEED) -> Dictionary:
 	super.new_game(seed_value)
@@ -73,6 +74,11 @@ func job_progress() -> float:
 
 static func action_definition(kind: String) -> Dictionary:
 	return Fieldwork.ACTIONS[kind] if Fieldwork.ACTIONS.has(kind) else ACTIONS[kind]
+
+static func action_allows_movement(kind: String) -> bool:
+	## Carried food and water can be used on the trail. Treatment and physical
+	## work still need a steady position; none of these actions stops world time.
+	return kind in MOBILE_ACTIONS
 
 func available_actions() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -267,6 +273,8 @@ func preview_action(kind: String, requested_duration: int = 0, requested_site: S
 	elif requested_duration != 0 and requested_duration != duration:
 		return _invalid("This action has a fixed duration.")
 	var risk: String = "The world keeps moving. Walk away or cancel to stop work."
+	if action_allows_movement(kind):
+		risk = "Keep walking while you use this supply. Sprinting waits until you finish; X cancels."
 	var peak_water: int = int(state.world.brine_mm)
 	for offset in range(duration + 1):
 		peak_water = maxi(peak_water, World.water_at(int(state.minute) + offset))
@@ -324,11 +332,15 @@ func step(direction: Vector2 = Vector2.ZERO, sprint: bool = false) -> Dictionary
 	var job_before: String = str(e.job.get("kind", ""))
 	var completed := false
 	var input_direction: Vector2 = direction.limit_length(1.0)
-	if input_direction.length_squared() > 0.0001 and not e.job.is_empty():
+	if input_direction.length_squared() > 0.0001 and not e.job.is_empty() and not action_allows_movement(str(e.job.kind)):
 		cancel_action()
 	var moved: bool = false
 	if input_direction.length_squared() > 0.0001:
-		moved = _move(input_direction, sprint)
+		## Consumption retains its full duration and starting cost while walking.
+		## It cannot be combined with sprinting; held sprint resumes next tick
+		## after completion or explicit cancellation, without a second input path.
+		var mobile_work: bool = not e.job.is_empty() and action_allows_movement(str(e.job.kind))
+		moved = _move(input_direction, sprint and not mobile_work)
 	if not moved:
 		e.stamina = mini(1000, int(e.stamina) + 2)
 	if int(e.stamina) >= 250:

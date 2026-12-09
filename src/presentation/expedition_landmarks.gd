@@ -5,6 +5,7 @@ extends Node3D
 const World = preload("res://src/content/expedition_world.gd")
 const Atlas = preload("res://src/content/expedition_atlas.gd")
 const VIEW_DISTANCE := 360.0
+const SURVEY_VIEW_DISTANCE := 1250.0
 var sites: Dictionary = {}
 var materials: Dictionary = {}
 var _source_materials: Dictionary = {}
@@ -29,7 +30,8 @@ func update_state(state: Dictionary, position: Vector3, clock_minutes: float) ->
 	for id in sites:
 		var record: Dictionary = sites[id]
 		var anchor: Vector3 = record.node.position
-		record.node.visible = Vector2(anchor.x - position.x, anchor.z - position.z).length() < VIEW_DISTANCE
+		var view_distance: float = SURVEY_VIEW_DISTANCE if id in Atlas.SURVEY_SITES else VIEW_DISTANCE
+		record.node.visible = Vector2(anchor.x - position.x, anchor.z - position.z).length() < view_distance
 		if record.has("roof"):
 			var camp: Dictionary = camps.get(id, {})
 			var repaired: bool = bool(camp.get("repaired", false))
@@ -54,7 +56,7 @@ func metrics() -> Dictionary:
 	var active := 0
 	for record in sites.values():
 		active += 1 if record.node.visible else 0
-	return {"authored_sites": sites.size(), "visible_sites": active, "maximum_sites": 12, "baked_meshes": _mesh_count, "material_count": materials.size(), "visibility_distance_m": VIEW_DISTANCE}
+	return {"authored_sites": sites.size(), "visible_sites": active, "maximum_sites": 12, "baked_meshes": _mesh_count, "material_count": materials.size(), "visibility_distance_m": VIEW_DISTANCE, "survey_visibility_distance_m": SURVEY_VIEW_DISTANCE}
 
 func _make_materials() -> void:
 	## Source PNGs are deliberately .gdignore'd. Reuse the imported GLBs' named

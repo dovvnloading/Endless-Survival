@@ -4,67 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10191b">
-  <meta name="description" content="Explore five districts of the Rill Basin. Restore public waystations, recover field supplies, record distant landmarks and bring your survey home through changing weather and tides.">
-  <title>Endless Survival — The Basin Circuit</title>
+  <meta name="description" content="A real-time open-world survival game. Walk the Rill Basin, find supplies, restore shelter and survive changing weather, daylight and tides.">
+  <meta name="game-revision" content="development">
+  <title>Endless Survival — The Rill Basin</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   $GODOT_HEAD_INCLUDE
 </head>
 <body>
   <div id="game-shell">
-    <header class="watch-bar">
-      <a class="wordmark" href="https://github.com/dovvnloading/Endless-Survival" target="_blank" rel="noopener">ENDLESS SURVIVAL <span>/ WITNESS NINE</span></a>
-      <output id="watch-status" aria-live="polite">THE RILL BASIN</output>
-      <nav aria-label="Watch tools">
-        <button type="button" data-action="save" disabled title="Keep this watch in this browser">Save</button>
-        <button type="button" data-action="load" disabled title="Restore the watch saved in this browser">Load</button>
-        <button type="button" data-action="export" disabled title="Download a portable copy of this watch">Export</button>
-        <button type="button" id="import-watch" disabled title="Open a portable watch file">Import</button>
-        <button type="button" data-action="help" disabled>Field guide</button>
-        <button type="button" id="fullscreen" title="Expand the game to fill your display">Fullscreen</button>
+    <header class="watch-bar" aria-label="Session controls">
+      <a class="wordmark" href="https://github.com/dovvnloading/Endless-Survival" target="_blank" rel="noopener">ENDLESS SURVIVAL</a>
+      <output id="watch-status" aria-live="off">THE RILL BASIN</output>
+      <nav aria-label="Expedition tools">
+        <button type="button" data-action="save" disabled title="Save this expedition in this browser">Save</button>
+        <button type="button" data-action="load" disabled title="Restore your saved expedition">Load</button>
+        <button type="button" data-action="export" disabled title="Download a portable expedition file">Export</button>
+        <button type="button" id="import-watch" disabled title="Open a portable expedition file">Import</button>
+        <button type="button" data-action="help" disabled>Controls</button>
+        <button type="button" id="fullscreen" title="Fill your display">Fullscreen</button>
       </nav>
     </header>
     <main id="stage">
-      <canvas id="canvas" width="1600" height="1000" tabindex="0" aria-label="Witness Nine game. WASD moves. Shift sprints. E interacts. M opens the map. H opens the field guide.">This game requires a browser with WebGL 2 support.</canvas>
+      <canvas id="canvas" width="1600" height="1000" tabindex="0" aria-label="Endless Survival. Hold WASD to move, Shift to sprint. Right-drag to look. E interacts, M opens the map and Escape pauses. Shift plus Tab opens session controls.">This game requires a browser with WebGL 2 support.</canvas>
       <section id="entry" aria-labelledby="entry-title">
         <div class="entry-shade"></div>
         <div class="entry-content">
-          <p class="eyebrow">THE SOUNDING <span>PUBLIC STATION 09</span></p>
-          <h1 id="entry-title">A country<br>borrowed in hours.</h1>
-          <p class="lede">The ground is cold. The tide is rising.<br>Someone has to keep the watch.</p>
-          <div class="entry-rule"></div>
-          <p class="premise">Follow the old roads into five districts of the Rill Basin. Restore waystations, recover field reserves, and record the distant benchmarks. Bring your survey home as weather, daylight, and the pressure tide change around you.</p>
-          <button type="button" id="begin" class="begin">ENTER WITNESS NINE <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-          <p class="play-note">Desktop keyboard &amp; mouse · Real-time exploration · A persistent world</p>
+          <p class="eyebrow">THE SOUNDING <span>RILL BASIN</span></p>
+          <h1 id="entry-title">ENDLESS<br>SURVIVAL</h1>
+          <p class="lede">The country keeps moving.<br>So do you.</p>
+          <p class="premise">Find water. Restore shelter. Follow the old roads into the uplands, saltmarsh and quarry country. Weather, daylight and the rising tide change while you explore.</p>
+          <button type="button" id="begin" class="begin">ENTER THE BASIN <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+          <p class="play-note">Real-time survival · Desktop keyboard &amp; mouse</p>
           <div id="loading" hidden>
-            <label for="download-progress" id="load-status">Preparing the watch…</label>
+            <label for="download-progress" id="load-status">Preparing your expedition…</label>
             <progress id="download-progress" max="100"></progress>
             <p id="load-detail">Loading the game and its original assets.</p>
           </div>
           <div id="failure" role="alert" hidden>
-            <h2>The watch could not open.</h2>
+            <h2>The expedition could not open.</h2>
             <p id="failure-reason"></p>
             <button type="button" id="retry">Reload and try again</button>
           </div>
-          <noscript><p class="error">JavaScript is required to run the game. You can also play the native project from the repository.</p></noscript>
+          <noscript><p class="error">Enable JavaScript to play, or open the native project from the repository.</p></noscript>
         </div>
-        <aside class="entry-aside" aria-label="How to begin">
-          <p class="eyebrow">YOUR FIRST WATCH</p>
-          <ol>
-            <li><span>01</span><div><strong>Read the country</strong><p>WASD walks. Shift sprints. Right-drag looks around. Follow the high ground.</p></div></li>
-            <li><span>02</span><div><strong>Choose a district</strong><p>M opens your expedition atlas. Trace the routes, inspect destinations, and track your next refuge.</p></div></li>
-            <li><span>03</span><div><strong>Bring the record home</strong><p>E interacts. B opens site work. Restore four waystations, record four outer landmarks, and file the basin report.</p></div></li>
-          </ol>
-          <p class="foundation">A playable foundation in active development.<br>Original art remains under review.</p>
-          <a href="https://github.com/dovvnloading/Endless-Survival#your-first-expedition" target="_blank" rel="noopener">Read the field notes <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <aside class="entry-controls" aria-label="Movement controls">
+          <div><kbd>W A S D</kbd><span>Move</span></div>
+          <div><kbd>SHIFT</kbd><span>Sprint</span></div>
+          <div><kbd>E</kbd><span>Interact</span></div>
+          <div><kbd>M</kbd><span>Map</span></div>
+          <div><kbd>ESC</kbd><span>Pause &amp; save</span></div>
         </aside>
-        <p class="image-caption">WITNESS NINE / REAL-TIME EXPEDITION · NATIVE ENGINE CAPTURE</p>
+        <div class="entry-foot"><span>FIVE DISTRICTS · ONE CONTINUOUS WORLD</span><a href="https://github.com/dovvnloading/Endless-Survival" target="_blank" rel="noopener">Development build <span id="build-revision"></span></a></div>
       </section>
       <div id="toast" role="status" aria-live="polite" hidden></div>
     </main>
-    <footer class="watch-footer"><span>SHIFT + TAB / WATCH TOOLS &nbsp; · &nbsp; H / FIELD GUIDE</span><span id="storage-status">Save in this browser · Export to keep a portable copy</span></footer>
+    <footer class="watch-footer"><span>ESC / RETURN TO PLAY &nbsp; · &nbsp; SHIFT + TAB / SESSION CONTROLS</span><span id="storage-status">Save in this browser · Export a portable copy</span></footer>
   </div>
-  <input type="file" id="watch-file" accept=".json,application/json" hidden aria-label="Choose a saved watch">
+  <input type="file" id="watch-file" accept=".json,application/json" hidden aria-label="Choose a saved expedition">
   <script src="$GODOT_URL"></script>
   <script>
     const GODOT_CONFIG = $GODOT_CONFIG;

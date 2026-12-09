@@ -13,6 +13,9 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
+	# Headless Window starts at 100 × 100. Exercise an explicit desktop window,
+	# then real compact sizes below; do not rely on a scaled design viewport.
+	root.size = Vector2i(1600, 1000)
 	game = load("res://scenes/main.tscn").instantiate()
 	root.add_child(game)
 	var first_state: Dictionary = game.simulation.snapshot()
@@ -49,10 +52,20 @@ func _run() -> void:
 	await _key(KEY_ESCAPE, true)
 	_check(not game.paused, "Escape resumes from guide")
 	var water: int = int(game.simulation.state.player.inventory.water)
+	await _key(KEY_W, true)
+	await _key(KEY_SHIFT, true)
+	var before_drinking: Vector3 = game.simulation.position_m()
 	await _key(KEY_1, true)
 	_check(not game.simulation.state.exploration.job.is_empty(), "quick-use starts asynchronous work")
 	_check(int(game.simulation.state.player.inventory.water) == water - 1, "quick-use spends once at acceptance")
+	_check(game.held.has(KEY_W) and game.held.has(KEY_SHIFT), "starting a carried drink preserves held walking and sprint intent")
 	for tick in range(13): game._step()
+	var drinking_distance: float = game.simulation.position_m().distance_to(before_drinking)
+	_check(drinking_distance > 1.0 and drinking_distance <= 13.0 * Expedition.WALK_MM_PER_TICK / 1000.0 + 0.1
+		and game.simulation.state.exploration.job.get("kind", "") == "drink",
+		"held movement continues during drinking at walking speed even with sprint held")
+	await _key(KEY_W, false)
+	await _key(KEY_SHIFT, false)
 	game._save()
 	var saved: Dictionary = game.simulation.snapshot()
 	for tick in range(11): game._step()
@@ -115,11 +128,87 @@ func _run() -> void:
 	_check(bool(encoded.ok), "integrated expedition remains save-valid")
 	var metrics: Dictionary = game.view.metrics()
 	_check(int(metrics.get("scenery_chunks", 100)) <= 9, "presentation obeys scenery residency bound")
+	await _verify_compact_hud()
 	print("EXPEDITION INTEGRATION: %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures: print("FAIL: " + failure)
 	game.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func _verify_compact_hud() -> void:
+	# Exercise actual small-window layout and public quick-use signals. These
+	# geometry checks complement, rather than replace, native frame inspection.
+	var original_state: Dictionary = game.simulation.snapshot()
+	var original_size: Vector2i = root.size
+	var original_scale: Vector2i = root.content_scale_size
+	game.simulation.new_game(81733)
+	game._after_restore()
+	game._resume()
+	game._refresh_hud()
+	var hud: CanvasLayer = game.hud
+	for frame in range(3): await process_frame
+	_check(hud.objective_detail.get_visible_line_count() > 0 and hud.objective_detail.size.y >= 44.0
+		and "0 / 9" in hud.objective_detail.text, "commission progress has visible line space instead of a collapsed ellipsis label")
+	_check("1 place discovered" in hud.district_label.text, "one discovery uses a singular label")
+	_check(not hud.context_panel.visible, "open country leaves the center clear when no work is in reach")
+	_check(hud.quick_buttons.bandage.button.disabled and not hud.quick_buttons.drink.button.disabled,
+		"quick slots distinguish usable water from an unnecessary dressing")
+	var before: int = int(game.simulation.state.player.inventory.water)
+	hud.quick_buttons.drink.button.pressed.emit()
+	_check(game.simulation.state.exploration.job.get("kind", "") == "drink"
+		and int(game.simulation.state.player.inventory.water) == before - 1,
+		"clickable water slot routes through the same finite action boundary as the keyboard")
+	_check(hud.quick_buttons.drink.button.disabled and hud.quick_buttons.eat.button.disabled
+		and hud.context_panel.visible and "Keep walking" in hud.job_label.text,
+		"active portable work disables replacement slots and shows movement-aware progress")
+	game.simulation.cancel_action()
+	game._refresh_hud()
+	_check(root.content_scale_size == Vector2i.ZERO and root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS,
+		"native runtime uses window-sized HUD coordinates without shrinking a fixed design canvas")
+	var layout_state: Dictionary = game.simulation.snapshot()
+	for dimensions in [Vector2i(1024, 720), Vector2i(1280, 800)]:
+		game._pause("map")
+		root.size = dimensions
+		for frame in range(3): await process_frame
+		var screen := Rect2(Vector2.ZERO, Vector2(dimensions))
+		_check(screen.grow(1.0).encloses(hud.map_panel.get_global_rect()), "an already-open atlas follows a window resize")
+		for modal in [["map", hud.map_panel], ["guide", hud.help_panel], ["journal", hud.journal_panel], ["pause", hud.pause_panel]]:
+			game._pause(modal[0])
+			for frame in range(3): await process_frame
+			_check(screen.grow(1.0).encloses(modal[1].get_global_rect()), "%s fits a %d × %d viewport" % [modal[0], dimensions.x, dimensions.y])
+			_check(not hud.controls_label.visible and hud._modal_backdrop.visible, "paused reading removes duplicate play instruments")
+		game._resume()
+		hud.work_panel.show()
+		game._refresh_hud()
+		hud.work_buttons.drink.grab_focus()
+		for frame in range(3): await process_frame
+		_check(screen.grow(1.0).encloses(hud.work_panel.get_global_rect())
+			and hud.work_panel.get_global_rect().position.x > dimensions.x * 0.5,
+			"live work stays beside the player view at %d × %d" % [dimensions.x, dimensions.y])
+		_check(hud.work_hint.get_visible_line_count() > 0
+			and hud.work_hint.text.begins_with(str(game.simulation.preview_action("drink").outcome_text)),
+			"focused work outcomes and risks retain visible line space")
+		hud.work_panel.hide()
+	_check(game.simulation.snapshot() == layout_state, "display resizing and responsive menu layout leave the entire simulation unchanged")
+	# Multiple simultaneous survival warnings must grow upward, never below the
+	# bottom edge where the survivor could no longer read the urgent condition.
+	game.simulation.state.player.health = 200
+	game.simulation.state.player.hydration = 200
+	game.simulation.state.player.nutrition = 200
+	game.simulation.state.player.warmth = 200
+	game.simulation.state.player.bleeding = 1
+	game._refresh_hud()
+	for frame in range(3): await process_frame
+	var condition_panel: Control = hud.warning_label.get_parent().get_parent()
+	_check(Rect2(Vector2.ZERO, Vector2(root.size)).encloses(condition_panel.get_global_rect())
+		and "Bleeding" in hud.warning_label.text and "Hungry" in hud.warning_label.text,
+		"simultaneous survival warnings remain readable inside the compact viewport")
+	root.size = original_size
+	root.content_scale_size = original_scale
+	game.simulation.state = original_state
+	game._after_restore()
+	game._resume()
+	for frame in range(3): await process_frame
 
 func _verify_graphics_controls() -> void:
 	## Exercise the public shortcut and the focused OptionButton through actual

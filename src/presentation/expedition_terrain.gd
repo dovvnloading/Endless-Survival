@@ -7,10 +7,18 @@ const OUTER_SPACING := 4
 const HORIZON_RADIUS := 6
 const HORIZON_SPACING := 16
 const MAX_HORIZON_CHUNKS := 144
+## A single immutable 64 m mesh carries the actual basin and its boundary hills
+## beyond the local streaming ring. The rectangle always covers a 1,400 m view
+## from any playable position, without sampling a new far field while walking.
+const DISTANT_SPACING := 64
+const DISTANT_BOUND := 2304
+const MAX_DISTANT_TRIANGLES := 10368
+const MAX_DISTANT_SEAM_TRIANGLES := 832
 ## Twenty 64 m perimeter edges, sixteen 4 m spans each, at most four triangles
 ## per span including the reverse faces. World area cannot increase this count.
 const MAX_HORIZON_SEAM_TRIANGLES := 1280
 const GROUND_SHADER = preload("res://src/presentation/shaders/expedition_ground.gdshader")
+const DISTANT_GROUND_SHADER = preload("res://src/presentation/shaders/expedition_distant_ground.gdshader")
 const WATER_SHADER = preload("res://src/presentation/shaders/expedition_brine.gdshader")
 const MAX_WATER_LEVEL: float = World.FoundingWorld.HIGH_WATER_MM / 1000.0
 const WATER_TILE_SIZE := 4
@@ -18,6 +26,11 @@ var ground_material: ShaderMaterial
 var chunks: Dictionary = {}
 var centre := Vector2i(100000, 100000)
 var horizon: MeshInstance3D
+var distant_landscape: MeshInstance3D
+var distant_seams: MeshInstance3D
+var _distant_material: ShaderMaterial
+var _distant_builds := 0
+var _distant_seam_triangles := 0
 var horizon_tiles: Dictionary = {}
 var _horizon_builds := 0
 var _horizon_seam_triangles := 0
@@ -37,6 +50,7 @@ func build(position: Vector3) -> void:
 	for z in range(centre.y - VISIBLE_RADIUS, centre.y + VISIBLE_RADIUS + 1):
 		for x in range(centre.x - VISIBLE_RADIUS, centre.x + VISIBLE_RADIUS + 1):
 			_make_chunk(Vector2i(x, z))
+	_build_distant_landscape()
 	_build_horizon()
 
 func update_environment(position: Vector3, water_level: float, wetness: float, weather: Dictionary) -> void:
@@ -45,6 +59,8 @@ func update_environment(position: Vector3, water_level: float, wetness: float, w
 	_weather = weather
 	ground_material.set_shader_parameter("water_level", water_level)
 	ground_material.set_shader_parameter("ground_wetness", wetness)
+	_distant_material.set_shader_parameter("water_level", water_level)
+	_distant_material.set_shader_parameter("ground_wetness", wetness)
 	var next: Vector2i = _chunk_at(position)
 	if next != centre:
 		centre = next
@@ -81,7 +97,7 @@ func residency() -> Dictionary:
 	for record in chunks.values():
 		water_chunks += 1 if record.water != null else 0
 		water_tiles += record.water_tiles.size()
-	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": OUTER_SPACING, "horizon_chunks": horizon_tiles.size(), "maximum_horizon_chunks": MAX_HORIZON_CHUNKS, "complete_horizon_coverage": _horizon_complete(), "horizon_tile_builds": _horizon_builds, "horizon_seam_triangles": _horizon_seam_triangles, "maximum_horizon_seam_triangles": MAX_HORIZON_SEAM_TRIANGLES}
+	return {"resident_chunks": chunks.size(), "maximum_chunks": 25, "complete_visible_coverage": coverage, "pending_chunks": _pending.size(), "terrain_mesh_builds": _mesh_builds, "water_resource_builds": _water_builds, "water_chunks": water_chunks, "water_tiles": water_tiles, "detail_spacing_m": 1, "outer_spacing_m": OUTER_SPACING, "horizon_chunks": horizon_tiles.size(), "maximum_horizon_chunks": MAX_HORIZON_CHUNKS, "complete_horizon_coverage": _horizon_complete(), "horizon_tile_builds": _horizon_builds, "horizon_seam_triangles": _horizon_seam_triangles, "maximum_horizon_seam_triangles": MAX_HORIZON_SEAM_TRIANGLES, "distant_terrain_builds": _distant_builds, "distant_triangles": MAX_DISTANT_TRIANGLES if is_instance_valid(distant_landscape) else 0, "maximum_distant_triangles": MAX_DISTANT_TRIANGLES, "distant_extent_m": DISTANT_BOUND, "distant_seam_triangles": _distant_seam_triangles, "maximum_distant_seam_triangles": MAX_DISTANT_SEAM_TRIANGLES}
 
 func ensure_destination(position: Vector3) -> void:
 	## Loading a distant save must have the collision-matching surface under the
@@ -297,24 +313,106 @@ func _build_horizon() -> void:
 		horizon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(horizon)
 	horizon.mesh = mesh
+	if is_instance_valid(distant_landscape):
+		_update_distant_seams()
+
+func _build_distant_landscape() -> void:
+	if is_instance_valid(distant_landscape):
+		return
+	var width: int = DISTANT_BOUND * 2 / DISTANT_SPACING + 1
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	vertices.resize(width * width)
+	normals.resize(width * width)
+	colors.resize(width * width)
+	colors.fill(Color(0.0, 0.0, 0.0, 1.0))
+	for z in range(width):
+		for x in range(width):
+			var px: float = -DISTANT_BOUND + x * DISTANT_SPACING
+			var pz: float = -DISTANT_BOUND + z * DISTANT_SPACING
+			vertices[z * width + x] = Vector3(px, World.height_m(px, pz), pz)
+	for z in range(width):
+		for x in range(width):
+			## Reuse sampled heights for distant lighting; no extra five-point
+			## height queries or per-frame mesh rebuilding at this scale.
+			var left: int = maxi(0, x - 1)
+			var right: int = mini(width - 1, x + 1)
+			var north: int = maxi(0, z - 1)
+			var south: int = mini(width - 1, z + 1)
+			var dx: float = (vertices[z * width + left].y - vertices[z * width + right].y) / float((right - left) * DISTANT_SPACING)
+			var dz: float = (vertices[north * width + x].y - vertices[south * width + x].y) / float((south - north) * DISTANT_SPACING)
+			normals[z * width + x] = Vector3(dx, 1.0, dz).normalized()
+	for z in range(width - 1):
+		for x in range(width - 1):
+			var a: int = z * width + x
+			indices.append_array(PackedInt32Array([a, a + 1, a + width, a + 1, a + width + 1, a + width]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_distant_material = ShaderMaterial.new()
+	_distant_material.shader = DISTANT_GROUND_SHADER
+	distant_landscape = MeshInstance3D.new()
+	distant_landscape.name = "BasinBeyondTheHorizon"
+	distant_landscape.mesh = mesh
+	distant_landscape.material_override = _distant_material
+	distant_landscape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(distant_landscape)
+	distant_seams = MeshInstance3D.new()
+	distant_seams.name = "DistantTerrainJoin"
+	distant_seams.material_override = ground_material
+	distant_seams.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(distant_seams)
+	_distant_builds += 1
+
+func _update_distant_seams() -> void:
+	var minimum := Vector2((centre.x - HORIZON_RADIUS) * World.CHUNK_SIZE, (centre.y - HORIZON_RADIUS) * World.CHUNK_SIZE)
+	var maximum := Vector2((centre.x + HORIZON_RADIUS + 1) * World.CHUNK_SIZE, (centre.y + HORIZON_RADIUS + 1) * World.CHUNK_SIZE)
+	## The immutable backdrop is clipped precisely where the closer landscape
+	## takes over. It can never float above or occlude the player's fine terrain.
+	_distant_material.set_shader_parameter("closer_terrain_min", minimum)
+	_distant_material.set_shader_parameter("closer_terrain_max", maximum)
+	var seams: Dictionary = _edge_seams(HORIZON_RADIUS, HORIZON_SPACING, DISTANT_SPACING)
+	var colors := PackedColorArray()
+	colors.resize(seams.vertices.size())
+	colors.fill(Color(0.0, 0.0, 0.0, 1.0))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = seams.vertices
+	arrays[Mesh.ARRAY_NORMAL] = seams.normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = seams.indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	distant_seams.mesh = mesh
+	_distant_seam_triangles = seams.indices.size() / 3
 
 func _horizon_seams() -> Dictionary:
+	return _edge_seams(VISIBLE_RADIUS, OUTER_SPACING, HORIZON_SPACING)
+
+func _edge_seams(radius: int, fine_spacing: int, coarse_spacing: int) -> Dictionary:
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var indices := PackedInt32Array()
-	var minimum := Vector2((centre.x - VISIBLE_RADIUS) * World.CHUNK_SIZE, (centre.y - VISIBLE_RADIUS) * World.CHUNK_SIZE)
-	var maximum := Vector2((centre.x + VISIBLE_RADIUS + 1) * World.CHUNK_SIZE, (centre.y + VISIBLE_RADIUS + 1) * World.CHUNK_SIZE)
+	var minimum := Vector2((centre.x - radius) * World.CHUNK_SIZE, (centre.y - radius) * World.CHUNK_SIZE)
+	var maximum := Vector2((centre.x + radius + 1) * World.CHUNK_SIZE, (centre.y + radius + 1) * World.CHUNK_SIZE)
 	var corners: Array[Vector2] = [minimum, Vector2(maximum.x, minimum.y), maximum, Vector2(minimum.x, maximum.y)]
-	var spans: int = (VISIBLE_RADIUS * 2 + 1) * World.CHUNK_SIZE / OUTER_SPACING
+	var spans: int = (radius * 2 + 1) * World.CHUNK_SIZE / fine_spacing
 	for edge in range(4):
 		var direction: Vector2 = (corners[(edge + 1) % 4] - corners[edge]).normalized()
 		for span in range(spans):
-			var a: Vector2 = corners[edge] + direction * span * OUTER_SPACING
-			var b: Vector2 = a + direction * OUTER_SPACING
+			var a: Vector2 = corners[edge] + direction * span * fine_spacing
+			var b: Vector2 = a + direction * fine_spacing
 			var fine_a := Vector3(a.x, World.height_m(a.x, a.y), a.y)
 			var fine_b := Vector3(b.x, World.height_m(b.x, b.y), b.y)
-			var coarse_a := Vector3(a.x, _coarse_edge_height(a, edge % 2 == 0), a.y)
-			var coarse_b := Vector3(b.x, _coarse_edge_height(b, edge % 2 == 0), b.y)
+			var coarse_a := Vector3(a.x, _coarse_edge_height(a, edge % 2 == 0, coarse_spacing), a.y)
+			var coarse_b := Vector3(b.x, _coarse_edge_height(b, edge % 2 == 0, coarse_spacing), b.y)
 			var difference_a: float = coarse_a.y - fine_a.y
 			var difference_b: float = coarse_b.y - fine_b.y
 			if difference_a * difference_b < 0.0:
@@ -328,12 +426,12 @@ func _horizon_seams() -> Dictionary:
 				_append_seam_triangle(vertices, normals, indices, fine_b, coarse_a, coarse_b)
 	return {"vertices": vertices, "normals": normals, "indices": indices}
 
-func _coarse_edge_height(point: Vector2, horizontal: bool) -> float:
+func _coarse_edge_height(point: Vector2, horizontal: bool, spacing: int = HORIZON_SPACING) -> float:
 	var along: float = point.x if horizontal else point.y
-	var base: float = floorf(along / HORIZON_SPACING) * HORIZON_SPACING
+	var base: float = floorf(along / spacing) * spacing
 	var a := Vector2(base, point.y) if horizontal else Vector2(point.x, base)
-	var b: Vector2 = a + (Vector2.RIGHT if horizontal else Vector2.DOWN) * HORIZON_SPACING
-	return lerpf(World.height_m(a.x, a.y), World.height_m(b.x, b.y), (along - base) / HORIZON_SPACING)
+	var b: Vector2 = a + (Vector2.RIGHT if horizontal else Vector2.DOWN) * spacing
+	return lerpf(World.height_m(a.x, a.y), World.height_m(b.x, b.y), (along - base) / spacing)
 
 func _append_seam_triangle(vertices: PackedVector3Array, normals: PackedVector3Array, indices: PackedInt32Array, a: Vector3, b: Vector3, c: Vector3) -> void:
 	if (b - a).cross(c - a).length_squared() < 0.0000000001:

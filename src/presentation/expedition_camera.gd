@@ -3,23 +3,25 @@ extends Camera3D
 ## field as traversal. Camera motion never supplies authoritative player motion.
 
 const World = preload("res://src/content/expedition_world.gd")
+const DEFAULT_ELEVATION := 0.24
+const DEFAULT_DISTANCE := 7.0
 var azimuth := 0.62
-var elevation := 0.36
-var distance := 9.0
-var target_distance := 9.0
+var elevation := DEFAULT_ELEVATION
+var distance := DEFAULT_DISTANCE
+var target_distance := DEFAULT_DISTANCE
 var focus := Vector3.ZERO
 var initialized := false
-var _clearance_elevation := 0.36
+var _clearance_elevation := DEFAULT_ELEVATION
 
 func _ready() -> void:
 	projection = Camera3D.PROJECTION_PERSPECTIVE
-	fov = 62.0
+	fov = 72.0
 	near = 0.12
-	far = 440.0
+	far = 1400.0
 	current = true
 
 func follow(point: Vector3, delta: float, immediate: bool = false) -> void:
-	var desired := point + Vector3.UP * 1.05
+	var desired := point + Vector3.UP * 1.20
 	if immediate or not initialized:
 		focus = desired
 		distance = target_distance
@@ -82,10 +84,10 @@ func _clear_endpoint(angle: float, requested_length: float = -1.0) -> Vector3:
 
 func rotate_view(relative: Vector2) -> void:
 	azimuth -= relative.x * 0.004
-	elevation = clampf(elevation + relative.y * 0.003, 0.20, 1.10)
+	elevation = clampf(elevation + relative.y * 0.003, 0.08, 1.10)
 
 func zoom(steps: float) -> void:
-	target_distance = clampf(target_distance + steps * 1.6, 5.0, 30.0)
+	target_distance = clampf(target_distance + steps * 1.2, 4.0, 30.0)
 
 func movement_direction(input: Vector2) -> Vector2:
 	var right := Vector2(cos(azimuth), -sin(azimuth))
@@ -94,5 +96,5 @@ func movement_direction(input: Vector2) -> Vector2:
 
 func reset_view() -> void:
 	azimuth = 0.62
-	elevation = 0.36
-	target_distance = 9.0
+	elevation = DEFAULT_ELEVATION
+	target_distance = DEFAULT_DISTANCE

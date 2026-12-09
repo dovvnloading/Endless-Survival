@@ -46,6 +46,7 @@ func _run() -> void:
 	_test_render_partition()
 	_test_continuous_movement()
 	_test_tasks()
+	_test_mobile_consumption()
 	_test_weather_and_exposure()
 	_test_persistence()
 	_test_invalid_snapshots()
@@ -172,9 +173,9 @@ func _test_tasks() -> void:
 	_ticks(sim, 50)
 	_check(sim.job_progress() > 0.5 and sim.state.player.hydration == 819, "Work progresses over real ticks and grants no early reward")
 	var hydrated_before: int = int(sim.state.player.hydration)
-	var cancel_result: Dictionary = sim.step(Vector2.RIGHT)
-	_check(sim.state.exploration.job.is_empty() and sim.state.player.inventory.water == water - 1, "Movement cancels work without refunding consumed water")
-	_check(cancel_result.interrupted and not cancel_result.completed and not cancel_result.reason.is_empty(), "Presentation receives an explicit task-interruption result")
+	var cancel_result: Dictionary = sim.cancel_action()
+	_check(sim.state.exploration.job.is_empty() and sim.state.player.inventory.water == water - 1, "Explicit cancellation stops consumption without refunding spent water")
+	_check(cancel_result.ok and not cancel_result.reason.is_empty(), "Explicit consumption cancellation reports its outcome")
 	_check(sim.state.player.hydration == hydrated_before, "Cancelled drink grants no completion hydration")
 	_check(sim.start_action("drink").ok, "Another carried drink remains possible")
 	_ticks(sim, 80)
@@ -226,6 +227,86 @@ func _test_tasks() -> void:
 	_check(rest.start_action("rest", 30).ok, "A rest with known needs risk is an explicit choice")
 	_ticks(rest, 80)
 	_check(rest.state.player.hydration == 119 and rest.state.exploration.job.is_empty(), "Urgent thirst interrupts rest at its crossing minute")
+
+func _test_mobile_consumption() -> void:
+	## A bounded out-and-back trail keeps the fixture on ordinary dry ground.
+	## Compare it with independent walking and save mid-stride, not just idle use.
+	for kind in ["drink", "eat"]:
+		var sim := _fresh()
+		var walking := _fresh()
+		var restored := _fresh()
+		for subject in [sim, walking]:
+			subject.state.player.hydration = 400
+			subject.state.player.nutrition = 400
+			_ticks(subject, 17)
+		var item: String = "water" if kind == "drink" else "ration"
+		var initial_stock: int = int(sim.state.player.inventory[item])
+		var duration: int = int(sim.preview_action(kind).duration_ticks)
+		_check(sim.start_action(kind).ok, "%s starts while prepared to travel" % kind)
+		var saved_ok := false
+		for tick in range(duration - 1):
+			var direction: Vector2 = Vector2.RIGHT if tick % 40 < 20 else Vector2.LEFT
+			sim.step(direction, true)
+			walking.step(direction, false)
+			if tick == 23:
+				var saved: Dictionary = Save.encode(sim.snapshot())
+				saved_ok = saved.ok and Save.restore_text(restored, saved.text).ok
+			elif tick > 23 and saved_ok:
+				restored.step(direction, true)
+		_check(saved_ok, "%s saves and restores partway through moving consumption" % kind)
+		_check(not sim.state.exploration.job.is_empty() and int(sim.state.exploration.job.elapsed_ticks) == duration - 1,
+			"%s continues walking without cancellation or early completion" % kind)
+		_check(sim.position_m() == walking.position_m() and sim.state.exploration.stamina == walking.state.exploration.stamina,
+			"%s with held sprint follows ordinary walking speed and stamina" % kind)
+		_check(sim.state.player.hydration == walking.state.player.hydration and sim.state.player.nutrition == walking.state.player.nutrition,
+			"%s charges moving survival needs and grants no reward before its final tick" % kind)
+		var last_direction: Vector2 = Vector2.RIGHT if (duration - 1) % 40 < 20 else Vector2.LEFT
+		var completed: Dictionary = sim.step(last_direction, true)
+		walking.step(last_direction, false)
+		if saved_ok:
+			restored.step(last_direction, true)
+		_check(completed.completed and not completed.interrupted and sim.state.exploration.job.is_empty(),
+			"%s completes on its exact tick while moving" % kind)
+		_check(sim.position_m() == walking.position_m(), "%s completion tick remains at walking speed" % kind)
+		_check(int(sim.state.player.inventory[item]) == initial_stock - 1, "%s spends its carried supply exactly once" % kind)
+		var condition: String = "hydration" if kind == "drink" else "nutrition"
+		_check(int(sim.state.player[condition]) > int(walking.state.player[condition]), "%s grants its completion effect after moving" % kind)
+		_check(saved_ok and _fingerprint(sim) == _fingerprint(restored), "%s moving continuation is identical after restore" % kind)
+		var stamina: int = int(sim.state.exploration.stamina)
+		var before: Vector3 = sim.position_m()
+		sim.step(Vector2.RIGHT, true)
+		_check(absf(sim.position_m().x - before.x - 0.285) < 0.001 and int(sim.state.exploration.stamina) == stamina - 4,
+			"%s releases held sprint immediately after completion" % kind)
+	var treatment := _fresh()
+	treatment.state.player.bleeding = 1
+	var dressings: int = int(treatment.state.player.inventory.dressing)
+	_check(treatment.start_action("bandage").ok, "Stationary wound treatment remains available")
+	_ticks(treatment, 12)
+	var interrupted: Dictionary = treatment.step(Vector2.RIGHT)
+	_check(interrupted.interrupted and not interrupted.completed and not interrupted.reason.is_empty(),
+		"Movement still interrupts stationary treatment with explicit feedback")
+	_check(treatment.state.exploration.job.is_empty() and int(treatment.state.player.bleeding) == 1
+		and int(treatment.state.player.inventory.dressing) == dressings - 1,
+		"Interrupted treatment withholds its reward and retains its spent dressing")
+	var work := _fresh()
+	_place(work, 8, 8)
+	_check(work.start_action("salvage").ok, "Stationary salvage starts at its physical site")
+	_ticks(work, 12)
+	var abandoned: Dictionary = work.step(Vector2.LEFT)
+	_check(abandoned.interrupted and work.state.exploration.job.is_empty() and not work.state.world.cargo_salvaged,
+		"Walking away from a site still cancels unfinished physical work without reward")
+	var wading := _fresh()
+	_set_minute(wading, 20)
+	_check(wading.start_action("drink").ok, "A moving drink can start on dry ground before approaching the brine")
+	_ticks(wading, 75, Vector2.RIGHT)
+	_check(not wading.state.exploration.job.is_empty(), "Consumption remains active on the approach to unsafe footing")
+	var hydration_before: int = int(wading.state.player.hydration)
+	var flooded: Dictionary = wading.step(Vector2.RIGHT)
+	_check(flooded.interrupted and not flooded.completed and wading._depth_mm() > 180,
+		"Entering deep brine interrupts moving consumption before any completion reward")
+	_check(wading.state.player.hydration == hydration_before and wading.state.player.inventory.water == 1,
+		"An interrupted moving drink retains its spent supply and withholds hydration")
+	_check(Save.encode(wading.snapshot()).ok, "Water interruption preserves a valid saved exposure record")
 
 func _test_weather_and_exposure() -> void:
 	var kinds: Dictionary = {}
