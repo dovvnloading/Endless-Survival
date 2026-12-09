@@ -5,13 +5,15 @@ extends "res://src/simulation/simulation.gd"
 
 const Region = preload("res://src/content/expedition_world.gd")
 const Weather = preload("res://src/simulation/weather.gd")
+const Fieldwork = preload("res://src/simulation/fieldwork.gd")
+const Atlas = preload("res://src/content/expedition_atlas.gd")
 const TICK_SECONDS := 0.05
 const TICKS_PER_SECOND := 20
 const TICKS_PER_MINUTE := 40
 const WALK_MM_PER_TICK := 180
 const SPRINT_MM_PER_TICK := 285
 const MAX_MINUTE := 10000000
-const JOB_KINDS := ["salvage", "survey", "rest", "forage", "bandage", "drink", "repair_roof", "draw_water", "harvest", "cook", "eat"]
+const JOB_KINDS := ["salvage", "survey", "rest", "forage", "bandage", "drink", "repair_roof", "draw_water", "harvest", "cook", "eat", "recover_cache", "repair_camp", "survey_landmark", "file_report"]
 
 func new_game(seed_value: int = DEFAULT_SEED) -> Dictionary:
 	super.new_game(seed_value)
@@ -23,6 +25,7 @@ func new_game(seed_value: int = DEFAULT_SEED) -> Dictionary:
 		"job": {}, "discovered": ["shelter"], "max_depth_mm": 0,
 		"moving_ticks": 0, "sheltered_ticks": 0, "rest_ticks": 0, "rain_units": 0,
 	}
+	state.fieldwork = Fieldwork.initial_state()
 	state.log.clear()
 	_events.clear()
 	_log("Witness Nine. Follow the upland paths; the basin keeps its own time.", "discovery")
@@ -53,11 +56,155 @@ func nearest_site(max_distance: float = 1000000.0) -> Dictionary:
 	if id.is_empty():
 		return {}
 	var site: Dictionary = Region.SITES[id]
-	return {"id": id, "name": site.name, "distance": distance, "action": site.action, "description": site.description, "reachable": Region.at_site(point, id)}
+	var action: String = str(site.action)
+	if id in Atlas.WAYSTATIONS and state.fieldwork.camps[id].repaired:
+		action = "rest"
+	elif id == "mast" and Fieldwork.report_ready(state) and not state.fieldwork.report_filed:
+		action = "file_report"
+	elif id in Atlas.SURVEYS and state.fieldwork.surveys[id]:
+		action = "recover_cache" if Atlas.CACHES.has(id) and not Fieldwork.cache_empty(state, id) else "discover"
+	elif Atlas.CACHES.has(id) and Fieldwork.cache_empty(state, id) and not id in Atlas.SURVEYS:
+		action = "discover"
+	return {"id": id, "name": site.name, "distance": distance, "action": action, "description": site.description, "reachable": Region.at_site(point, id), "status": site_status(id), "actions": Fieldwork.actions_at(id)}
 
 func job_progress() -> float:
 	var job: Dictionary = state.exploration.job
 	return 0.0 if job.is_empty() else float(job.elapsed_ticks) / float(job.duration_ticks)
+
+static func action_definition(kind: String) -> Dictionary:
+	return Fieldwork.ACTIONS[kind] if Fieldwork.ACTIONS.has(kind) else ACTIONS[kind]
+
+func available_actions() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var nearby: Dictionary = nearest_site(3.21)
+	if not nearby.is_empty() and bool(nearby.reachable):
+		for kind in Fieldwork.actions_at(str(nearby.id)):
+			result.append({"kind": kind, "site_id": nearby.id, "quote": preview_action(kind, 30 if kind == "rest" else 0, str(nearby.id))})
+	for kind in Fieldwork.PORTABLE_ACTIONS:
+		result.append({"kind": kind, "site_id": "", "quote": preview_action(kind)})
+	return result
+
+func site_status(id: String) -> Dictionary:
+	if not Region.SITES.has(id):
+		return {}
+	var result: Dictionary = {"id": id, "label": "Unvisited", "detail": str(Region.SITES[id].description), "complete": false,
+		"discovered": id in state.exploration.discovered, "repaired": false, "cache_taken": false, "surveyed": false, "water": 0}
+	var details: PackedStringArray = []
+	if id in Atlas.WAYSTATIONS:
+		var camp: Dictionary = state.fieldwork.camps[id]
+		result.repaired = camp.repaired
+		result.complete = camp.repaired
+		result.water = int(camp.water)
+		result.label = "Restored refuge" if camp.repaired else "Restoration needed"
+		details.append("Shelter, hearth and cistern ready" if camp.repaired else "Needs 1 fitting + 2 reed bundles")
+		details.append("Clean water %d/%d" % [int(camp.water), Atlas.CAMP_CAPACITY])
+	if state.fieldwork.surveys.has(id):
+		result.surveyed = state.fieldwork.surveys[id]
+		result.complete = result.surveyed
+		result.label = "Observation recorded" if result.surveyed else "Observation needed"
+		details.append("Field record complete" if result.surveyed else "Approach the marker to record its evidence")
+	if state.fieldwork.caches.has(id):
+		result.cache_taken = Fieldwork.cache_empty(state, id)
+		if not state.fieldwork.surveys.has(id):
+			result.complete = result.cache_taken
+			result.label = "Cache emptied" if result.cache_taken else "Field supplies"
+		details.append("Cache: " + Fieldwork.items_text(state.fieldwork.caches[id]))
+	if id == "shelter":
+		result.repaired = state.world.roof_repaired
+		result.water = int(state.world.cistern_water)
+		result.label = "Public refuge"
+		details.append("Catchment repaired" if state.world.roof_repaired else "Damaged catchment · shelter remains usable")
+		details.append("Clean water %d/%d" % [int(state.world.cistern_water), World.CISTERN_CAPACITY])
+	elif id == "mast":
+		result.complete = state.fieldwork.report_filed
+		result.label = "Survey filed" if state.fieldwork.report_filed else ("Ready to file survey" if Fieldwork.report_ready(state) else "Witness ledger")
+		details.append("The outer circuit is recorded" if state.fieldwork.report_filed else "Return after restoring four waystations and observing four outer sites")
+	if not details.is_empty():
+		result.detail = " · ".join(details)
+	return result
+
+func exploration_objectives() -> Dictionary:
+	var rows: Array[Dictionary] = []
+	var completed := 0
+	for id in Atlas.WAYSTATIONS:
+		var done: bool = state.fieldwork.camps[id].repaired
+		rows.append({"id": "repair_" + id, "label": "Restore " + str(Region.SITES[id].name), "complete": done, "site_id": id})
+		completed += 1 if done else 0
+	for id in Atlas.SURVEY_SITES:
+		var done: bool = state.fieldwork.surveys[id]
+		rows.append({"id": "observe_" + id, "label": "Observe " + str(Region.SITES[id].name), "complete": done, "site_id": id})
+		completed += 1 if done else 0
+	rows.append({"id": "file_report", "label": "File the survey at Witness Nine", "complete": state.fieldwork.report_filed, "site_id": "mast"})
+	completed += 1 if state.fieldwork.report_filed else 0
+	var next_id := ""
+	var recommendation := "Your field circuit is recorded. Restored refuges and their cisterns remain available for further journeys."
+	if not state.fieldwork.report_filed:
+		if Fieldwork.report_ready(state):
+			next_id = "mast"
+			recommendation = "Return to the sounding mast at Witness Nine and file the completed basin survey."
+		else:
+			var closest := INF
+			for row in rows:
+				if row.complete or row.id == "file_report":
+					continue
+				var distance: float = position_m().distance_squared_to(Region.site_position(str(row.site_id)))
+				if distance < closest:
+					closest = distance
+					next_id = str(row.site_id)
+			if next_id in Atlas.WAYSTATIONS:
+				var has_materials: bool = int(state.player.inventory.scrap) >= int(Atlas.REPAIR_COST.scrap) and int(state.player.inventory.reed) >= int(Atlas.REPAIR_COST.reed)
+				if has_materials:
+					recommendation = "Restore %s to establish shelter, cooking and stored water for the next leg." % Region.SITES[next_id].name
+				else:
+					var cache_distance := INF
+					var supply_id := ""
+					for cache_id in Atlas.CACHES:
+						var stock: Dictionary = state.fieldwork.caches[cache_id]
+						if int(state.player.inventory.scrap) + int(stock.get("scrap", 0)) < int(Atlas.REPAIR_COST.scrap) or int(state.player.inventory.reed) + int(stock.get("reed", 0)) < int(Atlas.REPAIR_COST.reed):
+							continue
+						var distance: float = position_m().distance_squared_to(Region.site_position(cache_id))
+						if distance < cache_distance:
+							cache_distance = distance
+							supply_id = cache_id
+					if not supply_id.is_empty():
+						next_id = supply_id
+						recommendation = "Recover field supplies at %s. Waystation restoration needs 1 fitting and 2 reed bundles." % Region.SITES[next_id].name
+					else:
+						recommendation = "Bring 1 fitting and 2 reed bundles to %s. Inspect the remaining supplies in the atlas before setting out." % Region.SITES[next_id].name
+			else:
+				recommendation = "Record the instruments at %s, then plan a return through a restored waystation." % Region.SITES[next_id].name
+	return {"title": "The Basin Circuit", "detail": recommendation, "completed": completed, "total": rows.size(),
+		"report_filed": state.fieldwork.report_filed, "report_ready": Fieldwork.report_ready(state), "rows": rows,
+		"next_site_id": next_id, "next_site": next_id, "recommendation": recommendation}
+
+func _worksite_for(kind: String, requested: String) -> String:
+	if kind in Fieldwork.PORTABLE_ACTIONS:
+		return ""
+	if not requested.is_empty():
+		return requested
+	var nearest := ""
+	var distance := INF
+	for id in Region.SITES:
+		if not kind in Fieldwork.actions_at(id):
+			continue
+		var separation: float = position_m().distance_squared_to(Region.site_position(id))
+		if separation < distance:
+			distance = separation
+			nearest = id
+	return nearest
+
+func _sheltered_here() -> bool:
+	var position: Vector3 = position_m()
+	for id in ["shelter"] + Atlas.WAYSTATIONS:
+		if id != "shelter" and not state.fieldwork.camps[id].repaired:
+			continue
+		var anchor: Array = Region.SITES[id].position
+		var radius: float = 3.2 if id == "shelter" else 3.0
+		if Vector2(position.x - float(anchor[0]), position.z - float(anchor[1])).length_squared() > radius * radius:
+			continue
+		if Region.at_site(position, id, radius):
+			return true
+	return false
 
 func preview(command: Dictionary) -> Dictionary:
 	if not command.has("type") or not command.type is String:
@@ -65,13 +212,15 @@ func preview(command: Dictionary) -> Dictionary:
 	var duration_value: Variant = command.get("duration", 0)
 	if not _integer_number(duration_value):
 		return _invalid("Action duration must be a whole number of world minutes.")
-	return preview_action(command.type, int(duration_value))
+	if not command.get("site_id", "") is String:
+		return _invalid("Choose a valid worksite.")
+	return preview_action(command.type, int(duration_value), str(command.get("site_id", "")))
 
 func dispatch(_command: Dictionary) -> Dictionary:
 	## Prevent callers accidentally retaining the synchronous long-turn route.
 	return {"ok": false, "reason": "Expedition actions start with start_action and progress through fixed steps.", "elapsed": 0, "interrupted": false, "events": []}
 
-func preview_action(kind: String, requested_duration: int = 0) -> Dictionary:
+func preview_action(kind: String, requested_duration: int = 0, requested_site: String = "") -> Dictionary:
 	if state.is_empty() or not state.has("exploration"):
 		return _invalid("No expedition is in progress.")
 	if not state.player.alive:
@@ -80,10 +229,20 @@ func preview_action(kind: String, requested_duration: int = 0) -> Dictionary:
 		return _invalid("Finish or cancel the current task first.")
 	if not kind in JOB_KINDS:
 		return _invalid("Choose a field action. Movement is continuous; use the movement controls.")
-	var definition: Dictionary = ACTIONS[kind]
-	var site: String = definition.poi
-	if not site.is_empty() and not Region.at_site(position_m(), site):
-		return _invalid("Move beside %s first." % Region.SITES[site].name.to_lower())
+	var definition: Dictionary = action_definition(kind)
+	if kind in Fieldwork.PORTABLE_ACTIONS and not requested_site.is_empty():
+		return _invalid("Carried supplies do not use a fixed worksite.")
+	var site: String = _worksite_for(kind, requested_site)
+	if not kind in Fieldwork.PORTABLE_ACTIONS:
+		if site.is_empty() or not Region.SITES.has(site):
+			return _invalid("Choose a valid worksite for this action.")
+		if not Region.at_site(position_m(), site):
+			return _invalid("Move beside %s first." % Region.SITES[site].name.to_lower())
+	var field_error: String = Fieldwork.requirement_error(kind, site, state)
+	if not field_error.is_empty():
+		return _invalid(field_error)
+	if site in Atlas.WAYSTATIONS and kind in Fieldwork.SHELTER_ACTIONS and not Region.at_site(position_m(), site, 3.0):
+		return _invalid("Step fully under the waystation roof to use its shelter, hearth or cistern.")
 	var depth: int = _depth_mm()
 	if depth > 180 or (kind in ["salvage", "forage", "harvest"] and depth > 120):
 		return _invalid("The brine is too deep to work here. Find dry footing.")
@@ -97,7 +256,7 @@ func preview_action(kind: String, requested_duration: int = 0) -> Dictionary:
 		return _invalid("There is no active bleeding to dress.")
 	if kind == "drink" and int(state.player.inventory.water) == 0:
 		return _invalid("Your clean water is gone. Basin brine cannot replace it.")
-	var requirement: String = Provisioning.requirement_error(kind, state)
+	var requirement: String = "" if kind == "draw_water" and site in Atlas.WAYSTATIONS else Provisioning.requirement_error(kind, state)
 	if not requirement.is_empty():
 		return _invalid(requirement)
 	var duration: int = int(definition.duration)
@@ -119,10 +278,11 @@ func preview_action(kind: String, requested_duration: int = 0) -> Dictionary:
 		risk = "Low food or water may wake you before this rest is complete."
 	var result: Dictionary = {"ok": true, "reason": "", "duration": duration, "duration_ticks": duration * TICKS_PER_MINUTE, "real_seconds": float(duration) * 2.0, "action_label": definition.label, "risk": risk, "path": []}
 	result.merge(Provisioning.preview_details(kind, state))
+	result.merge(Fieldwork.preview_details(kind, site, state), true)
 	return result
 
-func start_action(kind: String, requested_duration: int = 0) -> Dictionary:
-	var quote: Dictionary = preview_action(kind, requested_duration)
+func start_action(kind: String, requested_duration: int = 0, site_id: String = "") -> Dictionary:
+	var quote: Dictionary = preview_action(kind, requested_duration, site_id)
 	if not quote.ok:
 		return {"ok": false, "reason": quote.reason}
 	_events.clear()
@@ -134,6 +294,7 @@ func start_action(kind: String, requested_duration: int = 0) -> Dictionary:
 	state.exploration.job = {
 		"kind": kind, "duration_ticks": int(quote.duration_ticks), "elapsed_ticks": 0,
 		"started_tick": _absolute_tick(), "transfer_count": int(quote.get("transfer_count", 0)),
+		"site_id": str(quote.site_id), "quoted_items": quote.quoted_items.duplicate(true),
 	}
 	state.turn += 1
 	return {"ok": true, "reason": "%s started." % quote.action_label}
@@ -145,7 +306,7 @@ func cancel_action() -> Dictionary:
 		return {"ok": false, "reason": "No task is in progress."}
 	var kind: String = state.exploration.job.kind
 	state.exploration.job = {}
-	_log("%s cancelled. Elapsed time and spent supplies remain." % ACTIONS[kind].label, "action")
+	_log("%s cancelled. Elapsed time and spent supplies remain." % action_definition(kind).label, "action")
 	return {"ok": true, "reason": "Task cancelled."}
 
 func step(direction: Vector2 = Vector2.ZERO, sprint: bool = false) -> Dictionary:
@@ -175,7 +336,7 @@ func step(direction: Vector2 = Vector2.ZERO, sprint: bool = false) -> Dictionary
 	var depth: int = _depth_mm()
 	e.max_depth_mm = maxi(int(e.max_depth_mm), maxi(0, depth))
 	e.moving_ticks += 1 if moved else 0
-	var sheltered: bool = Region.at_site(position_m(), "shelter") and depth <= 0
+	var sheltered: bool = _sheltered_here() and depth <= 0
 	e.sheltered_ticks += 1 if sheltered else 0
 	e.rest_ticks += 1 if not e.job.is_empty() and e.job.kind == "rest" else 0
 	var conditions: Dictionary = weather()
@@ -195,8 +356,8 @@ func step(direction: Vector2 = Vector2.ZERO, sprint: bool = false) -> Dictionary
 		elif int(e.job.elapsed_ticks) >= int(e.job.duration_ticks):
 			var finished: Dictionary = e.job.duplicate(true)
 			e.job = {}
-			_complete(finished.kind, {"transfer_count": finished.transfer_count})
-			_log("%s completed." % ACTIONS[finished.kind].label, "action")
+			_complete(finished.kind, finished)
+			_log("%s completed." % action_definition(finished.kind).label, "action")
 			completed = true
 	_discover()
 	var interrupted: bool = not job_before.is_empty() and e.job.is_empty() and not completed
@@ -277,6 +438,8 @@ func _advance_expedition_minute() -> void:
 	_physiology(physiology_action, int(e.max_depth_mm))
 	for message in Provisioning.advance_minute(state, 1 if average_rain >= 0.15 else 0):
 		_log(message, "world")
+	for message in Fieldwork.advance_minute(state, average_rain >= 0.15):
+		_log(message, "world")
 	_ecology()
 	var before_front: Dictionary = Weather.sample(float(state.minute) - 1.0, int(state.seed))
 	var after_front: Dictionary = Weather.sample(float(state.minute), int(state.seed))
@@ -288,7 +451,7 @@ func _advance_expedition_minute() -> void:
 			_interrupt("Urgent thirst wakes you. Drink before resting again.")
 		elif kind == "rest" and nutrition_before >= 120 and int(state.player.nutrition) < 120:
 			_interrupt("Urgent hunger wakes you. Eat before resting again.")
-		elif int(state.player.health) < 150 and kind in ["rest", "salvage", "forage", "harvest", "repair_roof", "survey"]:
+		elif int(state.player.health) < 150 and kind in ["rest", "salvage", "forage", "harvest", "repair_roof", "survey", "recover_cache", "repair_camp", "survey_landmark", "file_report"]:
 			var stable_rest: bool = kind == "rest" and fully_sheltered and int(state.player.bleeding) == 0 and int(state.player.health) >= health_before
 			if not stable_rest:
 				_interrupt("Your injuries demand attention. Work is interrupted.")
@@ -309,6 +472,10 @@ func _physiology_cooling(minute: int) -> int:
 	return maxi(1, int(round(1.0 + wet * (1.0 + wind * 0.18) + cold * 0.12)))
 
 func _complete(kind: String, plan: Dictionary) -> void:
+	var field_event: String = Fieldwork.complete(kind, str(plan.get("site_id", "")), state, plan)
+	if not field_event.is_empty():
+		_log(field_event, "discovery")
+		return
 	if kind == "survey":
 		state.world.mast_surveyed = true
 		state.player.stress = maxi(0, int(state.player.stress) - 35)

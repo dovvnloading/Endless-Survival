@@ -121,3 +121,36 @@ mesh with muted, wind-driven material response. The original 772-triangle
 Replacing that scatter corrects a bright angular silhouette and redundant shadow
 passes observed in the first expedition captures; it does not promote the new
 geometry or any existing asset to production approval.
+
+## Expanded basin field structures
+
+The new waystations, provision reserves and four outer survey witnesses are
+original runtime-built geometry authored for this increment in
+`src/presentation/expedition_landmarks.gd`. The physical component dimensions,
+footprints and heights are defined in `src/content/expedition_world.gd`, while
+`src/content/expedition_atlas.gd` supplies their exact authored site positions.
+These source files are their editable construction recipe; there is no imported
+third-party model, asset-store pack or generated image-service artwork.
+
+The structures reuse named original material resources from `gauge_house.glb`,
+`rock_01.glb` and `surveyor.glb`: waterlogged ash, split heartwood, oxidized iron,
+weathered zinc, basalt lamination, chalk limestone and tanned leather. Material
+settings are copied while sharing the existing embedded compressed textures.
+The archival `assets/textures/` PNG folder remains `.gdignore`d, and this work
+adds no duplicate runtime texture pack. Existing GLB files and their source
+manifest digests are unchanged.
+
+Open waystations use 7.4 m roof footprints over clear 3 m-radius shelter areas,
+braced 3.6 m posts, missing/repaired roof bays and 1.95 m protected cisterns.
+Supply reserves are raised slatted containers with finite-stock seals. Outer
+survey structures include 5.8–9.2 m basalt needles, an approximately 12.3 m
+triangulation mast assembly, a 6.6 m bell frame and a 5.8 m lintelled stone
+archive. Heights and collision envelopes are authored gameplay geometry, not
+structural-engineering certification. Simple surfaces, motion and contact remain
+provisional under the art bible's acceptance gates.
+
+`tools/plot_expanded_basin.py` reproducibly draws
+`docs/media/expanded-basin-plan.svg` from the atlas constants. The diagram's
+coordinates and route lines are exact; district color areas are schematic. It
+is original documentation artwork, not a game screenshot. This provenance entry
+does not grant a new reuse license or promote any new asset to production status.

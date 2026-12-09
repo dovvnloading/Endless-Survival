@@ -139,7 +139,7 @@ func _test_continuous_movement() -> void:
 	_ticks(blocked, 50, Vector2(0, -1))
 	_check(blocked.position_m().z > -2.6 and Region.can_stand(blocked.state.exploration.x_mm, blocked.state.exploration.z_mm), "Swept capsule cannot enter the gauge-house")
 	_check(not Region.can_step(Vector2(-8, -2), Vector2(-8, -6), -150), "Long teleport requests cannot bypass swept traversal")
-	_check(not Region.can_stand(256000, 0), "Player radius cannot cross the authored world boundary")
+	_check(not Region.can_stand(roundi(Region.BOUND * 1000.0), 0), "Player radius cannot cross the authored world boundary")
 	_check(not Region.can_step(Vector2(10, 12), Vector2(10.18, 12), 1350), "Deep brine blocks movement farther into the channel")
 	_check(not Region.at_site(Vector3(-8, 2, -9), "shelter", 12.0), "Work reach cannot pass through the sealed building")
 	var runner := _fresh()
@@ -341,7 +341,7 @@ func _test_invalid_snapshots() -> void:
 	## integer-array/float-array equality cannot bypass structural exclusions.
 	var impossible: Dictionary = sim.snapshot()
 	impossible.world.wildlife[0].cell = [-5, -4]
-	var wire: String = JSON.stringify({"version": 3, "content_id": Region.CONTENT_ID, "sha256": JSON.stringify(impossible, "", true).sha256_text(), "state": impossible})
+	var wire: String = JSON.stringify({"version": Save.VERSION, "content_id": Region.CONTENT_ID, "sha256": JSON.stringify(impossible, "", true).sha256_text(), "state": impossible})
 	_check(not Save.decode(wire).ok, "A correctly hashed JSON wildlife position inside a building still rejects")
 	var legacy := Legacy.new()
 	legacy.new_game()

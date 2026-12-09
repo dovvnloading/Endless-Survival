@@ -1,6 +1,6 @@
 # Endless Survival — Browser expedition
 
-**Current branch contract: 2026-12-08.** The default game is continuous real-time exploration. Earlier browser evidence in [WEB_VALIDATION](WEB_VALIDATION.md) belongs to the historical turn-based build; it does not certify this new runtime. The public Pages URL follows `main`, so an unmerged branch does not replace the published game.
+**Current branch contract: 2026-12-08.** The default game is continuous real-time exploration. Earlier browser evidence in [WEB_VALIDATION](WEB_VALIDATION.md) belongs to the historical turn-based build; it does not certify this new runtime. The public Pages URL serves the explicitly published, accepted revision of `main`; a branch build or merge does not replace the published game.
 
 ## Controls and clock
 
@@ -12,9 +12,13 @@ The browser startup boundary holds simulation and input until the page has revea
 
 **F5 / F9** and **Ctrl/Cmd+R** retain their browser behavior. Use the page **Save / Load / Export / Import** controls for persistence. Click the game to return keyboard focus after using them, then resume. The page also offers fullscreen and a field-guide request. Mobile/touch controls are not implemented.
 
+The pause menu includes **Quality**, **Balanced**, **Performance** and **Minimum** graphics; **G** opens it from play and cycles the presets while paused. The lighter choices lower 3D resolution, edge smoothing and shadow-map resolution while keeping the interface at full resolution. Minimum is a visibly coarse quarter-resolution fallback for software renderers or very slow devices. They leave collision, simulation time and long-frame pauses unchanged. The setting lasts for this session; select it again after reloading the browser. Quality remains the default. See the [preset values](BASIN_EXPANSION.md#graphics-choices).
+
 ## Saved expeditions
 
-**Save** writes the current expedition, including active work, to the schema-3 browser-local slot `user://rill-expedition.json`. **Load** validates and restores that slot. Reloading the page begins a fresh expedition until Load is chosen; it does not erase the saved slot. There is no offline progression.
+The current source is the expanded Basin Circuit: five districts, 20 destinations and 24 routes. Its full geographic and persistence contract is in [BASIN_EXPANSION](BASIN_EXPANSION.md). The launch image remains a correctly labeled native capture from reviewed PR #1 until a newer inspected cover is promoted; it is not browser-frame evidence.
+
+**Save** writes the current expedition, including active work and all fieldwork, as schema 4 to the browser-local slot `user://rill-expedition.json`. **Load** validates and restores that slot. Valid schema-3 expeditions migrate through the frozen original geography and digest rules before new fieldwork is added; existing time, position, resources and started work are preserved. Reloading the page begins a fresh expedition until Load is chosen; it does not erase the saved slot. There is no offline progression.
 
 **Export** downloads `endless-survival-expedition.json`. **Import** selects a portable file, validates its size, schema, content identity, complete state and integrity, then replaces the live expedition in one operation. Rejected input leaves live state unchanged. A successful import does not overwrite the saved slot until Save is selected. Historical turn-based watches are rejected explicitly; their format describes different time and movement semantics.
 
@@ -42,11 +46,11 @@ The exporter stages the full page, validates WASM/PCK signatures, compares runti
 | `web/shell.html`, `site.css`, `site.js` | Loading/error UI, canvas sizing, accessible page tools and portable-file controls. |
 | `src/presentation/web_bridge.gd` | Web-only adapter with five allowlisted requests and a read-only summary. |
 | `src/expedition_main.gd` | Requests, explicit focus/hidden-tab pause, restore projection and summary publication. |
-| `src/persistence/expedition_store.gd` | Whole-state validation, schema-3 integrity and atomic replacement. |
+| `src/persistence/expedition_store.gd` | Whole-state validation, schema-4 integrity, explicit schema-3 migration and atomic replacement. |
 | `src/simulation/` | Authoritative time, travel, work, survival and seeded weather. |
 | `tools/export_web.py`, `export_presets.cfg` | Reproducible static build and pinned templates. |
 
-The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather and selected condition/storage values for accessibility and inspection. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
+The page can request only save, load, export, import and help. It cannot issue arbitrary simulation commands. The summary reports current time, exploration/pause mode, position, weather, selected graphics preset and selected condition/storage values for accessibility and inspection. Graphics selection uses ordinary in-game input; it adds no page command. Bridge activation waits for the first rendered frame. Native builds do not activate JavaScript.
 
 Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is a presentation policy, not a performance claim. The launch artwork uses the current [real-time expedition opening](media/expedition-opening.png), copied unchanged from `docs/media/expedition-opening.png` to the exported `cover.png`. Its [native capture manifest](../reports/expedition-render.json) records the scene, renderer and image hash. Browser rendering and interaction retain their separate acceptance gate.
 
@@ -57,6 +61,22 @@ Canvas sizing reserves toolbar space and caps device pixel ratio at 1.5. This is
 For this expedition, an actual browser review must cover walking and sprinting, camera control, work cancellation/completion, map/journal pause, resize/fullscreen, midtask save/reload/load, portable-file round-trip and invalid-import preservation. The focus sequence must include zero ticks before the first revealed/focused canvas; a quick canvas-to-toolbar-to-canvas interaction; browser-window blur/refocus between rendered frames; a hidden-tab return; preservation of an already open map/guide; and an explicit resume whose first frame spans 750 ms without charging that interval or immediately pausing again. Source and headless transition checks support these obligations but do not complete browser execution. Record browser, viewport, revision and console errors. The current [expedition validation](EXPEDITION_VALIDATION.md) identifies completed and pending gates.
 
 Production art, target-GPU performance, human balance/playtesting, audio listening, accessibility and broader browser/OS coverage remain separate acceptance work.
+
+## Automated browser interaction
+
+After full validation and export, an optional pinned Playwright runner exercises the actual WebGL game through ordinary keyboard/mouse input, the existing toolbar and real portable files:
+
+```bash
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install --with-deps chromium
+python3 tools/test_expedition_browser.py
+```
+
+The runner defaults to the normal Quality preset. `--quality minimum` selects the public Minimum fallback through paused G input, including after a reload. Software-WebGL CI requests that option explicitly and records it in the report. The existing `--quality performance` option remains available, but the recorded Performance runs include both a complete functional pass and a slower runner's long-frame failure. Every result belongs to its actual revision, renderer and tier. Default Quality native captures remain separate from browser behavior and hardware performance acceptance.
+
+The harness starts an isolated local HTTP server/profile and records browser/device/build hashes, screenshots, console errors and complete exported states under `reports/local/atlas-browser`. It checks walking, manual/map pause, toolbar focus loss, a real 750 ms main-thread stall, portable round-trip, browser-local mid-drink restoration after page reload, one-time supply consumption and invalid-import preservation. It adds no mutable gameplay testing API. A supplied `--chromium /path/to/browser` overrides the matched Playwright executable.
+
+CI runs this after export and retains its evidence. A green automated software-WebGL session does not certify a human session, target-GPU frame budget, real hidden-tab throttling, OS window-focus events, all browsers or all controls. Local environments without an actual browser executable must record that limit instead of substituting structural export success. Consult [BASIN_EXPANSION_VALIDATION](BASIN_EXPANSION_VALIDATION.md) for the observed run and remaining release obligations.
 
 ## Primary platform references
 

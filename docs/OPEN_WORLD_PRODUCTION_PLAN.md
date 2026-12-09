@@ -1,6 +1,8 @@
 # Endless Survival — Open-world production plan
 
-**Direction approved by the owner:** 2026-12-08. **Stage:** regional implementation delivered with recorded automated checks and native captures; production acceptance remains open. The [validation record](EXPEDITION_VALIDATION.md) and [delivery record below](#9-observed-delivery-and-open-acceptance) identify the inspected revision and the limits of each result.
+**Direction approved by the owner:** 2026-12-08. **Current scope:** the [Basin Circuit expansion](BASIN_EXPANSION.md) supersedes this document's initial 512 m geography and schema-3 plan after the owner's explicit request to expand exploration substantially. The active world is now 1,536 × 1,536 m, with five districts, 20 sites, 24 routes, persistent fieldwork and schema-4 saves with tested schema-3 migration. Its [spatial plot](media/expanded-basin-plan.svg) and [validation record](BASIN_EXPANSION_VALIDATION.md) are the current expansion authority.
+
+**Initial expedition design and evidence below:** Sections 1–9 retain the first real-time increment's design, dependencies and inspected results. Their original eight-site coordinates, four-route lengths and 512 m scope describe PR #1, now merged. Shared clock, consequence, craft, platform and evidence principles continue to apply. Historical screenshots and counts are not silently promoted to acceptance of the expanded content.
 
 The new product direction is **continuous, directly controlled open-world exploration**. The earlier long-turn interaction model is superseded. The original setting, consequential survival, independent world evolution, finite resources and physically credible craft remain useful foundations. Historical bibles and validation reports describe their own revisions and must not be mistaken for current play instructions.
 

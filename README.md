@@ -2,30 +2,30 @@
 
 ### A country borrowed in hours.
 
-**Endless Survival is now a directly controlled, real-time exploration and survival game in development.** Walk through a 512 × 512 metre region of the Rill Basin, follow the high ground, watch daylight and weather change, and return to Witness Nine before exposure and dwindling provisions make the journey harder.
+**Endless Survival is a directly controlled, real-time exploration and survival game in development.** The Basin Circuit expands the Rill Basin to **1,536 × 1,536 metres: nine times its previous area**, with five districts, 20 destinations and 24 authored routes. Restore public waystations, recover finite field supplies, record four distant benchmarks, and bring the completed survey home to Witness Nine.
 
 The expedition is the default scene. **WASD moves immediately. There is no turn-ending or Enter-to-commit interaction.** The world continues while you walk, stand still, gather, repair, drink or rest. The map, journal, guide and pause menu stop the clock; focus loss also pauses it.
 
 This is a substantial playable systems increment toward the requested production standard. The existing characters, buildings, wildlife and audio remain provisional. Current evidence does not certify AAA art, finished motion, target-hardware performance or a complete open-world game.
 
-**[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Spatial plot](docs/media/rill-basin-expedition-plan.svg)** · **[Expedition validation](docs/EXPEDITION_VALIDATION.md)** · **[Architecture](docs/ARCHITECTURE.md)**
+**[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
-![Actual real-time expedition opening at Witness Nine](docs/media/expedition-opening.png)
+![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-189da83a/atlas-refuge-restored.png)
 
-The current opening at Witness Nine: an actual native engine capture at 1600 × 1000, using Godot 4.5.1 Compatibility on software OpenGL, seed 81733, day 1 at 16:10. The [capture manifest](reports/expedition-render.json) records the image hash, scene state, camera and renderer. The [validation record](docs/EXPEDITION_VALIDATION.md) includes the reviewed scenes, corrections and remaining art, hardware and browser acceptance work.
+Ashbound Refuge after a completed 1,200-tick repair: an actual native engine capture from expansion source `189da83a`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The gallery uses declared distant-position fixtures; the separate complete journey verifies travel from the ordinary opening. [Compare the damaged refuge and visit the four outer landmarks](docs/BASIN_GALLERY.md). The [evidence manifest](reports/basin-minimum-ci.json) binds the original reports and image hashes to their exact runs.
 
-![Coordinate-accurate plan of the Rill Basin expedition](docs/media/rill-basin-expedition-plan.svg)
+![Coordinate-accurate plan of the expanded Rill Basin](docs/media/expanded-basin-plan.svg)
 
-The plot places the eight sites, four authored outward routes, exact region extent and station footprint. Its dashed western connection is proposed and remains outside the verified routes. It is a design diagram, not a game screenshot.
+The plot is generated from the same atlas used by the game. It places all 20 sites and 24 routes within the exact expanded boundary. It is a design diagram, not a game screenshot or a claim that every shortcut is safe.
 
 ## Play the expedition
 
-The current work lives on `codex/realtime-open-world` until integrated. The existing [public Pages site](https://dovvnloading.github.io/Endless-Survival/) follows `main`; a branch or pull-request build does not update it.
+PR #1 is merged. The expanded Basin Circuit is available in [PR #2](https://github.com/dovvnloading/Endless-Survival/pull/2), on `codex/expanded-basin-waystations`. The [public Pages site](https://dovvnloading.github.io/Endless-Survival/) changes only after an explicit revision-bound release; merging or building a branch does not publish it.
 
 ```bash
 git clone https://github.com/dovvnloading/Endless-Survival.git
 cd Endless-Survival
-git checkout codex/realtime-open-world
+git checkout codex/expanded-basin-waystations
 python3 tools/bootstrap.py
 python3 tools/play.py
 ```
@@ -43,11 +43,15 @@ For an existing pinned editor, pass `--godot /absolute/path/to/godot` to the too
 
 You begin beside Witness Nine at 16:10 with carried provisions. Walk to the sounding mast and press **E** to read it. Surveying takes 20 active real seconds at the current clock scale. You can look around while the task proceeds; moving or pressing **X** stops it.
 
-Use **M** to inspect the terrain-derived field map. Select a waypoint, return to the world and follow the compass bearing. Cairn Ridge lies northwest, the relay northeast, the saltmarsh southeast and the quarry southwest. Their authored approach routes are approximately 169–184 metres long. Discoveries are recorded as you reach them; the distant sites currently provide exploration and orientation, with additional work and encounters planned.
+Use **M** to open the expedition atlas. Filter destinations, select a site to read its purpose, and track it with a distance and compass bearing. Scroll to zoom and right-drag to pan the chart. Cairn Ridge, the relay, saltmarsh and quarry connect the familiar basin to the Ash Uplands, Glasswash, Reed Sea and Basalt Reach. Discoveries and completed work remain visible when you revisit them.
+
+The **Basin Circuit** asks you to restore four public waystations and record the four outer survey landmarks, then return to the sounding mast to file your report. A waystation costs one recovered fitting and two reed bundles to repair. Restored shelter lets you rest, cook and draw from a finite cistern; the repaired catchment collects actual rain even while you travel elsewhere. Field caches contain real, depleting supplies. Water that exceeds your carrying allowance stays in the cache for a later visit.
 
 The original survival loop remains physical and finite. Recover the cargo fittings, gather reeds, repair the catchment, draw water from its cistern, harvest roots and cook at the refuge. Approach a site and press **B** for its available work, duration, costs and warnings. Inventory shortcuts begin real work immediately. Completed work grants its reward once; cancelled work keeps elapsed consequences and items already spent.
 
 Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
+
+Open the pause menu to choose **Quality**, **Balanced**, **Performance** or **Minimum** graphics. **G** opens that menu from play and cycles the presets while paused. Quality keeps the desktop reference presentation; the lighter presets reduce 3D resolution, antialiasing and shadow-map resolution while retaining full-resolution interface text. Minimum uses visibly coarse quarter-resolution 3D for software renderers and very slow devices. This is a session setting, so a fresh application or browser session starts in Quality. Choose the tier before resuming; changing it does not advance the world.
 
 | Control | Effect |
 | --- | --- |
@@ -59,9 +63,11 @@ Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation 
 | B | Open site work. The world continues while this panel is open. |
 | X / movement | Cancel active work; already spent supplies remain spent. |
 | 1 / 2 / 3 | Drink / eat / dress a wound. |
-| M | Field map and waypoint; world paused. |
+| M | Expedition atlas, destination catalog and waypoint; world paused. |
+| Mouse wheel / right-drag while the atlas is open | Zoom around the cursor / pan the chart. |
 | J / H | Journal / field guide; world paused. |
 | Escape | Close site work, pause, or resume. |
+| G | Open the pause menu from play; cycle graphics presets while paused. |
 | F5 / F9 in native build | Save / restore the expedition. Browser builds use the page controls. |
 | F10 / F11 | Hide the interface / mute provisional audio. |
 | N after death | Begin a new expedition. |
@@ -71,8 +77,10 @@ Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation 
 | System | Current behavior |
 | --- | --- |
 | Continuous traversal | Fixed 20 Hz simulation, millimetre position, normalized camera-relative input, stamina-limited sprint, swept solid/slope/depth checks and terrain-following feet. |
-| Regional geography | A bounded 0.262144 km² authored region, eight sites, four verified outward routes, a shared height/collision definition, and a terrain-derived navigation map. |
-| Terrain and scenery residency | A 5 × 5 terrain window with near detail, coarse outer coverage and a horizon; a bounded 3 × 3 scenery window. New coverage exists before its detailed replacement is queued. |
+| Regional geography | A bounded **2.359296 km²** basin, five districts, 20 sites and 24 authored routes. The original inner terrain is retained; outer circuits and connecting roads use the same height/collision definition. |
+| Destinations and fieldwork | Four restorable waystations, seven finite caches, eight recordable observations and a nine-part return-and-report commission. Camp roofs, water markers, cache seals and survey marks reflect saved progress. |
+| Expedition atlas | Terrain-derived chart with zoom, pan, route overlay, filtered site catalog, destination details, progress symbols and tracked distance/bearing. Reading it pauses the world. |
+| Terrain and scenery residency | A 5 × 5 terrain window, bounded 3 × 3 scenery window and locally recentered coarse horizon. Immediate coverage precedes detailed replacements; caches have explicit caps. |
 | Day and night | Authoritative clock drives sun, moon, sky, stars, ambient light and fog. Loading snaps the environment to saved time. |
 | Weather | Seeded, blended clear/overcast/rain/storm/fog fronts; wind, cloud cover and precipitation project into sky, vegetation and rain. The same rain sample affects exposure and collection. |
 | Wetness and water | Persistent clothing and ground wetness, drying, depth-aware water coloring, and pressure-tide movement constraints. This is a regional approximation, not fluid simulation. |
@@ -83,7 +91,9 @@ These features establish testable relationships between the visible world and it
 
 ## Save behavior
 
-The expedition uses schema **3**, content identity `rill-basin-expedition-v1`, and the explicit native slot `user://rill-expedition.json`. It saves fine position, subminute time, pending exposure, active-work progress, discoveries, stamina, saturation and the inherited survival state. Loading validates the complete snapshot before replacing live state. Disk writes stage and atomically replace the slot.
+The expedition writes schema **4**, content identity `rill-basin-expedition-v2`, to the same explicit native slot `user://rill-expedition.json`. It saves fine position, subminute time, pending exposure, active-work progress, discoveries, survival state, camp repairs/water, remaining cache contents, observations and report completion. Loading validates the complete snapshot before replacing live state. Disk writes stage and atomically replace the slot.
+
+Valid **schema-3 expeditions migrate** through their original frozen geography and integrity rules. Existing position, inventory, elapsed time, RNG, partial exposure and already-started jobs are preserved. New field infrastructure begins in its authored initial state; migration does not invent past rain, rewards or elapsed time. Authentic earlier mid-cook and mid-drink fixtures protect continuation. Missing fields in a schema-4 save still reject as corruption.
 
 Historical schema-1/2 turn-based watches are deliberately rejected by the expedition decoder. Their separate `user://sounding-watch.json` slot remains available to the historical scene. It is unsafe to relabel an old save as an expedition: movement, clock and action contracts changed. No autosave, automatic load or offline catch-up is implied.
 
@@ -94,14 +104,33 @@ The Python launcher isolates development preferences and saves under `tools/.cac
 ```bash
 python3 tools/validate.py
 python3 tools/render_expedition.py
+python3 tools/render_atlas.py
 python3 tools/export_web.py
 ```
 
-The first command verifies original asset integrity, imports resources, runs historical and expedition regression suites, exercises first-week conservation policies, measures the historical command workload, exports a resource pack and launches that pack from an isolated resource root. The expedition checks cover time delivery, movement, weather, exposure, jobs, strict saves, world geometry and actual application input.
+The first command verifies original asset integrity, imports resources, runs historical and expedition regression suites, exercises first-week conservation policies, measures the historical command workload, exports a resource pack and launches that pack from an isolated resource root. Expanded checks sweep every route in both directions at three tide levels, cross the full rendering domain, test finite fieldwork and save migration, and attempt the complete Basin Circuit through public movement/actions from normal starting supplies.
 
-The second command needs a real display or Linux `xvfb-run`. It runs the default scene with an actual renderer, injects input, delivers declared accelerated fixed-step scenarios, and writes opening, map, dusk, night, rain and ridge PNGs alongside a machine-readable report. Its software-runner frame times are not a target-GPU performance result. Inspect the images independently of the test count.
+Both render commands need a real display or Linux `xvfb-run`. The original scenario exercises input and captures opening, map, dusk, night, rain and ridge views. The atlas gallery captures the full chart, a waystation before and after ordinary timed repair, and four outer landmarks. Its distant positions are explicitly declared fixtures; it does not replace the walking policy. Software-renderer timings are not a target-GPU performance result. Inspect the images independently of the test count.
 
-The web exporter builds a static Compatibility/WebGL 2 edition. Structural export success does not establish browser interaction, background-tab behavior or portable-file transfer. The [current expedition validation record](docs/EXPEDITION_VALIDATION.md) distinguishes completed checks from remaining acceptance. Earlier [M1](docs/VALIDATION.md) and [browser](docs/WEB_VALIDATION.md) reports describe the historical turn-based revision.
+The web exporter builds a static Compatibility/WebGL 2 edition. `python3 tools/test_expedition_browser.py` then exercises the exported game using optional Playwright and its Chromium installation: real keyboard input, pause/focus, portable downloads/imports and browser-local midtask restoration. See [WEB_BUILD](docs/WEB_BUILD.md) for setup. Structural export and automated software-WebGL interaction do not establish human play, every background-tab path or target-device performance. The [expansion validation record](docs/BASIN_EXPANSION_VALIDATION.md) distinguishes observed results from open acceptance. Earlier [expedition](docs/EXPEDITION_VALIDATION.md), [M1](docs/VALIDATION.md) and [browser](docs/WEB_VALIDATION.md) reports retain their original scope.
+
+### Observed expansion results
+
+Reviewed runtime source **`189da83aa1c997eb733d587a246a4845a3c805b1`** passed the native and actual Minimum-browser gates. The [evidence manifest](reports/basin-minimum-ci.json) records exact checkouts, artifact digests and unchanged report/image copies. The [full local report](reports/basin-expansion-minimum.json) preserves 191 validated input hashes matched to this source.
+
+| Gate | Observed result |
+| --- | --- |
+| Full local validator | **5,055 expedition checks**, including 103 application/UI checks; 252 historical checks and 10,497 historical first-week invariant observations passed. The 19,494,904-byte pack launched from an isolated resource root. |
+| Complete Basin Circuit | **7.624 km walked**, all four waystations restored, all required outer observations and return report completed, eight exact save/restore checkpoints, using ordinary starting supplies and public actions. |
+| Native input/render scenario | **63 checks passed**, with six normal captured views reviewed. This scenario uses accelerated fixed-step sequences. |
+| Native expanded-world gallery | **49 checks passed; seven actual images reviewed**, at default Quality. Terrain boundaries, scenery distribution, atlas selection and persistent repairs remain coherent after the shader/camera changes. |
+| Actual Chromium / software WebGL | **32 checks passed** in public **Minimum** mode on clean PR merge `b6fc3c34`, including movement, pause/focus/stall handling, portable files, actual browser-local save/reload and exact unfinished-task continuation. |
+
+The browser's named post-selection windows averaged **3.67 FPS**, with a **350 ms** maximum gap. The deliberately induced stall is retained separately and correctly paused the game. This establishes the listed functional interactions in that software-renderer environment; it does **not** establish smooth play, Quality browser acceptance or target-hardware frame budgets. Different presets and runners also prevent attributing a measured speedup to the shader changes. All thirteen native Quality frames were reviewed at matching poses, time and weather, with no new rendering defect observed.
+
+The earlier Performance run passed 30 checks, but an [unchanged-source rerun](reports/basin-browser-performance-failure-provenance.json) failed first resume when all 334 sampled settled frames exceeded 500 ms. Both results and the earlier [pre-preset failure](reports/basin-browser-quality-failure.json) retain their own revisions and scope. [ADR-026](docs/DECISIONS.md#adr-026-retain-the-stall-safeguard-and-provide-an-explicit-software-fallback) explains the public Minimum fallback and retained safeguards.
+
+The walking policy retained full health and used **53 shelter rests**. Human pacing, provisioning challenge and uncoached route choice still require review. Current characters, motion, materials, ecology and audio remain provisional.
 
 GitHub Actions runs the machine gates and native rendered scenario, preserves evidence, and builds the browser edition for pull requests and `main`. Pages publication requires an explicit manual dispatch on `main` naming the exact browser-accepted commit; merging does not publish. Native Linux/Windows executable presets still require their matching templates and separate exported-executable reviews.
 
@@ -110,8 +139,9 @@ GitHub Actions runs the machine gates and native rendered scenario, preserves ev
 | Source or document | Responsibility |
 | --- | --- |
 | `src/expedition_main.gd`, `src/application/` | Input, focus/pause lifecycle, fixed clock delivery and composition. |
-| `src/simulation/expedition.gd`, `weather.gd` | Authoritative continuous travel, work, time, weather and survival consequences. |
-| `src/content/expedition_world.gd` | Shared terrain, sites, routes, scenery records and physical boundaries. |
+| `src/simulation/expedition.gd`, `fieldwork.gd`, `weather.gd` | Authoritative travel, timed work, field supplies, persistent commission, weather and survival consequences. |
+| `src/content/expedition_atlas.gd`, `expedition_world.gd` | Shared site/route/supply data, terrain, structure/scenery records and physical boundaries. |
+| `src/content/expedition_world_v1.gd` | Frozen earlier geography validates schema-3 migration and preserves original route exclusions when regenerating scenery. |
 | `src/persistence/expedition_store.gd` | Strict versioned snapshots, integrity and transactional restoration. |
 | `src/presentation/expedition_*`, `field_map.gd` | Read-only projection, bounded terrain/scenery, atmosphere, camera and field UI. |
 | [AGENTS](AGENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md) | Operating contract and current implementation boundaries. |
@@ -123,7 +153,7 @@ The old simulation and `scenes/legacy_benchmark.tscn` remain explicit historical
 
 ## Next production gates
 
-The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, actual browser acceptance, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are sequenced with acceptance gates in the plan. Staffing and schedule estimates depend on measured production throughput.
+The next visual gate is a reviewed character/creature and refuge benchmark with believable motion, contact, authored materials and consistent lighting across daylight, darkness and rain. The next gameplay gate is a human expedition session that proves route and provisioning choices remain interesting. Native target-hardware profiling, browser playability beyond the observed functional run, interior affordances, controller/remapping/text scaling, richer environmental audio, ecology and encounters remain open and are sequenced with acceptance gates in the plan. Staffing and schedule estimates depend on measured production throughput.
 
 ## Rights
 

@@ -250,6 +250,12 @@ def main() -> int:
             expedition_suites = [
                 ("expedition", "tests/expedition_tests.gd", "EXPEDITION TESTS", []),
                 ("expedition_clock", "tests/expedition_clock_tests.gd", "EXPEDITION CLOCK", []),
+                ("expedition_fieldwork", "tests/expedition_fieldwork_tests.gd", "EXPEDITION FIELDWORK", []),
+                ("expedition_atlas", "tests/expedition_atlas_tests.gd", "EXPEDITION ATLAS", []),
+                ("expedition_camera_volumes", "tests/expedition_camera_volume_tests.gd", "EXPEDITION CAMERA VOLUMES", []),
+                ("expedition_terrain_seams", "tests/expedition_terrain_seam_tests.gd", "EXPEDITION TERRAIN SEAMS", []),
+                ("expedition_scenery", "tests/expedition_scenery_tests.gd", "EXPEDITION SCENERY", []),
+                ("expedition_journey", "tests/expedition_journey.gd", "EXPEDITION JOURNEY", []),
                 ("expedition_environment", "tests/expedition_environment_tests.gd", "EXPEDITION ENVIRONMENT", []),
                 ("expedition_integration", "tests/expedition_integration.gd", "EXPEDITION INTEGRATION", ["--", "--integration-test"]),
             ]

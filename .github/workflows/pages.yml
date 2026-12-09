@@ -55,6 +55,15 @@ jobs:
       - name: Export and structurally validate the browser build
         # Actual browser interaction and visual acceptance are separate evidence.
         run: python3 tools/export_web.py
+      - name: Install the pinned browser interaction runner
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise exported Minimum graphics in Chromium
+        # Real input, portable files, local storage and pause boundaries. This
+        # software-WebGL session selects the public Minimum fallback. It
+        # does not certify default Quality or target-hardware performance.
+        run: python3 tools/test_expedition_browser.py --quality minimum
       - name: Preserve browser build and validation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 / Node24

@@ -1,5 +1,55 @@
 # Endless Survival — Decision Log
 
+## ADR-026: Retain the stall safeguard and provide an explicit software fallback
+
+**Date:** 2026-12-08 · **Status:** implemented fallback and bounded rendering-cost reductions; new renderer/browser results are recorded separately.
+
+**Problem:** Performance passed all 30 browser checks on one SwiftShader runner, but the evidence-only follow-up [run 48181110705](https://github.com/dovvnloading/Endless-Survival/actions/runs/48181110705) failed its first resume on the same game source. The clean PR checkout selected Performance through ordinary G input and preserved state, then all 334 frames in the named settled interval exceeded 500 ms: median window-p50 583.2 ms, maximum 616.7 ms. The focused, visible game correctly paused after a long frame. Waiting longer, retrying Escape or changing status publication would conceal the rendering limit. Both the [raw failure](../reports/basin-browser-performance-failure.json) and [exact provenance](../reports/basin-browser-performance-failure-provenance.json) are retained.
+
+**Decision:** Keep Quality, Balanced and Performance at their existing values and add a fourth public **Minimum** preset: 25% 3D width/height, MSAA off and a 512-pixel directional shadow map. It is a visibly coarse fallback for software renderers or very slow devices. Interface resolution, world geometry, simulation, collision, shadow range/cascades/bias/depth, saves and fresh-session Quality remain unchanged. Select it through the ordinary pause menu or G. Software CI explicitly requests `--quality minimum`; its reports identify that tier. There is no private rendering switch, automatic resume, extra simulation delivery or change to the 500 ms safeguard.
+
+**Rendering work:** Skip ground grain noise only when its exact blend weight is zero, and strata noise only when the rock contribution is zero. Keep derivative calculations outside branches and preserve partial blends. For below-horizon sky rays, compute the existing final ground-color result without first calculating clouds, discs and stars that will be overwritten. Reuse the camera's initial clearance endpoint only when the final request has exactly the same angle and length within that call; retain all other sweeps and avoid cross-frame caching. These reductions require actual shader compilation and matched-pose visual review; the current [validation record](BASIN_EXPANSION_VALIDATION.md#current-native-and-minimum-browser-acceptance) records the observed result and its limits.
+
+**Acceptance:** Test all four tiers through public GUI/keyboard controls, including byte-identical unfinished-task state and saves, invalid selections and explicit resume. Run the full validator and new native/browser gates. A Minimum functional pass does not certify Performance on every software runner, Quality browser playability, smooth hardware frame delivery or production art. The prior pass and failure keep their original scope.
+
+## ADR-025: Offer explicit rendering tiers without changing time or geography
+
+**Date:** 2026-12-08 · **Status:** implemented player choice; runtime/browser outcomes remain separately measured.
+
+**Problem:** Actual software-renderer evidence at the reference graphics settings exceeded the 500 ms long-frame guard, including settled native views. Lowering the guard or granting extra simulation steps would compromise the unattended-time policy. Players on slower devices need an explicit way to reduce rendering cost.
+
+**Decision:** Add session-only Quality, Balanced and Performance presets to the pause menu, with ordinary G keyboard selection. Preserve the desktop reference default of 100% 3D scale, 4× MSAA and a 4,096-pixel directional shadow map. Balanced uses 75% scale, 2× MSAA and 2,048 pixels; Performance uses 50% scale, no MSAA and 1,024 pixels. Godot's bilinear 3D scaling leaves the 2D interface at full resolution. Keep 32-bit shadow depth, light range, cascades, bias, geometry and scenery unchanged. Selection remains paused and clears held input; only an explicit resume restarts ordinary delivery. These explicit presets do not claim to preserve the engine's separate mobile defaults; mobile controls and acceptance remain outside this desktop increment.
+
+**Boundary:** Presentation owns this setting. It neither reads nor writes expedition state or saves. The browser receives only an additional read-only summary field; its five-request command allowlist remains unchanged. A fresh application/browser session restores Quality. CI may select Performance through the same ordinary controls, with the chosen tier recorded; no testing-only render switch or mutable gameplay bridge is introduced.
+
+**Evidence and limits:** The pinned engine's viewport and shadow-atlas API/defaults were inspected directly. Regression checks require unchanged complete snapshots, paused input cleanup, invalid-selection rejection, preset restoration and actual GUI/keyboard routing. The earlier slow native report and the failed browser runs remain recorded. A faster lower tier, if observed, does not certify the default tier on software rendering, hardware performance or AAA presentation.
+
+## ADR-024: Preserve schema-3 expeditions through a strict fieldwork migration
+
+**Date:** 2026-12-08 · **Status:** implemented; authentic earlier fixture and continuation regressions are part of the expansion gate.
+
+**Problem:** The expanded region introduces persistent waystations, finite caches and observation/report records. Treating missing fields as ordinary defaults would hide damaged current saves; rejecting every existing expedition would discard compatible positions and already-started work.
+
+**Decision:** Write schema 4 with content `rill-basin-expedition-v2`. Read schema 3 only after exact old-field, old-geography and canonical-digest validation using frozen `expedition_world_v1.gd`. Deep-copy that valid state, add initial fieldwork and explicit job worksite/quote fields, then validate the entire current snapshot before replacing live state. Preserve every previous field, elapsed tick, pending exposure, inventory and already-spent ingredient. No retroactive rain, reward, movement or elapsed time is inferred.
+
+**Evidence contract:** Commit real mid-cook and mid-drink fixtures generated by the unmodified PR #1 merge. Test exact old-field preservation, deterministic continuation, finite cache quotes, partial water collection, cancelled and restored work, malformed nested values and rejection without live mutation. Check a quoted cache item before normalizing it; untrusted nested objects are not numeric defaults.
+
+**Consequences:** The existing expedition slot remains valid. Schema-1/2 turn watches remain incompatible. The frozen old geography exists for validation, not a second active simulation. Earlier interior terrain and obstacle compatibility must be preserved when changing current geometry. Missing schema-4 fields still reject, and the integrity digest remains corruption detection rather than anti-cheat.
+
+## ADR-023: Expand purposeful exploration within one persistent basin
+
+**Date:** 2026-12-08 · **Status:** implemented expansion; measured validation and production acceptance are recorded separately.
+
+**Problem:** The owner requested the next large development increment and much more exploration after PR #1. Scaling the terrain without persistent destinations would lengthen travel without establishing a new reason to make the journey.
+
+**Decision:** Expand the region from ±256 to ±768 m, nine times its former area, with five districts, 20 destinations and 24 authored connections. Four outer districts each contain a restorable public waystation, finite reserve and survey benchmark, with distinct outbound/return circuits and roads between neighboring districts. The Basin Circuit commission requires the four repairs, four outer observations and a return to file the report at Witness Nine. The atlas owns shared coordinates, routes and stocks; timed fieldwork owns consequences.
+
+**Persistence and rendering:** Keep all small fieldwork records active in the authoritative snapshot. One saved-clock weather sample updates distant repaired collectors; no unloaded-region catch-up or inventory reset is introduced. Rendering remains bounded at 25 terrain chunks and nine scenery chunks, with a recentered 144-tile coarse horizon and capped caches. Roofs/beam camera volumes retain their actual vertical extent, so a walk-under refuge does not become a solid ground-to-roof camera column. Original embedded GLB materials are shared by the new procedural construction meshes.
+
+**Alternatives:** Infinite generation, four disconnected scenes, teleport-only destinations, respawning reserve rewards and a new server/backend are unnecessary for this contract. The prior production sequence's scope limit is superseded by the owner's explicit expansion request; its art, hardware and human-play acceptance requirements remain in force.
+
+**Consequences:** This is one larger authored region with persistent local fieldwork, not a multi-region scheduler or finished AAA world. Every connection requires bidirectional low/mid/high tide traversal, shared physical geometry and a complete survival journey from real starting supplies. The [expansion contract](BASIN_EXPANSION.md) and [validation record](BASIN_EXPANSION_VALIDATION.md) identify implemented behavior, fixes, observed evidence and unresolved balance/art/platform work.
+
 ## ADR-022: Separate integration from browser publication
 
 **Date:** 2026-12-08 · **Status:** implemented release gate.
@@ -10,7 +60,7 @@
 
 **Consequences:** The reviewed regional runtime can integrate without replacing the public build. This gate makes no claim that browser performance, portable-file interaction or hardware acceptance has passed. It supersedes ADR-017's automatic main-branch publication behavior.
 
-**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–021 establish the current real-time expedition and explicitly supersede conflicting founding choices. Earlier entries retain their historical rationale and evidence; they do not override the owner’s new direction. See the [plotted production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
+**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–025 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
 

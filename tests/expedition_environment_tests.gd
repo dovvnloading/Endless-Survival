@@ -40,7 +40,7 @@ func _collision_contract() -> void:
 	_check(not Region.can_stand(-8000, -6000), "The gauge-house visible interior is solid")
 	_check(Region.can_stand(-8000, -2000), "The shelter work point is outside the solid building")
 	_check(not Region.at_site(Vector3(-8, 2, -9), "shelter", 10.0), "A work request cannot cross the closed building")
-	_check(not Region.can_stand(256000, 0), "A capsule cannot straddle the surveyed world boundary")
+	_check(not Region.can_stand(roundi(Region.BOUND * 1000.0), 0), "A capsule cannot straddle the surveyed world boundary")
 	_check(not Region.can_step(Vector2(-4, 6), Vector2(-20, 6), -150), "The movement boundary rejects teleports")
 	var solids_match := true
 	for chunk_z in range(-4, 4):
@@ -78,7 +78,9 @@ func _depth_oracle() -> void:
 
 func _route_sweeps() -> void:
 	for water in [LegacyWorld.LOW_WATER_MM, LegacyWorld.HIGH_WATER_MM]:
-		for route in Region.ROUTES:
+		## Preserve the founding approach regressions. The atlas suite exercises
+		## all expanded routes in both directions at low, middle and high tide.
+		for route in Region.ROUTES.slice(0, 4):
 			var blocked := 0
 			for index in range(route.size() - 1):
 				var from := Vector2(route[index][0], route[index][1])
@@ -92,7 +94,7 @@ func _route_sweeps() -> void:
 func _public_journeys() -> void:
 	var destinations := ["ridge", "relay", "marsh", "quarry"]
 	for start_minute in [0, 120]:
-		for route_index in range(Region.ROUTES.size()):
+		for route_index in range(destinations.size()):
 			var sim := Expedition.new()
 			sim.new_game()
 			## Controlled opening-time fixture for the crest trial only. Position,

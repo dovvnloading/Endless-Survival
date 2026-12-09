@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1180" viewBox="0 0 1660 1180">
+<title>The expanded Rill Basin — exact authored expedition atlas</title>
+<desc>1536 by1536metres, five geographic districts,20sites,24connected route polylines. Source atlas SHA256 987f54844e5ced3b932f33c59a88ae48d974d2168d5afc6025e2946d3f412b64. District colors are schematic; coordinates and route polylines are exact.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#233536}
+.title{font-size:34px;font-weight:700;letter-spacing:1px}
+.subtitle{font-size:17px;fill:#526663}
+.body{font-size:16px}
+.small{font-size:13px;fill:#586c68}
+.district{font-size:18px;font-weight:700;letter-spacing:2px;fill:#47625c}
+.number{font-size:14px;font-weight:700;paint-order:stroke;stroke:#eef2e9;stroke-width:4px;stroke-linejoin:round}
+.label{font-size:17px;font-weight:700}
+</style><clipPath id="map"><rect x="52" y="145" width="960" height="960"/></clipPath></defs>
+<rect width="1660" height="1180" fill="#f0f2eb"/>
+
+<text x="52.00" y="58.00" class="title" >THE EXPANDED RILL BASIN</text>
+<text x="52.00" y="87.00" class="subtitle" >A country borrowed in hours.  •  Authored travel atlas</text>
+<text x="52.00" y="115.00" class="body" >1,536 × 1,536 m  /  2.359296 km²  /  20 sites  /  24 routes  /  9.52 km of plotted route polylines</text>
+<g clip-path="url(#map)"><rect x="52" y="145" width="960" height="960" fill="#dce2d4"/>
+<rect x="52.0" y="145.0" width="480" height="480" fill="#a0ac91" opacity="0.29"/>
+<rect x="532.0" y="145.0" width="480" height="480" fill="#91b4b9" opacity="0.29"/>
+<rect x="532.0" y="625.0" width="480" height="480" fill="#b3af7d" opacity="0.29"/>
+<rect x="52.0" y="625.0" width="480" height="480" fill="#af947e" opacity="0.29"/>
+<rect x="363.25" y="456.25" width="337.5" height="337.5" fill="#d7dfca" opacity="0.85"/>
+<path d="M52.00,145V1105 M52,145.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M132.00,145V1105 M52,225.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M212.00,145V1105 M52,305.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M292.00,145V1105 M52,385.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M372.00,145V1105 M52,465.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M452.00,145V1105 M52,545.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M532.00,145V1105 M52,625.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M612.00,145V1105 M52,705.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M692.00,145V1105 M52,785.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M772.00,145V1105 M52,865.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M852.00,145V1105 M52,945.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M932.00,145V1105 M52,1025.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<path d="M1012.00,145V1105 M52,1105.00H1012" stroke="#7e9487" opacity="0.20" fill="none"/>
+<rect x="372.0" y="465.0" width="320.0" height="320.0" fill="none" stroke="#6d7c67" stroke-dasharray="7 7" stroke-width="1.5"/>
+<text x="382.00" y="487.00" class="small" >ORIGINAL 512 m EXTENT</text>
+<polyline points="527.00,623.75 524.50,626.88 524.50,637.50 510.12,641.25 494.50,607.50 468.88,576.25 470.75,572.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Cairn ascent — 178 m</title></polyline>
+<polyline points="527.00,623.75 524.50,626.88 523.88,618.75 530.75,613.75 532.00,591.25 555.75,591.25 587.00,556.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Northern shelf — 182 m</title></polyline>
+<polyline points="527.00,623.75 524.50,626.88 525.75,631.25 525.75,650.00 532.00,663.75 562.00,663.75 587.00,697.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Southern shelf — 183 m</title></polyline>
+<polyline points="527.00,623.75 524.50,626.88 524.50,637.50 489.50,657.50 453.25,676.25 443.25,680.00 443.25,685.00" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Quarry approach — 178 m</title></polyline>
+<polyline points="470.75,572.50 468.88,576.25 462.00,581.25 435.12,556.25 419.50,534.38 382.00,512.50 344.50,468.75 327.00,443.12 319.50,443.12 319.50,437.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Ashbound road — 354 m</title></polyline>
+<polyline points="319.50,437.50 319.50,443.12 312.00,443.12 312.00,430.00 275.75,415.62 235.75,396.25 232.00,396.25 232.00,393.75" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Charcoal portage — 186 m</title></polyline>
+<polyline points="232.00,393.75 232.00,396.25 228.25,396.25 228.25,390.00 194.50,343.75 160.12,294.38 150.75,294.38 150.75,287.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Crown ascent — 234 m</title></polyline>
+<polyline points="150.75,287.50 150.75,294.38 160.12,294.38 160.12,278.12 210.12,243.75 282.00,265.62 353.88,331.25 327.00,430.00 327.00,443.12 319.50,443.12 319.50,437.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Western skyline — 631 m</title></polyline>
+<polyline points="587.00,556.25 632.00,521.88 678.88,487.50 713.25,453.12 737.00,430.62 744.50,430.62 744.50,425.00" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Glasswash road — 335 m</title></polyline>
+<polyline points="744.50,425.00 744.50,430.62 752.00,430.62 752.00,417.50 782.00,396.88 822.00,365.00 825.75,365.00 825.75,362.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Sluice path — 192 m</title></polyline>
+<polyline points="825.75,362.50 825.75,365.00 829.50,365.00 829.50,358.75 857.00,306.25 885.12,263.12 893.25,263.12 893.25,256.25 894.50,256.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Spire ascent — 223 m</title></polyline>
+<polyline points="894.50,256.25 893.25,256.25 893.25,263.12 885.12,263.12 885.12,246.88 800.75,234.38 719.50,296.88 691.38,362.50 737.00,417.50 737.00,430.62 744.50,430.62 744.50,425.00" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Northern traverse — 623 m</title></polyline>
+<polyline points="587.00,697.50 638.25,734.38 688.25,771.88 732.00,803.12 762.00,823.75 762.00,836.88 769.50,836.88 769.50,831.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Reedwatch road — 387 m</title></polyline>
+<polyline points="769.50,831.25 769.50,836.88 777.00,836.88 807.00,850.00 840.75,883.75 840.75,890.00 844.50,890.00 844.50,887.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Ferryman&#x27;s bank — 170 m</title></polyline>
+<polyline points="844.50,887.50 844.50,890.00 848.25,890.00 885.12,925.00 910.12,971.88 910.12,988.12 919.50,988.12 919.50,981.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Observatory causeway — 228 m</title></polyline>
+<polyline points="919.50,981.25 919.50,988.12 910.12,988.12 819.50,1025.00 732.00,968.75 707.00,887.50 762.00,836.88 769.50,836.88 769.50,831.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Island circuit — 626 m</title></polyline>
+<polyline points="443.25,685.00 443.25,680.00 450.75,673.75 419.50,662.50 394.50,731.25 350.75,775.00 302.00,817.50 302.00,830.62 294.50,830.62 294.50,825.00" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Old haul road — 438 m</title></polyline>
+<polyline points="294.50,825.00 294.50,830.62 287.00,830.62 250.75,850.00 217.00,883.75 217.00,890.00 213.25,890.00 213.25,887.50" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Mason&#x27;s approach — 183 m</title></polyline>
+<polyline points="213.25,887.50 213.25,890.00 209.50,890.00 182.00,931.25 160.12,971.88 160.12,988.12 150.75,988.12 150.75,981.25" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Archive road — 215 m</title></polyline>
+<polyline points="150.75,981.25 150.75,988.12 160.12,988.12 253.88,1015.62 335.12,959.38 357.00,887.50 302.00,830.62 294.50,830.62 294.50,825.00" fill="none" stroke="#8b7650" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><title>Southern terraces — 608 m</title></polyline>
+<polyline points="319.50,437.50 319.50,443.12 327.00,443.12 327.00,430.00 369.50,375.00 457.00,356.25 557.00,356.25 663.25,362.50 737.00,417.50 737.00,430.62 744.50,430.62 744.50,425.00" fill="none" stroke="#5b7970" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>North cross-basin road — 816 m</title></polyline>
+<polyline points="744.50,425.00 744.50,430.62 752.00,430.62 825.75,512.50 857.00,625.00 825.75,731.25 777.00,823.75 777.00,836.88 769.50,836.88 769.50,831.25" fill="none" stroke="#5b7970" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Eastern high road — 771 m</title></polyline>
+<polyline points="769.50,831.25 769.50,836.88 762.00,836.88 675.75,893.75 575.75,912.50 475.75,912.50 382.00,893.75 302.00,830.62 294.50,830.62 294.50,825.00" fill="none" stroke="#5b7970" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>South cross-basin road — 846 m</title></polyline>
+<polyline points="294.50,825.00 294.50,830.62 287.00,830.62 287.00,817.50 244.50,693.75 238.25,587.50 244.50,493.75 312.00,443.12 319.50,443.12 319.50,437.50" fill="none" stroke="#5b7970" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Western ridge road — 728 m</title></polyline>
+<text x="107.00" y="512.50" class="district" >ASH UPLANDS</text>
+<text x="763.25" y="531.25" class="district" >GLASSWASH</text>
+<text x="750.75" y="1050.00" class="district" >REED SEA</text>
+<text x="94.50" y="1006.25" class="district" >BASALT REACH</text>
+<text x="485.12" y="512.50" class="district" >RILL BASIN</text>
+<circle cx="527.0" cy="623.75" r="3" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<circle cx="533.25" cy="623.75" r="3" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<circle cx="537.0" cy="630.0" r="3" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<circle cx="534.5" cy="632.5" r="3" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<circle cx="470.75" cy="572.5" r="5" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<text x="480.75" y="564.50" class="number" >5</text>
+<circle cx="587.0" cy="556.25" r="5" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<text x="597.00" y="548.25" class="number" >6</text>
+<circle cx="587.0" cy="697.5" r="5" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<text x="597.00" y="689.50" class="number" >7</text>
+<circle cx="443.25" cy="685.0" r="5" fill="#665333" stroke="#eef2e9" stroke-width="1.5"/>
+<text x="453.25" y="677.00" class="number" >8</text>
+<path d="M312.5,443.5V435.5L319.5,428.5L326.5,435.5V443.5Z" fill="#b68b4b" stroke="#f5efdf" stroke-width="2"/>
+<text x="329.50" y="429.50" class="number" >9</text>
+<rect x="226.5" y="388.25" width="11" height="11" fill="#6e8261" stroke="#eef2e9" stroke-width="2"/>
+<text x="242.00" y="385.75" class="number" >10</text>
+<path d="M150.75,279.5L158.75,287.5L150.75,295.5L142.75,287.5Z" fill="#284e52" stroke="#eef2e9" stroke-width="2"/>
+<text x="160.75" y="279.50" class="number" >11</text>
+<path d="M737.5,431.0V423.0L744.5,416.0L751.5,423.0V431.0Z" fill="#b68b4b" stroke="#f5efdf" stroke-width="2"/>
+<text x="754.50" y="417.00" class="number" >12</text>
+<rect x="820.25" y="357.0" width="11" height="11" fill="#6e8261" stroke="#eef2e9" stroke-width="2"/>
+<text x="835.75" y="354.50" class="number" >13</text>
+<path d="M894.5,248.25L902.5,256.25L894.5,264.25L886.5,256.25Z" fill="#284e52" stroke="#eef2e9" stroke-width="2"/>
+<text x="904.50" y="248.25" class="number" >14</text>
+<path d="M762.5,837.25V829.25L769.5,822.25L776.5,829.25V837.25Z" fill="#b68b4b" stroke="#f5efdf" stroke-width="2"/>
+<text x="779.50" y="823.25" class="number" >15</text>
+<rect x="839.0" y="882.0" width="11" height="11" fill="#6e8261" stroke="#eef2e9" stroke-width="2"/>
+<text x="854.50" y="879.50" class="number" >16</text>
+<path d="M919.5,973.25L927.5,981.25L919.5,989.25L911.5,981.25Z" fill="#284e52" stroke="#eef2e9" stroke-width="2"/>
+<text x="929.50" y="973.25" class="number" >17</text>
+<path d="M287.5,831.0V823.0L294.5,816.0L301.5,823.0V831.0Z" fill="#b68b4b" stroke="#f5efdf" stroke-width="2"/>
+<text x="304.50" y="817.00" class="number" >18</text>
+<rect x="207.75" y="882.0" width="11" height="11" fill="#6e8261" stroke="#eef2e9" stroke-width="2"/>
+<text x="223.25" y="879.50" class="number" >19</text>
+<path d="M150.75,973.25L158.75,981.25L150.75,989.25L142.75,981.25Z" fill="#284e52" stroke="#eef2e9" stroke-width="2"/>
+<text x="160.75" y="973.25" class="number" >20</text>
+<path d="M522.0,629.75L447.0,713.75H357.0" stroke="#596c61" fill="none"/>
+<text x="359.00" y="707.75" class="label" >Witness Nine · 1–4</text>
+</g>
+<rect x="52" y="145" width="960" height="960" fill="none" stroke="#6f8075" stroke-width="2"/>
+<text x="967.00" y="183.00" class="label" >N</text>
+<path d="M974,192V224 M966,203L974,192L982,203" stroke="#233536" stroke-width="2" fill="none"/>
+<text x="52.00" y="1133.00" class="small" >−768 m</text>
+<text x="492.00" y="1133.00" class="small" >0 m</text>
+<text x="953.00" y="1133.00" class="small" >+768 m X</text>
+<path d="M83,1068H243.0 M83,1063V1073 M243.0,1063V1073" stroke="#233536" stroke-width="2"/>
+<text x="83.00" y="1056.00" class="small" >256 metres</text>
+<text x="1050.00" y="164.00" class="label" >FIELD REGISTER</text>
+<text x="1060.00" y="188.00" class="small" >No.</text>
+<text x="1093.00" y="188.00" class="small" >Site</text>
+<text x="1505.00" y="188.00" class="small" text-anchor="end">X / Z metres</text>
+<rect x="1049" y="202" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="218.00" class="body" >01</text>
+<text x="1093.00" y="218.00" class="body" >Witness Nine</text>
+<text x="1505.00" y="218.00" class="small" text-anchor="end">-8 / -2</text>
+<rect x="1049" y="232" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="248.00" class="body" >02</text>
+<text x="1093.00" y="248.00" class="body" >Sounding mast</text>
+<text x="1505.00" y="248.00" class="small" text-anchor="end">2 / -2</text>
+<rect x="1049" y="262" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="278.00" class="body" >03</text>
+<text x="1093.00" y="278.00" class="body" >Stranded cargo</text>
+<text x="1505.00" y="278.00" class="small" text-anchor="end">8 / 8</text>
+<rect x="1049" y="292" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="308.00" class="body" >04</text>
+<text x="1093.00" y="308.00" class="body" >Salt reed bed</text>
+<text x="1505.00" y="308.00" class="small" text-anchor="end">4 / 12</text>
+<rect x="1049" y="322" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="338.00" class="body" >05</text>
+<text x="1093.00" y="338.00" class="body" >Cairn Ridge</text>
+<text x="1505.00" y="338.00" class="small" text-anchor="end">-98 / -84</text>
+<rect x="1049" y="352" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="368.00" class="body" >06</text>
+<text x="1093.00" y="368.00" class="body" >North Relay</text>
+<text x="1505.00" y="368.00" class="small" text-anchor="end">88 / -110</text>
+<rect x="1049" y="382" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="398.00" class="body" >07</text>
+<text x="1093.00" y="398.00" class="body" >White Saltmarsh</text>
+<text x="1505.00" y="398.00" class="small" text-anchor="end">88 / 116</text>
+<rect x="1049" y="412" width="3" height="21" fill="#8d9d83"/>
+<text x="1060.00" y="428.00" class="body" >08</text>
+<text x="1093.00" y="428.00" class="body" >Old Quarry</text>
+<text x="1505.00" y="428.00" class="small" text-anchor="end">-142 / 96</text>
+<rect x="1049" y="442" width="3" height="21" fill="#a0ac91"/>
+<text x="1060.00" y="458.00" class="body" >09</text>
+<text x="1093.00" y="458.00" class="body" >Ashbound Refuge</text>
+<text x="1505.00" y="458.00" class="small" text-anchor="end">-340 / -300</text>
+<rect x="1049" y="472" width="3" height="21" fill="#a0ac91"/>
+<text x="1060.00" y="488.00" class="body" >10</text>
+<text x="1093.00" y="488.00" class="body" >Charcoal Portage</text>
+<text x="1505.00" y="488.00" class="small" text-anchor="end">-480 / -370</text>
+<rect x="1049" y="502" width="3" height="21" fill="#a0ac91"/>
+<text x="1060.00" y="518.00" class="body" >11</text>
+<text x="1093.00" y="518.00" class="body" >The Ash Crown</text>
+<text x="1505.00" y="518.00" class="small" text-anchor="end">-610 / -540</text>
+<rect x="1049" y="532" width="3" height="21" fill="#91b4b9"/>
+<text x="1060.00" y="548.00" class="body" >12</text>
+<text x="1093.00" y="548.00" class="body" >Glasswash House</text>
+<text x="1505.00" y="548.00" class="small" text-anchor="end">340 / -320</text>
+<rect x="1049" y="562" width="3" height="21" fill="#91b4b9"/>
+<text x="1060.00" y="578.00" class="body" >13</text>
+<text x="1093.00" y="578.00" class="body" >Mineral Sluice</text>
+<text x="1505.00" y="578.00" class="small" text-anchor="end">470 / -420</text>
+<rect x="1049" y="592" width="3" height="21" fill="#91b4b9"/>
+<text x="1060.00" y="608.00" class="body" >14</text>
+<text x="1093.00" y="608.00" class="body" >Glasswash Spire</text>
+<text x="1505.00" y="608.00" class="small" text-anchor="end">580 / -590</text>
+<rect x="1049" y="622" width="3" height="21" fill="#b3af7d"/>
+<text x="1060.00" y="638.00" class="body" >15</text>
+<text x="1093.00" y="638.00" class="body" >Reedwatch Shelter</text>
+<text x="1505.00" y="638.00" class="small" text-anchor="end">380 / 330</text>
+<rect x="1049" y="652" width="3" height="21" fill="#b3af7d"/>
+<text x="1060.00" y="668.00" class="body" >16</text>
+<text x="1093.00" y="668.00" class="body" >Ferryman&#x27;s Reserve</text>
+<text x="1505.00" y="668.00" class="small" text-anchor="end">500 / 420</text>
+<rect x="1049" y="682" width="3" height="21" fill="#b3af7d"/>
+<text x="1060.00" y="698.00" class="body" >17</text>
+<text x="1093.00" y="698.00" class="body" >Tidal Observatory</text>
+<text x="1505.00" y="698.00" class="small" text-anchor="end">620 / 570</text>
+<rect x="1049" y="712" width="3" height="21" fill="#af947e"/>
+<text x="1060.00" y="728.00" class="body" >18</text>
+<text x="1093.00" y="728.00" class="body" >Haul Road Refuge</text>
+<text x="1505.00" y="728.00" class="small" text-anchor="end">-380 / 320</text>
+<rect x="1049" y="742" width="3" height="21" fill="#af947e"/>
+<text x="1060.00" y="758.00" class="body" >19</text>
+<text x="1093.00" y="758.00" class="body" >Mason&#x27;s Store</text>
+<text x="1505.00" y="758.00" class="small" text-anchor="end">-510 / 420</text>
+<rect x="1049" y="772" width="3" height="21" fill="#af947e"/>
+<text x="1060.00" y="788.00" class="body" >20</text>
+<text x="1093.00" y="788.00" class="body" >Basalt Archive</text>
+<text x="1505.00" y="788.00" class="small" text-anchor="end">-610 / 570</text>
+<text x="1050.00" y="839.00" class="label" >WITNESS NINE DETAIL</text>
+<text x="1050.00" y="862.00" class="small" >1 refuge  ·  2 mast  ·  3 cargo  ·  4 reeds</text>
+<rect x="1060" y="880" width="230" height="200" fill="#dce3d1" stroke="#9ba894"/>
+<circle cx="1116.0" cy="942.0" r="5" fill="#665333"/>
+<text x="1125.00" y="936.00" class="number" >1</text>
+<circle cx="1186.0" cy="942.0" r="5" fill="#665333"/>
+<text x="1195.00" y="936.00" class="number" >2</text>
+<circle cx="1228.0" cy="1012.0" r="5" fill="#665333"/>
+<text x="1237.00" y="1006.00" class="number" >3</text>
+<circle cx="1200.0" cy="1040.0" r="5" fill="#665333"/>
+<text x="1209.00" y="1034.00" class="number" >4</text>
+<path d="M1116.0,942.0L1088.0,977.0L1144.0,998.0" stroke="#698c7c" stroke-width="2" fill="none"/>
+<circle cx="1144.0" cy="998.0" r="3" fill="#234f63"/>
+<text x="1316.00" y="903.00" class="label" >Route key</text>
+<text x="1316.00" y="933.00" class="small" >Amber: district approaches / circuits</text>
+<text x="1316.00" y="959.00" class="small" >Green: cross-basin connections</text>
+<text x="1316.00" y="985.00" class="small" >House: repairable waystation</text>
+<text x="1316.00" y="1011.00" class="small" >Square: finite provision reserve</text>
+<text x="1316.00" y="1037.00" class="small" >Diamond: required survey witness</text>
+<text x="1316.00" y="1063.00" class="small" >Old extent is retained terrain.</text>
+<text x="1050.00" y="1120.00" class="small" >Exact site and path coordinates; district colors are schematic.</text>
+<text x="1050.00" y="1144.00" class="small" >Design diagram, not a game screenshot or terrain elevation map.</text>
+</svg>

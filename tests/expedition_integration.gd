@@ -4,6 +4,7 @@ extends SceneTree
 const Store = preload("res://src/persistence/expedition_store.gd")
 const World = preload("res://src/content/expedition_world.gd")
 const Expedition = preload("res://src/simulation/expedition.gd")
+const Graphics = preload("res://src/presentation/graphics_quality.gd")
 var checks := 0
 var failures: Array[String] = []
 var game: Node3D
@@ -22,6 +23,7 @@ func _run() -> void:
 	game._controlled_test = true
 	await process_frame
 	_check(game.get_script().resource_path == "res://src/expedition_main.gd", "default scene opens real-time expedition")
+	await _verify_initial_atlas_layout()
 	var initial: Vector3 = game.simulation.position_m()
 	await _key(KEY_W, true)
 	for tick in range(20):
@@ -31,6 +33,7 @@ func _run() -> void:
 	_check(int(game.simulation.state.exploration.tick) == 20, "movement accumulates real-time ticks")
 	await _key(KEY_M, true)
 	_check(game.paused and game.hud.map_panel.visible, "M opens map and pauses")
+	await _verify_atlas_controls()
 	var paused_state: Dictionary = game.simulation.snapshot()
 	for tick in range(80): game._step()
 	_check(game.simulation.snapshot() == paused_state, "paused main blocks all authoritative steps")
@@ -57,6 +60,7 @@ func _run() -> void:
 	_check(game.simulation.snapshot() == saved, "application save/load restores active job and partial minute")
 	game._web_action("import", "{bad-json")
 	_check(game.simulation.snapshot() == saved, "invalid portable import preserves entire live expedition")
+	await _verify_graphics_controls()
 	await _key(KEY_X, true)
 	_check(game.simulation.state.exploration.job.is_empty(), "X cancels active job")
 	_check(int(game.simulation.state.player.inventory.water) == water - 1, "cancellation never refunds already-spent supply")
@@ -104,6 +108,7 @@ func _run() -> void:
 	_verify_focus_pause()
 	_verify_web_focus_lifecycle()
 	_verify_restored_clock_boundary()
+	await _verify_field_context()
 	await _key(KEY_B, true)
 	_check(game.hud.work_panel.visible and not game.paused, "site work remains a live-world panel")
 	var encoded: Dictionary = Store.encode(game.simulation.snapshot())
@@ -115,6 +120,273 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func _verify_graphics_controls() -> void:
+	## Exercise the public shortcut and the focused OptionButton through actual
+	## GUI key events while an already-spent drink job is unfinished. Headless
+	## checks validate settings and isolation; they do not measure GPU speed.
+	var before: Dictionary = game.simulation.snapshot()
+	var encoded_before: Dictionary = Store.encode(before)
+	var viewport: Viewport = game.get_viewport()
+	var viewport_size: Vector2 = viewport.get_visible_rect().size
+	var hud_size: Vector2 = game.hud.root.size
+	var before_metrics: Dictionary = game.view.metrics()
+	var sun_settings := [game.view.sun.shadow_enabled, game.view.sun.directional_shadow_max_distance,
+		game.view.sun.directional_shadow_mode, game.view.sun.shadow_bias, game.view.sun.shadow_normal_bias]
+	_check(game.view.graphics_quality == Graphics.QUALITY and viewport.scaling_3d_scale == 1.0
+		and viewport.scaling_3d_mode == Viewport.SCALING_3D_MODE_BILINEAR and viewport.msaa_3d == Viewport.MSAA_4X
+		and int(before_metrics.graphics.requested_shadow_size) == 4096 and not before_metrics.graphics.shadow_16_bits,
+		"new sessions preserve reference Quality: native 3D resolution, 4x MSAA, 4096 shadows and full depth precision")
+	await _key(KEY_W, true)
+	_check(game.held.has(KEY_W), "graphics shortcut fixture begins with real held movement input")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	await _key(KEY_W, false)
+	_check(game.paused and game.pause_kind == "pause" and game.hud.pause_panel.visible
+		and game.view.graphics_quality == Graphics.QUALITY and game.held.is_empty() and not game.looking,
+		"G from play opens graphics without changing Quality and clears held movement")
+	_check(game.simulation.snapshot() == before, "opening graphics preserves the entire midtask expedition")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	_check(game.view.graphics_quality == Graphics.BALANCED and game.hud.graphics_selector.selected == Graphics.BALANCED
+		and is_equal_approx(viewport.scaling_3d_scale, 0.75) and viewport.msaa_3d == Viewport.MSAA_2X
+		and int(game.view.metrics().graphics.requested_shadow_size) == 2048,
+		"paused G selects Balanced with 75 percent 3D resolution, 2x MSAA and 2048 shadows")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	_check(game.view.graphics_quality == Graphics.PERFORMANCE and game.hud.graphics_selector.selected == Graphics.PERFORMANCE
+		and is_equal_approx(viewport.scaling_3d_scale, 0.5) and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and int(game.view.metrics().graphics.requested_shadow_size) == 1024,
+		"paused G selects Performance with half-resolution 3D, no MSAA and 1024 shadows")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
+		and is_equal_approx(viewport.scaling_3d_scale, 0.25) and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and int(game.view.metrics().graphics.requested_shadow_size) == 512
+		and not game.view.metrics().graphics.shadow_16_bits,
+		"paused G selects Minimum with quarter-resolution 3D, no MSAA, 512 shadows and full depth precision")
+	_check(viewport.get_visible_rect().size == viewport_size and game.hud.root.size == hud_size
+		and "Interface text stays at full resolution" in game.hud.graphics_detail.text
+		and "This session only" in game.hud.graphics_detail.text,
+		"presets keep the interface resolution and communicate their session-only tradeoff")
+	var after_metrics: Dictionary = game.view.metrics()
+	var same_geometry := true
+	for key in ["resident_chunks", "scenery_chunks", "scenery_instances", "terrain_mesh_builds", "water_resource_builds", "horizon_tile_builds"]:
+		same_geometry = same_geometry and before_metrics[key] == after_metrics[key]
+	_check(same_geometry and sun_settings == [game.view.sun.shadow_enabled, game.view.sun.directional_shadow_max_distance,
+		game.view.sun.directional_shadow_mode, game.view.sun.shadow_bias, game.view.sun.shadow_normal_bias],
+		"graphics presets leave terrain, foliage, water residency and the established sun shadow geometry unchanged")
+	for tick in range(20): game._step()
+	var encoded_after: Dictionary = Store.encode(game.simulation.snapshot())
+	_check(game.paused and game.held.is_empty() and game.simulation.snapshot() == before
+		and encoded_before.ok and encoded_after.ok and encoded_before.text == encoded_after.text,
+		"all graphics changes remain paused and produce byte-identical saved expedition state")
+	game._set_graphics_quality(-1)
+	game._set_graphics_quality(4)
+	_check(game.view.graphics_quality == Graphics.MINIMUM and viewport.scaling_3d_scale == 0.25
+		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
+		and game.simulation.snapshot() == before, "invalid graphics selections leave presentation and the expedition intact")
+	game.hud.graphics_selector.grab_focus()
+	await _key(KEY_SPACE, true)
+	await _key(KEY_SPACE, false)
+	_check(game.hud.graphics_selector.get_popup().visible, "focused graphics selector opens its real GUI popup from the keyboard")
+	for selection in range(3):
+		await _key(KEY_UP, true)
+		await _key(KEY_UP, false)
+	await _key(KEY_ENTER, true)
+	await _key(KEY_ENTER, false)
+	_check(game.view.graphics_quality == Graphics.QUALITY and game.hud.graphics_selector.selected == Graphics.QUALITY
+		and viewport.scaling_3d_scale == 1.0 and viewport.msaa_3d == Viewport.MSAA_4X
+		and game.view.metrics().graphics == before_metrics.graphics,
+		"ordinary GUI arrows and Enter restore the exact reference Quality rendering settings")
+	_check(game.paused and game.held.is_empty() and game.simulation.snapshot() == before,
+		"keyboard graphics navigation cannot resume, latch travel or alter unfinished work")
+	game.hud.graphics_selector.grab_focus()
+	await _key(KEY_SPACE, true)
+	await _key(KEY_SPACE, false)
+	for selection in range(3):
+		await _key(KEY_DOWN, true)
+		await _key(KEY_DOWN, false)
+	await _key(KEY_ENTER, true)
+	await _key(KEY_ENTER, false)
+	var encoded_gui: Dictionary = Store.encode(game.simulation.snapshot())
+	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
+		and viewport.scaling_3d_scale == 0.25 and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
+		and game.simulation.snapshot() == before and encoded_gui.ok and encoded_gui.text == encoded_before.text,
+		"ordinary GUI arrows and Enter select Minimum without changing paused midtask state or saved bytes")
+	await _key(KEY_G, true)
+	await _key(KEY_G, false)
+	_check(game.view.graphics_quality == Graphics.QUALITY and game.hud.graphics_selector.selected == Graphics.QUALITY
+		and game.view.metrics().graphics == before_metrics.graphics and game.paused and game.held.is_empty()
+		and game.simulation.snapshot() == before,
+		"G cycles Minimum back to exact Quality defaults and leaves explicit resume required")
+	_check(viewport.get_visible_rect().encloses(game.hud.pause_panel.get_global_rect()),
+		"graphics controls remain inside the resolved pause panel viewport")
+	game._resume()
+	_check(not game.paused and game.held.is_empty() and game.simulation.snapshot() == before,
+		"explicit resume after graphics selection preserves every prior gameplay value")
+
+func _verify_initial_atlas_layout() -> void:
+	## Reproduce the native gallery's first-show sequence before the hidden
+	## catalog has received a container layout. Selection alone is insufficient.
+	var before: Dictionary = game.simulation.snapshot()
+	game._pause("map")
+	game.hud._select_chart_site("ash_waystation")
+	for frame in range(3): await process_frame
+	_check(_catalog_selection_visible("ash_waystation"),
+		"first map opening reveals the selected Ashbound row after layout, not only its marker and title")
+	_check(game.simulation.snapshot() == before, "deferred first-map layout cannot advance or mutate the expedition")
+	game._resume()
+
+func _catalog_selection_visible(id: String) -> bool:
+	var list: ItemList = game.hud.site_list
+	var index: int = game.hud._listed_sites.find(id)
+	if index < 0 or not list.is_visible_in_tree() or list.get_selected_items() != PackedInt32Array([index]): return false
+	var row: Rect2 = list.get_item_rect(index)
+	row.position -= Vector2(list.get_h_scroll_bar().value, list.get_v_scroll_bar().value)
+	return row.has_area() and Rect2(Vector2.ZERO, list.size).encloses(row) \
+		and list.get_item_at_position(row.get_center(), true) == index
+
+func _verify_atlas_controls() -> void:
+	## Mouse fixtures use control-local InputEvents at the chart's actual layout;
+	## keyboard fixtures traverse the application's input and Godot GUI dispatch.
+	## These are composition checks, not evidence of browser gesture acceptance.
+	var before: Dictionary = game.simulation.snapshot()
+	var hud: CanvasLayer = game.hud
+	var chart: Control = hud.map_view
+	_check(hud.site_list.item_count == World.SITES.size(), "atlas catalog exposes every authored destination")
+	hud._select_chart_site("glass_cache")
+	hud.site_filter.select(1)
+	hud.site_filter.item_selected.emit(1)
+	var selected: String = hud._selected_site
+	_check(hud._listed_sites.size() == 5 and selected in hud._listed_sites
+		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find(selected)])
+		and chart.selected_site == selected and hud.site_title.text == str(World.SITES[selected].name),
+		"changing catalog filter synchronizes selected row, title and chart instead of retaining a hidden destination")
+	for frame in range(2): await process_frame
+	_check(_catalog_selection_visible(selected), "rebuilt filtered catalog exposes the complete selected row")
+	var tracked := false
+	for button in hud.map_panel.find_children("*", "Button", true, false):
+		if button.text == "Track this destination":
+			button.pressed.emit()
+			tracked = true
+	var selected_point := Vector2(World.SITES[selected].position[0], World.SITES[selected].position[1])
+	_check(tracked and game.has_waypoint and game.waypoint.is_equal_approx(selected_point),
+		"Track button targets the visible filtered selection through the application signal")
+	hud._select_chart_site("glass_cache")
+	_check(hud.site_filter.selected == 0 and hud._selected_site == "glass_cache"
+		and hud.site_list.get_selected_items() == PackedInt32Array([hud._listed_sites.find("glass_cache")]),
+		"chart selection outside a filter opens the all-destinations catalog and shows that row")
+	for frame in range(2): await process_frame
+	_check(_catalog_selection_visible("glass_cache"), "chart selection outside the filter scrolls its restored catalog row fully into view")
+	hud._select_chart_site(hud._listed_sites[0])
+	hud.site_list.grab_focus()
+	await _key(KEY_DOWN, true)
+	await _key(KEY_DOWN, false)
+	_check(hud.site_list.get_selected_items() == PackedInt32Array([1])
+		and hud._selected_site == hud._listed_sites[1] and game.held.is_empty(),
+		"paused Down key navigates the focused catalog without latching player movement")
+	_check(chart.map_rect.size.x > 0.0 and chart.map_rect.size.y > 0.0,
+		"chart input uses a nonempty resolved layout")
+	if chart.map_rect.size.x > 0.0 and chart.map_rect.size.y > 0.0:
+		chart.reset_chart()
+		var anchor: Vector2 = chart.map_rect.position + chart.map_rect.size * Vector2(0.6, 0.4)
+		var anchor_world: Vector2 = chart._unproject(anchor)
+		_chart_button(chart, MOUSE_BUTTON_WHEEL_UP, true, anchor)
+		_check(is_equal_approx(chart.zoom, 1.25) and chart._unproject(anchor).is_equal_approx(anchor_world),
+			"atlas zoom keeps the terrain coordinate beneath the cursor")
+		for repeat in range(20): _chart_button(chart, MOUSE_BUTTON_WHEEL_UP, true, anchor)
+		_check(is_equal_approx(chart.zoom, 5.0), "atlas wheel zoom has a finite maximum")
+		_chart_button(chart, MOUSE_BUTTON_RIGHT, true, anchor)
+		var motion := InputEventMouseMotion.new()
+		motion.position = anchor
+		motion.relative = Vector2(100000.0, -100000.0)
+		motion.button_mask = MOUSE_BUTTON_MASK_RIGHT
+		chart._gui_input(motion)
+		var limit: float = World.BOUND * (1.0 - 1.0 / float(chart.zoom))
+		_check(chart.chart_center.is_equal_approx(Vector2(-limit, limit)),
+			"atlas drag clamps both axes to the authored map extent")
+		_chart_button(chart, MOUSE_BUTTON_RIGHT, false, anchor)
+		var settled: Vector2 = chart.chart_center
+		motion.relative = Vector2(24.0, 24.0)
+		motion.button_mask = 0
+		chart._gui_input(motion)
+		_check(chart.chart_center == settled and not chart._panning, "released right-drag cannot leave the atlas panning")
+		chart.reset_chart()
+		var camp: Vector2 = Vector2(World.SITES.ash_waystation.position[0], World.SITES.ash_waystation.position[1])
+		_chart_button(chart, MOUSE_BUTTON_LEFT, true, chart._project(camp))
+		_check(hud._selected_site == "ash_waystation" and game.waypoint.is_equal_approx(camp)
+			and chart.has_waypoint and chart.waypoint.is_equal_approx(camp),
+			"clicking a chart marker selects its record and emits the same precise waypoint to the application")
+		var country_point := Vector2(710.0, -690.0)
+		_chart_button(chart, MOUSE_BUTTON_LEFT, true, chart._project(country_point))
+		_check(game.waypoint.is_equal_approx(country_point), "an empty chart location sets a precise free waypoint")
+		for repeat in range(20): _chart_button(chart, MOUSE_BUTTON_WHEEL_DOWN, true, anchor)
+		_check(is_equal_approx(chart.zoom, 1.0) and chart.chart_center == Vector2.ZERO,
+			"zooming out stops at the full basin without exposing nonexistent terrain")
+	_check(game.simulation.snapshot() == before and game.paused,
+		"catalog, keyboard, zoom, drag and waypoint interactions preserve the entire paused simulation")
+
+func _chart_button(chart: Control, button: MouseButton, pressed: bool, point: Vector2) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	event.pressed = pressed
+	event.position = point
+	chart._gui_input(event)
+
+func _verify_field_context() -> void:
+	## This validated position/inventory fixture isolates UI composition. The
+	## separate expedition_journey suite establishes travel without teleporting.
+	var original: Dictionary = Store.encode(game.simulation.snapshot())
+	var fixture := Expedition.new()
+	fixture.new_game(81733)
+	fixture.state.exploration.x_mm = roundi(float(World.SITES.ash_waystation.position[0]) * 1000.0)
+	fixture.state.exploration.z_mm = roundi(float(World.SITES.ash_waystation.position[1]) * 1000.0)
+	fixture._project_cell()
+	fixture.state.exploration.discovered.append("ash_waystation")
+	fixture.state.player.inventory.scrap = 1
+	fixture.state.player.inventory.reed = 2
+	var encoded: Dictionary = Store.encode(fixture.snapshot())
+	_check(original.ok and encoded.ok, "field interface fixture and original expedition both pass the actual save boundary")
+	if not original.ok or not encoded.ok: return
+	_check(Store.restore_text(game.simulation, encoded.text).ok, "field interface fixture enters through validated restore")
+	game._after_restore()
+	game._resume()
+	await _key(KEY_B, true)
+	_check(not game.paused and game.hud.work_panel.visible
+		and game.hud.work_buttons.repair_camp.visible and not game.hud.work_buttons.repair_camp.disabled
+		and game.hud.work_buttons.rest.visible and game.hud.work_buttons.rest.disabled,
+		"unrepaired camp exposes repair and explains unavailable shelter work in a live panel")
+	var before: Dictionary = game.simulation.snapshot()
+	game._refresh_hud()
+	_check(game.simulation.snapshot() == before, "live contextual work quotes and objective projection are read-only")
+	game.hud.work_buttons.repair_camp.pressed.emit()
+	_check(not game.hud.work_panel.visible and game.simulation.state.exploration.job.get("site_id", "") == "ash_waystation",
+		"repair button starts the actual nearby asynchronous camp job through the composition root")
+	for tick in range(30 * 40): game._step()
+	await _key(KEY_B, true)
+	_check(game.simulation.state.fieldwork.camps.ash_waystation.repaired
+		and game.hud.work_buttons.repair_camp.disabled and not game.hud.work_buttons.rest.disabled
+		and not game.hud.work_buttons.draw_water.disabled,
+		"completed restoration immediately refreshes live rest and finite-cistern actions")
+	_check("1 / 9" in game.hud.objective_detail.text and "Ash Uplands" in game.hud.district_label.text,
+		"HUD progress and district use the authoritative completed camp and current position")
+	game._pause("map")
+	game.hud._select_chart_site("ash_waystation")
+	var description: String = game.hud.site_description.text
+	_check("Shelter, hearth and cistern ready" in description and "Original chart note:" in description
+		and description.find("Shelter, hearth and cistern ready") < description.find("Original chart note:"),
+		"restored camp description shows current functions before its clearly historical damaged-roof chart note")
+	_check(game.hud.map_view.fieldwork == game.simulation.state.fieldwork,
+		"atlas receives the actual top-level persistent fieldwork state")
+	game._pause("journal")
+	var first_label: String = str(game.simulation.exploration_objectives().rows[0].label)
+	_check(("✓  " + first_label) in game.hud.journal_text.text,
+		"paused journal marks the restored waystation's persistent objective complete")
+	_check(Store.restore_text(game.simulation, original.text).ok, "UI fixture restores the complete original expedition afterward")
+	game._after_restore()
+	game._resume()
 
 func _verify_focus_pause() -> void:
 	## Deliver the actual application/window notifications. The Web adapter uses

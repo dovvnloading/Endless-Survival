@@ -1,0 +1,2875 @@
+{
+  "scope": "Complete local headless validation of the Basin Circuit, public Minimum graphics fallback, and the current shader/camera inputs. This is an explicitly uncommitted working tree based on the revision below. Exact input hashes are preserved; no later source commit or remote CI result is claimed. Actual native driver compilation, rendered pixels and Minimum browser interactions require separate observed evidence.",
+  "base_revision": "ab1a55a92d184dfe92227c939a86071e4a2a8621",
+  "source_state": "uncommitted working tree",
+  "source_dirty": true,
+  "source_inputs_sha256": {
+    ".github/workflows/pages.yml": "49b00a9763d06176227c1db7ce8b52f3d8b02f1715ffb8db1034c72a5fafb598",
+    ".github/workflows/validate.yml": "5894cb5274db1c9e71338fb1edb3a5a0e7b98f28d75140d2a1b60478076e19b3",
+    "assets/ASSET_LICENSE.md": "e5815ae9bae1dc417de3d280d27c3de8e40a8e8db7973b62882d491220797f9b",
+    "assets/THIRD_PARTY.md": "a243e5daa1d3c9ae60d8cf552f7945704ea422a1251fbfd69c87379e9c7e0e3f",
+    "assets/default_bus_layout.tres": "31569041612c4e3160750873d10dc9cb16835ad3481e50c8067b3b70786afb0c",
+    "assets/fonts/NotoSerif-Regular.ttf": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+    "assets/fonts/NotoSerif-Regular.ttf.import": "3fe9fa83783ef732d43b36e881306c4c5a03d1380c3f584a0803eac3f69d946f",
+    "assets/fonts/OFL.txt": "e2e177a32561584d4fc13aaa3cd8e53758a12910f013fe9ca125419111722029",
+    "assets/icon.svg": "bab1a31c1f4a6895ceae2e7c7f21971cf1e570edf2275a19695d7249aecd86fa",
+    "assets/icon.svg.import": "417616113748ffaad9679abfe1ce6bc4159408d7a86ba51aa87c92100d0d43af",
+    "assets/manifest.json": "b7759d37741aa90ee6bb75b6efe81083d12e9c9f3ba0d6c06cc750a716ce361d",
+    "assets/models/cargo.glb": "60d0b02db72f8c1a57f25eca87744dcc773342f0ecc252b441aee6252d09f7d0",
+    "assets/models/cargo.glb.import": "3168c566b540865db6b294e352894ca874ac87f143e9de2a9d6ac3367afdcc9a",
+    "assets/models/dead_ash.glb": "bb5a74569fe027026df9ecff08c2b5027980416ca9abc857c946f1fc738a6700",
+    "assets/models/dead_ash.glb.import": "4a915efec87dd6c9227b3c1db4260fe321c58a176628edd0809722978b45d745",
+    "assets/models/gauge_house.glb": "8974d2d500383a84c3c138154d7366e1abae29a5dfcfbddc3bdeb1ec420207f6",
+    "assets/models/gauge_house.glb.import": "56ecaad729ebd6c02dfbd8171c82911575319c2ba7c973b5c1c78e5b282de53e",
+    "assets/models/grazer.glb": "576b7a4c51087535074d480ad558de4056a9c5b2b4e08ad755cc10d2eb2c50cb",
+    "assets/models/grazer.glb.import": "c602102dd584e68499a858417de35344f437ca50cef7064ea6d168dd7384c99a",
+    "assets/models/gutter_broken.glb": "6ea1656b092826b3f82448a894d70047d4e234e252cd50165a0252ac1d760d2a",
+    "assets/models/gutter_broken.glb.import": "6cb7e2b24746f3cca0f58319f554a4d84295b4a5aec98010d69e510bd9071d49",
+    "assets/models/gutter_repaired.glb": "1a8637492ac83f3e7c6262a371f5645710ee0732bdf3ecfa53f01643f5485d02",
+    "assets/models/gutter_repaired.glb.import": "47debf50580d8fd0f3bb77c3d25352eabdcd53afa32b9831b10153133da65d43",
+    "assets/models/reed_clump.glb": "4388e93ce7c79faebc1903beaa8e2c0f2ed50918bb3111e398a9c95b4547b901",
+    "assets/models/reed_clump.glb.import": "e27546e938cc73a39525b4e5147f7d048b77b3bea5fc10a24f752654b8cdcc74",
+    "assets/models/rock_01.glb": "336e2e3e9fd635ed9d97860fa4a9eb6050bfb7d64b03797f7953c052bda0cf26",
+    "assets/models/rock_01.glb.import": "ea099608bc90149e69ccba6ab538424e70c49953847aacdc66f6305772b83434",
+    "assets/models/rock_02.glb": "bdd2d48e1e168dca2d1192b80767fef2325d9ce19e13c774b1983a2f2ef40891",
+    "assets/models/rock_02.glb.import": "b62edea1b617d8eefaed868297fdc4555b49af62b93cf859fbb4739a1dbd6ced",
+    "assets/models/rock_03.glb": "d124df4898e27ecd188a1a13557a86c7aae03ef4e1a66561f371d23b7a0cd6fc",
+    "assets/models/rock_03.glb.import": "ee356ade3c3e94979cd18fc90cb1475b3cdc201b0856aa1391217b46dde44f98",
+    "assets/models/sounding_mast.glb": "2f215cfd43fb767b973ab0864e9214a027d6718fdd4f178254257bad231a5a83",
+    "assets/models/sounding_mast.glb.import": "a162d493fa36cfcf86b1408df34eb7183ca9b3d72d233ccdd3c3d200aeff5e4f",
+    "assets/models/surveyor.glb": "f7be3cc3d6d5177d2cddbb05b0b6bf98a91836fa016d1c66824a54b9dc06833e",
+    "assets/models/surveyor.glb.import": "606768c11999490035e8f8dc2233db8bf593d6079d5553023816bfeddc6e8aba",
+    "assets/models/watch_lantern.glb": "ebddd2d62c4f9188473c12917bdb190280b583ebb5c672418926cbbb0efd5881",
+    "assets/models/watch_lantern.glb.import": "e8811069d3f2fe46c020f6315f373a1c56bd230125e21a4b4567a8b52ca54f28",
+    "assets/textures/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/textures/basalt_lamination_albedo.png": "d66391fe2a7b6d8fee78a13a1d7371828f0037c238a9619a54117489edd73b4f",
+    "assets/textures/basalt_lamination_normal.png": "0dc1f9faf85e1566a6df5ea30704436c5dd7c14e9bb6729b531833f38ffdb783",
+    "assets/textures/basalt_lamination_roughness.png": "1675ecc237e86da84e0e02c504b84fe3a7ea148676ef6aebcf4e6558974ba178",
+    "assets/textures/chalk_limestone_albedo.png": "34d65cf37f99a4794112c4d89ed829483ad7fd89644e8d3adb438dcbbb0272d9",
+    "assets/textures/chalk_limestone_normal.png": "742e1b6c79751d70b60d6af4affefa5e0862af033680f55baa8e79b6796eb4dd",
+    "assets/textures/chalk_limestone_roughness.png": "d3b571ff0353564cc9a9be775f3d9d051ffda389722005937d4690a45e88b63b",
+    "assets/textures/oxidized_iron_albedo.png": "7491b87d1f8c1179a8ee27dce4a667b35f862b8931e0d4e8b4256a738fd1b9ed",
+    "assets/textures/oxidized_iron_normal.png": "3375275456e47a07bd9da4514aa96c6073fdf69688784fe19a93dfbc9873c0a8",
+    "assets/textures/oxidized_iron_roughness.png": "953f045b4146b55b3de11f58ef6e2bc69ea5bbe7842e9a4e729bef60cca18063",
+    "assets/textures/split_heartwood_albedo.png": "7f687329eaca5cd1065c22f81e7a85bfc00cb390368f57901bf88290c441bb87",
+    "assets/textures/split_heartwood_normal.png": "1846a7b02b0f19fde1db25a098c6c4f66b0a340d2c298cf0e79ad0ea5acfb5e5",
+    "assets/textures/split_heartwood_roughness.png": "5daf777935606275ebf2c0cefaf54697ce30a9133b3add3e282f5b8c3588d840",
+    "assets/textures/tanned_leather_albedo.png": "b75fa6a9c3f44ed24fdd5c104292ac3f2cf445d1b0a20f027364e3079ee27a44",
+    "assets/textures/tanned_leather_normal.png": "2aec13b8f4268f934982d303046addd2e090c9cb442e444dba7d81c5a00ca512",
+    "assets/textures/tanned_leather_roughness.png": "332ff33af6cba4c1f68a827ac426c4af7b9b0b98dd89e47a26d99c1d14b4b615",
+    "assets/textures/waterlogged_ash_albedo.png": "b908f21c61ca7b424c539234171b044f9e7e0a2dae5995777afec4274262995c",
+    "assets/textures/waterlogged_ash_normal.png": "2abcf223343eee686f20544c7d56882d76129d8b2f987dce14868e5fd094b05c",
+    "assets/textures/waterlogged_ash_roughness.png": "483ae6fe3c5a16dcc63e3fc56f5936f24d39c0cf2a0cf8aff1f4c97677730f09",
+    "assets/textures/waxed_canvas_albedo.png": "39b0a5dd0ababc18187a835b2fe42f45fc227432cbf7684d0bf26837d402c0f9",
+    "assets/textures/waxed_canvas_normal.png": "22b1e26508d88baccea63f83abe2012f047d0c79dca7e633c1150cbee7133433",
+    "assets/textures/waxed_canvas_roughness.png": "16f8112e72edbe296fd48fb9e52748e22aa8df317fb362ab26f528e076f6b43c",
+    "assets/textures/weathered_zinc_albedo.png": "602174649592393f57d9f84100a1877212b917b03642825baa476da2bdd84dd2",
+    "assets/textures/weathered_zinc_normal.png": "d927e3c6ab6d337dd7c0ce721f10bae376588cdfb62209cd9c2910c1e83f8888",
+    "assets/textures/weathered_zinc_roughness.png": "08f5b3973746f6732edc706b71d3f8e26ad0302b867d1446d1331fd093a91471",
+    "export_presets.cfg": "9f2ddd9419747c85b30b1f107d260d753eab4c5f7b2f7b9c2e7fa917a185979e",
+    "project.godot": "4d488b74192ab2e08812f61a6559ba5c76b5ce24d7dc5313bc30743ab99099c3",
+    "scenes/legacy_benchmark.tscn": "a69807556330bbcdfc29eac1785298a702b978a32dde023ab98307f4894d6440",
+    "scenes/main.tscn": "c1111d40b02c30dd9e4f21f6a00aa4c65aa5f6698e7c31359ba0d9b0092aa6f6",
+    "src/application/fixed_step_clock.gd": "9d5c1abaae3a49d823f3c1e5cfcb589be5c3cbe1e10dfa794a463554de153893",
+    "src/application/fixed_step_clock.gd.uid": "45c096b5e8b4a31155237d65d99d8aaa65dd16d4744adad1dd5c01932d09abf0",
+    "src/content/expedition_atlas.gd": "987f54844e5ced3b932f33c59a88ae48d974d2168d5afc6025e2946d3f412b64",
+    "src/content/expedition_atlas.gd.uid": "49f2101b6394043c510091175d4794b6a71930dc8eab26ec30d01aa627802d27",
+    "src/content/expedition_world.gd": "3bc067de62c90d4bf2d2232388c383ba67afad889ffe623560c69b8d1ac305c2",
+    "src/content/expedition_world.gd.uid": "616b76c5a8fe1f77666e55c901a56ee5311981b297b0720b0db98678ac4d5a97",
+    "src/content/expedition_world_v1.gd": "4e0505d4bd87df2745246dcf62cb7b51d5a67ce3038d878333ff683b910bb74e",
+    "src/content/expedition_world_v1.gd.uid": "24f2d5633f444d11a4ead7aa802f94a96350e4fb819fa975cc9acc0af2eb2b2e",
+    "src/content/world_definition.gd": "b8bd44c346f4a0b6452c966f4cd250d069834192c6ae41ad201a6354168801a5",
+    "src/content/world_definition.gd.uid": "a870027dd95c774e021b0d9182a4040c61d726f1cbcd4cff41a3330a7fe450d4",
+    "src/expedition_main.gd": "3e48dc5cb125da61f08f2bcc283946dd60c9e5ab9d38eaeda6a7ad9494594c3d",
+    "src/expedition_main.gd.uid": "cb6729606b42816d0c2c467b1e790d91e0d06b12d9d82d4e4036d7ae25fb16e8",
+    "src/main.gd": "596dbd12c994e8207066600cc7bf5bf502cd8a491b246692e36dbd0985c274aa",
+    "src/main.gd.uid": "160268257f33f54f7ccc567007c34edba2a654deb3d8597bebbf6e64a3ae9171",
+    "src/persistence/expedition_store.gd": "b9ea459da64ac25c14c0a0cbe0d2d3af6b840ce6f35bd2eb1a23caeb53eff4ab",
+    "src/persistence/expedition_store.gd.uid": "81c3a6a9642e39d44a86b1fed37ba036a20e579c2e968af4ac0d43b8bf714758",
+    "src/persistence/save_store.gd": "78e3f903999a828d20e6adf15e1da8cad96d619dcaa06e8a34fe324303d99937",
+    "src/persistence/save_store.gd.uid": "5c20e4f4544be635a55890d3ccacfa77a8e3e84dcf2e76c84d922149e3cc8c69",
+    "src/presentation/audio_controller.gd": "a1653af549c44b260a1feaba255e5b9d02ef451c2801103f2c71f4d81cb56fb1",
+    "src/presentation/audio_controller.gd.uid": "bf90241524871eb56436b8d5bfedc6ef7529c4d0b6381aa69bbbd807c4ec7e69",
+    "src/presentation/expedition_camera.gd": "b338518d928e81c1c1c752cd66bdbe01f0e4da97a75278185849f2499d6d6fe5",
+    "src/presentation/expedition_camera.gd.uid": "250744a41bbc5aa76d67f914327ae42a6b7238941399353dfea2a5e7038ba697",
+    "src/presentation/expedition_hud.gd": "2fcd18208f29429e7c2e4aaa31f854d6a70ce1c3504c9a609b0651fcaf1e0f23",
+    "src/presentation/expedition_hud.gd.uid": "fc26ac9f53f6682c5e8cd810e0891876da7aa3573a882554f8cfab7d7c6f6ec2",
+    "src/presentation/expedition_landmarks.gd": "ed889a0af087db1da7c354096144739d94972d7cfaef844e13860326b2cef578",
+    "src/presentation/expedition_landmarks.gd.uid": "0079b6f4a69c49bf613aa171f985f54ae07c95d455630f3a9b2dec27e51f1c35",
+    "src/presentation/expedition_terrain.gd": "0c9dfb4789fb342994d4b89dc888ee98ef05d0ed0c425487254fe8f72b961fe0",
+    "src/presentation/expedition_terrain.gd.uid": "907e74e67fc6daccf2a53ac5a5b26c6eb2c87fea8a40ee9869e410e202dfe2bb",
+    "src/presentation/expedition_view.gd": "c76d44be18f853dc2cd59868a7e6ce88a42c117eece69765a31e6b5d6744eb1e",
+    "src/presentation/expedition_view.gd.uid": "ff92ee51643f55510f933233c181c6b9494bffe290f4d5d1ef850ce41613d50e",
+    "src/presentation/field_map.gd": "4c4d50e99817bb1029d2423cefd8b21b7ba89975ef785a1190c33645f7f9a378",
+    "src/presentation/field_map.gd.uid": "330d6fc783c58449af605d3eed0b0ba1b981c191af22666c596c0fee64414c37",
+    "src/presentation/graphics_quality.gd": "66c694113751444eecea05f45126c00fd8789797dc2d349997ae0387b33dd23a",
+    "src/presentation/graphics_quality.gd.uid": "f0097bddddcd4f27f11214be509586994341c5f875419fdaf8c4c2b305501095",
+    "src/presentation/hud.gd": "5559e29585e188047c097e4f9b01a06e80cf9f50710d689883dba571d00252cd",
+    "src/presentation/hud.gd.uid": "a0fff6d03fd7502b49d314d901ac901deaf5640496717234ca031e0c4bea6e71",
+    "src/presentation/orbit_camera.gd": "1cfec702e62fd5d296a983115dd3d8262670af41943dbb2d45c61a49290e5466",
+    "src/presentation/orbit_camera.gd.uid": "52891f6a1b94cabc98bfbbb0fff6c9b49d732da8a89a8df5f75d21c7c25415d2",
+    "src/presentation/shaders/brine.gdshader": "47ab1813d0dd23c54b46ad5dc0344e27c4c29a415d6773fa33d839aafcf95cec",
+    "src/presentation/shaders/brine.gdshader.uid": "ed93b8e6decaf4320afeaec4d48ec46ce7610da47e1dd7ce12ea6eb5cb1fcd99",
+    "src/presentation/shaders/cliff.gdshader": "de01180a258084dc60ffc11aea461973aa3fa97c59ec95388072a7ef946f0ef3",
+    "src/presentation/shaders/cliff.gdshader.uid": "2ea5278a692cc8478c4687994e266f8124fd47ff11f00140ca39ff4576832de2",
+    "src/presentation/shaders/expedition_brine.gdshader": "4b2ef920609e75cc35bec30a37c9eb2aaaf536b5ba13d2c47dde5dc84c2dfe32",
+    "src/presentation/shaders/expedition_brine.gdshader.uid": "bb68714178bc2cea47256eccb3039150c150c90482dae4cc87f4551b590d5ff6",
+    "src/presentation/shaders/expedition_grass.gdshader": "2a0103e555c149a62f8a941c41565c4a0897554a175ed69d06ed9ab1eec8de19",
+    "src/presentation/shaders/expedition_grass.gdshader.uid": "e4baec0bcf85c3cf68e33ace78c8a10d31689be7d4fc5ed650b01b503b5bbf9e",
+    "src/presentation/shaders/expedition_ground.gdshader": "f53a9c9f1df0a085bafa3b7846f391bf2d7bd455f3859d116af251b5127f2441",
+    "src/presentation/shaders/expedition_ground.gdshader.uid": "39fc22d3788dc091789908e8fec1ab8074b2a2f94dd5b678d1dbceef4d4ee003",
+    "src/presentation/shaders/expedition_rain.gdshader": "25a68712c8672d26a94fa4f39a94439eeef70f1c4d65e36b01415ad2276b7407",
+    "src/presentation/shaders/expedition_rain.gdshader.uid": "25f8d56c066860a87f53fce4fb4e5a93ba8fd287af5a48265e9f057258d33c82",
+    "src/presentation/shaders/expedition_sky.gdshader": "c9592bd734dbaeba5d8922b1f0bb22777e0cb2594617285eaf801636ac0d05ff",
+    "src/presentation/shaders/expedition_sky.gdshader.uid": "0880bfbe9e318b529dee7aa9ebe7e61094de7267c0c0669b75e7ee183ee9349a",
+    "src/presentation/shaders/ground.gdshader": "5a365ee3c93bc966b1f6ce02a013215b9926d00b9c068e1e9e326781d55977da",
+    "src/presentation/shaders/ground.gdshader.uid": "439c915119748fe48d220031049c0db7ad58fd54e87d773b5cb6bb01ad720a21",
+    "src/presentation/shaders/rain.gdshader": "943d8046767015e283a85568c40bdc256665fe1f8e223949ccbb3ccf97ab24a9",
+    "src/presentation/shaders/rain.gdshader.uid": "f7472ccaff662b99feefda427deae7795ab526ab23a63b85d8e2052a2cc6eadb",
+    "src/presentation/terrain_view.gd": "be7560d310e432d0c6d80ddfcb67e1c44a6eee4e9fc5e72beaef62633d47b6ce",
+    "src/presentation/terrain_view.gd.uid": "d5317a6aac46e6229e69a1dc47cbbdd28cf92d0644d968a4418df5d879c1720f",
+    "src/presentation/web_bridge.gd": "fcc0c32baf511ccddc8541600d1e6661a15b8f3230aecd152864e1bc60dc8bcb",
+    "src/presentation/web_bridge.gd.uid": "74110a0290c3b063bd7ac557d98a684f633416c9976eb014e94917fa3ca95514",
+    "src/presentation/world_view.gd": "d9ed6b528166cfe82393d8ea1981d43b7a6836832fb1c8b5bab09810b78efdd2",
+    "src/presentation/world_view.gd.uid": "65b377ddc067b8c1bb7d1e2f62828b84bf4f4d89d51f73b64d55329314172ff0",
+    "src/simulation/expedition.gd": "064b452af5669559da7168a3647f7f528fbbafd2a61c0c8a2f87593677f7f5ad",
+    "src/simulation/expedition.gd.uid": "9bfcd254dadee6d317565585df7b1156853a24c37c75e83e5387ce1f35feb5e5",
+    "src/simulation/fieldwork.gd": "192cee296bfb0d832a0598c22b14e051f9b161aca6367b50348638578d96a8e5",
+    "src/simulation/fieldwork.gd.uid": "aef01bad2e9766a1661005f24e8359b12e03b85bf3922afae1c406533a0b8984",
+    "src/simulation/pathfinder.gd": "afc70c83926402374bdae02fdd2b3244c550ecd0356fd7f5c4fbbfe67f0c8745",
+    "src/simulation/pathfinder.gd.uid": "5d4d9e26192118463ebee685956127d11b015a10f0c05549daaa335ff3c541f9",
+    "src/simulation/provisioning.gd": "ea0dc1c48f6c75dab50f993168e6a4c896db1eb3c44122773069378ee8f87969",
+    "src/simulation/provisioning.gd.uid": "7e4677c286142492d25db89f315aa1a86a4ee0988cad6b22f7882dd018d282cf",
+    "src/simulation/simulation.gd": "69fffdcfe5461884c9a3720df40759d3856791c4ba3d5174c5af9a7b8d3de6f4",
+    "src/simulation/simulation.gd.uid": "a508c556d2f5c8aedf5cc5d883e96e0e496109c5c1a37fea7ce4118ca07c14dc",
+    "src/simulation/weather.gd": "d0d58d951985d54f4d24d8539d8d8266bcca94c2ddf8fb890565e8372579fc2e",
+    "src/simulation/weather.gd.uid": "8cb20e43fc0d134f0282a57d9b2a99477c8e45bf615e8fe440507c0630ce5b53",
+    "tests/benchmark.gd": "03fe309b6a77f4a6427b9c12a362e7a208c242f1ba6290267784cf2639877ba0",
+    "tests/benchmark.gd.uid": "f55371bacac53fd9db889199e4c56f1d4282e6c6129e9b94c29c50ebe52fdf25",
+    "tests/expedition_atlas_render.gd": "c3b9dcc457164ef8166679edcf0d091d55346a10b1a9386e9c6f5f4484fae74d",
+    "tests/expedition_atlas_render.gd.uid": "ec6d607f23c68d76118ef5f1cdcc66a790379f89332f5d45c89d286114d7dcc7",
+    "tests/expedition_atlas_tests.gd": "884cb0725cb509a36d05e9860a9d97b7ac9a15d4cfa581c83073c975132cd525",
+    "tests/expedition_atlas_tests.gd.uid": "dda6a35367ca3fbf4849b5b2bd16d063d4a1637599cf78675d97bf04d827abe4",
+    "tests/expedition_camera_volume_tests.gd": "a92bec4b8ae86966f5de8d2164c1ee577f3a90c75a840691a877b557495cb168",
+    "tests/expedition_camera_volume_tests.gd.uid": "0d8cd328706b0516e1e47f5adc9218450cae19d3c1c4772ab9bff3282a607494",
+    "tests/expedition_clock_tests.gd": "29aee7a0cfc7adadf3b80a186873387fe05e8d9546b34ec318b5f25e546ffa5c",
+    "tests/expedition_clock_tests.gd.uid": "48310c926404b9261d620bf2aa06900b58d25196c1cf94905bfb9aa3d55f988d",
+    "tests/expedition_environment_tests.gd": "b41430868fcb291ce5ab8b3e4c95b304911cd132ce189f26e992467edfef5af0",
+    "tests/expedition_environment_tests.gd.uid": "f76ec5b0c3cb19b781b9fbe81a1f6ab85b596c484bbc3e43fd6be42c2524f094",
+    "tests/expedition_fieldwork_tests.gd": "5b82898063e5d6aceb17ad6876cf485e9fe1c7a458abcef543288b933b2ad678",
+    "tests/expedition_fieldwork_tests.gd.uid": "cdd5961de06e6c12b1bf81651681f781b4d21fd72ff22bc3755ab4a298b3607b",
+    "tests/expedition_integration.gd": "8238a21f6450aa9e3fbd10bf1c67274decbc7eab6b00a665334cf24841cd045e",
+    "tests/expedition_integration.gd.uid": "ccd82076a5ffde134c846fbd32650d143d51f6be3a2781ef26fac1d8ce544fd2",
+    "tests/expedition_journey.gd": "14e6b458baf0e1f9c1910d37f0b19c4fc219276af53135df3b7c06a660c4783d",
+    "tests/expedition_journey.gd.uid": "dc240b4b9e162cf6ac4b82d4c07ccbcc0683f5b1a84943f8b79b2f8bdec15a16",
+    "tests/expedition_render.gd": "666c46b7252e014badb53fc33c7b1a909fdae987695c238e87d9f5dba9e105e5",
+    "tests/expedition_render.gd.uid": "852a70de96f0104ac17aa154cb646814266cb12c86f390e160f7958b22f29b10",
+    "tests/expedition_scenery_tests.gd": "86540bdeda3c17da82bd06b6c2fdc11179359a91edfb7cc7e461a391b964120a",
+    "tests/expedition_scenery_tests.gd.uid": "28aa9f3b04ae7497c8cc3eefaa47c49cf0bb9ca599b0060841aa9e7034dacc80",
+    "tests/expedition_shadow_diagnostic.gd": "6376b506dd9bb2dace9e617b0deb91d3c45bb0bffc99669adf6bdc1abc62407d",
+    "tests/expedition_shadow_diagnostic.gd.uid": "7865db19d04b6c97b97c951a90b17b4bf755eb29f474c095938abdf737e085d3",
+    "tests/expedition_terrain_seam_tests.gd": "61d7503a50ec0e2ac0e30856f765d8d0613436f21410762a49614ebd2d3ec1b0",
+    "tests/expedition_terrain_seam_tests.gd.uid": "f66dd57f9e1ccf7f545b7abd905fead19d2c3b8f209f37ff3fa9e3246f68296d",
+    "tests/expedition_tests.gd": "b26db64016bbe621ee5d0cc266d1f54a7af57ddb7989f73e7a26def29645b891",
+    "tests/expedition_tests.gd.uid": "83dbefcea6c81a19b9d3f4e98aea006f256560661ac216fadc1261c9607b0224",
+    "tests/first_week.gd": "c5580b06a4998f26fc13bf6235ae2ee08a277bf54b5d7a6b35b1ef25406caae1",
+    "tests/first_week.gd.uid": "18a74d1bb57027d7f0e789f64db763360e598564dff0d9e64ade93f6c4c32989",
+    "tests/fixtures/schema1_content_v2.json": "037ba4ad5d468381f91985b1cd9dd023768308a9f2378718610170d36d4b1bb0",
+    "tests/fixtures/schema3_mid_cook.json": "18aa5adc401788c11866773456d80f2d03d337bff405778e6e5d4c2e7fd23b68",
+    "tests/fixtures/schema3_mid_drink.json": "35340f2344ed9ee88a76c43d4140e822fb63205c13137bfa017bf49c10707ad4",
+    "tests/test_runner.gd": "756aa2b5b7dd16327526c4e822d6f808ea9b529bbac4fa13212844bfae5bc717",
+    "tests/test_runner.gd.uid": "b9056f7472b7b761220095b772fb5617691ad1913382ac9f218adce22d98a627",
+    "tools/bootstrap.py": "8fa2aa9ef4e39b34a61fbf304e2e42459523962f60b3b6288ef6d643b14ff730",
+    "tools/export_web.py": "11b99c2bb02e5fc4392ce2ec7235865d96639a4e3028293610ad5ca6d2babf60",
+    "tools/generate_assets.py": "8c4f4240f2dafa8985469b27789836fcb1248f8b6daa3b650d443d6c8707d108",
+    "tools/play.py": "e5d95cf13a1a97904cd867ad1572e0f9f10f3a7b8ca578cb342770b9333e7b14",
+    "tools/plot_expanded_basin.py": "3ad945bead1f1e41ff36c9c943ddd9d9139c5999b0276760f4137b946d178466",
+    "tools/render_atlas.py": "c0b44a2fcfa9748b076fc885e233f8f18b00ab5d2e8478a610fb8ae25cb22ab8",
+    "tools/render_expedition.py": "a79ee25b0aeb0bef5a5540c00187c20239ca4ce30fe266de906b4220c79b4487",
+    "tools/render_shadow_diagnostic.py": "9e066ef2de4f9de8dd55312f227ddc3f39d86e40131dd4941fcc0278b96a8e30",
+    "tools/render_smoke.py": "32793bf676031f5dc2c3452422ce240c020fba1f76e0803d3f35226ee1eb15c1",
+    "tools/test_expedition_browser.py": "8e9ab17c018fac2470d872adbd5c6994ec820696ab6712162ef709fb0f4f1782",
+    "tools/validate.py": "fa7af94ac575c64a8c3f6c8648405c0bfc39db30496f0b874a298cfece892a4c",
+    "web/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "web/favicon.svg": "bab1a31c1f4a6895ceae2e7c7f21971cf1e570edf2275a19695d7249aecd86fa",
+    "web/shell.html": "b3ed9adb3d55da0c1a248b6f8d4a9c9a63fc9a24f082ec6aa55388c13611032d",
+    "web/site.css": "05c4a489fd5ed931e73be945d3f0f7f73bc75687e644bb9f2c23e1d087dc27e3",
+    "web/site.js": "65de95f5426bb59ba90e4997469fffe3d4399a0220eb190843a25598bd2aed5f"
+  },
+  "source_inputs_unchanged_during_validation": true,
+  "changed_inputs_during_validation": [],
+  "run": {
+    "command": [
+      "python3",
+      "tools/validate.py"
+    ],
+    "started_at_utc": "2026-12-08T23:13:51.644762+00:00",
+    "completed_at_utc": "2026-12-08T23:17:35.099957+00:00",
+    "elapsed_seconds": 223.454,
+    "exit_code": 0,
+    "full_log": "reports/local/minimum-full-validation.log",
+    "full_log_bytes": 6498,
+    "full_log_sha256": "e4c8fbfc92427812dc6cdf31a881b2c9dac70bd1adffd97c40d236bd4ef4d078",
+    "hashed_inputs": 191
+  },
+  "source_report_provenance": {
+    "reports/local/validation.json": {
+      "bytes": 10305,
+      "sha256": "8c7326c412819992394d31219a3c43a49828e9ae54d9ccb4faf8bd96bfe6bc6a"
+    },
+    "reports/local/expedition-journey.json": {
+      "bytes": 6175,
+      "sha256": "5ef60546a999ad6af4a73b2c95e485d89dbf1d40eb5131585d153f231e9c4c91"
+    },
+    "reports/local/expedition-atlas.json": {
+      "bytes": 35767,
+      "sha256": "946d4914d29c6d64386bb0651bad657066bcb81d00b6a0cb154804beddc102ab"
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "visual_approval": false,
+    "gpu_performance_measured": false,
+    "native_executable_export_tested": false,
+    "mode": "full",
+    "assets": {
+      "models": 13,
+      "textures": 24,
+      "total_bytes": 39354899,
+      "total_triangles": 80078,
+      "verified_importer_textures": 0,
+      "visual_approval": false,
+      "assets": [
+        {
+          "id": "gauge_house",
+          "quality_status": "benchmark-provisional",
+          "triangles": 46700,
+          "exported_vertices": 90412,
+          "materials": [
+            "chalk_limestone",
+            "instrument_ivory",
+            "oxide_red",
+            "oxidized_iron",
+            "split_heartwood",
+            "tar_and_recesses",
+            "waterlogged_ash",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            -3.39768337217414,
+            -0.01239989697933197,
+            -3.6200003116637647
+          ],
+          "bounds_max_m": [
+            3.428997520402331,
+            4.545000076293945,
+            2.375000293067682
+          ]
+        },
+        {
+          "id": "gutter_broken",
+          "quality_status": "benchmark-provisional",
+          "triangles": 108,
+          "exported_vertices": 153,
+          "materials": [
+            "oxidized_iron",
+            "tar_and_recesses",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            2.0486395359039307,
+            2.067159652709961,
+            -2.7468085289001465
+          ],
+          "bounds_max_m": [
+            2.462128162384033,
+            2.3939733505249023,
+            -2.3830437660217285
+          ]
+        },
+        {
+          "id": "gutter_repaired",
+          "quality_status": "benchmark-provisional",
+          "triangles": 816,
+          "exported_vertices": 812,
+          "materials": [
+            "oxidized_iron",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            2.115000009536743,
+            2.043142795562744,
+            -2.5143861770629883
+          ],
+          "bounds_max_m": [
+            2.247499942779541,
+            2.365000009536743,
+            -2.375
+          ]
+        },
+        {
+          "id": "sounding_mast",
+          "quality_status": "benchmark-provisional",
+          "triangles": 12516,
+          "exported_vertices": 19760,
+          "materials": [
+            "chalk_limestone",
+            "instrument_ivory",
+            "oxide_red",
+            "oxidized_iron",
+            "tar_and_recesses",
+            "waterlogged_ash"
+          ],
+          "bounds_min_m": [
+            -0.9600000381469727,
+            0.0,
+            -0.9600000381469727
+          ],
+          "bounds_max_m": [
+            0.9600000381469727,
+            4.159999847412109,
+            0.9600000381469727
+          ]
+        },
+        {
+          "id": "cargo",
+          "quality_status": "benchmark-provisional",
+          "triangles": 2964,
+          "exported_vertices": 5867,
+          "materials": [
+            "instrument_ivory",
+            "oxidized_iron",
+            "split_heartwood",
+            "tanned_leather",
+            "waterlogged_ash",
+            "waxed_canvas"
+          ],
+          "bounds_min_m": [
+            -0.6450002625502613,
+            0.015774824716306757,
+            -1.8438102148638729
+          ],
+          "bounds_max_m": [
+            0.6000002628353568,
+            1.1090002434162969,
+            1.0500001510425137
+          ]
+        },
+        {
+          "id": "rock_01",
+          "quality_status": "benchmark-provisional",
+          "triangles": 400,
+          "exported_vertices": 790,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -1.3986496925354004,
+            -0.030556024983525276,
+            -1.0665102005004883
+          ],
+          "bounds_max_m": [
+            1.5322186946868896,
+            1.3824654817581177,
+            1.124758243560791
+          ]
+        },
+        {
+          "id": "rock_02",
+          "quality_status": "benchmark-provisional",
+          "triangles": 378,
+          "exported_vertices": 746,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -1.990809440612793,
+            -0.03469129279255867,
+            -1.2526934146881104
+          ],
+          "bounds_max_m": [
+            2.2498583793640137,
+            1.7140212059020996,
+            1.2979320287704468
+          ]
+        },
+        {
+          "id": "rock_03",
+          "quality_status": "benchmark-provisional",
+          "triangles": 388,
+          "exported_vertices": 766,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -0.9962211847305298,
+            -0.023964356631040573,
+            -0.6840057969093323
+          ],
+          "bounds_max_m": [
+            1.0064857006072998,
+            0.6295822858810425,
+            0.7619673013687134
+          ]
+        },
+        {
+          "id": "reed_clump",
+          "quality_status": "benchmark-provisional",
+          "triangles": 772,
+          "exported_vertices": 907,
+          "materials": [
+            "split_heartwood",
+            "winter_reed"
+          ],
+          "bounds_min_m": [
+            -0.3798910975456238,
+            -0.0008203827310353518,
+            -0.4030158221721649
+          ],
+          "bounds_max_m": [
+            0.5406526923179626,
+            1.1124436855316162,
+            0.356376975774765
+          ]
+        },
+        {
+          "id": "dead_ash",
+          "quality_status": "benchmark-provisional",
+          "triangles": 1996,
+          "exported_vertices": 3942,
+          "materials": [
+            "split_heartwood",
+            "waterlogged_ash"
+          ],
+          "bounds_min_m": [
+            -1.1137213680555775,
+            -0.04193586987794344,
+            -0.6455177127908043
+          ],
+          "bounds_max_m": [
+            1.2687786881359842,
+            4.957055040242621,
+            0.603126498244956
+          ]
+        },
+        {
+          "id": "surveyor",
+          "quality_status": "benchmark-provisional",
+          "triangles": 6520,
+          "exported_vertices": 8014,
+          "materials": [
+            "oxide_red",
+            "oxidized_iron",
+            "surveyor_skin",
+            "tanned_leather",
+            "tar_and_recesses",
+            "waxed_canvas",
+            "wool_trousers"
+          ],
+          "bounds_min_m": [
+            -0.3228738009929657,
+            0.0,
+            -0.2199999988079071
+          ],
+          "bounds_max_m": [
+            0.32288387417793274,
+            1.7828340530395508,
+            0.16398881375789642
+          ]
+        },
+        {
+          "id": "grazer",
+          "quality_status": "benchmark-provisional",
+          "triangles": 4504,
+          "exported_vertices": 5011,
+          "materials": [
+            "grazer_damp_fur",
+            "grazer_hoof",
+            "tar_and_recesses"
+          ],
+          "bounds_min_m": [
+            -0.2300001084804535,
+            0.004999995231628418,
+            -0.8350000381469727
+          ],
+          "bounds_max_m": [
+            0.23000003397464752,
+            1.2713537216186523,
+            0.7022872567176819
+          ]
+        },
+        {
+          "id": "watch_lantern",
+          "quality_status": "benchmark-provisional",
+          "triangles": 2016,
+          "exported_vertices": 2775,
+          "materials": [
+            "oxidized_iron",
+            "watch_lantern_core",
+            "watch_lantern_glass"
+          ],
+          "bounds_min_m": [
+            -0.12600000202655792,
+            -0.2199999988079071,
+            -0.12600000202655792
+          ],
+          "bounds_max_m": [
+            0.12600000202655792,
+            0.22499999403953552,
+            0.40450000762939453
+          ]
+        }
+      ]
+    },
+    "engine": "4.5.1.stable.official.f62fdbde1",
+    "regression_checks": 252,
+    "expedition": {
+      "checks": 181,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_clock": {
+      "checks": 12,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_fieldwork": {
+      "checks": 106,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_atlas": {
+      "checks": 336,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_camera_volumes": {
+      "checks": 26,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_terrain_seams": {
+      "checks": 2920,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_scenery": {
+      "checks": 1115,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_journey": {
+      "checks": 124,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_environment": {
+      "checks": 132,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_integration": {
+      "checks": 103,
+      "status": "passed",
+      "rendered": false
+    },
+    "first_week": {
+      "report": "reports/local/first-week.json",
+      "checks": 10497,
+      "target_minutes": 10080,
+      "successful_policies": 2,
+      "counterfactual_policies": 1,
+      "human_playtest": false,
+      "m1_quality_approval": false,
+      "scenarios": [
+        {
+          "name": "survey-first",
+          "outcome": "survived",
+          "elapsed_minutes": 10428,
+          "commands": 129,
+          "maintenance_commands": 67,
+          "continuation_commands": 72
+        },
+        {
+          "name": "cargo-first",
+          "outcome": "survived",
+          "elapsed_minutes": 10427,
+          "commands": 125,
+          "maintenance_commands": 67,
+          "continuation_commands": 69
+        },
+        {
+          "name": "neglected-roof",
+          "outcome": "expected_provision_failure",
+          "elapsed_minutes": 2187,
+          "commands": 32,
+          "maintenance_commands": 14,
+          "continuation_commands": 0
+        }
+      ]
+    },
+    "benchmark": {
+      "acceptance": "All commands accepted; p95 below 8 ms on the measured machine. GPU performance is a separate gate.",
+      "accepted": 1000,
+      "benchmark": "sounding-simulation-v1",
+      "commands": 1000,
+      "dispatch_max_ms": 7.844,
+      "dispatch_p50_ms": 0.426,
+      "dispatch_p95_ms": 1.04,
+      "engine": "4.5.1-stable (official)",
+      "excludes": "Rendering, audio, assets, save I/O, startup, world streaming; resets every six commands",
+      "includes": "Command validation, A* preview, minute ticks, physiology, ecology, completion and journal",
+      "interruptions": 0,
+      "logical_processors": 9,
+      "os": "Linux",
+      "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "total_ms": 500.047,
+      "world_minutes": 14818
+    },
+    "pack": {
+      "path": "build/EndlessSurvival.pck",
+      "bytes": 19494904,
+      "sha256": "ba41b69c6799fa6618a0ca17e57d43ca5ad176ab9afc62db214fa7bbaa2c8db1",
+      "headless_startup_passed": true,
+      "isolated_resource_root": true
+    }
+  },
+  "journey": {
+    "active_real_minutes_at_20hz": 97.8266666666667,
+    "checkpoints": [
+      {
+        "minute": 291,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -190,
+            160
+          ],
+          "fatigue": 176,
+          "health": 1000,
+          "hydration": 741,
+          "inventory": {
+            "dressing": 2,
+            "ration": 2,
+            "raw_roots": 0,
+            "reed": 0,
+            "scrap": 1,
+            "water": 4
+          },
+          "nutrition": 655,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -379998,
+          320178
+        ],
+        "site": "basalt_waystation"
+      },
+      {
+        "minute": 698,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -190,
+            160
+          ],
+          "fatigue": 140,
+          "health": 1000,
+          "hydration": 791,
+          "inventory": {
+            "dressing": 3,
+            "ration": 5,
+            "raw_roots": 0,
+            "reed": 4,
+            "scrap": 3,
+            "water": 6
+          },
+          "nutrition": 451,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -379996,
+          320182
+        ],
+        "site": "basalt_waystation"
+      },
+      {
+        "minute": 985,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -170,
+            -150
+          ],
+          "fatigue": 169,
+          "health": 1000,
+          "hydration": 702,
+          "inventory": {
+            "dressing": 3,
+            "ration": 4,
+            "raw_roots": 0,
+            "reed": 2,
+            "scrap": 2,
+            "water": 5
+          },
+          "nutrition": 908,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -340002,
+          -299819
+        ],
+        "site": "ash_waystation"
+      },
+      {
+        "minute": 1397,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -170,
+            -150
+          ],
+          "fatigue": 150,
+          "health": 1000,
+          "hydration": 742,
+          "inventory": {
+            "dressing": 4,
+            "ration": 7,
+            "raw_roots": 0,
+            "reed": 6,
+            "scrap": 4,
+            "water": 6
+          },
+          "nutrition": 702,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -339998,
+          -299822
+        ],
+        "site": "ash_waystation"
+      },
+      {
+        "minute": 1722,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            170,
+            -160
+          ],
+          "fatigue": 150,
+          "health": 1000,
+          "hydration": 603,
+          "inventory": {
+            "dressing": 4,
+            "ration": 7,
+            "raw_roots": 0,
+            "reed": 4,
+            "scrap": 3,
+            "water": 5
+          },
+          "nutrition": 539,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          339998,
+          -319820
+        ],
+        "site": "glass_waystation"
+      },
+      {
+        "minute": 2137,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            170,
+            -160
+          ],
+          "fatigue": 130,
+          "health": 1000,
+          "hydration": 641,
+          "inventory": {
+            "dressing": 5,
+            "ration": 8,
+            "raw_roots": 0,
+            "reed": 8,
+            "scrap": 5,
+            "water": 6
+          },
+          "nutrition": 932,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          339998,
+          -319822
+        ],
+        "site": "glass_waystation"
+      },
+      {
+        "minute": 2426,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            190,
+            165
+          ],
+          "fatigue": 172,
+          "health": 1000,
+          "hydration": 544,
+          "inventory": {
+            "dressing": 5,
+            "ration": 8,
+            "raw_roots": 0,
+            "reed": 6,
+            "scrap": 4,
+            "water": 5
+          },
+          "nutrition": 787,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          380002,
+          330178
+        ],
+        "site": "reed_waystation"
+      },
+      {
+        "minute": 2830,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            190,
+            165
+          ],
+          "fatigue": 140,
+          "health": 1000,
+          "hydration": 595,
+          "inventory": {
+            "dressing": 6,
+            "ration": 11,
+            "raw_roots": 0,
+            "reed": 10,
+            "scrap": 6,
+            "water": 5
+          },
+          "nutrition": 585,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          379996,
+          330180
+        ],
+        "site": "reed_waystation"
+      }
+    ],
+    "checks": 124,
+    "distance_m": 7623.54882611334,
+    "elapsed_world_minutes": 2934,
+    "failures": [],
+    "fieldwork": {
+      "caches": {
+        "ash_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 2
+        },
+        "basalt_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 2
+        },
+        "glass_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 3
+        },
+        "marsh": {
+          "ration": 1,
+          "reed": 2,
+          "water": 1
+        },
+        "quarry": {
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0
+        },
+        "reed_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 1
+        },
+        "relay": {
+          "dressing": 1,
+          "ration": 1,
+          "water": 1
+        }
+      },
+      "camps": {
+        "ash_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "basalt_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "glass_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "reed_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        }
+      },
+      "report_filed": true,
+      "surveys": {
+        "ash_crown": true,
+        "basalt_archive": true,
+        "glass_spire": true,
+        "marsh": true,
+        "quarry": true,
+        "reed_observatory": true,
+        "relay": false,
+        "ridge": false
+      }
+    },
+    "final_player": {
+      "alive": true,
+      "bleeding": 0,
+      "cell": [
+        1,
+        -1
+      ],
+      "fatigue": 395,
+      "health": 1000,
+      "hydration": 710,
+      "inventory": {
+        "dressing": 6,
+        "ration": 11,
+        "raw_roots": 0,
+        "reed": 10,
+        "scrap": 6,
+        "water": 4
+      },
+      "nutrition": 533,
+      "stress": 0,
+      "warmth": 617
+    },
+    "fixed_steps": 117392,
+    "initial_inventory": {
+      "dressing": 2,
+      "ration": 1,
+      "raw_roots": 0,
+      "reed": 0,
+      "scrap": 0,
+      "water": 2
+    },
+    "lowest_health": 1000,
+    "scope": "One automated public-step and public-action survival policy from unmodified new-game resources. Includes real elapsed survival, weather and validated save checkpoints; any interruption fails this policy. Interrupted-job behavior is exercised separately by the fieldwork suite. Not a human playtest or performance result.",
+    "seed": 81733,
+    "status": "passed",
+    "work_counts": {
+      "draw_water": 4,
+      "drink": 13,
+      "eat": 2,
+      "file_report": 1,
+      "recover_cache": 5,
+      "repair_camp": 4,
+      "rest": 53,
+      "survey_landmark": 6
+    }
+  },
+  "atlas": {
+    "checks": 336,
+    "failures": [],
+    "residency": [
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 2
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 256,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4441,
+          "sky_updates": 2,
+          "terrain_mesh_builds": 59,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "ash_waystation"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 306,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4760,
+          "sky_updates": 3,
+          "terrain_mesh_builds": 83,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "ash_cache"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 2
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 958,
+          "horizon_tile_builds": 384,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4487,
+          "sky_updates": 4,
+          "terrain_mesh_builds": 113,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "ash_crown"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 2
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 528,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4544,
+          "sky_updates": 5,
+          "terrain_mesh_builds": 147,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "glass_waystation"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 592,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4464,
+          "sky_updates": 6,
+          "terrain_mesh_builds": 174,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "glass_cache"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 2
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 956,
+          "horizon_tile_builds": 670,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4656,
+          "sky_updates": 7,
+          "terrain_mesh_builds": 204,
+          "water_chunks": 0,
+          "water_resource_builds": 10,
+          "water_tiles": 0
+        },
+        "site": "glass_spire"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 814,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 3960,
+          "sky_updates": 8,
+          "terrain_mesh_builds": 238,
+          "water_chunks": 18,
+          "water_resource_builds": 28,
+          "water_tiles": 2421
+        },
+        "site": "reed_waystation"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 952,
+          "horizon_tile_builds": 864,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 3613,
+          "sky_updates": 9,
+          "terrain_mesh_builds": 262,
+          "water_chunks": 22,
+          "water_resource_builds": 40,
+          "water_tiles": 3594
+        },
+        "site": "reed_cache"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 956,
+          "horizon_tile_builds": 928,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4796,
+          "sky_updates": 10,
+          "terrain_mesh_builds": 289,
+          "water_chunks": 15,
+          "water_resource_builds": 47,
+          "water_tiles": 1804
+        },
+        "site": "reed_observatory"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 1072,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4292,
+          "sky_updates": 11,
+          "terrain_mesh_builds": 323,
+          "water_chunks": 0,
+          "water_resource_builds": 47,
+          "water_tiles": 0
+        },
+        "site": "basalt_waystation"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 958,
+          "horizon_tile_builds": 1122,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4647,
+          "sky_updates": 12,
+          "terrain_mesh_builds": 347,
+          "water_chunks": 0,
+          "water_resource_builds": 47,
+          "water_tiles": 0
+        },
+        "site": "basalt_cache"
+      },
+      {
+        "metrics": {
+          "complete_horizon_coverage": true,
+          "complete_visible_coverage": true,
+          "detail_spacing_m": 1,
+          "field_landmarks": {
+            "authored_sites": 12,
+            "baked_meshes": 54,
+            "material_count": 9,
+            "maximum_sites": 12,
+            "visibility_distance_m": 360.0,
+            "visible_sites": 3
+          },
+          "graphics": {
+            "msaa": 2,
+            "preset": "quality",
+            "requested_shadow_size": 4096,
+            "scale": 1.0,
+            "shadow_16_bits": false
+          },
+          "horizon_chunks": 144,
+          "horizon_seam_triangles": 960,
+          "horizon_tile_builds": 1186,
+          "maximum_chunks": 25,
+          "maximum_horizon_chunks": 144,
+          "maximum_horizon_seam_triangles": 1280,
+          "maximum_scenery_chunks": 9,
+          "model_cache_entries": 12,
+          "outer_spacing_m": 4,
+          "pending_chunks": 0,
+          "pending_scenery": 0,
+          "resident_chunks": 25,
+          "scenery_chunks": 9,
+          "scenery_instances": 4466,
+          "sky_updates": 13,
+          "terrain_mesh_builds": 374,
+          "water_chunks": 0,
+          "water_resource_builds": 47,
+          "water_tiles": 0
+        },
+        "site": "basalt_archive"
+      }
+    ],
+    "route_sweeps": [
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": false,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": true,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": false,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": true,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": false,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": true,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": false,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": true,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": false,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": true,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": false,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": true,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": false,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": true,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": false,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": true,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": false,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": true,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": false,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": true,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": false,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": true,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": false,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": true,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": false,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": true,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": false,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": true,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": false,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": true,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": false,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": true,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": false,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": true,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": false,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": true,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": false,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": true,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": false,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": true,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": false,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": true,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": false,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": true,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": false,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": true,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": false,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": true,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": -150
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": false,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": true,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": false,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": true,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": false,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": true,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": false,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": true,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": false,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": true,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": false,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": true,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": false,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": true,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": false,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": true,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": false,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": true,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": false,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": true,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": false,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": true,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": false,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": true,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": false,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": true,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": false,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": true,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": false,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": true,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": false,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": true,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": false,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": true,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": false,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": true,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": false,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": true,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": false,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": true,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": false,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": true,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": false,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": true,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": false,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": true,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": false,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": true,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": 600
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": false,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 0,
+        "reverse": true,
+        "route": "Cairn ascent",
+        "segments": 180,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": false,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 1,
+        "reverse": true,
+        "route": "Northern shelf",
+        "segments": 186,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": false,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 2,
+        "reverse": true,
+        "route": "Southern shelf",
+        "segments": 186,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": false,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 3,
+        "reverse": true,
+        "route": "Quarry approach",
+        "segments": 181,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": false,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 4,
+        "reverse": true,
+        "route": "Ashbound road",
+        "segments": 358,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": false,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 5,
+        "reverse": true,
+        "route": "Charcoal portage",
+        "segments": 187,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": false,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 6,
+        "reverse": true,
+        "route": "Crown ascent",
+        "segments": 235,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": false,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 7,
+        "reverse": true,
+        "route": "Western skyline",
+        "segments": 633,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": false,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 8,
+        "reverse": true,
+        "route": "Glasswash road",
+        "segments": 337,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": false,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 9,
+        "reverse": true,
+        "route": "Sluice path",
+        "segments": 193,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": false,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 10,
+        "reverse": true,
+        "route": "Spire ascent",
+        "segments": 224,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": false,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 11,
+        "reverse": true,
+        "route": "Northern traverse",
+        "segments": 626,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": false,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 12,
+        "reverse": true,
+        "route": "Reedwatch road",
+        "segments": 390,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": false,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 13,
+        "reverse": true,
+        "route": "Ferryman's bank",
+        "segments": 171,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": false,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 14,
+        "reverse": true,
+        "route": "Observatory causeway",
+        "segments": 229,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": false,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 15,
+        "reverse": true,
+        "route": "Island circuit",
+        "segments": 628,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": false,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 16,
+        "reverse": true,
+        "route": "Old haul road",
+        "segments": 441,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": false,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 17,
+        "reverse": true,
+        "route": "Mason's approach",
+        "segments": 184,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": false,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 18,
+        "reverse": true,
+        "route": "Archive road",
+        "segments": 216,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": false,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 19,
+        "reverse": true,
+        "route": "Southern terraces",
+        "segments": 611,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": false,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 20,
+        "reverse": true,
+        "route": "North cross-basin road",
+        "segments": 819,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": false,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 21,
+        "reverse": true,
+        "route": "Eastern high road",
+        "segments": 773,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": false,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 22,
+        "reverse": true,
+        "route": "South cross-basin road",
+        "segments": 848,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": false,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": 1350
+      },
+      {
+        "blocked": 0,
+        "first_failures": [],
+        "index": 23,
+        "reverse": true,
+        "route": "Western ridge road",
+        "segments": 730,
+        "water_mm": 1350
+      }
+    ],
+    "scope": "Headless geometry and projection fixtures; no browser, human-play, art or GPU acceptance.",
+    "status": "passed",
+    "swept_segments": 57396
+  },
+  "graphics_presets": {
+    "scope": "Functionally checked via actual GUI and keyboard events in the headless application integration suite. Quality remains the default and previous presets are unchanged. Minimum is a coarse public session-only fallback. No actual browser, native pixel, shader-driver or rendering-speed acceptance is established by this local headless run.",
+    "session_only": true,
+    "default": "quality",
+    "quality": {
+      "scale": 1.0,
+      "msaa": 4,
+      "directional_shadow_size": 4096
+    },
+    "balanced": {
+      "scale": 0.75,
+      "msaa": 2,
+      "directional_shadow_size": 2048
+    },
+    "performance": {
+      "scale": 0.5,
+      "msaa": 0,
+      "directional_shadow_size": 1024
+    },
+    "simulation_and_encoded_save_unchanged": true,
+    "explicit_resume_required": true,
+    "minimum": {
+      "scale": 0.25,
+      "msaa": 0,
+      "directional_shadow_size": 512
+    }
+  },
+  "checks_summary": {
+    "expedition_total": 5055,
+    "expedition_suites": {
+      "expedition": 181,
+      "expedition_clock": 12,
+      "expedition_fieldwork": 106,
+      "expedition_atlas": 336,
+      "expedition_camera_volumes": 26,
+      "expedition_terrain_seams": 2920,
+      "expedition_scenery": 1115,
+      "expedition_journey": 124,
+      "expedition_environment": 132,
+      "expedition_integration": 103
+    },
+    "historical_regression": 252,
+    "historical_first_week_invariants": 10497
+  },
+  "pack_file_verified_against_report": true,
+  "acceptance_limits": {
+    "remote_ci_observed_for_this_working_tree": false,
+    "actual_browser_exercised_for_this_working_tree": false,
+    "native_rendering_observed_for_this_working_tree": false,
+    "gpu_performance_measured": false,
+    "human_playtest": false,
+    "production_art_approved": false
+  }
+}

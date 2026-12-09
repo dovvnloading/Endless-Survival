@@ -1,0 +1,874 @@
+{
+  "scope": "Complete local validation of the Basin Circuit plus public session-only graphics presets. Exact inputs hashed below. Default native Quality and actual browser Performance results require separate renderer evidence.",
+  "base_revision": "ba25e31f63b48f23aaf5ecc18ed51a0d936a06b2",
+  "source_inputs_sha256": {
+    ".github/workflows/pages.yml": "47ad7d959055856a95d3e975cc194483a70524dc8e49facff4c119208d7feebb",
+    "export_presets.cfg": "9f2ddd9419747c85b30b1f107d260d753eab4c5f7b2f7b9c2e7fa917a185979e",
+    "project.godot": "4d488b74192ab2e08812f61a6559ba5c76b5ce24d7dc5313bc30743ab99099c3",
+    "scenes/main.tscn": "c1111d40b02c30dd9e4f21f6a00aa4c65aa5f6698e7c31359ba0d9b0092aa6f6",
+    "src/application/fixed_step_clock.gd": "9d5c1abaae3a49d823f3c1e5cfcb589be5c3cbe1e10dfa794a463554de153893",
+    "src/content/expedition_atlas.gd": "987f54844e5ced3b932f33c59a88ae48d974d2168d5afc6025e2946d3f412b64",
+    "src/content/expedition_world.gd": "3bc067de62c90d4bf2d2232388c383ba67afad889ffe623560c69b8d1ac305c2",
+    "src/content/expedition_world_v1.gd": "4e0505d4bd87df2745246dcf62cb7b51d5a67ce3038d878333ff683b910bb74e",
+    "src/content/world_definition.gd": "b8bd44c346f4a0b6452c966f4cd250d069834192c6ae41ad201a6354168801a5",
+    "src/expedition_main.gd": "3e48dc5cb125da61f08f2bcc283946dd60c9e5ab9d38eaeda6a7ad9494594c3d",
+    "src/main.gd": "596dbd12c994e8207066600cc7bf5bf502cd8a491b246692e36dbd0985c274aa",
+    "src/persistence/expedition_store.gd": "b9ea459da64ac25c14c0a0cbe0d2d3af6b840ce6f35bd2eb1a23caeb53eff4ab",
+    "src/persistence/save_store.gd": "78e3f903999a828d20e6adf15e1da8cad96d619dcaa06e8a34fe324303d99937",
+    "src/presentation/audio_controller.gd": "a1653af549c44b260a1feaba255e5b9d02ef451c2801103f2c71f4d81cb56fb1",
+    "src/presentation/expedition_camera.gd": "2877bd2042f781b83f857edd66fa349a4095eb30725c2bb4f5521124211f77bc",
+    "src/presentation/expedition_hud.gd": "2fcd18208f29429e7c2e4aaa31f854d6a70ce1c3504c9a609b0651fcaf1e0f23",
+    "src/presentation/expedition_landmarks.gd": "ed889a0af087db1da7c354096144739d94972d7cfaef844e13860326b2cef578",
+    "src/presentation/expedition_terrain.gd": "0c9dfb4789fb342994d4b89dc888ee98ef05d0ed0c425487254fe8f72b961fe0",
+    "src/presentation/expedition_view.gd": "c76d44be18f853dc2cd59868a7e6ce88a42c117eece69765a31e6b5d6744eb1e",
+    "src/presentation/field_map.gd": "4c4d50e99817bb1029d2423cefd8b21b7ba89975ef785a1190c33645f7f9a378",
+    "src/presentation/graphics_quality.gd": "dd2752e2b48b72c1516ae784806b1fc9fe9ad1d249d71ad6243db1491979cbae",
+    "src/presentation/graphics_quality.gd.uid": "f0097bddddcd4f27f11214be509586994341c5f875419fdaf8c4c2b305501095",
+    "src/presentation/hud.gd": "5559e29585e188047c097e4f9b01a06e80cf9f50710d689883dba571d00252cd",
+    "src/presentation/orbit_camera.gd": "1cfec702e62fd5d296a983115dd3d8262670af41943dbb2d45c61a49290e5466",
+    "src/presentation/shaders/brine.gdshader": "47ab1813d0dd23c54b46ad5dc0344e27c4c29a415d6773fa33d839aafcf95cec",
+    "src/presentation/shaders/cliff.gdshader": "de01180a258084dc60ffc11aea461973aa3fa97c59ec95388072a7ef946f0ef3",
+    "src/presentation/shaders/expedition_brine.gdshader": "4b2ef920609e75cc35bec30a37c9eb2aaaf536b5ba13d2c47dde5dc84c2dfe32",
+    "src/presentation/shaders/expedition_grass.gdshader": "2a0103e555c149a62f8a941c41565c4a0897554a175ed69d06ed9ab1eec8de19",
+    "src/presentation/shaders/expedition_ground.gdshader": "ba1583253a9555ba3d936d9b7c059ed536380d34786ce32027520cd1a24747c5",
+    "src/presentation/shaders/expedition_rain.gdshader": "25a68712c8672d26a94fa4f39a94439eeef70f1c4d65e36b01415ad2276b7407",
+    "src/presentation/shaders/expedition_sky.gdshader": "aa1cad89ea36b20ae7963564c5d4d65fa60a6d514f345a3b2df8010a7fd54033",
+    "src/presentation/shaders/ground.gdshader": "5a365ee3c93bc966b1f6ce02a013215b9926d00b9c068e1e9e326781d55977da",
+    "src/presentation/shaders/rain.gdshader": "943d8046767015e283a85568c40bdc256665fe1f8e223949ccbb3ccf97ab24a9",
+    "src/presentation/terrain_view.gd": "be7560d310e432d0c6d80ddfcb67e1c44a6eee4e9fc5e72beaef62633d47b6ce",
+    "src/presentation/web_bridge.gd": "fcc0c32baf511ccddc8541600d1e6661a15b8f3230aecd152864e1bc60dc8bcb",
+    "src/presentation/world_view.gd": "d9ed6b528166cfe82393d8ea1981d43b7a6836832fb1c8b5bab09810b78efdd2",
+    "src/simulation/expedition.gd": "064b452af5669559da7168a3647f7f528fbbafd2a61c0c8a2f87593677f7f5ad",
+    "src/simulation/fieldwork.gd": "192cee296bfb0d832a0598c22b14e051f9b161aca6367b50348638578d96a8e5",
+    "src/simulation/pathfinder.gd": "afc70c83926402374bdae02fdd2b3244c550ecd0356fd7f5c4fbbfe67f0c8745",
+    "src/simulation/provisioning.gd": "ea0dc1c48f6c75dab50f993168e6a4c896db1eb3c44122773069378ee8f87969",
+    "src/simulation/simulation.gd": "69fffdcfe5461884c9a3720df40759d3856791c4ba3d5174c5af9a7b8d3de6f4",
+    "src/simulation/weather.gd": "d0d58d951985d54f4d24d8539d8d8266bcca94c2ddf8fb890565e8372579fc2e",
+    "tests/benchmark.gd": "03fe309b6a77f4a6427b9c12a362e7a208c242f1ba6290267784cf2639877ba0",
+    "tests/expedition_atlas_render.gd": "c3b9dcc457164ef8166679edcf0d091d55346a10b1a9386e9c6f5f4484fae74d",
+    "tests/expedition_atlas_tests.gd": "884cb0725cb509a36d05e9860a9d97b7ac9a15d4cfa581c83073c975132cd525",
+    "tests/expedition_camera_volume_tests.gd": "a92bec4b8ae86966f5de8d2164c1ee577f3a90c75a840691a877b557495cb168",
+    "tests/expedition_clock_tests.gd": "29aee7a0cfc7adadf3b80a186873387fe05e8d9546b34ec318b5f25e546ffa5c",
+    "tests/expedition_environment_tests.gd": "b41430868fcb291ce5ab8b3e4c95b304911cd132ce189f26e992467edfef5af0",
+    "tests/expedition_fieldwork_tests.gd": "5b82898063e5d6aceb17ad6876cf485e9fe1c7a458abcef543288b933b2ad678",
+    "tests/expedition_integration.gd": "1b482c1336f65e04340e014945cf6e0a404be86dbc3a2afd9d78caf1f683232e",
+    "tests/expedition_journey.gd": "14e6b458baf0e1f9c1910d37f0b19c4fc219276af53135df3b7c06a660c4783d",
+    "tests/expedition_render.gd": "666c46b7252e014badb53fc33c7b1a909fdae987695c238e87d9f5dba9e105e5",
+    "tests/expedition_scenery_tests.gd": "86540bdeda3c17da82bd06b6c2fdc11179359a91edfb7cc7e461a391b964120a",
+    "tests/expedition_shadow_diagnostic.gd": "6376b506dd9bb2dace9e617b0deb91d3c45bb0bffc99669adf6bdc1abc62407d",
+    "tests/expedition_terrain_seam_tests.gd": "61d7503a50ec0e2ac0e30856f765d8d0613436f21410762a49614ebd2d3ec1b0",
+    "tests/expedition_tests.gd": "b26db64016bbe621ee5d0cc266d1f54a7af57ddb7989f73e7a26def29645b891",
+    "tests/first_week.gd": "c5580b06a4998f26fc13bf6235ae2ee08a277bf54b5d7a6b35b1ef25406caae1",
+    "tests/fixtures/schema1_content_v2.json": "037ba4ad5d468381f91985b1cd9dd023768308a9f2378718610170d36d4b1bb0",
+    "tests/fixtures/schema3_mid_cook.json": "18aa5adc401788c11866773456d80f2d03d337bff405778e6e5d4c2e7fd23b68",
+    "tests/fixtures/schema3_mid_drink.json": "35340f2344ed9ee88a76c43d4140e822fb63205c13137bfa017bf49c10707ad4",
+    "tests/test_runner.gd": "756aa2b5b7dd16327526c4e822d6f808ea9b529bbac4fa13212844bfae5bc717",
+    "tools/test_expedition_browser.py": "a5d87652e74e07b195182c33a02093890b5ef196520266646d93a828743036d0",
+    "tools/validate.py": "fa7af94ac575c64a8c3f6c8648405c0bfc39db30496f0b874a298cfece892a4c",
+    "web/site.js": "65de95f5426bb59ba90e4997469fffe3d4399a0220eb190843a25598bd2aed5f"
+  },
+  "validation": {
+    "status": "passed",
+    "visual_approval": false,
+    "gpu_performance_measured": false,
+    "native_executable_export_tested": false,
+    "mode": "full",
+    "assets": {
+      "models": 13,
+      "textures": 24,
+      "total_bytes": 39354899,
+      "total_triangles": 80078,
+      "verified_importer_textures": 0,
+      "visual_approval": false,
+      "assets": [
+        {
+          "id": "gauge_house",
+          "quality_status": "benchmark-provisional",
+          "triangles": 46700,
+          "exported_vertices": 90412,
+          "materials": [
+            "chalk_limestone",
+            "instrument_ivory",
+            "oxide_red",
+            "oxidized_iron",
+            "split_heartwood",
+            "tar_and_recesses",
+            "waterlogged_ash",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            -3.39768337217414,
+            -0.01239989697933197,
+            -3.6200003116637647
+          ],
+          "bounds_max_m": [
+            3.428997520402331,
+            4.545000076293945,
+            2.375000293067682
+          ]
+        },
+        {
+          "id": "gutter_broken",
+          "quality_status": "benchmark-provisional",
+          "triangles": 108,
+          "exported_vertices": 153,
+          "materials": [
+            "oxidized_iron",
+            "tar_and_recesses",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            2.0486395359039307,
+            2.067159652709961,
+            -2.7468085289001465
+          ],
+          "bounds_max_m": [
+            2.462128162384033,
+            2.3939733505249023,
+            -2.3830437660217285
+          ]
+        },
+        {
+          "id": "gutter_repaired",
+          "quality_status": "benchmark-provisional",
+          "triangles": 816,
+          "exported_vertices": 812,
+          "materials": [
+            "oxidized_iron",
+            "weathered_zinc"
+          ],
+          "bounds_min_m": [
+            2.115000009536743,
+            2.043142795562744,
+            -2.5143861770629883
+          ],
+          "bounds_max_m": [
+            2.247499942779541,
+            2.365000009536743,
+            -2.375
+          ]
+        },
+        {
+          "id": "sounding_mast",
+          "quality_status": "benchmark-provisional",
+          "triangles": 12516,
+          "exported_vertices": 19760,
+          "materials": [
+            "chalk_limestone",
+            "instrument_ivory",
+            "oxide_red",
+            "oxidized_iron",
+            "tar_and_recesses",
+            "waterlogged_ash"
+          ],
+          "bounds_min_m": [
+            -0.9600000381469727,
+            0.0,
+            -0.9600000381469727
+          ],
+          "bounds_max_m": [
+            0.9600000381469727,
+            4.159999847412109,
+            0.9600000381469727
+          ]
+        },
+        {
+          "id": "cargo",
+          "quality_status": "benchmark-provisional",
+          "triangles": 2964,
+          "exported_vertices": 5867,
+          "materials": [
+            "instrument_ivory",
+            "oxidized_iron",
+            "split_heartwood",
+            "tanned_leather",
+            "waterlogged_ash",
+            "waxed_canvas"
+          ],
+          "bounds_min_m": [
+            -0.6450002625502613,
+            0.015774824716306757,
+            -1.8438102148638729
+          ],
+          "bounds_max_m": [
+            0.6000002628353568,
+            1.1090002434162969,
+            1.0500001510425137
+          ]
+        },
+        {
+          "id": "rock_01",
+          "quality_status": "benchmark-provisional",
+          "triangles": 400,
+          "exported_vertices": 790,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -1.3986496925354004,
+            -0.030556024983525276,
+            -1.0665102005004883
+          ],
+          "bounds_max_m": [
+            1.5322186946868896,
+            1.3824654817581177,
+            1.124758243560791
+          ]
+        },
+        {
+          "id": "rock_02",
+          "quality_status": "benchmark-provisional",
+          "triangles": 378,
+          "exported_vertices": 746,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -1.990809440612793,
+            -0.03469129279255867,
+            -1.2526934146881104
+          ],
+          "bounds_max_m": [
+            2.2498583793640137,
+            1.7140212059020996,
+            1.2979320287704468
+          ]
+        },
+        {
+          "id": "rock_03",
+          "quality_status": "benchmark-provisional",
+          "triangles": 388,
+          "exported_vertices": 766,
+          "materials": [
+            "basalt_lamination"
+          ],
+          "bounds_min_m": [
+            -0.9962211847305298,
+            -0.023964356631040573,
+            -0.6840057969093323
+          ],
+          "bounds_max_m": [
+            1.0064857006072998,
+            0.6295822858810425,
+            0.7619673013687134
+          ]
+        },
+        {
+          "id": "reed_clump",
+          "quality_status": "benchmark-provisional",
+          "triangles": 772,
+          "exported_vertices": 907,
+          "materials": [
+            "split_heartwood",
+            "winter_reed"
+          ],
+          "bounds_min_m": [
+            -0.3798910975456238,
+            -0.0008203827310353518,
+            -0.4030158221721649
+          ],
+          "bounds_max_m": [
+            0.5406526923179626,
+            1.1124436855316162,
+            0.356376975774765
+          ]
+        },
+        {
+          "id": "dead_ash",
+          "quality_status": "benchmark-provisional",
+          "triangles": 1996,
+          "exported_vertices": 3942,
+          "materials": [
+            "split_heartwood",
+            "waterlogged_ash"
+          ],
+          "bounds_min_m": [
+            -1.1137213680555775,
+            -0.04193586987794344,
+            -0.6455177127908043
+          ],
+          "bounds_max_m": [
+            1.2687786881359842,
+            4.957055040242621,
+            0.603126498244956
+          ]
+        },
+        {
+          "id": "surveyor",
+          "quality_status": "benchmark-provisional",
+          "triangles": 6520,
+          "exported_vertices": 8014,
+          "materials": [
+            "oxide_red",
+            "oxidized_iron",
+            "surveyor_skin",
+            "tanned_leather",
+            "tar_and_recesses",
+            "waxed_canvas",
+            "wool_trousers"
+          ],
+          "bounds_min_m": [
+            -0.3228738009929657,
+            0.0,
+            -0.2199999988079071
+          ],
+          "bounds_max_m": [
+            0.32288387417793274,
+            1.7828340530395508,
+            0.16398881375789642
+          ]
+        },
+        {
+          "id": "grazer",
+          "quality_status": "benchmark-provisional",
+          "triangles": 4504,
+          "exported_vertices": 5011,
+          "materials": [
+            "grazer_damp_fur",
+            "grazer_hoof",
+            "tar_and_recesses"
+          ],
+          "bounds_min_m": [
+            -0.2300001084804535,
+            0.004999995231628418,
+            -0.8350000381469727
+          ],
+          "bounds_max_m": [
+            0.23000003397464752,
+            1.2713537216186523,
+            0.7022872567176819
+          ]
+        },
+        {
+          "id": "watch_lantern",
+          "quality_status": "benchmark-provisional",
+          "triangles": 2016,
+          "exported_vertices": 2775,
+          "materials": [
+            "oxidized_iron",
+            "watch_lantern_core",
+            "watch_lantern_glass"
+          ],
+          "bounds_min_m": [
+            -0.12600000202655792,
+            -0.2199999988079071,
+            -0.12600000202655792
+          ],
+          "bounds_max_m": [
+            0.12600000202655792,
+            0.22499999403953552,
+            0.40450000762939453
+          ]
+        }
+      ]
+    },
+    "engine": "4.5.1.stable.official.f62fdbde1",
+    "regression_checks": 252,
+    "expedition": {
+      "checks": 181,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_clock": {
+      "checks": 12,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_fieldwork": {
+      "checks": 106,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_atlas": {
+      "checks": 336,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_camera_volumes": {
+      "checks": 26,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_terrain_seams": {
+      "checks": 2920,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_scenery": {
+      "checks": 1115,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_journey": {
+      "checks": 124,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_environment": {
+      "checks": 132,
+      "status": "passed",
+      "rendered": false
+    },
+    "expedition_integration": {
+      "checks": 101,
+      "status": "passed",
+      "rendered": false
+    },
+    "first_week": {
+      "report": "reports/local/first-week.json",
+      "checks": 10497,
+      "target_minutes": 10080,
+      "successful_policies": 2,
+      "counterfactual_policies": 1,
+      "human_playtest": false,
+      "m1_quality_approval": false,
+      "scenarios": [
+        {
+          "name": "survey-first",
+          "outcome": "survived",
+          "elapsed_minutes": 10428,
+          "commands": 129,
+          "maintenance_commands": 67,
+          "continuation_commands": 72
+        },
+        {
+          "name": "cargo-first",
+          "outcome": "survived",
+          "elapsed_minutes": 10427,
+          "commands": 125,
+          "maintenance_commands": 67,
+          "continuation_commands": 69
+        },
+        {
+          "name": "neglected-roof",
+          "outcome": "expected_provision_failure",
+          "elapsed_minutes": 2187,
+          "commands": 32,
+          "maintenance_commands": 14,
+          "continuation_commands": 0
+        }
+      ]
+    },
+    "benchmark": {
+      "acceptance": "All commands accepted; p95 below 8 ms on the measured machine. GPU performance is a separate gate.",
+      "accepted": 1000,
+      "benchmark": "sounding-simulation-v1",
+      "commands": 1000,
+      "dispatch_max_ms": 2.383,
+      "dispatch_p50_ms": 0.419,
+      "dispatch_p95_ms": 0.959,
+      "engine": "4.5.1-stable (official)",
+      "excludes": "Rendering, audio, assets, save I/O, startup, world streaming; resets every six commands",
+      "includes": "Command validation, A* preview, minute ticks, physiology, ecology, completion and journal",
+      "interruptions": 0,
+      "logical_processors": 9,
+      "os": "Linux",
+      "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "total_ms": 454.13,
+      "world_minutes": 14818
+    },
+    "pack": {
+      "path": "build/EndlessSurvival.pck",
+      "bytes": 19494328,
+      "sha256": "1665e6816150f32fd6dfdeeb8a5e5f75533a74522f5187434d332680a3e39384",
+      "headless_startup_passed": true,
+      "isolated_resource_root": true
+    }
+  },
+  "journey": {
+    "active_real_minutes_at_20hz": 97.8266666666667,
+    "checkpoints": [
+      {
+        "minute": 291,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -190,
+            160
+          ],
+          "fatigue": 176,
+          "health": 1000,
+          "hydration": 741,
+          "inventory": {
+            "dressing": 2,
+            "ration": 2,
+            "raw_roots": 0,
+            "reed": 0,
+            "scrap": 1,
+            "water": 4
+          },
+          "nutrition": 655,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -379998,
+          320178
+        ],
+        "site": "basalt_waystation"
+      },
+      {
+        "minute": 698,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -190,
+            160
+          ],
+          "fatigue": 140,
+          "health": 1000,
+          "hydration": 791,
+          "inventory": {
+            "dressing": 3,
+            "ration": 5,
+            "raw_roots": 0,
+            "reed": 4,
+            "scrap": 3,
+            "water": 6
+          },
+          "nutrition": 451,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -379996,
+          320182
+        ],
+        "site": "basalt_waystation"
+      },
+      {
+        "minute": 985,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -170,
+            -150
+          ],
+          "fatigue": 169,
+          "health": 1000,
+          "hydration": 702,
+          "inventory": {
+            "dressing": 3,
+            "ration": 4,
+            "raw_roots": 0,
+            "reed": 2,
+            "scrap": 2,
+            "water": 5
+          },
+          "nutrition": 908,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -340002,
+          -299819
+        ],
+        "site": "ash_waystation"
+      },
+      {
+        "minute": 1397,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            -170,
+            -150
+          ],
+          "fatigue": 150,
+          "health": 1000,
+          "hydration": 742,
+          "inventory": {
+            "dressing": 4,
+            "ration": 7,
+            "raw_roots": 0,
+            "reed": 6,
+            "scrap": 4,
+            "water": 6
+          },
+          "nutrition": 702,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          -339998,
+          -299822
+        ],
+        "site": "ash_waystation"
+      },
+      {
+        "minute": 1722,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            170,
+            -160
+          ],
+          "fatigue": 150,
+          "health": 1000,
+          "hydration": 603,
+          "inventory": {
+            "dressing": 4,
+            "ration": 7,
+            "raw_roots": 0,
+            "reed": 4,
+            "scrap": 3,
+            "water": 5
+          },
+          "nutrition": 539,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          339998,
+          -319820
+        ],
+        "site": "glass_waystation"
+      },
+      {
+        "minute": 2137,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            170,
+            -160
+          ],
+          "fatigue": 130,
+          "health": 1000,
+          "hydration": 641,
+          "inventory": {
+            "dressing": 5,
+            "ration": 8,
+            "raw_roots": 0,
+            "reed": 8,
+            "scrap": 5,
+            "water": 6
+          },
+          "nutrition": 932,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          339998,
+          -319822
+        ],
+        "site": "glass_waystation"
+      },
+      {
+        "minute": 2426,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            190,
+            165
+          ],
+          "fatigue": 172,
+          "health": 1000,
+          "hydration": 544,
+          "inventory": {
+            "dressing": 5,
+            "ration": 8,
+            "raw_roots": 0,
+            "reed": 6,
+            "scrap": 4,
+            "water": 5
+          },
+          "nutrition": 787,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          380002,
+          330178
+        ],
+        "site": "reed_waystation"
+      },
+      {
+        "minute": 2830,
+        "player": {
+          "alive": true,
+          "bleeding": 0,
+          "cell": [
+            190,
+            165
+          ],
+          "fatigue": 140,
+          "health": 1000,
+          "hydration": 595,
+          "inventory": {
+            "dressing": 6,
+            "ration": 11,
+            "raw_roots": 0,
+            "reed": 10,
+            "scrap": 6,
+            "water": 5
+          },
+          "nutrition": 585,
+          "stress": 0,
+          "warmth": 1000
+        },
+        "position_mm": [
+          379996,
+          330180
+        ],
+        "site": "reed_waystation"
+      }
+    ],
+    "checks": 124,
+    "distance_m": 7623.54882611334,
+    "elapsed_world_minutes": 2934,
+    "failures": [],
+    "fieldwork": {
+      "caches": {
+        "ash_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 2
+        },
+        "basalt_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 2
+        },
+        "glass_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 3
+        },
+        "marsh": {
+          "ration": 1,
+          "reed": 2,
+          "water": 1
+        },
+        "quarry": {
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0
+        },
+        "reed_cache": {
+          "dressing": 0,
+          "ration": 0,
+          "reed": 0,
+          "scrap": 0,
+          "water": 1
+        },
+        "relay": {
+          "dressing": 1,
+          "ration": 1,
+          "water": 1
+        }
+      },
+      "camps": {
+        "ash_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "basalt_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "glass_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        },
+        "reed_waystation": {
+          "catchment_progress": 0,
+          "repaired": true,
+          "water": 6
+        }
+      },
+      "report_filed": true,
+      "surveys": {
+        "ash_crown": true,
+        "basalt_archive": true,
+        "glass_spire": true,
+        "marsh": true,
+        "quarry": true,
+        "reed_observatory": true,
+        "relay": false,
+        "ridge": false
+      }
+    },
+    "final_player": {
+      "alive": true,
+      "bleeding": 0,
+      "cell": [
+        1,
+        -1
+      ],
+      "fatigue": 395,
+      "health": 1000,
+      "hydration": 710,
+      "inventory": {
+        "dressing": 6,
+        "ration": 11,
+        "raw_roots": 0,
+        "reed": 10,
+        "scrap": 6,
+        "water": 4
+      },
+      "nutrition": 533,
+      "stress": 0,
+      "warmth": 617
+    },
+    "fixed_steps": 117392,
+    "initial_inventory": {
+      "dressing": 2,
+      "ration": 1,
+      "raw_roots": 0,
+      "reed": 0,
+      "scrap": 0,
+      "water": 2
+    },
+    "lowest_health": 1000,
+    "scope": "One automated public-step and public-action survival policy from unmodified new-game resources. Includes real elapsed survival, weather and validated save checkpoints; any interruption fails this policy. Interrupted-job behavior is exercised separately by the fieldwork suite. Not a human playtest or performance result.",
+    "seed": 81733,
+    "status": "passed",
+    "work_counts": {
+      "draw_water": 4,
+      "drink": 13,
+      "eat": 2,
+      "file_report": 1,
+      "recover_cache": 5,
+      "repair_camp": 4,
+      "rest": 53,
+      "survey_landmark": 6
+    }
+  },
+  "graphics_presets": {
+    "scope": "Functionally checked via real GUI/keyboard events in headless integration; no measured rendering improvement claimed.",
+    "session_only": true,
+    "default": "quality",
+    "quality": {
+      "scale": 1.0,
+      "msaa": 4,
+      "directional_shadow_size": 4096
+    },
+    "balanced": {
+      "scale": 0.75,
+      "msaa": 2,
+      "directional_shadow_size": 2048
+    },
+    "performance": {
+      "scale": 0.5,
+      "msaa": 0,
+      "directional_shadow_size": 1024
+    },
+    "simulation_and_encoded_save_unchanged": true,
+    "explicit_resume_required": true
+  }
+}

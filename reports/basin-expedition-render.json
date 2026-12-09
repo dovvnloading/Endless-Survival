@@ -1,0 +1,1577 @@
+{
+  "accelerated_fixed_step_scenarios": true,
+  "automatic_frame_driver_exercised": false,
+  "captures": [
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264781543575,
+      "camera_focus": [
+        -4.0,
+        1.87782621383667,
+        6.0
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        0.894100666046143,
+        5.04829406738281,
+        12.8553562164307
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000064373016,
+        0.0
+      ],
+      "file": "expedition-opening.png",
+      "minute": 0,
+      "note": "Opening daylight; seed 81733; normal perspective camera",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -4000,
+        6000
+      ],
+      "render_counters": {
+        "draw_calls": 211,
+        "objects": 1012,
+        "primitives": 419890,
+        "reported_physics_process_ms": 0.023,
+        "reported_process_ms": 1868.809
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 144,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4167,
+        "sky_updates": 2,
+        "terrain_mesh_builds": 25,
+        "water_chunks": 10,
+        "water_resource_builds": 10,
+        "water_tiles": 547
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.18,
+        "fog": 0.0014,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 15.1084786145322,
+        "wind_angle": 3.16602726311771,
+        "wind_mps": 2.5
+      },
+      "sha256": "cf5ef19b3fdeaa88adaca23e7bf9ae0700c19da5db0cb0f5ca60656af8cd8e72"
+    },
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264781543575,
+      "camera_focus": [
+        -6.09999990463257,
+        1.99193048477173,
+        3.07999992370605
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -1.20589923858643,
+        5.16239833831787,
+        9.93535614013672
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000064373016,
+        0.0
+      ],
+      "file": "expedition-map.png",
+      "minute": 0,
+      "note": "Terrain-derived navigation chart; game paused",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -6100,
+        3080
+      ],
+      "render_counters": {
+        "draw_calls": 299,
+        "objects": 5212,
+        "primitives": 473737,
+        "reported_physics_process_ms": 0.02,
+        "reported_process_ms": 1998.617
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 144,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4167,
+        "sky_updates": 3,
+        "terrain_mesh_builds": 25,
+        "water_chunks": 10,
+        "water_resource_builds": 10,
+        "water_tiles": 547
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 20,
+      "weather": {
+        "cloud": 0.180019736689815,
+        "fog": 0.0014003947337963,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 15.1053353296611,
+        "wind_angle": 3.16601502535987,
+        "wind_mps": 2.49995325520833
+      },
+      "sha256": "75b268412d61dae153625136d65601189399e9d3e9abc7e90974f33f6d795816"
+    },
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264795748802,
+      "camera_focus": [
+        -7.94399976730347,
+        2.72637677192688,
+        -1.88900005817413
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -3.04989910125732,
+        5.8968448638916,
+        4.96635627746582
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000004768372,
+        0.0
+      ],
+      "file": "expedition-dusk.png",
+      "minute": 100,
+      "note": "Saved-clock dusk after public idle steps at shelter",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -7944,
+        -1889
+      ],
+      "render_counters": {
+        "draw_calls": 247,
+        "objects": 783,
+        "primitives": 479631,
+        "reported_physics_process_ms": 0.113,
+        "reported_process_ms": 2927.466
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 162,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4125,
+        "sky_updates": 9,
+        "terrain_mesh_builds": 36,
+        "water_chunks": 10,
+        "water_resource_builds": 12,
+        "water_tiles": 552
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.531851851851852,
+        "fog": 0.00843703703703704,
+        "kind": "fog",
+        "name": "Basin mist",
+        "rain": 0.0,
+        "temperature_c": 10.6395453171634,
+        "wind_angle": 2.94786110661842,
+        "wind_mps": 1.66666666666667
+      },
+      "sha256": "124ccc3cd6b78975136e3c80806f1fa51939699f7d78add1123bdb1b90d5a091"
+    },
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264795748802,
+      "camera_focus": [
+        -7.94399976730347,
+        2.72637677192688,
+        -1.88900005817413
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -3.04989910125732,
+        5.8968448638916,
+        4.96635627746582
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000004768372,
+        0.0
+      ],
+      "file": "expedition-night.png",
+      "minute": 240,
+      "note": "Night at refuge; same seed and environment",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -7944,
+        -1889
+      ],
+      "render_counters": {
+        "draw_calls": 132,
+        "objects": 667,
+        "primitives": 223105,
+        "reported_physics_process_ms": 0.123,
+        "reported_process_ms": 2833.019
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 162,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4125,
+        "sky_updates": 10,
+        "terrain_mesh_builds": 36,
+        "water_chunks": 10,
+        "water_resource_builds": 12,
+        "water_tiles": 552
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.56,
+        "fog": 0.009,
+        "kind": "fog",
+        "name": "Basin mist",
+        "rain": 0.0,
+        "temperature_c": 8.89095153158666,
+        "wind_angle": 2.69478836507924,
+        "wind_mps": 1.6
+      },
+      "sha256": "a7c78cffb6fbb03ecb14c2480a693b3b9b4922211ba6d902a39b9fa5686c0088"
+    },
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264795748802,
+      "camera_focus": [
+        -7.94399976730347,
+        2.72637677192688,
+        -1.88900005817413
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -3.04989910125732,
+        5.8968448638916,
+        4.96635627746582
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000004768372,
+        0.0
+      ],
+      "file": "expedition-rain.png",
+      "minute": 360,
+      "note": "Coastal rain at night after 360 elapsed world minutes",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -7944,
+        -1889
+      ],
+      "render_counters": {
+        "draw_calls": 134,
+        "objects": 672,
+        "primitives": 224575,
+        "reported_physics_process_ms": 0.131,
+        "reported_process_ms": 2801.367
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 162,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4125,
+        "sky_updates": 11,
+        "terrain_mesh_builds": 36,
+        "water_chunks": 10,
+        "water_resource_builds": 12,
+        "water_tiles": 552
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.92,
+        "fog": 0.005,
+        "kind": "rain",
+        "name": "Coastal rain",
+        "rain": 0.7,
+        "temperature_c": 6.65675097913294,
+        "wind_angle": 0.980875039620813,
+        "wind_mps": 7.0
+      },
+      "sha256": "199831de3f1e20e3e0e8dad53fbe2aa83adde63c78681f718142802aa0592184"
+    },
+    {
+      "camera_actual_distance_m": 18.0,
+      "camera_effective_elevation_degrees": 16.042815982824,
+      "camera_focus": [
+        -100.929000854492,
+        21.202953338623,
+        -78.1419982910156
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -112.613838195801,
+        26.1773548126221,
+        -90.8981704711914
+      ],
+      "camera_requested_azimuth_radians": -2.4,
+      "camera_requested_distance_m": 18.0,
+      "camera_requested_elevation_degrees": 16.0428182636631,
+      "camera_rotation": [
+        -0.279999971389771,
+        -2.40000009536743,
+        0.0
+      ],
+      "file": "expedition-ridge.png",
+      "minute": 25,
+      "note": "Ridge overlook reached by public walking back to the preceding route waypoint (-101,-78); same requested camera as the separately retained obstructed arrival.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -100929,
+        -78142
+      ],
+      "render_counters": {
+        "draw_calls": 255,
+        "objects": 717,
+        "primitives": 395912,
+        "reported_physics_process_ms": 0.105,
+        "reported_process_ms": 1098.088
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 1
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 958,
+        "horizon_tile_builds": 234,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4262,
+        "sky_updates": 55,
+        "terrain_mesh_builds": 80,
+        "water_chunks": 10,
+        "water_resource_builds": 18,
+        "water_tiles": 435
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 35,
+      "weather": {
+        "cloud": 0.225384093017578,
+        "fog": 0.00230768186035156,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.4659954222665,
+        "wind_angle": 3.13788680261498,
+        "wind_mps": 2.39251135864258
+      },
+      "sha256": "95d5ae2b5f6b85371df17cf61eadc48fcfe5a564728a5440628b8173eb235a3e"
+    }
+  ],
+  "checks": 63,
+  "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "diagnostics": [
+    {
+      "camera_actual_distance_m": 9.0,
+      "camera_effective_elevation_degrees": 20.6264781543575,
+      "camera_focus": [
+        -4.0,
+        1.87782621383667,
+        6.0
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        0.894100666046143,
+        5.04829406738281,
+        12.8553562164307
+      ],
+      "camera_requested_azimuth_radians": 0.62,
+      "camera_requested_distance_m": 9.0,
+      "camera_requested_elevation_degrees": 20.6264806247096,
+      "camera_rotation": [
+        -0.360000014305115,
+        0.620000064373016,
+        0.0
+      ],
+      "diagnostic_purpose": "shadow_isolation",
+      "file": "expedition-opening-shadows-disabled-diagnostic.png",
+      "minute": 0,
+      "normal_build_appearance": false,
+      "note": "Diagnostic only: opening pose and authoritative clock with sun shadows disabled to isolate terrain banding; not normal build appearance.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -4000,
+        6000
+      ],
+      "render_counters": {
+        "draw_calls": 123,
+        "objects": 924,
+        "primitives": 207936,
+        "reported_physics_process_ms": 0.022,
+        "reported_process_ms": 2038.156
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 0
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 144,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4167,
+        "sky_updates": 2,
+        "terrain_mesh_builds": 25,
+        "water_chunks": 10,
+        "water_resource_builds": 10,
+        "water_tiles": 547
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": false,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 0,
+      "treatment": {
+        "sun_shadows_enabled": false
+      },
+      "weather": {
+        "cloud": 0.18,
+        "fog": 0.0014,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 15.1084786145322,
+        "wind_angle": 3.16602726311771,
+        "wind_mps": 2.5
+      },
+      "sha256": "d6b2f6fe09add8fe9c9a8d5b9481796d8c3499b98dbc4a6caf324445855f3287"
+    },
+    {
+      "camera_actual_distance_m": 18.0000019073486,
+      "camera_effective_elevation_degrees": 50.4202940557329,
+      "camera_focus": [
+        -98.0299987792969,
+        20.3551368713379,
+        -83.9380035400391
+      ],
+      "camera_fov_degrees": 62.0,
+      "camera_position": [
+        -105.776695251465,
+        34.2284393310547,
+        -92.3949661254883
+      ],
+      "camera_requested_azimuth_radians": -2.4,
+      "camera_requested_distance_m": 18.0,
+      "camera_requested_elevation_degrees": 16.0428182636631,
+      "camera_rotation": [
+        -0.880000233650208,
+        -2.40000009536743,
+        0.0
+      ],
+      "diagnostic_purpose": "ridge_arrival_camera_obstruction",
+      "file": "expedition-ridge-arrival-obstruction-diagnostic.png",
+      "minute": 24,
+      "normal_build_appearance": true,
+      "note": "Actual Cairn Ridge arrival after the public route. Nearby cairns force a higher camera at the unchanged requested bearing; normal build rendering with no treatment.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -98030,
+        -83938
+      ],
+      "render_counters": {
+        "draw_calls": 217,
+        "objects": 683,
+        "primitives": 325108,
+        "reported_physics_process_ms": 0.1,
+        "reported_process_ms": 685.065
+      },
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 1
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 958,
+        "horizon_tile_builds": 234,
+        "maximum_chunks": 25,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4262,
+        "sky_updates": 54,
+        "terrain_mesh_builds": 80,
+        "water_chunks": 10,
+        "water_resource_builds": 18,
+        "water_tiles": 435
+      },
+      "sun_shadow_settings": {
+        "depth_bias": 0.140000000596046,
+        "enabled": true,
+        "mode": 1,
+        "normal_bias": 4.0,
+        "range_m": 100.0
+      },
+      "tick": 39,
+      "treatment": {},
+      "weather": {
+        "cloud": 0.222528747041016,
+        "fog": 0.00225057494082031,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.5022108687953,
+        "wind_angle": 3.13965726326171,
+        "wind_mps": 2.39927402016602
+      },
+      "sha256": "c774d884c2d7accc28d94cbcd3301dd1a8a2c401e428c2816f683cd51c0b1ef9"
+    }
+  ],
+  "display": "X11",
+  "engine": "4.5.1-stable (official)",
+  "failures": [],
+  "frame_samples": 183,
+  "human_playtest": false,
+  "milestones": [
+    {
+      "seconds": 3.5e-05,
+      "stage": "started"
+    },
+    {
+      "file": "expedition-opening.png",
+      "seconds": 8.6e-05,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-opening.png",
+      "rendered_wait_frames": 8,
+      "seconds": 20.895304,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-opening.png",
+      "seconds": 21.060099,
+      "stage": "capture_written"
+    },
+    {
+      "file": "expedition-opening-shadows-disabled-diagnostic.png",
+      "seconds": 21.060231,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-opening-shadows-disabled-diagnostic.png",
+      "rendered_wait_frames": 1,
+      "seconds": 26.802025,
+      "sky_budget_frames": 1,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-opening-shadows-disabled-diagnostic.png",
+      "seconds": 26.935171,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 26.935329,
+      "stage": "shadow_diagnostic_restored",
+      "sun_shadows_enabled": true
+    },
+    {
+      "seconds": 70.137517,
+      "stage": "walking_input_verified"
+    },
+    {
+      "file": "expedition-map.png",
+      "seconds": 74.335007,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-map.png",
+      "rendered_wait_frames": 1,
+      "seconds": 76.335666,
+      "sky_budget_frames": 1,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-map.png",
+      "seconds": 76.479221,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 88.420618,
+      "stage": "midtask_restore_and_cancel_verified"
+    },
+    {
+      "seconds": 88.425,
+      "stage": "refuge_walk_started"
+    },
+    {
+      "from": [
+        -1,
+        0
+      ],
+      "seconds": 97.485441,
+      "stage": "chunk_transition_rendered",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "seconds": 121.19668,
+      "stage": "finite_water_transfer_verified"
+    },
+    {
+      "seconds": 121.196743,
+      "stage": "clock_advance_started",
+      "target_minute": 100
+    },
+    {
+      "file": "expedition-dusk.png",
+      "seconds": 122.263802,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-dusk.png",
+      "rendered_wait_frames": 8,
+      "seconds": 150.004427,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-dusk.png",
+      "seconds": 150.13319,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 150.133224,
+      "stage": "clock_advance_started",
+      "target_minute": 240
+    },
+    {
+      "file": "expedition-night.png",
+      "seconds": 151.730741,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-night.png",
+      "rendered_wait_frames": 8,
+      "seconds": 174.270232,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-night.png",
+      "seconds": 174.398957,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 174.398993,
+      "stage": "clock_advance_started",
+      "target_minute": 360
+    },
+    {
+      "file": "expedition-rain.png",
+      "seconds": 175.797476,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-rain.png",
+      "rendered_wait_frames": 8,
+      "seconds": 198.415588,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-rain.png",
+      "seconds": 198.557483,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 198.761901,
+      "stage": "ridge_route_started"
+    },
+    {
+      "position_mm": [
+        -11908,
+        3035
+      ],
+      "seconds": 207.224945,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 1
+    },
+    {
+      "position_mm": [
+        -12000,
+        19955
+      ],
+      "seconds": 220.369847,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 2
+    },
+    {
+      "position_mm": [
+        -34794,
+        25946
+      ],
+      "seconds": 228.353564,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 3
+    },
+    {
+      "from": [
+        -1,
+        0
+      ],
+      "seconds": 235.520783,
+      "stage": "chunk_transition_rendered",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "position_mm": [
+        -59927,
+        -27844
+      ],
+      "seconds": 246.287453,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 4
+    },
+    {
+      "from": [
+        -1,
+        -1
+      ],
+      "seconds": 248.383094,
+      "stage": "chunk_transition_rendered",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "from": [
+        -2,
+        -1
+      ],
+      "seconds": 263.222186,
+      "stage": "chunk_transition_rendered",
+      "to": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "position_mm": [
+        -100966,
+        -77959
+      ],
+      "seconds": 271.806835,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 5
+    },
+    {
+      "position_mm": [
+        -98030,
+        -83938
+      ],
+      "seconds": 275.750508,
+      "stage": "ridge_waypoint_reached",
+      "waypoint": 6
+    },
+    {
+      "file": "expedition-ridge-arrival-obstruction-diagnostic.png",
+      "seconds": 275.760013,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-ridge-arrival-obstruction-diagnostic.png",
+      "rendered_wait_frames": 8,
+      "seconds": 281.279344,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-ridge-arrival-obstruction-diagnostic.png",
+      "seconds": 281.426134,
+      "stage": "capture_written"
+    },
+    {
+      "seconds": 281.426177,
+      "stage": "ridge_overlook_walk_started"
+    },
+    {
+      "position_mm": [
+        -100929,
+        -78142
+      ],
+      "public_steps": 36,
+      "seconds": 284.916622,
+      "stage": "ridge_overlook_reached"
+    },
+    {
+      "file": "expedition-ridge.png",
+      "seconds": 284.916698,
+      "stage": "capture_started"
+    },
+    {
+      "file": "expedition-ridge.png",
+      "rendered_wait_frames": 8,
+      "seconds": 293.733706,
+      "sky_budget_frames": 8,
+      "stage": "capture_ready"
+    },
+    {
+      "error": 0,
+      "file": "expedition-ridge.png",
+      "seconds": 293.900646,
+      "stage": "capture_written"
+    },
+    {
+      "checks": 63,
+      "failures": 0,
+      "seconds": 295.008891,
+      "stage": "acceptance_complete"
+    }
+  ],
+  "monitor_scope": "Godot Performance samples at capture; some monitors may lag by up to one second. Primitives include render passes, not unique scene triangles.",
+  "observed_frame_p50_ms": 1119.425,
+  "observed_frame_p95_ms": 2931.554,
+  "production_art_approved": false,
+  "renderer": "gl_compatibility",
+  "residency": {
+    "complete_horizon_coverage": true,
+    "complete_visible_coverage": true,
+    "detail_spacing_m": 1,
+    "field_landmarks": {
+      "authored_sites": 12,
+      "baked_meshes": 54,
+      "material_count": 9,
+      "maximum_sites": 12,
+      "visibility_distance_m": 360.0,
+      "visible_sites": 1
+    },
+    "graphics": {
+      "msaa": 2,
+      "preset": "quality",
+      "requested_shadow_size": 4096,
+      "scale": 1.0,
+      "shadow_16_bits": false
+    },
+    "horizon_chunks": 144,
+    "horizon_seam_triangles": 958,
+    "horizon_tile_builds": 234,
+    "maximum_chunks": 25,
+    "maximum_horizon_chunks": 144,
+    "maximum_horizon_seam_triangles": 1280,
+    "maximum_scenery_chunks": 9,
+    "model_cache_entries": 12,
+    "outer_spacing_m": 4,
+    "pending_chunks": 0,
+    "pending_scenery": 0,
+    "resident_chunks": 25,
+    "scenery_chunks": 9,
+    "scenery_instances": 4262,
+    "sky_updates": 55,
+    "terrain_mesh_builds": 80,
+    "water_chunks": 10,
+    "water_resource_builds": 18,
+    "water_tiles": 435
+  },
+  "resolution": [
+    1600.0,
+    1000.0
+  ],
+  "review_traversals": [
+    {
+      "camera_request_unchanged": true,
+      "camera_settled_immediately_for_capture": true,
+      "end_fixed_tick": 1035,
+      "from_diagnostic": "expedition-ridge-arrival-obstruction-diagnostic.png",
+      "id": "ridge_arrival_to_overlook",
+      "normal_capture": "expedition-ridge.png",
+      "positions_mm": [
+        [
+          -98030,
+          -83938
+        ],
+        [
+          -98111,
+          -83777
+        ],
+        [
+          -98192,
+          -83616
+        ],
+        [
+          -98272,
+          -83455
+        ],
+        [
+          -98353,
+          -83294
+        ],
+        [
+          -98433,
+          -83133
+        ],
+        [
+          -98514,
+          -82972
+        ],
+        [
+          -98594,
+          -82811
+        ],
+        [
+          -98675,
+          -82650
+        ],
+        [
+          -98755,
+          -82489
+        ],
+        [
+          -98836,
+          -82328
+        ],
+        [
+          -98916,
+          -82167
+        ],
+        [
+          -98997,
+          -82006
+        ],
+        [
+          -99077,
+          -81845
+        ],
+        [
+          -99158,
+          -81684
+        ],
+        [
+          -99238,
+          -81523
+        ],
+        [
+          -99319,
+          -81362
+        ],
+        [
+          -99399,
+          -81201
+        ],
+        [
+          -99480,
+          -81040
+        ],
+        [
+          -99560,
+          -80879
+        ],
+        [
+          -99641,
+          -80718
+        ],
+        [
+          -99721,
+          -80557
+        ],
+        [
+          -99802,
+          -80396
+        ],
+        [
+          -99882,
+          -80235
+        ],
+        [
+          -99963,
+          -80074
+        ],
+        [
+          -100043,
+          -79913
+        ],
+        [
+          -100124,
+          -79752
+        ],
+        [
+          -100204,
+          -79591
+        ],
+        [
+          -100285,
+          -79430
+        ],
+        [
+          -100365,
+          -79269
+        ],
+        [
+          -100446,
+          -79108
+        ],
+        [
+          -100526,
+          -78947
+        ],
+        [
+          -100607,
+          -78786
+        ],
+        [
+          -100687,
+          -78625
+        ],
+        [
+          -100768,
+          -78464
+        ],
+        [
+          -100848,
+          -78303
+        ],
+        [
+          -100929,
+          -78142
+        ]
+      ],
+      "public_step_count": 36,
+      "requested_waypoint_m": [
+        -101,
+        -78
+      ],
+      "start_fixed_tick": 999
+    }
+  ],
+  "route_steps_per_rendered_frame": 12,
+  "run_id": "d0fe95a79549491483830c2a60632cf3",
+  "seconds": 295.008981,
+  "seed": 81733,
+  "status": "passed",
+  "streaming_frames": [
+    {
+      "pending_chunks_after": 5,
+      "pending_scenery_after": 2,
+      "reported_process_ms": 2360.133,
+      "terrain_meshes_built": 6,
+      "wall_ms": 2636.885
+    },
+    {
+      "pending_chunks_after": 4,
+      "pending_scenery_after": 1,
+      "reported_process_ms": 2641.582,
+      "terrain_meshes_built": 1,
+      "wall_ms": 2979.809
+    },
+    {
+      "pending_chunks_after": 1,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 3048.851,
+      "terrain_meshes_built": 1,
+      "wall_ms": 2920.31
+    },
+    {
+      "pending_chunks_after": 0,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 2915.124,
+      "terrain_meshes_built": 1,
+      "wall_ms": 2958.204
+    },
+    {
+      "pending_chunks_after": 3,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 3159.327,
+      "terrain_meshes_built": 1,
+      "wall_ms": 1890.882
+    },
+    {
+      "pending_chunks_after": 2,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 1890.719,
+      "terrain_meshes_built": 1,
+      "wall_ms": 1976.781
+    },
+    {
+      "pending_chunks_after": 1,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 1978.083,
+      "terrain_meshes_built": 1,
+      "wall_ms": 2156.492
+    },
+    {
+      "pending_chunks_after": 0,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 2157.33,
+      "terrain_meshes_built": 1,
+      "wall_ms": 2431.729
+    },
+    {
+      "pending_chunks_after": 5,
+      "pending_scenery_after": 2,
+      "reported_process_ms": 517.089,
+      "terrain_meshes_built": 6,
+      "wall_ms": 689.43
+    },
+    {
+      "pending_chunks_after": 4,
+      "pending_scenery_after": 1,
+      "reported_process_ms": 517.089,
+      "terrain_meshes_built": 1,
+      "wall_ms": 745.09
+    },
+    {
+      "pending_chunks_after": 3,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 746.399,
+      "terrain_meshes_built": 1,
+      "wall_ms": 757.776
+    },
+    {
+      "pending_chunks_after": 2,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 759.045,
+      "terrain_meshes_built": 1,
+      "wall_ms": 736.509
+    },
+    {
+      "pending_chunks_after": 1,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 737.824,
+      "terrain_meshes_built": 1,
+      "wall_ms": 771.617
+    },
+    {
+      "pending_chunks_after": 0,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 737.824,
+      "terrain_meshes_built": 1,
+      "wall_ms": 845.481
+    },
+    {
+      "pending_chunks_after": 5,
+      "pending_scenery_after": 2,
+      "reported_process_ms": 646.224,
+      "terrain_meshes_built": 6,
+      "wall_ms": 842.739
+    },
+    {
+      "pending_chunks_after": 4,
+      "pending_scenery_after": 1,
+      "reported_process_ms": 844.058,
+      "terrain_meshes_built": 1,
+      "wall_ms": 800.655
+    },
+    {
+      "pending_chunks_after": 3,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 801.905,
+      "terrain_meshes_built": 1,
+      "wall_ms": 769.649
+    },
+    {
+      "pending_chunks_after": 2,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 770.713,
+      "terrain_meshes_built": 1,
+      "wall_ms": 688.97
+    },
+    {
+      "pending_chunks_after": 1,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 770.713,
+      "terrain_meshes_built": 1,
+      "wall_ms": 693.17
+    },
+    {
+      "pending_chunks_after": 0,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 694.304,
+      "terrain_meshes_built": 1,
+      "wall_ms": 670.386
+    },
+    {
+      "pending_chunks_after": 5,
+      "pending_scenery_after": 2,
+      "reported_process_ms": 725.929,
+      "terrain_meshes_built": 6,
+      "wall_ms": 910.176
+    },
+    {
+      "pending_chunks_after": 4,
+      "pending_scenery_after": 1,
+      "reported_process_ms": 911.515,
+      "terrain_meshes_built": 1,
+      "wall_ms": 1029.802
+    },
+    {
+      "pending_chunks_after": 3,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 1031.492,
+      "terrain_meshes_built": 1,
+      "wall_ms": 1016.444
+    },
+    {
+      "pending_chunks_after": 2,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 1017.904,
+      "terrain_meshes_built": 1,
+      "wall_ms": 985.651
+    },
+    {
+      "pending_chunks_after": 1,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 987.125,
+      "terrain_meshes_built": 1,
+      "wall_ms": 988.134
+    },
+    {
+      "pending_chunks_after": 0,
+      "pending_scenery_after": 0,
+      "reported_process_ms": 989.916,
+      "terrain_meshes_built": 1,
+      "wall_ms": 891.998
+    }
+  ],
+  "streaming_timing_scope": "Rendered frame wall time when pending or newly built terrain/scenery was observed; not isolated streaming CPU time.",
+  "streaming_transitions": [
+    {
+      "from": [
+        -1,
+        0
+      ],
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "from": [
+        -1,
+        0
+      ],
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "from": [
+        -1,
+        -1
+      ],
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "from": [
+        -2,
+        -1
+      ],
+      "to": [
+        -2,
+        -2
+      ]
+    }
+  ],
+  "timing_scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+  "git_commit": "533267ad5cfba1cccb1c05fd7d35d69f942e6f0b",
+  "requested_renderer": "gl_compatibility",
+  "launcher_render_seconds": 301.248099703,
+  "timeout_seconds": 900
+}

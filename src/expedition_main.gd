@@ -12,6 +12,7 @@ const Camera = preload("res://src/presentation/expedition_camera.gd")
 const Hud = preload("res://src/presentation/expedition_hud.gd")
 const Sound = preload("res://src/presentation/audio_controller.gd")
 const WebBridge = preload("res://src/presentation/web_bridge.gd")
+const Graphics = preload("res://src/presentation/graphics_quality.gd")
 
 var simulation = Expedition.new()
 var clock_driver = Clock.new()
@@ -66,6 +67,7 @@ func _ready() -> void:
 	hud.load_requested.connect(_load)
 	hud.restart_requested.connect(_restart)
 	hud.waypoint_selected.connect(_set_waypoint)
+	hud.graphics_quality_selected.connect(_set_graphics_quality)
 	sound = Sound.new()
 	add_child(sound)
 	web_bridge.action_requested.connect(_web_action)
@@ -75,7 +77,7 @@ func _ready() -> void:
 	camera.follow(rendered_position, 0, true)
 	_refresh_hud()
 	_project(0.0, 1.0)
-	hud.show_notice("Walk with WASD. Read the country, keep your provisions, and follow the high ground. H opens the guide.")
+	hud.show_notice("Four waystations have fallen silent. Reopen the field circuit, survey the outer country, and bring your findings home. M opens the atlas.")
 	_discard_next_frame = true
 	_last_frame_msec = Time.get_ticks_msec()
 	if OS.has_feature("web"):
@@ -199,6 +201,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
 		if key in [KEY_W, KEY_A, KEY_S, KEY_D, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SHIFT]:
+			if paused:
+				held.erase(key)
+				return # Paused menus retain arrow-key and focus navigation.
 			if event.pressed and not paused:
 				held[key] = true
 			else:
@@ -218,6 +223,11 @@ func _input(event: InputEvent) -> void:
 			KEY_M: _toggle_menu("map")
 			KEY_J: _toggle_menu("journal")
 			KEY_H: _toggle_menu("guide")
+			KEY_G:
+				if not paused:
+					_pause("pause")
+				else:
+					_set_graphics_quality((int(view.graphics_quality) + 1) % Graphics.PRESETS.size())
 			KEY_F5:
 				if not OS.has_feature("web"): _save()
 			KEY_F9:
@@ -298,6 +308,17 @@ func _toggle_menu(kind: String) -> void:
 	else:
 		_pause(kind)
 
+func _set_graphics_quality(index: int) -> void:
+	if not Graphics.valid(index):
+		return
+	## Changing render targets can itself take a frame. Keep the ordinary pause
+	## and input boundary around this presentation choice; resume stays explicit.
+	_pause("pause")
+	if index != int(view.graphics_quality):
+		view.set_graphics_quality(index)
+	hud.set_graphics_quality(index)
+	_publish_web()
+
 func _interact() -> void:
 	var nearest: Dictionary = simulation.nearest_site()
 	if float(nearest.get("distance", 999.0)) > 3.2 or not bool(nearest.get("reachable", false)):
@@ -307,7 +328,8 @@ func _interact() -> void:
 	if action in Hud.ACTION_LABELS:
 		_start_action(action, 30 if action == "rest" else 0)
 	else:
-		hud.show_notice(str(nearest.get("description", "A place recorded in your field journal.")))
+		var status: Dictionary = nearest.get("status", {})
+		hud.show_notice(str(status.get("detail", nearest.get("description", "A place recorded in your field journal."))))
 
 func _start_action(kind: String, duration: int = 0) -> void:
 	if paused or _awaiting_web_focus:
@@ -328,7 +350,11 @@ func _refresh_hud() -> void:
 	if hud.work_panel.visible:
 		for kind in Hud.ACTION_LABELS:
 			previews[kind] = simulation.preview_action(kind, 30 if kind == "rest" else 0)
-	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), simulation.nearest_site(), previews)
+	var statuses: Dictionary = {}
+	if hud.map_panel.visible:
+		for id in World.SITES:
+			statuses[id] = simulation.site_status(id)
+	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), simulation.nearest_site(), previews, simulation.exploration_objectives(), statuses)
 
 func _set_waypoint(point: Vector2) -> void:
 	waypoint = point
@@ -403,4 +429,5 @@ func _publish_web() -> void:
 		"cistern_water": int(state.world.cistern_water), "roof_repaired": bool(state.world.roof_repaired),
 		"cell": "%d, %d" % [state.player.cell[0], state.player.cell[1]], "alive": bool(state.player.alive),
 		"busy": false, "paused": paused, "mode": "exploration", "weather": str(simulation.weather().name),
+		"graphics_quality": str(Graphics.PRESETS[int(view.graphics_quality)].id),
 		"position": [int(state.exploration.x_mm), int(state.exploration.z_mm)]})
