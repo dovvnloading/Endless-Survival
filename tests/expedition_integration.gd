@@ -171,6 +171,8 @@ func _verify_compact_hud() -> void:
 		root.size = dimensions
 		for frame in range(3): await process_frame
 		var screen := Rect2(Vector2.ZERO, Vector2(dimensions))
+		_check(root.get_visible_rect() == screen and root.get_stretch_transform().is_equal_approx(Transform2D.IDENTITY),
+			"settled resize keeps native HUD coordinates aligned with the entire window")
 		_check(screen.grow(1.0).encloses(hud.map_panel.get_global_rect()), "an already-open atlas follows a window resize")
 		for modal in [["map", hud.map_panel], ["guide", hud.help_panel], ["journal", hud.journal_panel], ["pause", hud.pause_panel]]:
 			game._pause(modal[0])

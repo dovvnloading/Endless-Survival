@@ -1,0 +1,372 @@
+{
+	"captures": [
+		{
+			"camera_fov": 72.0,
+			"camera_position": [
+				-0.0493292808532715,
+				3.69174480438232,
+				11.5338573455811
+			],
+			"camera_rotation": [
+				-0.240000009536743,
+				0.620000004768372,
+				0.0
+			],
+			"file": "opening.png",
+			"metrics": {
+				"complete_horizon_coverage": true,
+				"complete_visible_coverage": true,
+				"detail_spacing_m": 1,
+				"distant_extent_m": 2304,
+				"distant_seam_triangles": 624,
+				"distant_terrain_builds": 1,
+				"distant_triangles": 10368,
+				"field_landmarks": {
+					"authored_sites": 12,
+					"baked_meshes": 54,
+					"material_count": 9,
+					"maximum_sites": 12,
+					"survey_visibility_distance_m": 1250.0,
+					"visibility_distance_m": 360.0,
+					"visible_sites": 4
+				},
+				"graphics": {
+					"msaa": 2,
+					"preset": "quality",
+					"requested_shadow_size": 4096,
+					"scale": 1.0,
+					"shadow_16_bits": false
+				},
+				"horizon_chunks": 144,
+				"horizon_seam_triangles": 960,
+				"horizon_tile_builds": 144,
+				"maximum_chunks": 25,
+				"maximum_distant_seam_triangles": 832,
+				"maximum_distant_triangles": 10368,
+				"maximum_horizon_chunks": 144,
+				"maximum_horizon_seam_triangles": 1280,
+				"maximum_scenery_chunks": 9,
+				"model_cache_entries": 12,
+				"outer_spacing_m": 4,
+				"pending_chunks": 0,
+				"pending_scenery": 0,
+				"resident_chunks": 25,
+				"scenery_chunks": 9,
+				"scenery_instances": 4167,
+				"sky_updates": 2,
+				"terrain_mesh_builds": 25,
+				"water_chunks": 10,
+				"water_resource_builds": 10,
+				"water_tiles": 547
+			},
+			"minute": 0,
+			"note": "Normal new-game opening at default camera and Quality; no simulation steps delivered.",
+			"objective_text": "0 / 9  ·  J Journal\nRecover field supplies at Old Quarry. Waystation restoration needs 1 fitting and 2 reed bundles.",
+			"objective_visible_lines": 2,
+			"pixels": [
+				1600,
+				1000
+			],
+			"position_mm": [
+				-4000,
+				6000
+			],
+			"tick": 0,
+			"work_hint_text": "",
+			"work_hint_visible_lines": 1
+		},
+		{
+			"camera_fov": 72.0,
+			"camera_position": [
+				-3.99332904815674,
+				4.54029512405396,
+				3.64485740661621
+			],
+			"camera_rotation": [
+				-0.23999996483326,
+				0.620000004768372,
+				0.0
+			],
+			"file": "work.png",
+			"metrics": {
+				"complete_horizon_coverage": true,
+				"complete_visible_coverage": true,
+				"detail_spacing_m": 1,
+				"distant_extent_m": 2304,
+				"distant_seam_triangles": 624,
+				"distant_terrain_builds": 1,
+				"distant_triangles": 10368,
+				"field_landmarks": {
+					"authored_sites": 12,
+					"baked_meshes": 54,
+					"material_count": 9,
+					"maximum_sites": 12,
+					"survey_visibility_distance_m": 1250.0,
+					"visibility_distance_m": 360.0,
+					"visible_sites": 4
+				},
+				"graphics": {
+					"msaa": 2,
+					"preset": "quality",
+					"requested_shadow_size": 4096,
+					"scale": 1.0,
+					"shadow_16_bits": false
+				},
+				"horizon_chunks": 144,
+				"horizon_seam_triangles": 960,
+				"horizon_tile_builds": 162,
+				"maximum_chunks": 25,
+				"maximum_distant_seam_triangles": 832,
+				"maximum_distant_triangles": 10368,
+				"maximum_horizon_chunks": 144,
+				"maximum_horizon_seam_triangles": 1280,
+				"maximum_scenery_chunks": 9,
+				"model_cache_entries": 12,
+				"outer_spacing_m": 4,
+				"pending_chunks": 0,
+				"pending_scenery": 0,
+				"resident_chunks": 25,
+				"scenery_chunks": 9,
+				"scenery_instances": 4125,
+				"sky_updates": 4,
+				"terrain_mesh_builds": 36,
+				"water_chunks": 10,
+				"water_resource_builds": 12,
+				"water_tiles": 552
+			},
+			"minute": 1,
+			"note": "Witness Nine reached by recorded public walking steps. B opens the live panel; keyboard focus selects Draw clean water without starting work.",
+			"objective_text": "0 / 9  ·  J Journal\nRecover field supplies at Old Quarry. Waystation restoration needs 1 fitting and 2 reed bundles.",
+			"objective_visible_lines": 2,
+			"pixels": [
+				1600,
+				1000
+			],
+			"position_mm": [
+				-7944,
+				-1889
+			],
+			"tick": 9,
+			"work_hint_text": "Carry 4 water · Draw 2 of 2 stored\nThe world keeps moving. Walk away or cancel to stop work.",
+			"work_hint_visible_lines": 3
+		}
+	],
+	"checks": 15,
+	"clock_delivery": "Controlled test delivery; no unattended time; walk steps accelerated in batches of 12 per rendered frame",
+	"default_quality": 0,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"display": "X11",
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"positions_mm": [
+		[
+			-4000,
+			6000
+		],
+		[
+			-4080,
+			5839
+		],
+		[
+			-4161,
+			5678
+		],
+		[
+			-4241,
+			5517
+		],
+		[
+			-4322,
+			5356
+		],
+		[
+			-4402,
+			5195
+		],
+		[
+			-4483,
+			5034
+		],
+		[
+			-4563,
+			4873
+		],
+		[
+			-4644,
+			4712
+		],
+		[
+			-4724,
+			4551
+		],
+		[
+			-4805,
+			4390
+		],
+		[
+			-4885,
+			4229
+		],
+		[
+			-4966,
+			4068
+		],
+		[
+			-5046,
+			3907
+		],
+		[
+			-5127,
+			3746
+		],
+		[
+			-5207,
+			3585
+		],
+		[
+			-5288,
+			3424
+		],
+		[
+			-5368,
+			3263
+		],
+		[
+			-5449,
+			3102
+		],
+		[
+			-5529,
+			2941
+		],
+		[
+			-5610,
+			2780
+		],
+		[
+			-5690,
+			2619
+		],
+		[
+			-5771,
+			2458
+		],
+		[
+			-5851,
+			2297
+		],
+		[
+			-5932,
+			2136
+		],
+		[
+			-6012,
+			1975
+		],
+		[
+			-6093,
+			1814
+		],
+		[
+			-6173,
+			1653
+		],
+		[
+			-6254,
+			1492
+		],
+		[
+			-6334,
+			1331
+		],
+		[
+			-6415,
+			1170
+		],
+		[
+			-6495,
+			1009
+		],
+		[
+			-6576,
+			848
+		],
+		[
+			-6656,
+			687
+		],
+		[
+			-6737,
+			526
+		],
+		[
+			-6817,
+			365
+		],
+		[
+			-6898,
+			204
+		],
+		[
+			-6978,
+			43
+		],
+		[
+			-7059,
+			-118
+		],
+		[
+			-7139,
+			-279
+		],
+		[
+			-7220,
+			-440
+		],
+		[
+			-7300,
+			-601
+		],
+		[
+			-7381,
+			-762
+		],
+		[
+			-7461,
+			-923
+		],
+		[
+			-7542,
+			-1084
+		],
+		[
+			-7622,
+			-1245
+		],
+		[
+			-7703,
+			-1406
+		],
+		[
+			-7783,
+			-1567
+		],
+		[
+			-7864,
+			-1728
+		],
+		[
+			-7944,
+			-1889
+		]
+	],
+	"renderer": "gl_compatibility",
+	"resolution": [
+		1600,
+		1000
+	],
+	"scope": "two final HUD frames after visible-line correction; not the full expedition journey",
+	"seed": 81733,
+	"status": "passed",
+	"walking_steps": 49
+}

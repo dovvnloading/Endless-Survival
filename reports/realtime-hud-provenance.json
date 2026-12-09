@@ -1,0 +1,30 @@
+{
+  "identity_before": {
+    "source_revision": "9b2adf8c2e5ea20430c6672ef677cac23bf1c788",
+    "dirty": false,
+    "source_sha256": "3a8fe93e047af1cc05b9fe507d46ccef27ee15c71cef67a9ad0e7ed1d6b25e56"
+  },
+  "identity_after": {
+    "source_revision": "9b2adf8c2e5ea20430c6672ef677cac23bf1c788",
+    "dirty": false,
+    "source_sha256": "3a8fe93e047af1cc05b9fe507d46ccef27ee15c71cef67a9ad0e7ed1d6b25e56"
+  },
+  "wall_seconds": 57.529493196999965,
+  "files": [
+    {
+      "file": "opening.png",
+      "bytes": 701213,
+      "sha256": "500f54ab2f8085059dcfeea60a10309bee212fbb03a5fe2527142de3f3c9fa7b"
+    },
+    {
+      "file": "work.png",
+      "bytes": 739712,
+      "sha256": "52227347b42073e63700aa83e60b308d8e9329ae8790922d810f664528ab48e4"
+    },
+    {
+      "file": "hud-final.json",
+      "bytes": 6005,
+      "sha256": "f250aeb6e712a49238e09ea2e0164a5e442798ee3cd91878f80f27f4381a1763"
+    }
+  ]
+}

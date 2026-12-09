@@ -12,6 +12,7 @@ automation evidence, not a human session or reference-hardware acceptance.
 from __future__ import annotations
 
 import argparse
+import base64
 from contextlib import ExitStack
 from datetime import datetime, timezone
 from functools import partial
@@ -133,7 +134,7 @@ def main() -> int:
                 evidence["status_text"] = status.inner_text(timeout=2000)
                 evidence["status_attributes"] = {
                     key: status.get_attribute("data-" + key, timeout=2000)
-                    for key in ("paused", "minute", "position", "alive", "mode", "graphics-quality")
+                    for key in ("paused", "pause-kind", "minute", "position", "alive", "mode", "graphics-quality")
                 }
                 evidence["body_game"] = page.locator("body").get_attribute("data-game", timeout=2000)
                 evidence["focused_element_id"] = page.locator(":focus").get_attribute("id", timeout=2000)
@@ -302,9 +303,18 @@ def main() -> int:
                 wait_paused(False)
 
             def export_snapshot(name: str) -> dict:
+                export_button = page.locator('[data-action="export"]')
+                if not export_button.is_visible():
+                    # The map, journal and guide keep their headings clear of
+                    # browser chrome. Use its ordinary keyboard access without
+                    # closing the current paused interface.
+                    focus_canvas()
+                    progress("Reveal browser session controls with Shift+Tab")
+                    page.keyboard.press("Shift+Tab")
+                    export_button.wait_for(state="visible")
                 progress("Download portable snapshot " + name)
                 with page.expect_download() as download_info:
-                    page.locator('[data-action="export"]').click()
+                    export_button.click()
                 path = output / (name + ".json")
                 progress("Preserve downloaded snapshot " + name)
                 download_info.value.save_as(path)
@@ -406,11 +416,37 @@ def main() -> int:
                 progress("Await the first accessible game status")
                 page.wait_for_function("document.querySelector('#watch-status').dataset.minute !== undefined")
 
-            def screenshot(name: str) -> None:
+            def screenshot(name: str) -> bytes:
                 progress("Capture actual browser pixels: " + name)
-                page.screenshot(path=str(output / name))
+                return page.screenshot(path=str(output / name))
 
-            def check_play_surface(paused: bool, stage: str) -> None:
+            def check_rendered_edges(name: str) -> None:
+                # Inspect the captured PNG, not the WebGL drawing buffer,
+                # which the browser may discard after presenting each frame.
+                # The authored daylight opening has visible landscape at these
+                # positions; stale engine resize margins leave them black even
+                # when the DOM canvas and its backing size are both correct.
+                pixels = page.evaluate("""async encoded => {
+                    const bytes = Uint8Array.from(atob(encoded), value => value.charCodeAt(0));
+                    const bitmap = await createImageBitmap(new Blob([bytes], {type: 'image/png'}));
+                    const surface = new OffscreenCanvas(bitmap.width, bitmap.height);
+                    const drawing = surface.getContext('2d', {willReadFrequently: true});
+                    if (!drawing) throw new Error('Unable to inspect the captured browser screenshot.');
+                    drawing.drawImage(bitmap, 0, 0);
+                    const samples = [0.25, 0.5, 0.75].flatMap(fraction => {
+                        const y = Math.floor(bitmap.height * fraction);
+                        return [8, bitmap.width - 9].map(x => ({x, y,
+                            rgba: Array.from(drawing.getImageData(x, y, 1, 1).data)}));
+                    });
+                    const result = {size: [bitmap.width, bitmap.height], samples};
+                    bitmap.close();
+                    return result;
+                }""", base64.b64encode(screenshot(name)).decode("ascii"))
+                check(all(max(sample["rgba"][:3]) > 3 for sample in pixels["samples"]),
+                      "The rendered daylight world reaches both browser edges after resize: " + name,
+                      screenshot=name, image_size=pixels["size"], samples=pixels["samples"])
+
+            def check_play_surface(controls_visible: bool, stage: str) -> None:
                 layout = page.evaluate("""() => {
                     const canvas = document.getElementById('canvas').getBoundingClientRect();
                     return {x: canvas.x, y: canvas.y, width: canvas.width, height: canvas.height,
@@ -422,8 +458,9 @@ def main() -> int:
                       and abs(layout["width"] - layout["viewport"][0]) <= 1
                       and abs(layout["height"] - layout["viewport"][1]) <= 1,
                       "The game canvas fills the browser viewport during " + stage, layout=layout)
-                check(layout["toolbar"] == paused and layout["footer"] == paused,
-                      "Browser session controls overlay paused play and disappear during exploration: " + stage)
+                check(layout["toolbar"] == controls_visible and layout["footer"] == controls_visible,
+                      "Browser session controls match the active interface: " + stage,
+                      expected_controls_visible=controls_visible, layout=layout)
 
             launch()
             opening_status = summary()
@@ -441,13 +478,15 @@ def main() -> int:
             }""")
             pause()
             check_play_surface(True, "paused desktop play")
+            initial = export_snapshot("01-opening")
+            select_quality("01-opening", initial)
             for viewport in ({"width": 1024, "height": 720}, report["viewport"]):
                 progress("Resize the paused browser to %d × %d" % (viewport["width"], viewport["height"]))
                 page.set_viewport_size(viewport)
                 page.wait_for_function("document.getElementById('canvas').clientWidth === innerWidth && document.getElementById('canvas').clientHeight === innerHeight")
+                published_status()
                 check_play_surface(True, "%d × %d paused layout" % (viewport["width"], viewport["height"]))
-            initial = export_snapshot("01-opening")
-            select_quality("01-opening", initial)
+                check_rendered_edges("01-resized-%dx%d.png" % (viewport["width"], viewport["height"]))
             screenshot("01-opening.png")
             check(initial["state"]["exploration"]["x_mm"] == -4000 and initial["state"]["exploration"]["z_mm"] == 6000,
                   "Startup preserves the authored opening position")
@@ -459,6 +498,7 @@ def main() -> int:
             page.keyboard.down("s")
             page.wait_for_timeout(1000)
             page.keyboard.up("s")
+            screenshot("02-active-exploration.png")
             pause()
             walked = export_snapshot("02-walked")
             a, b = initial["state"]["exploration"], walked["state"]["exploration"]
@@ -475,12 +515,17 @@ def main() -> int:
             progress("Open the field map with M")
             page.keyboard.press("m")
             wait_paused()
+            published_status()
+            check_play_surface(False, "paused field map")
             screenshot("04-map.png")
             mapped = export_snapshot("04-map")
             progress("Read the paused map for 700 ms")
             page.wait_for_timeout(700)
             mapped_later = export_snapshot("05-map-still")
             check(mapped_later["state"] == mapped["state"], "Reading the field map stops complete-state progression")
+            map_status = published_status()
+            check(map_status.get("paused") == "true" and map_status.get("pauseKind") == "map",
+                  "Exporting through browser controls preserves the paused field map")
             focus_canvas()
             progress("Close the field map with M")
             page.keyboard.press("m")

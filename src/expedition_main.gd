@@ -43,7 +43,9 @@ var _discard_next_frame := false
 
 func _ready() -> void:
 	_configure_display_scaling()
-	get_window().size_changed.connect(_configure_display_scaling)
+	# Window emits size_changed before attaching its resized render surface.
+	# Update CSS scaling afterward, so a nested resize cannot restore old gutters.
+	get_window().size_changed.connect(_configure_display_scaling, CONNECT_DEFERRED)
 	_awaiting_web_focus = OS.has_feature("web")
 	simulation.new_game(81733)
 	for argument in OS.get_cmdline_user_args():
@@ -102,8 +104,8 @@ func _configure_display_scaling() -> void:
 			return
 	if window.content_scale_mode != Window.CONTENT_SCALE_MODE_CANVAS_ITEMS:
 		window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	# Both setters can deliver a resize notification. Compare before writing so
-	# repeated identical notifications cannot recurse or touch gameplay state.
+	# Both setters can queue another resize notification. Compare before writing
+	# so repeated identical notifications do not update the render surface again.
 	if window.content_scale_size != layout_size:
 		window.content_scale_size = layout_size
 
@@ -455,6 +457,6 @@ func _publish_web() -> void:
 		"hydration": int(state.player.hydration), "nutrition": int(state.player.nutrition), "carried_water": int(state.player.inventory.water),
 		"cistern_water": int(state.world.cistern_water), "roof_repaired": bool(state.world.roof_repaired),
 		"cell": "%d, %d" % [state.player.cell[0], state.player.cell[1]], "alive": bool(state.player.alive),
-		"busy": false, "paused": paused, "mode": "exploration", "weather": str(simulation.weather().name),
+		"busy": false, "paused": paused, "pause_kind": pause_kind, "mode": "exploration", "weather": str(simulation.weather().name),
 		"graphics_quality": str(Graphics.PRESETS[int(view.graphics_quality)].id),
 		"position": [int(state.exploration.x_mm), int(state.exploration.z_mm)]})

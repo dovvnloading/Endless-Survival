@@ -119,10 +119,11 @@
       if (!summary || !Number.isInteger(summary.minute) || !Number.isInteger(summary.turn)) return;
       busy = Boolean(summary.busy);
       document.body.dataset.paused = String(Boolean(summary.paused));
+      document.body.dataset.pauseKind = String(summary.pause_kind || '');
       status.textContent = `DAY ${String(summary.day).padStart(2, '0')} · ${summary.clock} · ${summary.alive ? (summary.paused ? 'PAUSED' : 'EXPLORING') : 'WATCH ENDED'}`;
       status.setAttribute('aria-label', `${status.textContent}. Water ${summary.carried_water}. Cistern ${summary.cistern_water}. Condition ${Math.floor(summary.health / 10)} percent.`);
       // The same read-only status is exposed for accessible inspection and QA.
-      for (const key of ['minute', 'turn', 'cell', 'health', 'hydration', 'nutrition', 'carried_water', 'cistern_water', 'roof_repaired', 'alive', 'busy', 'paused', 'mode', 'weather', 'position', 'graphics_quality']) {
+      for (const key of ['minute', 'turn', 'cell', 'health', 'hydration', 'nutrition', 'carried_water', 'cistern_water', 'roof_repaired', 'alive', 'busy', 'paused', 'pause_kind', 'mode', 'weather', 'position', 'graphics_quality']) {
         status.setAttribute('data-' + key.replaceAll('_', '-'), String(summary[key]));
       }
       refreshTools();
