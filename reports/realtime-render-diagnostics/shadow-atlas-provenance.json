@@ -1,0 +1,52 @@
+{
+  "source_identity_before": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2"
+  },
+  "source_identity_after": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2"
+  },
+  "wall_seconds": 35.62870379600008,
+  "command": [
+    "/workspace/scratch/5436fda03ea4/Endless-Survival/tools/.cache/godot-4.5.1/Godot_v4.5.1-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/5436fda03ea4/Endless-Survival",
+    "--resolution",
+    "1280x800",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-method",
+    "gl_compatibility",
+    "--script",
+    "tools/.cache/shadow_atlas_ab.gd",
+    "--",
+    "--integration-test",
+    "--output=/workspace/scratch/5436fda03ea4/Endless-Survival/reports/local/shadow-atlas-ab"
+  ],
+  "probe_sha256": "4efa63bd31aa0fc6985349caf31cd40a2e5d80eac7a7e44f678ad10e690a48ff",
+  "files": [
+    {
+      "file": "shadow-atlas-ab.json",
+      "bytes": 11360,
+      "sha256": "ada41e06211cd0927faa0264daeb832d4198e0ae8ce56d4ca86c411f9e9d8f9c"
+    },
+    {
+      "file": "shadow-atlas-512-before.png",
+      "bytes": 274330,
+      "sha256": "95a3a38439afa73d881103d97442d40aa52a4f0cc77c406535026821ea3e99f2"
+    },
+    {
+      "file": "shadow-atlas-256.png",
+      "bytes": 273638,
+      "sha256": "62d9b65cccd44d9da250a6e3ad6a32cc0444ff0112be25eef0963fccbaccb468"
+    },
+    {
+      "file": "shadow-atlas-512-return.png",
+      "bytes": 274681,
+      "sha256": "c84d625677e79353146fe72817522a36f279ea6d0ec8ab5abaacea8a0d582323"
+    }
+  ]
+}

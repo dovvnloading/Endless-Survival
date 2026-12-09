@@ -1,0 +1,52 @@
+{
+  "source_identity_before": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2"
+  },
+  "source_identity_after": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2"
+  },
+  "wall_seconds": 34.43647738300024,
+  "command": [
+    "/workspace/scratch/5436fda03ea4/Endless-Survival/tools/.cache/godot-4.5.1/Godot_v4.5.1-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/5436fda03ea4/Endless-Survival",
+    "--resolution",
+    "1280x800",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-method",
+    "gl_compatibility",
+    "--script",
+    "tools/.cache/shadow_pass_ab.gd",
+    "--",
+    "--integration-test",
+    "--output=/workspace/scratch/5436fda03ea4/Endless-Survival/reports/local/shadow-pass-ab"
+  ],
+  "probe_sha256": "b5f0587625833b3ff26d16a2b8f36d4414892323bcea97b134291b32347bc0da",
+  "files": [
+    {
+      "file": "shadow-pass-ab.json",
+      "bytes": 11385,
+      "sha256": "273fa4c8a911bd1af6227846b3ab78d15cb1b8449241539d8c5b652e1517f11b"
+    },
+    {
+      "file": "shadow-pass-on-before.png",
+      "bytes": 275744,
+      "sha256": "ee785bc17b779a90ba110717b9236abc2d833c89028932c2d2867335d586f7a5"
+    },
+    {
+      "file": "shadow-pass-off.png",
+      "bytes": 236147,
+      "sha256": "4b8c19c96614a982e5b22cbddf5246598a256a9f1c2684c1467888a4d4e4b91d"
+    },
+    {
+      "file": "shadow-pass-on-return.png",
+      "bytes": 276053,
+      "sha256": "d5c59edbf04a09f56aeeef873c91b3677444d725aca564e8510a4731315997d8"
+    }
+  ]
+}

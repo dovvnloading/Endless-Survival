@@ -1,0 +1,155 @@
+{
+  "format_version": 1,
+  "repository": "https://github.com/dovvnloading/Endless-Survival",
+  "scope": "Second failed manual publication attempt, preserved independently from attempt1 and the successful PR acceptance record. No additional retry was initiated.",
+  "workflow": {
+    "run_id": 48214281058,
+    "run_number": 22,
+    "run_attempt": 2,
+    "job_id": 148006887094,
+    "run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48214281058/attempts/2",
+    "event": "workflow_dispatch",
+    "ref": "refs/heads/main",
+    "build_conclusion": "failure",
+    "failed_step": "Exercise exported Minimum graphics in Chromium",
+    "deploy_conclusion": "skipped"
+  },
+  "artifact": {
+    "id": 16244043961,
+    "name": "browser-validation-d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "bytes": 62913463,
+    "sha256": "42b1f0589c3ab17ce339bd06b054449a83b09cc7625579aa322f4153f5a045f8",
+    "matches_github_artifact_digest": true,
+    "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48214281058/artifacts/16244043961"
+  },
+  "earlier_failure_artifact_preserved": {
+    "id": 16243450793,
+    "sha256": "a3f80191bf7e7d75b6403e76e6e28fb106f1e3e63bf6a9743973c9160aa88fbf",
+    "still_listed_unexpired_after_attempt2": true
+  },
+  "publication_manifest": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": false,
+    "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2",
+    "payload": {
+      "path": "game-00ca1b1b6fbb.pck",
+      "bytes": 19510108,
+      "sha256": "00ca1b1b6fbb93e27e30ef7b97e8954614e360ffd2170e3c28f238e9febefead"
+    }
+  },
+  "manifest_file": {
+    "source_path": "build/web/build-info.json",
+    "bytes": 390,
+    "sha256": "fc7c7b5992b4340dbdcbdc47050a1b7971d17496dda3738b43adfeca999b668e"
+  },
+  "payload_verified_against_archive_bytes": true,
+  "payload_byte_identical_to_accepted_pr_and_attempt1": true,
+  "accepted_pr_run_id": 48210821195,
+  "captured_at_utc": "2026-12-09T02:59:55.418934+00:00",
+  "status": "failed",
+  "passed_checks": 20,
+  "recorded_checks": 21,
+  "elapsed_seconds": 364.217,
+  "failed_condition": "Assertion: Browser session controls match the active interface: active exploration",
+  "error": "BrowserFailure: Browser session controls match the active interface: active exploration",
+  "failed_checks": [
+    {
+      "description": "Browser session controls match the active interface: active exploration",
+      "passed": false,
+      "expected_controls_visible": false,
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "viewport": [
+          1280,
+          800
+        ],
+        "toolbar": true,
+        "footer": true
+      }
+    }
+  ],
+  "requested_quality": "minimum",
+  "graphics": {
+    "webgl2": true,
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "backing_pixels": [
+      1280,
+      800
+    ],
+    "css_pixels": [
+      1280,
+      800
+    ],
+    "device_pixel_ratio": 1,
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "processor": "AMD EPYC 7763 64-Core Processor",
+  "logical_processors": 4,
+  "failure_observation": {
+    "pending_condition": "Assertion: Browser session controls match the active interface: active exploration",
+    "observed_at": "2026-12-09T03:05:49.224125+00:00",
+    "captured_before_browser_teardown": true,
+    "errors": [],
+    "status_text": "DAY 01 \u00b7 16:10 \u00b7 PAUSED",
+    "status_attributes": {
+      "paused": "true",
+      "pause-kind": "pause",
+      "minute": "0",
+      "position": "-4000,6000",
+      "alive": "true",
+      "mode": "exploration",
+      "graphics-quality": "minimum"
+    },
+    "body_game": "ready",
+    "focused_element_id": "canvas",
+    "latest_frame_sample": {
+      "navigation_id": 1796785196442,
+      "observed_at_ms": 1796785553266,
+      "since_navigation_ms": 356818.6,
+      "window_ms": 1016.6,
+      "frames": 2,
+      "p50_gap_ms": 500,
+      "p95_gap_ms": 500,
+      "max_gap_ms": 516.6,
+      "gaps_over_500ms": 1,
+      "game": "ready",
+      "published_paused": "true",
+      "published_graphics_quality": "minimum",
+      "document_has_focus": true,
+      "document_hidden": false,
+      "active_element": "canvas"
+    },
+    "screenshot": "failure.png"
+  },
+  "page_errors": [],
+  "runtime_console_errors": [],
+  "movement_attempted": false,
+  "visual_observation": "The failure screenshot shows Paused after a long frame with Minimum selected. Published paused=false was observed after Escape, followed by paused=true and pause-kind=pause before the active-interface assertion. The toolbar is correctly visible for the resulting pause.",
+  "interpretation": "This attempt reproduces long-frame safety pause at first resume on the same EPYC7763 host class, not a source, resource-pack, focus or toolbar-state change. Rendering cost remains under investigation. The failed publication gate remains in force.",
+  "pixel_edits": false,
+  "files": [
+    {
+      "path": "reports/realtime-publication-attempt2-failure.json",
+      "source_path": "reports/local/atlas-browser/browser-validation.json",
+      "bytes": 107428,
+      "sha256": "b5513f49ea6e1aec402d4a4fc418bd6b046a2aa5754f1f50468e722e9fbe3eb7",
+      "byte_exact": true,
+      "git_blob_sha": "2c376441e45d7eec061c2cae1aa63501698f2c09"
+    },
+    {
+      "path": "docs/media/realtime-browser/publication-attempt2-failure.png",
+      "source_path": "reports/local/atlas-browser/failure.png",
+      "bytes": 248809,
+      "sha256": "29d92679ab725e60e88326a336267a01b082a6f4dd37b68ae3f506f1a664d6c2",
+      "byte_exact": true,
+      "git_blob_sha": "de19b6a0e6f42ceae7b07253b61e68e6ff259a44"
+    }
+  ],
+  "raw_report_paths_note": "Raw JSON is byte-identical to the artifact. Relative screenshot and snapshot references retain their original CI paths in that artifact."
+}

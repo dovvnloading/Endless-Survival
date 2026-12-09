@@ -129,13 +129,18 @@ func metrics() -> Dictionary:
 	result.merge({"scenery_chunks": _scenery.size(), "maximum_scenery_chunks": 9, "pending_scenery": _pending_scenery.size(), "scenery_instances": _scatter_instances, "model_cache_entries": _models.size(), "sky_updates": _sky_updates, "field_landmarks": field_landmarks.metrics()})
 	var settings: Dictionary = Graphics.preset(graphics_quality)
 	result["graphics"] = {"preset": settings.id, "scale": get_viewport().scaling_3d_scale,
-		"msaa": get_viewport().msaa_3d, "requested_shadow_size": settings.shadow_size, "shadow_16_bits": false}
+		"msaa": get_viewport().msaa_3d, "requested_shadow_size": settings.shadow_size, "shadow_16_bits": false,
+		"sun_shadows_enabled": sun.shadow_enabled}
 	return result
 
 func set_graphics_quality(index: int) -> bool:
 	if not Graphics.apply(get_viewport(), index):
 		return false
 	graphics_quality = index
+	## build() selects Quality before creating the sun. Later public selections
+	## must explicitly restore shadows when leaving Minimum.
+	if is_instance_valid(sun):
+		sun.shadow_enabled = bool(Graphics.PRESETS[index].sun_shadows)
 	return true
 
 func restore_projection(state: Dictionary, weather: Dictionary, clock_minutes: float) -> void:
@@ -187,7 +192,7 @@ func _lighting() -> void:
 	add_child(holder)
 	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.shadow_enabled = true
+	sun.shadow_enabled = bool(Graphics.PRESETS[graphics_quality].sun_shadows)
 	sun.directional_shadow_max_distance = 100.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	## Fixed-pose native diagnostic B removed terrain self-shadow bands at 4.0

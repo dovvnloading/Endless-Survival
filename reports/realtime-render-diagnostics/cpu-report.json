@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "case": "camera.follow unchanged opening",
+      "max_ms": 2.167,
+      "mean_ms": 1.4600375,
+      "min_ms": 1.313,
+      "p50_ms": 1.402,
+      "p95_ms": 1.866,
+      "samples": 160,
+      "warmup": 16
+    },
+    {
+      "case": "camera.follow changed azimuth +/- 0.06 rad",
+      "max_ms": 3.498,
+      "mean_ms": 1.5597375,
+      "min_ms": 1.332,
+      "p50_ms": 1.422,
+      "p95_ms": 2.089,
+      "samples": 160,
+      "warmup": 16
+    },
+    {
+      "case": "camera.follow changed focus +/- 0.30 m; includes height sample",
+      "max_ms": 4.279,
+      "mean_ms": 1.59155,
+      "min_ms": 1.338,
+      "p50_ms": 1.462,
+      "p95_ms": 2.168,
+      "samples": 160,
+      "warmup": 16
+    },
+    {
+      "case": "complete _project unchanged opening",
+      "max_ms": 4.403,
+      "mean_ms": 1.78108125,
+      "min_ms": 1.461,
+      "p50_ms": 1.644,
+      "p95_ms": 2.699,
+      "samples": 160,
+      "warmup": 16
+    },
+    {
+      "case": "HUD refresh unchanged opening",
+      "max_ms": 0.787,
+      "mean_ms": 0.3225875,
+      "min_ms": 0.288,
+      "p50_ms": 0.305,
+      "p95_ms": 0.431,
+      "samples": 160,
+      "warmup": 16
+    }
+  ],
+  "display": "headless",
+  "engine": {
+    "build": "official",
+    "hash": "f62fdbde15035c5576dad93e586201f4d41ef0cb",
+    "hex": 263425,
+    "major": 4,
+    "minor": 5,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.5.1-stable (official)",
+    "timestamp": 0
+  },
+  "scope": "Native headless CPU diagnostic only; no rendering, browser or SwiftShader timing claim. Normal game source and physical geometry; controlled clock, no simulation steps.",
+  "simulation_snapshot_unchanged": true,
+  "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+  "viewport": [
+    1280,
+    800
+  ],
+  "world_cache": {
+    "height_entries": 131072,
+    "maximum_height_entries": 131072,
+    "maximum_scenery_entries": 96,
+    "route_cells": 252,
+    "scenery_entries": 25
+  },
+  "world_position_m": [
+    -4.0,
+    0.827826261520386,
+    6.0
+  ]
+}

@@ -134,7 +134,7 @@ def main() -> int:
                 evidence["status_text"] = status.inner_text(timeout=2000)
                 evidence["status_attributes"] = {
                     key: status.get_attribute("data-" + key, timeout=2000)
-                    for key in ("paused", "pause-kind", "minute", "position", "alive", "mode", "graphics-quality")
+                    for key in ("paused", "pause-kind", "minute", "position", "alive", "mode", "graphics-quality", "sun-shadows-enabled")
                 }
                 evidence["body_game"] = page.locator("body").get_attribute("data-game", timeout=2000)
                 evidence["focused_element_id"] = page.locator(":focus").get_attribute("id", timeout=2000)
@@ -231,6 +231,7 @@ def main() -> int:
                             game: document.body ? document.body.dataset.game : null,
                             published_paused: status ? status.dataset.paused : null,
                             published_graphics_quality: status ? status.dataset.graphicsQuality : null,
+                            published_sun_shadows_enabled: status ? status.dataset.sunShadowsEnabled : null,
                             document_has_focus: document.hasFocus(), document_hidden: document.hidden,
                             active_element: active ? (active.id || active.tagName) : null
                         }));
@@ -385,7 +386,11 @@ def main() -> int:
                 check(current in order and status.get("paused") == "true",
                       "Graphics selection begins from a recognized paused browser state", current_quality=current)
                 check(current == "quality", "A fresh browser session retains the default Quality preset", stage=name)
+                check(status.get("sunShadowsEnabled") == "true",
+                      "A fresh browser session retains actual Quality sun shadows", stage=name,
+                      observed_sun_shadows_enabled=status.get("sunShadowsEnabled"))
                 initial_quality = current
+                initial_sun_shadows = status.get("sunShadowsEnabled") == "true"
                 presses = 0
                 for _ in range(len(order)):
                     if current == args.quality:
@@ -400,13 +405,21 @@ def main() -> int:
                     status = published_status()
                     current = status.get("graphicsQuality", "")
                     check(status.get("paused") == "true", "Changing the graphics preset through G retains pause", selected_quality=current)
+                    expected_sun_shadows = expected != "minimum"
+                    check(status.get("sunShadowsEnabled") == str(expected_sun_shadows).lower(),
+                          "Ordinary G selection applies the declared actual sun-shadow setting: " + expected,
+                          stage=name, selected_quality=current, expected_sun_shadows_enabled=expected_sun_shadows,
+                          observed_sun_shadows_enabled=status.get("sunShadowsEnabled"))
                 check(current == args.quality and status.get("paused") == "true",
                       "The ordinary graphics controls select the requested tier while paused", requested_quality=args.quality, selected_quality=current)
                 if presses:
                     after = export_snapshot(name + "-after-graphics")
                     check(after["state"] == before["state"], "Graphics selection preserves the entire exported expedition")
                 report["quality_selections"].append({"stage": name, "initial_quality": initial_quality,
-                                                     "selected_quality": current, "g_key_presses": presses, "paused": True})
+                                                     "initial_sun_shadows_enabled": initial_sun_shadows,
+                                                     "selected_quality": current,
+                                                     "sun_shadows_enabled": status.get("sunShadowsEnabled") == "true",
+                                                     "g_key_presses": presses, "paused": True})
 
             def launch() -> None:
                 progress("Click Begin on the ordinary launch page")

@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "original_artifact_sha256": "76fa115af53ee54da8adb8303811721aca79e958dc7596f406f959e5b2c8ee60",
+  "accepted_source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+  "candidate_revision": "85ca939cd6c4b2933230c537c461110b953364d3",
+  "runtime_source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2",
+  "captured_at_utc": "2026-12-09T02:13:56.703207+00:00",
+  "status": "passed",
+  "passed_checks": 47,
+  "total_checks": 47,
+  "scope": "Automated Chromium software-WebGL interaction, not human or target-GPU acceptance.",
+  "graphics_quality": "minimum",
+  "browser_version": "151.0.7922.34",
+  "graphics_device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "pixel_edits": false,
+  "files": [
+    {
+      "path": "docs/media/realtime-browser/01-resized-1024x720.png",
+      "source_path": "reports/local/atlas-browser/01-resized-1024x720.png",
+      "bytes": 190162,
+      "sha256": "c6b444e31235fac2eb755912bc2fc47cfff67405b07f7dbbc54b1815faa7fe52",
+      "blob_sha": "c6c99051a0a54243d0b7f819fadd1507443119cd"
+    },
+    {
+      "path": "docs/media/realtime-browser/01-resized-1280x800.png",
+      "source_path": "reports/local/atlas-browser/01-resized-1280x800.png",
+      "bytes": 248252,
+      "sha256": "df0e33a72538e856981eddc4d8687e1f4d62ade2135aaeb282c158dd3056b19c",
+      "blob_sha": "fa12618868e68283c4b1d40453f341424f5c00d1"
+    },
+    {
+      "path": "docs/media/realtime-browser/04-map.png",
+      "source_path": "reports/local/atlas-browser/04-map.png",
+      "bytes": 315681,
+      "sha256": "eb46031297149dd9892f2427257d8c0e7e72c0fba138863bfb9ee2f31dd4c5a0",
+      "blob_sha": "1b931fb7294e120beea6e6fc4a347095193d56fe"
+    },
+    {
+      "path": "docs/media/realtime-browser/02-active-exploration.png",
+      "source_path": "reports/local/atlas-browser/02-active-exploration.png",
+      "bytes": 399572,
+      "sha256": "31bcd98dcbf5fa50f2b316bf7915303a7884e072eda0da6dfcfb748576bd1ebe",
+      "blob_sha": "4296b841eaf2760f351f068f635fd2753aef31a4"
+    },
+    {
+      "path": "reports/realtime-browser-accepted.json",
+      "source_path": "reports/local/atlas-browser/browser-validation.json",
+      "bytes": 301989,
+      "sha256": "f08dfda7438e27580540b67277f767e799b6b1d0a7ec939ea0a1f4ebf96b02e4",
+      "blob_sha": "90f65549be547ef37ca293a1a4cc4341b0a34506"
+    },
+    {
+      "path": "reports/realtime-browser-accepted-build.json",
+      "source_path": "build/web/build-info.json",
+      "bytes": 390,
+      "sha256": "fc7c7b5992b4340dbdcbdc47050a1b7971d17496dda3738b43adfeca999b668e",
+      "blob_sha": "dc4a029af7e0ba058bf3fdb81d180e7434112f30"
+    }
+  ]
+}
