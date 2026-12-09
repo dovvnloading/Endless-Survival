@@ -16,6 +16,14 @@ Local tests, remote CI, exported builds and rendered art review are separate evi
 
 The [Basin Circuit contract](BASIN_EXPANSION.md) provides the current geographic plot, authored routes and persistent fieldwork. The current region is 1,536 × 1,536 m with direct exploration, seeded weather, a saved day/night cycle and five purposeful districts. The [initial open-world plan](OPEN_WORLD_PRODUCTION_PLAN.md) retains the reviewed PR #1 design and broader production gates. These systems do not certify AAA art, a dense inhabited world or target-hardware performance.
 
+### Current increment — Exploration interface and release correction
+
+Source changes now provide walking consumption, compact edge HUD, clickable quick-use supplies, a live work sidebar, fitted reading/pause panels and an atlas heading marker. The wider, lower camera sees to 1,400 m using a fixed background from the same geography; the four outer witnesses remain visible to 1,250 m. Playable geography, content identity, finite resources and schema-4 persistence remain unchanged.
+
+Inspection found the public Pages site still serving the historical command interface despite the real-time source having merged. The delivery correction adds source revision stamping and a content-addressed pack, followed by explicit publication of the accepted revision. **Publication is pending until observed.** [Current release validation](REALTIME_RELEASE_VALIDATION.md) owns the actual revision, test/render results and live-site status. Earlier E0/E0.5 counts and screenshots remain evidence for their original revisions; they do not approve this new camera, interface or release.
+
+Remaining acceptance is concrete: inspect opening, work, map and compact-window layouts; review distant terrain transitions and landmark silhouettes; exercise moving consumption and persistence in the actual browser; verify the public page serves the accepted expedition. Human route choice, smooth target-device performance, production animation and stronger environment craft remain open.
+
 ### E0.5 — The Basin Circuit expansion
 
 **Owner request:** review/merge PR #1, then build a large exploration increment. PR #1 is merged; expansion implementation and observed acceptance are tracked in [BASIN_EXPANSION_VALIDATION](BASIN_EXPANSION_VALIDATION.md).

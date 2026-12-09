@@ -42,6 +42,8 @@ var _web_focus_epoch := 0
 var _discard_next_frame := false
 
 func _ready() -> void:
+	_configure_display_scaling()
+	get_window().size_changed.connect(_configure_display_scaling)
 	_awaiting_web_focus = OS.has_feature("web")
 	simulation.new_game(81733)
 	for argument in OS.get_cmdline_user_args():
@@ -86,6 +88,24 @@ func _ready() -> void:
 		var smoke = load("res://tests/expedition_render.gd").new()
 		add_child(smoke)
 		smoke.run.call_deferred(self)
+
+func _configure_display_scaling() -> void:
+	# Native instruments use window pixels. The browser keeps its high-DPI 3D
+	# backing buffer while laying out the HUD in CSS pixels, so a compact window
+	# does not shrink a fixed 1600 px dashboard into unreadable text.
+	var window: Window = get_window()
+	var layout_size := Vector2i.ZERO
+	if OS.has_feature("web"):
+		layout_size = Vector2i(int(JavaScriptBridge.eval("document.getElementById('canvas').clientWidth")),
+			int(JavaScriptBridge.eval("document.getElementById('canvas').clientHeight")))
+		if layout_size.x <= 0 or layout_size.y <= 0:
+			return
+	if window.content_scale_mode != Window.CONTENT_SCALE_MODE_CANVAS_ITEMS:
+		window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	# Both setters can deliver a resize notification. Compare before writing so
+	# repeated identical notifications cannot recurse or touch gameplay state.
+	if window.content_scale_size != layout_size:
+		window.content_scale_size = layout_size
 
 func _activate_web() -> void:
 	await RenderingServer.frame_post_draw
@@ -336,25 +356,32 @@ func _start_action(kind: String, duration: int = 0) -> void:
 		return
 	var result: Dictionary = simulation.start_action(kind, duration)
 	if bool(result.ok):
-		held.clear()
-		moving = false
+		if not Expedition.action_allows_movement(kind):
+			held.clear()
+			moving = false
 		_last_job = kind
 		hud.work_panel.hide()
-		hud.show_notice("%s. The world continues; move or press X to stop." % str(Hud.ACTION_LABELS.get(kind, kind)))
+		var continuation: String = "You can keep walking. X cancels." if Expedition.action_allows_movement(kind) else "Move or press X to stop."
+		hud.show_notice("%s. %s" % [str(Hud.ACTION_LABELS.get(kind, kind)), continuation])
 	else:
 		_notice_result(result)
 	_refresh_hud()
 
 func _refresh_hud() -> void:
 	var previews: Dictionary = {}
+	var nearest: Dictionary = simulation.nearest_site()
 	if hud.work_panel.visible:
 		for kind in Hud.ACTION_LABELS:
 			previews[kind] = simulation.preview_action(kind, 30 if kind == "rest" else 0)
+	elif float(nearest.get("distance", 999.0)) <= 3.2 and bool(nearest.get("reachable", false)):
+		var primary: String = str(nearest.get("action", ""))
+		if primary in Hud.ACTION_LABELS:
+			previews[primary] = simulation.preview_action(primary, 30 if primary == "rest" else 0)
 	var statuses: Dictionary = {}
 	if hud.map_panel.visible:
 		for id in World.SITES:
 			statuses[id] = simulation.site_status(id)
-	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), simulation.nearest_site(), previews, simulation.exploration_objectives(), statuses)
+	hud.update_state(simulation.state, simulation.weather(), simulation.position_m(), nearest, previews, simulation.exploration_objectives(), statuses)
 
 func _set_waypoint(point: Vector2) -> void:
 	waypoint = point

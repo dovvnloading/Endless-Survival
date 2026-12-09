@@ -22,7 +22,7 @@ The scene uses three connected visual groups:
 
 At the default camera, the player should locate refuge, crossing, mast and exposed work without interface arrows covering the environment. Use silhouette, light, path wear and negative space. Do not make every prop a bright interaction beacon.
 
-The default expedition uses a perspective follow camera with orbit, zoom and terrain/solid clearance. Judge silhouettes, foot contact, horizon composition and material scale while walking, not only from the former fixed orthographic benchmark. Camera rotation and close approach must not expose unmodeled backs, implausible joints or floating scenery. The old orthographic camera remains a historical inspection tool, not the current play direction.
+The default expedition uses a perspective follow camera with a 72° field of view, a 7 m boom, a 0.24 rad elevation and a focus 1.2 m above the feet. Orbit and 4–30 m zoom retain terrain/solid clearance. Judge silhouettes, foot contact, horizon composition and material scale while walking, not only from the former fixed orthographic benchmark. Camera rotation and close approach must not expose unmodeled backs, implausible joints or floating scenery. The old orthographic camera remains a historical inspection tool, not the current play direction.
 
 ### Regional composition
 
@@ -31,6 +31,8 @@ The expanded 1,536 × 1,536 m region retains Witness Nine and its original appro
 Four outer silhouettes give the circuits different destinations: a ring of weathered basalt needles, an iron triangulation tower, paired suspended pressure bells, and a lintelled archive of marked stone tablets. Camps use braced posts, boarded wind walls, a sheltered open floor, missing/repaired roof bays, supported cisterns, level marks and local watch lights. Their visible structure and the authoritative collision parts share one data source. The camera uses the actual underside and top of elevated roofs so their sheltered volume remains accessible.
 
 The old enclosed Witness Nine model remains distinct from these open field shelters. The new shelters do not imply a generalized enterable-building system or production interiors. Repeated founding rocks/trees remain provisional coverage, and all new runtime-built forms require the same neutral, close-view and motion review as imported assets.
+
+The current distant presentation extends the camera far plane to 1,400 m and keeps the four outer survey silhouettes visible to 1,250 m. One fixed 64 m grid samples the same authored landscape behind the existing moving horizon; clipping and joined edges prevent it overlapping the nearby surface. Its 10,368 triangles cast no shadows. This is wider visibility of the current geography, not more playable land or accepted high-detail scenery. Review both terrain joins, distant silhouette scale and the new framing in actual motion; previous captures do not certify this revision.
 
 Review both outward and return journeys. The station should remain a useful orientation/return anchor, but route knowledge must not depend entirely on HUD markers. Daylight, mist and rainfall must preserve readable ground and danger. Sparse content, an abrupt region boundary, repetitive scatter or a visible mesh transition remains a defect even when the view has atmospheric appeal.
 
@@ -158,6 +160,8 @@ Threat information must remain available visually for players who cannot hear it
 - Preserve keyboard access for essential commands and document controls.
 - A pressure forecast should display what the player knows. Make live work panels distinguishable from paused map/journal/guide overlays. Debug state belongs in a developer overlay.
 - No “AAA,” “photoreal,” “production ready” or similar quality labels inside the playable interface.
+
+The current HUD implements these priorities with borderless edge instruments over restrained gradients, three quick-use supply slots and a central prompt that hides outside useful context. Reading and pause panels fit the desktop window, dim the world and hide the ordinary HUD. Live work uses a right-hand sidebar with scrollable choices and readable costs/risks. The atlas adds a player-heading arrow and legend. Review compact-window text, keyboard focus, hover details and modal clipping in the actual renderer; this layout change does not approve provisional characters, assets or overall art quality. The [current release record](REALTIME_RELEASE_VALIDATION.md) separates source changes, inspected images and remaining acceptance.
 
 ## 10. Measurable quality gates
 

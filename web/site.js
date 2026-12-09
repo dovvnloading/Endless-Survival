@@ -21,6 +21,13 @@
   let busy = false;
   let toastTimer = null;
   let focusLossEpoch = 0;
+  const revision = document.querySelector('meta[name="game-revision"]').content;
+  const sourceDirty = document.querySelector('meta[name="game-source-dirty"]')?.content === 'true';
+  byId('build-revision').textContent = revision === 'development' ? '' : revision.slice(0, 7) + (sourceDirty ? ' · modified' : '');
+  document.body.dataset.revision = revision;
+  document.body.dataset.sourceDirty = String(sourceDirty);
+
+  canvas.addEventListener('focus', () => { delete document.body.dataset.tools; });
 
   // Retain short focus losses even when no game frame runs between blur and
   // refocus. The engine only reads this observation; it remains the authority
@@ -33,7 +40,7 @@
   });
 
   function resizeCanvas() {
-    // Policy 0 keeps the game inside its stage, without hiding HUD under chrome.
+    // The stage fills the viewport. Session controls overlay only paused play.
     // Cap backing pixels on high-density displays; CSS dimensions stay intact.
     const scale = Math.min(window.devicePixelRatio || 1, 1.5);
     const bounds = stage.getBoundingClientRect();
@@ -59,8 +66,8 @@
     if (preparingScene || failed) return;
     preparingScene = true;
     progress.removeAttribute('value');
-    byId('load-status').textContent = 'Preparing Witness Nine…';
-    byId('load-detail').textContent = 'The engine is running. Preparing terrain, lighting, and the first watch.';
+    byId('load-status').textContent = 'Opening the Rill Basin…';
+    byId('load-detail').textContent = 'Preparing the landscape and your expedition.';
   }
 
   function revealGame() {
@@ -70,7 +77,6 @@
     refreshTools();
     resizeCanvas();
     canvas.focus({preventScroll: true});
-    notify('WASD walks · Shift sprints · E interacts · M opens your field map · Esc pauses.');
   }
 
   function fail(message) {
@@ -112,6 +118,7 @@
       try { summary = JSON.parse(String(json)); } catch (_) { return; }
       if (!summary || !Number.isInteger(summary.minute) || !Number.isInteger(summary.turn)) return;
       busy = Boolean(summary.busy);
+      document.body.dataset.paused = String(Boolean(summary.paused));
       status.textContent = `DAY ${String(summary.day).padStart(2, '0')} · ${summary.clock} · ${summary.alive ? (summary.paused ? 'PAUSED' : 'EXPLORING') : 'WATCH ENDED'}`;
       status.setAttribute('aria-label', `${status.textContent}. Water ${summary.carried_water}. Cistern ${summary.cistern_water}. Condition ${Math.floor(summary.health / 10)} percent.`);
       // The same read-only status is exposed for accessible inspection and QA.
@@ -142,9 +149,16 @@
         event.preventDefault();
         event.stopImmediatePropagation();
         if (kind === 'keydown') {
+          document.body.dataset.tools = 'open';
           const firstTool = document.querySelector('.watch-bar button:not(:disabled)');
           if (firstTool) firstTool.focus();
         }
+        return;
+      }
+      if (event.key === 'Escape' && event.target !== canvas && document.body.dataset.game === 'ready') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (kind === 'keydown') canvas.focus({preventScroll: true});
         return;
       }
       if (event.key === 'F5' || event.key === 'F9' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'r')) {

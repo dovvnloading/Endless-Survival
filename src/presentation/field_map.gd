@@ -6,6 +6,7 @@ const World = preload("res://src/content/expedition_world.gd")
 const Atlas = preload("res://src/content/expedition_atlas.gd")
 var terrain_texture: ImageTexture
 var player_position := Vector2.ZERO
+var player_heading := 0.0
 var discovered: Array = []
 var fieldwork: Dictionary = {}
 var waypoint := Vector2.ZERO
@@ -33,8 +34,9 @@ func _ready() -> void:
 			image.set_pixel(x, z, color)
 	terrain_texture = ImageTexture.create_from_image(image)
 
-func update_map(position_m: Vector3, known: Array, progress: Dictionary = {}) -> void:
+func update_map(position_m: Vector3, known: Array, progress: Dictionary = {}, heading_mdeg: int = 0) -> void:
 	player_position = Vector2(position_m.x, position_m.z)
+	player_heading = -deg_to_rad(float(heading_mdeg) / 1000.0)
 	discovered = known.duplicate()
 	fieldwork = progress
 	queue_redraw()
@@ -58,7 +60,7 @@ func reset_chart() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var side: float = maxf(1.0, minf(size.x - 8.0, size.y - 30.0))
+	var side: float = maxf(1.0, minf(size.x - 8.0, size.y - 54.0))
 	map_rect = Rect2(Vector2((size.x - side) * 0.5, 2), Vector2(side, side))
 	if terrain_texture:
 		var uv: Vector2 = (chart_center - Vector2.ONE * World.BOUND / zoom + Vector2.ONE * World.BOUND) / (2.0 * World.BOUND)
@@ -105,8 +107,10 @@ func _draw() -> void:
 			occupied.append(bounds)
 	var player: Vector2 = _project(player_position)
 	if map_rect.has_point(player):
-		draw_circle(player, 8, Color(0.4, 0.94, 0.85, 0.18))
-		draw_circle(player, 3.5, Color("b8ffee"))
+		draw_circle(player, 11, Color(0.4, 0.94, 0.85, 0.18))
+		var forward := Vector2(sin(player_heading), -cos(player_heading))
+		var right := Vector2(-forward.y, forward.x)
+		draw_colored_polygon(PackedVector2Array([player + forward * 8, player - forward * 5 - right * 4, player - forward * 2, player - forward * 5 + right * 4]), Color("b8ffee"))
 	if has_waypoint:
 		_draw_segment(player_position, waypoint, Color(0.97, 0.85, 0.59, 0.72), 1.0)
 		var target: Vector2 = _project(waypoint)
@@ -116,7 +120,8 @@ func _draw() -> void:
 	var scale_start: Vector2 = map_rect.position + Vector2(14, side - 19)
 	draw_line(scale_start, scale_start + Vector2(side * scale_m * zoom / (World.BOUND * 2.0), 0), Color("e0dfcd"), 2.0)
 	draw_string(font, scale_start + Vector2(0, -7), "%d m" % int(scale_m), HORIZONTAL_ALIGNMENT_LEFT, 100, 14, Color("e0dfcd"))
-	draw_string(font, Vector2(map_rect.position.x, size.y - 3), "Scroll: zoom   ·   Right-drag: pan   ·   Click: waypoint", HORIZONTAL_ALIGNMENT_LEFT, size.x, 13, Color("aebfb4"))
+	draw_string(font, Vector2(map_rect.position.x, size.y - 25), "□ Shelter    ▲ Survey    ● Supplies", HORIZONTAL_ALIGNMENT_LEFT, size.x, 14, Color("d7dbce"))
+	draw_string(font, Vector2(map_rect.position.x, size.y - 3), "Scroll to zoom · Right-drag to pan · Click to track", HORIZONTAL_ALIGNMENT_LEFT, size.x, 13, Color("aebfb4"))
 
 func _draw_segment(a: Vector2, b: Vector2, color: Color, width: float) -> void:
 	var start: Vector2 = _project(a)

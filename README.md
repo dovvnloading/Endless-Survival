@@ -8,7 +8,7 @@ The expedition is the default scene. **WASD moves immediately. There is no turn-
 
 This is a substantial playable systems increment toward the requested production standard. The existing characters, buildings, wildlife and audio remain provisional. Current evidence does not certify AAA art, finished motion, target-hardware performance or a complete open-world game.
 
-**[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
+**[Current release verification](docs/REALTIME_RELEASE_VALIDATION.md)** · **[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
 ![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-189da83a/atlas-refuge-restored.png)
 
@@ -20,12 +20,12 @@ The plot is generated from the same atlas used by the game. It places all 20 sit
 
 ## Play the expedition
 
-PR #1 is merged. The expanded Basin Circuit is available in [PR #2](https://github.com/dovvnloading/Endless-Survival/pull/2), on `codex/expanded-basin-waystations`. The [public Pages site](https://dovvnloading.github.io/Endless-Survival/) changes only after an explicit revision-bound release; merging or building a branch does not publish it.
+Play the [browser edition](https://dovvnloading.github.io/Endless-Survival/), or run the current expedition from `main` using the commands below. The browser edition is an explicit, verified release. Its launch screen displays the source revision, and `build-info.json` identifies the exact game payload. [Current release verification](docs/REALTIME_RELEASE_VALIDATION.md) records what is actually published; a merged PR alone does not update the site.
 
 ```bash
 git clone https://github.com/dovvnloading/Endless-Survival.git
 cd Endless-Survival
-git checkout codex/expanded-basin-waystations
+git checkout main
 python3 tools/bootstrap.py
 python3 tools/play.py
 ```
@@ -47,7 +47,7 @@ Use **M** to open the expedition atlas. Filter destinations, select a site to re
 
 The **Basin Circuit** asks you to restore four public waystations and record the four outer survey landmarks, then return to the sounding mast to file your report. A waystation costs one recovered fitting and two reed bundles to repair. Restored shelter lets you rest, cook and draw from a finite cistern; the repaired catchment collects actual rain even while you travel elsewhere. Field caches contain real, depleting supplies. Water that exceeds your carrying allowance stays in the cache for a later visit.
 
-The original survival loop remains physical and finite. Recover the cargo fittings, gather reeds, repair the catchment, draw water from its cistern, harvest roots and cook at the refuge. Approach a site and press **B** for its available work, duration, costs and warnings. Inventory shortcuts begin real work immediately. Completed work grants its reward once; cancelled work keeps elapsed consequences and items already spent.
+The original survival loop remains physical and finite. Recover the cargo fittings, gather reeds, repair the catchment, draw water from its cistern, harvest roots and cook at the refuge. Approach a site and press **B** for its available work, duration, costs and warnings. Inventory shortcuts begin real work immediately. Drink and eat while walking; sprint resumes when consumption finishes. Treatment and work at a site require you to stay in place. Completed work grants its reward once; cancelled work keeps elapsed consequences and items already spent.
 
 Daylight, pressure tides, weather, thirst, food, warmth and clothing saturation advance together. One world minute takes two active real seconds; a full day takes 48 active real minutes. Opening a reading menu pauses this clock. Long stalls also pause it explicitly rather than accumulating unattended time.
 
@@ -61,16 +61,22 @@ Open the pause menu to choose **Quality**, **Balanced**, **Performance** or **Mi
 | Mouse wheel / Home | Change camera distance / restore the default camera. |
 | E | Begin the nearby site's main work, or read a discovered landmark. |
 | B | Open site work. The world continues while this panel is open. |
-| X / movement | Cancel active work; already spent supplies remain spent. |
-| 1 / 2 / 3 | Drink / eat / dress a wound. |
+| X / movement | X cancels any work; movement cancels stationary work. Already spent supplies remain spent. |
+| 1 / 2 / 3, or click the quick slots | Drink / eat while walking; dress a wound while stationary. |
 | M | Expedition atlas, destination catalog and waypoint; world paused. |
 | Mouse wheel / right-drag while the atlas is open | Zoom around the cursor / pan the chart. |
 | J / H | Journal / field guide; world paused. |
 | Escape | Close site work, pause, or resume. |
 | G | Open the pause menu from play; cycle graphics presets while paused. |
-| F5 / F9 in native build | Save / restore the expedition. Browser builds use the page controls. |
+| F5 / F9 in native build | Save / restore. In the browser, press Escape or Shift + Tab to reveal Save, Load, Export, Import and Fullscreen. |
 | F10 / F11 | Hide the interface / mute provisional audio. |
 | N after death | Begin a new expedition. |
+
+## Exploration interface
+
+The world fills the browser window during play. A lower 72° follow camera looks across continuous distant terrain, with the four outer survey landmarks visible up to 1,250 m. The compact HUD keeps survival levels and quick supplies at the edges; nearby work appears only in reach or while a task is running. The live work panel stays to the side. Map, journal, guide and pause panels adapt to the window and pause the world.
+
+Drinking and eating continue while walking, with exact timed consumption and no extra item spending after a save. Wound treatment and work tied to a place remain stationary. The browser release uses a content-addressed game pack so a new shell cannot silently reuse the old turn-based payload.
 
 ## What is implemented
 
