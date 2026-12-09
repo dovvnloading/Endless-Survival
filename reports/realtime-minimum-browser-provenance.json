@@ -1,0 +1,176 @@
+{
+  "format_version": 1,
+  "reviewed_at_utc": "2026-12-09T03:40:06.099357+00:00",
+  "repository": "dovvnloading/Endless-Survival",
+  "pull_request": 5,
+  "workflow_run_id": 48220057151,
+  "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48220057151",
+  "job_id": 148017642497,
+  "event": "pull_request",
+  "checked_out_ref": "refs/pull/5/merge",
+  "candidate_revision": "9231feb386c374a5921499553339e9c3d3bfd0bd",
+  "tested_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+  "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+  "source_dirty": false,
+  "artifact": {
+    "id": 16245283179,
+    "name": "browser-validation-4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "archive_bytes": 65326870,
+    "archive_sha256": "af71e9666c15b46b4ea2e14ea5b5a24a7d12950c4b031bad01ba192fa563b212",
+    "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48220057151/artifacts/16245283179",
+    "downloaded_archive_hash_verified": true
+  },
+  "manifest": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  },
+  "verification": {
+    "raw_report_and_build_info_are_byte_identical_archive_copies": true,
+    "payload_hash_recomputed_from_archive": true,
+    "report_build_info_matches_manifest": true,
+    "status": "passed",
+    "passed_checks": 55,
+    "total_checks": 55,
+    "elapsed_seconds": 671.775,
+    "page_errors": [],
+    "quality_selections": [
+      {
+        "stage": "01-opening",
+        "initial_quality": "quality",
+        "initial_sun_shadows_enabled": true,
+        "selected_quality": "minimum",
+        "sun_shadows_enabled": false,
+        "g_key_presses": 3,
+        "paused": true
+      },
+      {
+        "stage": "12-reloaded-opening",
+        "initial_quality": "quality",
+        "initial_sun_shadows_enabled": true,
+        "selected_quality": "minimum",
+        "sun_shadows_enabled": false,
+        "g_key_presses": 3,
+        "paused": true
+      }
+    ],
+    "induced_750ms_stall_still_pauses_and_retains_state": true
+  },
+  "graphics": {
+    "webgl2": true,
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "backing_pixels": [
+      1280,
+      800
+    ],
+    "css_pixels": [
+      1280,
+      800
+    ],
+    "device_pixel_ratio": 1,
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "frame_observations": {
+    "method": "Include only whole recorded frame windows within each confirmed Minimum interval: from its after-graphics snapshot request to page reload or context close. Exclude only windows overlapping the explicit induced-stall request through its following stalled-snapshot request. Report median of window p50 values, not aggregate-frame quantiles. Raw telemetry remains unmodified.",
+    "minimum_intervals_unix_ms": [
+      [
+        1796786826323.791,
+        1796787012562.4648
+      ],
+      [
+        1796787216234.3599,
+        1796787261109.722
+      ]
+    ],
+    "deliberate_stall_exclusion_unix_ms": [
+      1796786968664.8818,
+      1796786970295.7202
+    ],
+    "minimum_excluding_induced_stall": {
+      "windows": 193,
+      "observed_frames": 770,
+      "total_window_ms": 225274.3,
+      "median_of_window_p50_gap_ms": 283.3,
+      "max_observed_gap_ms": 550,
+      "gaps_over_500ms": 2
+    },
+    "long_gap_windows_ended_with_published_paused": true,
+    "first_30_seconds_after_map_close": {
+      "windows": 25,
+      "observed_frames": 100,
+      "total_window_ms": 28632.2,
+      "median_of_window_p50_gap_ms": 283.3,
+      "max_observed_gap_ms": 300.1,
+      "gaps_over_500ms": 0
+    }
+  },
+  "visual_review": {
+    "reviewed_original_pngs": [
+      "01-resized-1024x720.png",
+      "01-resized-1280x800.png",
+      "02-active-exploration.png",
+      "04-map.png"
+    ],
+    "observations": [
+      "Rendered daylight world reaches both sides at 1024 by 720 and after returning to 1280 by 800; no black side gutters.",
+      "Minimum pause controls disclose that sun shadows are off; interface text remains at full resolution.",
+      "Active exploration shows the compact HUD with browser toolbar and footer hidden.",
+      "The atlas title and controls remain unobstructed by browser toolbar or footer."
+    ],
+    "remaining_nonblocking_observations": [
+      "Existing unsupported atlas legend and north-indicator glyphs appear as placeholder boxes, unchanged from the preceding accepted candidate."
+    ]
+  },
+  "scope_and_limits": [
+    "Automated Chromium software-WebGL interaction and direct review of captured pixels; this is not target-GPU smoothness or sustained performance acceptance.",
+    "Software renderer is SwiftShader. Host CPU reported by the accompanying benchmark artifact is AMD EPYC 9V74 80-Core Processor with 4 logical CPUs.",
+    "The two prior failed d386 publication attempts remain preserved and are not superseded as historical evidence.",
+    "This PR run did not deploy; exact-revision publication and subsequent live-site verification remain separate gates."
+  ],
+  "preserved_files": [
+    {
+      "path": "reports/realtime-minimum-browser.json",
+      "bytes": 288490,
+      "sha256": "4d76fdb2cf56c073a6d0708115c23b4e1bf41ea2f9a914c0586387011fe106f1",
+      "git_blob_sha1": "3e7ba694c40e35d83aacafe9b317f882ae7dad90"
+    },
+    {
+      "path": "reports/realtime-minimum-browser-build.json",
+      "bytes": 390,
+      "sha256": "c60dfa0b710804201f20b064dd7301cf3609b705b3cf619f6937ee9c978a025c",
+      "git_blob_sha1": "e877d03ed5fd0e73aba3bf498c49d5070ab5d549"
+    },
+    {
+      "path": "docs/media/realtime-minimum-browser/01-resized-1024x720.png",
+      "bytes": 168562,
+      "sha256": "df7b105f5b034ec7b6ae13a5c419484c115ed8742ac15a7e14612eeaaf5a4fb3",
+      "git_blob_sha1": "d86fdce373e34ce3a436599d9f7d28aeef65e30c"
+    },
+    {
+      "path": "docs/media/realtime-minimum-browser/01-resized-1280x800.png",
+      "bytes": 212310,
+      "sha256": "421234466a87e8683d619feaa038914be8c2d501edf2a1c2b436c22d8e2f7086",
+      "git_blob_sha1": "4fa82f74fcbec6da3a8b2e43b3fb4e1ac3b143c5"
+    },
+    {
+      "path": "docs/media/realtime-minimum-browser/02-active-exploration.png",
+      "bytes": 341447,
+      "sha256": "642e4cddb249345f71a12a96488040492ed9b9f0940a107b063e3cf28f9897b7",
+      "git_blob_sha1": "fe2b6045772e87f633dd2fb67b738bf1d4cdf112"
+    },
+    {
+      "path": "docs/media/realtime-minimum-browser/04-map.png",
+      "bytes": 308875,
+      "sha256": "9e7af7edef78dac3136f42778154cab8815467c261ffb7833b20ceba2c6b161e",
+      "git_blob_sha1": "42e350a11180f772069c2da09446e0d080b233a1"
+    }
+  ]
+}

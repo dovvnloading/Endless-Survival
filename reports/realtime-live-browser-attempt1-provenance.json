@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "reviewed_at_utc": "2026-12-09T04:32:11.134397+00:00",
+  "repository": "dovvnloading/Endless-Survival",
+  "workflow_run_id": 48228482450,
+  "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48228482450",
+  "workflow_attempt": 1,
+  "job_id": 148046049102,
+  "conclusion": "failure",
+  "checker_checkout": {
+    "source_revision": "c01b0747888837d873cdbb6afe7c722fdf829069",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "public_build": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  },
+  "public_manifest_exactly_matches": "reports/realtime-publication-final-build.json",
+  "artifact": {
+    "id": 16248506970,
+    "name": "live-browser-48228482450-1",
+    "archive_bytes": 670545,
+    "archive_sha256": "e0b78e39430f8894b2e4161718da56e5218538380d32bcd073cf6741bc675dc5",
+    "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48228482450/artifacts/16248506970",
+    "downloaded_archive_hash_verified": true
+  },
+  "observed_result": {
+    "status": "failed",
+    "passed_checks": 7,
+    "elapsed_seconds": 8.452,
+    "error": "Error: Response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+    "payload_download": {
+      "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+      "status": 200,
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    },
+    "runtime_error_count": 0,
+    "page_errors": [],
+    "console_errors": [],
+    "failure_observation_error": "Locator.get_attribute: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\":focus\")\n"
+  },
+  "diagnosis": "The checker failed while reading Chromium inspector response-body evidence: Network.getResponseBody reported that the request content had been evicted. Seven preceding source/manifest/public-download/shell checks passed. The actual Chromium PCK-body hash gate did not complete; gameplay checks had not started.",
+  "visual_review": {
+    "image": "docs/media/realtime-live-browser-attempt1/failure.png",
+    "observed": "The public launch screen remains in its loading state, showing 33 percent and 18.6 / 54.9 MiB. This is not an active-play or map capture."
+  },
+  "scope_and_limits": [
+    "The independently downloaded public pack matches the manifest and the successful publication artifact.",
+    "This failed attempt does not establish whether ordinary public gameplay passes or fails; it stopped before that sequence.",
+    "No JavaScript/Godot runtime errors were recorded before this collector failure; that is not full-session acceptance.",
+    "The previously observed connected-browser long-frame failures and cloud WebGL2 limitation remain separate evidence.",
+    "No retry or runtime mutation was performed by this reviewer."
+  ],
+  "preserved_files": [
+    {
+      "path": "reports/realtime-live-browser-attempt1-failure.json",
+      "bytes": 4010,
+      "sha256": "2296dc4e050886d375b0950f8bebbae410e7e0f14b190f7d884adeb28ea7a5ae",
+      "git_blob_sha1": "68f483e71139dedff713d26f3142e2d22ebcc819"
+    },
+    {
+      "path": "reports/realtime-live-browser-attempt1-build.json",
+      "bytes": 390,
+      "sha256": "c60dfa0b710804201f20b064dd7301cf3609b705b3cf619f6937ee9c978a025c",
+      "git_blob_sha1": "e877d03ed5fd0e73aba3bf498c49d5070ab5d549"
+    },
+    {
+      "path": "docs/media/realtime-live-browser-attempt1/failure.png",
+      "bytes": 668138,
+      "sha256": "8d363ab4c3bc9eb831ba41a0c6cc3e85fafefeea356d2dfa312b0e6c682ce796",
+      "git_blob_sha1": "1ffcf48012acfa6d25669782a3a88cf320710476"
+    }
+  ]
+}

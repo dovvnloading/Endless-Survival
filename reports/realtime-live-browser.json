@@ -1,0 +1,599 @@
+{
+  "status": "passed",
+  "base_url": "https://dovvnloading.github.io/Endless-Survival/",
+  "checks": [
+    {
+      "description": "The checker checkout retains the expected runtime inputs; its commit is recorded separately",
+      "passed": true
+    },
+    {
+      "description": "The public manifest identifies the exact accepted clean real-time revision",
+      "passed": true
+    },
+    {
+      "description": "The manifest binds a bounded content-addressed resource pack",
+      "passed": true
+    },
+    {
+      "description": "Downloaded public pack bytes match the manifest",
+      "passed": true
+    },
+    {
+      "description": "The browser runner uses the pinned Playwright version",
+      "passed": true
+    },
+    {
+      "description": "The browser opened the fixed public Pages origin without redirect",
+      "passed": true
+    },
+    {
+      "description": "The actual public shell selects the accepted revision and pack",
+      "passed": true
+    },
+    {
+      "description": "The bounded inspector session observed one completed exact public PCK request without redirect",
+      "passed": true
+    },
+    {
+      "description": "The same inspector session returned the complete bounded binary PCK body",
+      "passed": true
+    },
+    {
+      "description": "The pack actually received by Chromium matches the hash-verified public pack",
+      "passed": true
+    },
+    {
+      "description": "The public launch reaches the real-time expedition",
+      "passed": true
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": true,
+      "expected_kind": "",
+      "status": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "pause",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "quality",
+        "sunShadowsEnabled": "true"
+      }
+    },
+    {
+      "description": "The fresh session starts with Quality and actual sun shadows",
+      "passed": true
+    },
+    {
+      "description": "Ordinary G applies the actual paused graphics selection",
+      "passed": true,
+      "tier": "balanced",
+      "status": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "pause",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "balanced",
+        "sunShadowsEnabled": "true"
+      }
+    },
+    {
+      "description": "Ordinary G applies the actual paused graphics selection",
+      "passed": true,
+      "tier": "performance",
+      "status": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "pause",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "performance",
+        "sunShadowsEnabled": "true"
+      }
+    },
+    {
+      "description": "Ordinary G applies the actual paused graphics selection",
+      "passed": true,
+      "tier": "minimum",
+      "status": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "pause",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The actual public game has a WebGL2 renderer",
+      "passed": true
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": false,
+      "expected_kind": "",
+      "status": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "Ordinary held input advances live time and position",
+      "passed": true,
+      "key": "s",
+      "before": {
+        "minute": "0",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "820",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      },
+      "after": {
+        "minute": "1",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "818",
+        "nutrition": "800",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2320,8336",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The canvas fills the viewport and HTML controls stay hidden during active exploration",
+      "passed": true,
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "toolbar": false,
+        "footer": false
+      }
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": false,
+      "expected_kind": "",
+      "status": {
+        "minute": "2",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "816",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": true,
+      "expected_kind": "map",
+      "status": {
+        "minute": "2",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "816",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "map",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The canvas fills the viewport and HTML controls stay hidden during the field map",
+      "passed": true,
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "toolbar": false,
+        "footer": false
+      }
+    },
+    {
+      "description": "Reading the map retains published time and position",
+      "passed": true,
+      "before": {
+        "minute": "2",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "816",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "map",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      },
+      "after": {
+        "minute": "2",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "816",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "map",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": false,
+      "expected_kind": "",
+      "status": {
+        "minute": "3",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "815",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "Ordinary held input advances live time and position",
+      "passed": true,
+      "key": "w",
+      "before": {
+        "minute": "3",
+        "turn": "0",
+        "cell": "-1, 4",
+        "health": "1000",
+        "hydration": "815",
+        "nutrition": "799",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-2005,8774",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      },
+      "after": {
+        "minute": "4",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "813",
+        "nutrition": "798",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "false",
+        "pauseKind": "",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The second movement remains active before the final manual pause",
+      "passed": true
+    },
+    {
+      "description": "The requested pause state remains observed",
+      "passed": true,
+      "expected_paused": true,
+      "expected_kind": "pause",
+      "status": {
+        "minute": "4",
+        "turn": "0",
+        "cell": "-2, 3",
+        "health": "1000",
+        "hydration": "813",
+        "nutrition": "798",
+        "carriedWater": "2",
+        "cisternWater": "2",
+        "roofRepaired": "false",
+        "alive": "true",
+        "busy": "false",
+        "paused": "true",
+        "pauseKind": "pause",
+        "mode": "exploration",
+        "weather": "Clearing skies",
+        "position": "-4000,6000",
+        "graphicsQuality": "minimum",
+        "sunShadowsEnabled": "false"
+      }
+    },
+    {
+      "description": "The exercised public session has no JavaScript or Godot runtime errors",
+      "passed": true
+    }
+  ],
+  "progress": [
+    {
+      "condition": "Verify exact public manifest and downloaded resource pack",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "condition": "Open the real public URL in a fresh isolated Chromium profile",
+      "elapsed_seconds": 1.349
+    },
+    {
+      "condition": "Click the ordinary Begin button and verify the browser's actual pack response",
+      "elapsed_seconds": 4.954
+    },
+    {
+      "condition": "Focus the canvas and select the public Minimum preset through ordinary G input",
+      "elapsed_seconds": 14.685
+    },
+    {
+      "condition": "Explicitly resume with Escape; no automatic resume retries",
+      "elapsed_seconds": 90.124
+    },
+    {
+      "condition": "Hold ordinary S until published time and position advance",
+      "elapsed_seconds": 92.867
+    },
+    {
+      "condition": "Open the paused field map with M",
+      "elapsed_seconds": 101.177
+    },
+    {
+      "condition": "Close the map with M and prove a second ordinary resume",
+      "elapsed_seconds": 113.8
+    },
+    {
+      "condition": "Hold ordinary W until published time and position advance",
+      "elapsed_seconds": 117.545
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "runtime_errors": [],
+  "error_count": 0,
+  "runtime_error_count": 0,
+  "started_at": "2026-12-09T04:36:18.598585+00:00",
+  "expected_public": {
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "scope": "Published-origin delivery smoke in isolated Chromium/SwiftShader; not human or target-GPU acceptance.",
+  "pending_condition": "Hold ordinary W until published time and position advance",
+  "checker_checkout": {
+    "source_revision": "990a96aec715fa83eeb9b1992ad0556ed3e198ab",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "manifest_download": {
+    "url": "https://dovvnloading.github.io/Endless-Survival/build-info.json",
+    "status": 200,
+    "bytes": 390,
+    "sha256": "c60dfa0b710804201f20b064dd7301cf3609b705b3cf619f6937ee9c978a025c"
+  },
+  "public_build": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  },
+  "payload_download": {
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "bytes": 19510316,
+    "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+  },
+  "browser_payload_collection": {
+    "request_count": 1,
+    "response_count": 1,
+    "redirected": false,
+    "max_total_buffer_bytes": 67108864,
+    "max_resource_buffer_bytes": 33554432,
+    "request_id": "3158.10",
+    "response_id": "3158.10",
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "loading_finished": true
+  },
+  "runner": {
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "logical_processors": 4,
+    "playwright": "1.62.0",
+    "browser": "151.0.7922.34",
+    "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "isolated_profile": true,
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+  },
+  "browser_payload": {
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "request_id": "3158.10",
+    "bytes": 19510316,
+    "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e",
+    "collector": "same bounded CDP session"
+  },
+  "graphics": {
+    "webgl2": true,
+    "backing_pixels": [
+      1280,
+      800
+    ],
+    "device_pixel_ratio": 1,
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "final_status": {
+    "minute": "4",
+    "turn": "0",
+    "cell": "-2, 3",
+    "health": "1000",
+    "hydration": "813",
+    "nutrition": "798",
+    "carriedWater": "2",
+    "cisternWater": "2",
+    "roofRepaired": "false",
+    "alive": "true",
+    "busy": "false",
+    "paused": "true",
+    "pauseKind": "pause",
+    "mode": "exploration",
+    "weather": "Clearing skies",
+    "position": "-4000,6000",
+    "graphicsQuality": "minimum",
+    "sunShadowsEnabled": "false"
+  },
+  "elapsed_seconds": 126.891,
+  "passed_checks": 29
+}

@@ -1,0 +1,1195 @@
+{
+  "captures": [
+    {
+      "camera_position": [
+        -0.0493292808532715,
+        3.69174480438232,
+        11.5338573455811
+      ],
+      "camera_rotation": [
+        -0.240000009536743,
+        0.620000004768372,
+        0.0
+      ],
+      "catalog": {
+        "item_rect": [
+          4.0,
+          220.0,
+          294.0,
+          27.0
+        ],
+        "list_size": [
+          310.0,
+          219.0
+        ],
+        "scroll_offset": [
+          0.0,
+          32.0
+        ],
+        "selected_index": 8,
+        "selected_items": [
+          8
+        ],
+        "selected_site": "ash_waystation",
+        "selection_visible": true,
+        "visible_item_rect": [
+          4.0,
+          188.0,
+          294.0,
+          27.0
+        ]
+      },
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-overview.png",
+      "minute": 0,
+      "normal_build_appearance": true,
+      "note": "The full expanded chart, public trails, named locations and field commission; ordinary map UI.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -4000,
+        6000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 4
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 144,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4167,
+        "sky_updates": 2,
+        "terrain_mesh_builds": 25,
+        "water_chunks": 10,
+        "water_resource_builds": 10,
+        "water_tiles": 547
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.18,
+        "fog": 0.0014,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 15.1084786145322,
+        "wind_angle": 3.16602726311771,
+        "wind_mps": 2.5
+      },
+      "sha256": "6aa736a65f64146faf1a437cfd0fec6ccf6c89e3bf80f61b5f8912e92e0dfe8f"
+    },
+    {
+      "camera_position": [
+        -331.893524169922,
+        32.3300170898438,
+        -285.161224365234
+      ],
+      "camera_rotation": [
+        -0.350000083446503,
+        0.500000894069672,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-refuge-damaged.png",
+      "minute": 0,
+      "normal_build_appearance": true,
+      "note": "Declared position fixture at Ashbound Refuge, with one fitting and two reeds supplied for the repair interaction check.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -340000,
+        -300000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 5
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 256,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4441,
+        "sky_updates": 3,
+        "terrain_mesh_builds": 59,
+        "water_chunks": 0,
+        "water_resource_builds": 10,
+        "water_tiles": 0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.18,
+        "fog": 0.0014,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 15.1084786145322,
+        "wind_angle": 3.16602726311771,
+        "wind_mps": 2.5
+      },
+      "sha256": "8d5a9b324f73b67fe42a78c32a1a773116ed48aab29804cf04a70dbf12c50abc"
+    },
+    {
+      "camera_position": [
+        -331.893524169922,
+        32.3300170898438,
+        -285.161224365234
+      ],
+      "camera_rotation": [
+        -0.350000083446503,
+        0.500000894069672,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": true,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-refuge-restored.png",
+      "minute": 30,
+      "normal_build_appearance": true,
+      "note": "Same refuge after 1,200 public fixed steps completed its repair; roof, cistern and shelter state project from the simulation.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -340000,
+        -300000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 5
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 256,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4441,
+        "sky_updates": 4,
+        "terrain_mesh_builds": 59,
+        "water_chunks": 0,
+        "water_resource_builds": 10,
+        "water_tiles": 0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.239375,
+        "fog": 0.0025875,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.2901111077974,
+        "wind_angle": 3.12921172420846,
+        "wind_mps": 2.359375
+      },
+      "sha256": "f9cbc7be940676e5ae270abe46137fc7fe496fde3b385cd7c1a15e77fb86b5dc"
+    },
+    {
+      "camera_position": [
+        -623.453308105469,
+        54.4503173828125,
+        -524.027648925781
+      ],
+      "camera_rotation": [
+        -0.319999873638153,
+        -0.699999392032623,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": true,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-ash-crown.png",
+      "minute": 30,
+      "normal_build_appearance": true,
+      "note": "Declared position fixture at The Ash Crown; normal saved-clock rendering and ordinary HUD. This gallery does not establish route traversal.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -610000,
+        -540000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 4
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 958,
+        "horizon_tile_builds": 368,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4487,
+        "sky_updates": 5,
+        "terrain_mesh_builds": 92,
+        "water_chunks": 0,
+        "water_resource_builds": 10,
+        "water_tiles": 0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.239375,
+        "fog": 0.0025875,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.2901111077974,
+        "wind_angle": 3.12921172420846,
+        "wind_mps": 2.359375
+      },
+      "sha256": "21e2b8ace6717bad153b056b2874a334635431c32be6d158b9218b703535ac22"
+    },
+    {
+      "camera_position": [
+        593.692993164062,
+        57.5945129394531,
+        -571.987731933594
+      ],
+      "camera_rotation": [
+        -0.340000331401825,
+        0.649999558925629,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": true,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-glass-spire.png",
+      "minute": 30,
+      "normal_build_appearance": true,
+      "note": "Declared position fixture at Glasswash Spire; normal saved-clock rendering and ordinary HUD. This gallery does not establish route traversal.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        580000,
+        -590000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 4
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 956,
+        "horizon_tile_builds": 512,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4656,
+        "sky_updates": 6,
+        "terrain_mesh_builds": 126,
+        "water_chunks": 0,
+        "water_resource_builds": 10,
+        "water_tiles": 0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.239375,
+        "fog": 0.0025875,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.2901111077974,
+        "wind_angle": 3.12921172420846,
+        "wind_mps": 2.359375
+      },
+      "sha256": "b701c63bb79d103221eb3a5935b4252a508f63c061517e763d26cfb8e460c409"
+    },
+    {
+      "camera_position": [
+        609.988098144531,
+        13.604679107666,
+        588.326721191406
+      ],
+      "camera_rotation": [
+        -0.32000008225441,
+        -0.499998688697815,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": true,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-reed-observatory.png",
+      "minute": 30,
+      "normal_build_appearance": true,
+      "note": "Declared position fixture at Tidal Observatory; normal saved-clock rendering and ordinary HUD. This gallery does not establish route traversal.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        620000,
+        570000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 5
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 956,
+        "horizon_tile_builds": 656,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4796,
+        "sky_updates": 7,
+        "terrain_mesh_builds": 160,
+        "water_chunks": 15,
+        "water_resource_builds": 25,
+        "water_tiles": 1804
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.239375,
+        "fog": 0.0025875,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.2901111077974,
+        "wind_angle": 3.12921172420846,
+        "wind_mps": 2.359375
+      },
+      "sha256": "242e711d002b31c030ef433ee49799a7b046f798441057611da1b1ec04312a60"
+    },
+    {
+      "camera_position": [
+        -599.988098144531,
+        44.6041412353516,
+        588.326721191406
+      ],
+      "camera_rotation": [
+        -0.32000008225441,
+        0.499998688697815,
+        0.0
+      ],
+      "catalog": {},
+      "fieldwork": {
+        "caches": {
+          "ash_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "basalt_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "glass_cache": {
+            "dressing": 1,
+            "ration": 2,
+            "reed": 4,
+            "scrap": 2,
+            "water": 4
+          },
+          "marsh": {
+            "ration": 1,
+            "reed": 2,
+            "water": 1
+          },
+          "quarry": {
+            "ration": 1,
+            "reed": 2,
+            "scrap": 2
+          },
+          "reed_cache": {
+            "dressing": 1,
+            "ration": 3,
+            "reed": 4,
+            "scrap": 2,
+            "water": 3
+          },
+          "relay": {
+            "dressing": 1,
+            "ration": 1,
+            "water": 1
+          }
+        },
+        "camps": {
+          "ash_waystation": {
+            "catchment_progress": 0,
+            "repaired": true,
+            "water": 3
+          },
+          "basalt_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "glass_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          },
+          "reed_waystation": {
+            "catchment_progress": 0,
+            "repaired": false,
+            "water": 3
+          }
+        },
+        "report_filed": false,
+        "surveys": {
+          "ash_crown": false,
+          "basalt_archive": false,
+          "glass_spire": false,
+          "marsh": false,
+          "quarry": false,
+          "reed_observatory": false,
+          "relay": false,
+          "ridge": false
+        }
+      },
+      "file": "atlas-basalt-archive.png",
+      "minute": 30,
+      "normal_build_appearance": true,
+      "note": "Declared position fixture at Basalt Archive; normal saved-clock rendering and ordinary HUD. This gallery does not establish route traversal.",
+      "pixels": [
+        1600,
+        1000
+      ],
+      "position_mm": [
+        -610000,
+        570000
+      ],
+      "residency": {
+        "complete_horizon_coverage": true,
+        "complete_visible_coverage": true,
+        "detail_spacing_m": 1,
+        "distant_extent_m": 2304,
+        "distant_seam_triangles": 624,
+        "distant_terrain_builds": 1,
+        "distant_triangles": 10368,
+        "field_landmarks": {
+          "authored_sites": 12,
+          "baked_meshes": 54,
+          "material_count": 9,
+          "maximum_sites": 12,
+          "survey_visibility_distance_m": 1250.0,
+          "visibility_distance_m": 360.0,
+          "visible_sites": 5
+        },
+        "graphics": {
+          "msaa": 2,
+          "preset": "quality",
+          "requested_shadow_size": 4096,
+          "scale": 1.0,
+          "shadow_16_bits": false,
+          "sun_shadows_enabled": true
+        },
+        "horizon_chunks": 144,
+        "horizon_seam_triangles": 960,
+        "horizon_tile_builds": 800,
+        "maximum_chunks": 25,
+        "maximum_distant_seam_triangles": 832,
+        "maximum_distant_triangles": 10368,
+        "maximum_horizon_chunks": 144,
+        "maximum_horizon_seam_triangles": 1280,
+        "maximum_scenery_chunks": 9,
+        "model_cache_entries": 12,
+        "outer_spacing_m": 4,
+        "pending_chunks": 0,
+        "pending_scenery": 0,
+        "resident_chunks": 25,
+        "scenery_chunks": 9,
+        "scenery_instances": 4466,
+        "sky_updates": 8,
+        "terrain_mesh_builds": 194,
+        "water_chunks": 0,
+        "water_resource_builds": 25,
+        "water_tiles": 0
+      },
+      "tick": 0,
+      "weather": {
+        "cloud": 0.239375,
+        "fog": 0.0025875,
+        "kind": "clear",
+        "name": "Clearing skies",
+        "rain": 0.0,
+        "temperature_c": 14.2901111077974,
+        "wind_angle": 3.12921172420846,
+        "wind_mps": 2.359375
+      },
+      "sha256": "e4ecabd063947670c7219c84486b82125ec86f85de16321fb51da954f44431bc"
+    }
+  ],
+  "checks": 49,
+  "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "display": "X11",
+  "engine": "4.5.1-stable (official)",
+  "failures": [],
+  "renderer": "gl_compatibility",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "run_id": "a2740e27ed8748bf9de8481f02a3a231",
+  "scope": "Actual native frames from declared position fixtures and one public timed repair. Normal game materials and lighting. Not a human journey, target-hardware frame benchmark, or production-art acceptance.",
+  "seed": 81733,
+  "status": "passed",
+  "git_commit": "9231feb386c374a5921499553339e9c3d3bfd0bd",
+  "launcher_seconds": 303.711639421
+}

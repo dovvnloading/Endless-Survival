@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "public_url": "https://dovvnloading.github.io/Endless-Survival/?release=4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+  "expected_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+  "observations": [
+    {
+      "stage": "launch",
+      "observed_at_utc": "2026-12-09T04:00:06.590Z",
+      "state": {
+        "body": {
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "launch_revision": "4b88180",
+        "title": "Endless Survival \u2014 The Rill Basin",
+        "viewport": {
+          "height": 855,
+          "width": 1920
+        }
+      }
+    },
+    {
+      "stage": "ready",
+      "observed_at_utc": "2026-12-09T04:01:10.432Z",
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "canvas": {
+          "height": 855,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "quality",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "true",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "status_text": "DAY 01 \u00b7 16:10 \u00b7 PAUSED",
+        "viewport": {
+          "height": 855,
+          "width": 1920
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "resumed_before_walk",
+      "observed_at_utc": "2026-12-09T04:01:37.665Z",
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "",
+          "paused": "false",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "quality",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "",
+          "paused": "false",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "true",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "after_held_s_2_seconds",
+      "observed_at_utc": "2026-12-09T04:01:49.016Z",
+      "input": {
+        "keys": [
+          "s"
+        ],
+        "held_seconds": 2
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "quality",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "true",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "toolbar_visible": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "selected_balanced",
+      "observed_at_utc": "2026-12-09T04:02:23.886Z",
+      "input": {
+        "key": "g"
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "balanced",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "true",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "selected_performance",
+      "observed_at_utc": "2026-12-09T04:02:24.920Z",
+      "input": {
+        "key": "g"
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "performance",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "true",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "selected_minimum",
+      "observed_at_utc": "2026-12-09T04:02:32.144Z",
+      "input": {
+        "key": "g"
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "minimum_resume_timeout",
+      "observed_at_utc": "2026-12-09T04:04:02.859Z",
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "canvas": {
+          "css_height": 855,
+          "css_width": 1920,
+          "height": 855,
+          "width": 1920
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "viewport": {
+          "device_pixel_ratio": 1,
+          "height": 855,
+          "width": 1920
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "minimum_resume_button_and_held_s",
+      "observed_at_utc": "2026-12-09T04:05:05.901Z",
+      "input": {
+        "clicked": "Return to the basin",
+        "keys": [
+          "s"
+        ],
+        "held_seconds": 2
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "matched_acceptance_viewport",
+      "observed_at_utc": "2026-12-09T04:05:35.712Z",
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "canvas": {
+          "height": 800,
+          "width": 1280
+        },
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "viewport": {
+          "device_pixel_ratio": 1,
+          "height": 800,
+          "width": 1280
+        }
+      }
+    },
+    {
+      "stage": "matched_viewport_after_resume_and_s",
+      "observed_at_utc": "2026-12-09T04:05:44.365Z",
+      "input": {
+        "keys": [
+          "Escape",
+          "s"
+        ],
+        "held_s_seconds": 2
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "toolbar_visible": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "combined_resume_and_walk_input",
+      "observed_at_utc": "2026-12-09T04:07:39.404Z",
+      "input": {
+        "keys": [
+          "ESC",
+          "s"
+        ],
+        "held_seconds": 3
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "focused": "canvas",
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "map_input",
+      "observed_at_utc": "2026-12-09T04:07:57.153Z",
+      "input": {
+        "key": "m"
+      },
+      "state": {
+        "body": {
+          "game": "ready",
+          "pauseKind": "pause",
+          "paused": "true",
+          "revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+          "sourceDirty": "false"
+        },
+        "status": {
+          "alive": "true",
+          "busy": "false",
+          "carriedWater": "2",
+          "cell": "-2, 3",
+          "cisternWater": "2",
+          "graphicsQuality": "minimum",
+          "health": "1000",
+          "hydration": "820",
+          "minute": "0",
+          "mode": "exploration",
+          "nutrition": "800",
+          "pauseKind": "pause",
+          "paused": "true",
+          "position": "-4000,6000",
+          "roofRepaired": "false",
+          "sunShadowsEnabled": "false",
+          "turn": "0",
+          "weather": "Clearing skies"
+        },
+        "toolbar_visible": true
+      }
+    }
+  ],
+  "status": "interaction_blocked_by_long_frame_pause",
+  "finished_at_utc": "2026-12-09T04:08:19.658Z",
+  "runtime_logs": [
+    {
+      "level": "log",
+      "message": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org",
+      "timestamp": "2026-12-09T04:00:49.856Z",
+      "url": "https://dovvnloading.github.io/Endless-Survival/site.js?v=bd74404e7dde"
+    },
+    {
+      "level": "log",
+      "message": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+      "timestamp": "2026-12-09T04:00:49.856Z",
+      "url": "https://dovvnloading.github.io/Endless-Survival/site.js?v=bd74404e7dde"
+    },
+    {
+      "level": "log",
+      "message": "Build configuration: Emscripten 4.0.10, single-threaded, no GDExtension support.",
+      "timestamp": "2026-12-09T04:00:49.856Z",
+      "url": "https://dovvnloading.github.io/Endless-Survival/site.js?v=bd74404e7dde"
+    }
+  ],
+  "notes": [
+    "The public launch page and canvas identify clean 4b881803.",
+    "Quality at 1920x855 and Minimum at1920x855 and 1280x800 returned to the long-frame pause; position and time did not advance in the observed attempts.",
+    "The cause is not isolated; rendering cost and observation/tool overhead are not distinguished.",
+    "Graphics selection through ordinary G showed true shadows at Quality/Balanced/Performance and false at Minimum.",
+    "No Save, Load, Export or Import action was invoked.",
+    "The temporary 1280x800 viewport override was reset.",
+    "Initial browser connection timed out and erased bindings; the documented bootstrap recovered the same connected browser before the recorded launch.",
+    "The browser tool wrapper labelled the image blocks as PNG, but their original bytes have the JPEG signature and were verified as JPEG; no re-encoding was performed."
+  ],
+  "restored_viewport": {
+    "height": 855,
+    "width": 1920
+  },
+  "browser_surface": "connected Chrome through the Browser plugin",
+  "screenshots": [
+    {
+      "path": "docs/media/realtime-live-local/quality-stall-1920x855.jpg",
+      "stage": "after_held_s_2_seconds",
+      "bytes": 94015,
+      "sha256": "8a4e345bcd09046a9125c5b082f0ad064573d5c39ac15d50bfd46da9f8f8c6fc",
+      "format": "JPEG",
+      "unmodified_browser_bytes": true
+    },
+    {
+      "path": "docs/media/realtime-live-local/minimum-stall-1920x855.jpg",
+      "stage": "minimum_resume_timeout",
+      "bytes": 82571,
+      "sha256": "777b152f67d93cb0d3a52c328bcaaaf3fbf2921bc55794fe0c3aa157a1f2dc7e",
+      "format": "JPEG",
+      "unmodified_browser_bytes": true
+    },
+    {
+      "path": "docs/media/realtime-live-local/minimum-stall-1280x800.jpg",
+      "stage": "matched_viewport_after_resume_and_s",
+      "bytes": 69113,
+      "sha256": "3fdf8e1ab4ab24c4f9f4847a55db10f1f381d36e7f3b4572c78a26451f80c274",
+      "format": "JPEG",
+      "unmodified_browser_bytes": true
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "format_version": 1,
+  "reviewed_at_utc": "2026-12-09T04:41:16.405019+00:00",
+  "repository": "dovvnloading/Endless-Survival",
+  "base_url": "https://dovvnloading.github.io/Endless-Survival/",
+  "workflow_run_id": 48229582851,
+  "workflow_run_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48229582851",
+  "workflow_attempt": 1,
+  "job_id": 148049735459,
+  "conclusion": "success",
+  "checker_checkout": {
+    "source_revision": "990a96aec715fa83eeb9b1992ad0556ed3e198ab",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "published_build": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  },
+  "identity_boundary": "The QA-only checker commit is distinct from the already-published runtime revision. This workflow neither rebuilt nor deployed the game.",
+  "public_manifest_comparison": {
+    "accepted_manifest": "reports/realtime-publication-final-build.json",
+    "structurally_equal": true,
+    "byte_identical": true
+  },
+  "artifact": {
+    "id": 16249673655,
+    "name": "live-browser-48229582851-1",
+    "archive_bytes": 650962,
+    "archive_sha256": "beac2bf45e367d5f0748cf293955c2c8143062fe98fa482b13a170ee57cc3cf0",
+    "url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48229582851/artifacts/16249673655",
+    "downloaded_archive_hash_verified": true
+  },
+  "result": {
+    "status": "passed",
+    "passed_checks": 29,
+    "total_checks": 29,
+    "elapsed_seconds": 126.891,
+    "runtime_error_count": 0,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "public_payload_download": {
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "bytes": 19510316,
+    "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+  },
+  "actual_browser_payload_collection": {
+    "request_count": 1,
+    "response_count": 1,
+    "redirected": false,
+    "max_total_buffer_bytes": 67108864,
+    "max_resource_buffer_bytes": 33554432,
+    "request_id": "3158.10",
+    "response_id": "3158.10",
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "loading_finished": true
+  },
+  "actual_browser_payload": {
+    "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck",
+    "status": 200,
+    "request_id": "3158.10",
+    "bytes": 19510316,
+    "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e",
+    "collector": "same bounded CDP session"
+  },
+  "runner": {
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "logical_processors": 4,
+    "playwright": "1.62.0",
+    "browser": "151.0.7922.34",
+    "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "isolated_profile": true,
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+  },
+  "graphics": {
+    "webgl2": true,
+    "backing_pixels": [
+      1280,
+      800
+    ],
+    "device_pixel_ratio": 1,
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "ordinary_control_observations": {
+    "graphics_choices": [
+      {
+        "tier": "balanced",
+        "paused": "true",
+        "sun_shadows_enabled": "true"
+      },
+      {
+        "tier": "performance",
+        "paused": "true",
+        "sun_shadows_enabled": "true"
+      },
+      {
+        "tier": "minimum",
+        "paused": "true",
+        "sun_shadows_enabled": "false"
+      }
+    ],
+    "held_movements": [
+      {
+        "key": "s",
+        "before_minute": 0,
+        "after_minute": 1,
+        "before_position_mm": [
+          -4000,
+          6000
+        ],
+        "after_position_mm": [
+          -2320,
+          8336
+        ],
+        "endpoint_distance_mm": 2877.377,
+        "before_paused": "false",
+        "after_paused": "false"
+      },
+      {
+        "key": "w",
+        "before_minute": 3,
+        "after_minute": 4,
+        "before_position_mm": [
+          -2005,
+          8774
+        ],
+        "after_position_mm": [
+          -4000,
+          6000
+        ],
+        "endpoint_distance_mm": 3416.885,
+        "before_paused": "false",
+        "after_paused": "false"
+      }
+    ],
+    "paused_map": {
+      "minute": 2,
+      "position_mm": [
+        -2005,
+        8774
+      ],
+      "pause_kind": "map",
+      "published_time_and_position_retained": true
+    },
+    "final_status": {
+      "minute": "4",
+      "turn": "0",
+      "cell": "-2, 3",
+      "health": "1000",
+      "hydration": "813",
+      "nutrition": "798",
+      "carriedWater": "2",
+      "cisternWater": "2",
+      "roofRepaired": "false",
+      "alive": "true",
+      "busy": "false",
+      "paused": "true",
+      "pauseKind": "pause",
+      "mode": "exploration",
+      "weather": "Clearing skies",
+      "position": "-4000,6000",
+      "graphicsQuality": "minimum",
+      "sunShadowsEnabled": "false"
+    }
+  },
+  "visual_review": {
+    "originals_directly_reviewed_by": [
+      "gameplay reviewer",
+      "root reviewer (separately confirmed)"
+    ],
+    "active_image": "docs/media/realtime-live-browser/active.png",
+    "map_image": "docs/media/realtime-live-browser/map.png",
+    "observations": [
+      "Active exploration fills the viewport with the compact HUD and no HTML toolbar or footer.",
+      "Map heading and controls are fitted and unobstructed."
+    ],
+    "remaining_observations": [
+      "Minimum visibly reduces 3D resolution and disables sun shadows.",
+      "Broad dark terrain bands and unsupported north/legend glyph placeholders remain visible; these are not presented as finished production art."
+    ]
+  },
+  "scope_and_limits": [
+    "This is a bounded ordinary-input delivery smoke against the actual public Pages origin, in Chromium 151.0.7922.34 with SwiftShader at 1280 by 800 and DPR 1. It is not human play, target-GPU performance, sustained frame delivery or broad browser/device acceptance.",
+    "The separate 55-check publication acceptance remains authoritative for the exercised persistence, import, focus, stall and resize cases. This live smoke did not repeat those full checks.",
+    "The connected local browser repeatedly paused after a long frame, and the cloud fallback lacked WebGL2. Those observations remain preserved; this CI pass does not attribute or erase them.",
+    "The first live-checker run 48228482450 failed in inspector response collection before gameplay. Its raw evidence remains separate and unmodified.",
+    "No runtime, safeguards, full acceptance or publication workflow changed for this smoke. The corrected checker used bounded same-session response capture and no automatic request or resume retry."
+  ],
+  "previous_failed_check": {
+    "workflow_run_id": 48228482450,
+    "report": "reports/realtime-live-browser-attempt1-failure.json",
+    "provenance": "reports/realtime-live-browser-attempt1-provenance.json"
+  },
+  "preserved_files": [
+    {
+      "path": "reports/realtime-live-browser.json",
+      "bytes": 17347,
+      "sha256": "cc50606fca5912166879f7ce797fd28eaacce095f0f1886e955a10c9d62fc8e0",
+      "git_blob_sha1": "e264c3bc522d742cda7f5ca5c284aa447e29a5e8"
+    },
+    {
+      "path": "reports/realtime-live-browser-build.json",
+      "bytes": 390,
+      "sha256": "c60dfa0b710804201f20b064dd7301cf3609b705b3cf619f6937ee9c978a025c",
+      "git_blob_sha1": "e877d03ed5fd0e73aba3bf498c49d5070ab5d549"
+    },
+    {
+      "path": "docs/media/realtime-live-browser/active.png",
+      "bytes": 341180,
+      "sha256": "c503c800f6fac4d97b09d2c4c5a52919d9fee4b40bbdde44838fd22af1d96b43",
+      "git_blob_sha1": "fcfcfa7eee44aa8e0d8afe1fec1af2891b4825ad"
+    },
+    {
+      "path": "docs/media/realtime-live-browser/map.png",
+      "bytes": 307343,
+      "sha256": "cff915f174f7d5868e2201c0302df4f44f1f3240d36c71afb766b6c4864a3dd7",
+      "git_blob_sha1": "3b149d88e972e5a54cf9ad999f97b4c38f0d9ae7"
+    }
+  ]
+}

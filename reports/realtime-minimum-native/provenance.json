@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-09T03:41:54Z",
+  "acceptance": "No new layout or rendering blocker found for the PR5 Minimum sun-shadow setting change.",
+  "source": {
+    "git_commit": "9231feb386c374a5921499553339e9c3d3bfd0bd",
+    "git_tree": "3b341c92b0fa9612be57d6515ca2709319a5d626",
+    "identity_check": "GitHub run head SHA/tree matched the requested candidate; both native raw reports name this exact commit. These captures precede the merge and do not claim a later merge commit was rendered."
+  },
+  "artifact": {
+    "workflow_run_id": 48220024974,
+    "workflow_url": "https://github.com/dovvnloading/Endless-Survival/actions/runs/48220024974",
+    "workflow_status": "completed",
+    "workflow_conclusion": "success",
+    "artifact_id": 16246880100,
+    "artifact_name": "foundation-validation-9231feb386c374a5921499553339e9c3d3bfd0bd",
+    "artifact_url": "https://api.github.com/repos/dovvnloading/Endless-Survival/actions/artifacts/16246880100",
+    "bytes": 29864446,
+    "sha256": "d24cf43f0e3db8cd2f59b0d24189f1c4cb0f2e05aa4884c28b111ff93991b64e",
+    "download": "Downloaded only through the exact GitHub connector-returned signed download URL. The ZIP SHA256 matched GitHub artifact metadata before extraction; each expedition/gallery PNG also matched its report hash."
+  },
+  "environment": {
+    "engine": "4.5.1-stable (official)",
+    "renderer": "gl_compatibility",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "display": "X11",
+    "resolution_px": [
+      1600,
+      1000
+    ]
+  },
+  "raw_reports": [
+    {
+      "file": "expedition-render.json",
+      "artifact_path": "reports/local/expedition-render/expedition-render.json",
+      "bytes": 42778,
+      "sha256": "1cdf6a0bc1f2cae5d571f425cdf462e6bb61ccac9dbaf0140202ee4b0e819541",
+      "copied_byte_for_byte": true,
+      "status": "passed",
+      "checks": 63,
+      "failures": []
+    },
+    {
+      "file": "atlas-gallery.json",
+      "artifact_path": "reports/local/atlas-gallery/atlas-gallery.json",
+      "bytes": 31966,
+      "sha256": "02f3a9b8b8d23af88f1a58262318bdcd57daae9552b95cdc84b52021051c2cee",
+      "copied_byte_for_byte": true,
+      "status": "passed",
+      "checks": 49,
+      "failures": []
+    }
+  ],
+  "normal_images_reviewed": [
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-opening.png",
+      "sha256": "8115407e88fe54965dbc43fa3712dbf99ea377be5db8150eecfa21b3c2e368f0",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-map.png",
+      "sha256": "be506ea28e67b834fce8a416039dfd4ba82c37e8be7adb420f592b2b8754ab87",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-dusk.png",
+      "sha256": "edcb3f934b0a2c4723f6d9d531d0a68bdfc6b722c3eb6fef814b038fd950c75a",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-night.png",
+      "sha256": "a4bb21215bbc5f9c03e2d5dc58e6e3670487789a6b45f98256c1c07bbafe7dd0",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-rain.png",
+      "sha256": "e67b2957b4b1d48aa51299c18413d6bd7894d18d709e6aeff4b605799408af0b",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-ridge.png",
+      "sha256": "555ade24e1a9557795a67d5d4e3a7d33b656bd55783963154b67aa8c239bc0b3",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-overview.png",
+      "sha256": "6aa736a65f64146faf1a437cfd0fec6ccf6c89e3bf80f61b5f8912e92e0dfe8f",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-refuge-damaged.png",
+      "sha256": "8d5a9b324f73b67fe42a78c32a1a773116ed48aab29804cf04a70dbf12c50abc",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-refuge-restored.png",
+      "sha256": "f9cbc7be940676e5ae270abe46137fc7fe496fde3b385cd7c1a15e77fb86b5dc",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-ash-crown.png",
+      "sha256": "21e2b8ace6717bad153b056b2874a334635431c32be6d158b9218b703535ac22",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-glass-spire.png",
+      "sha256": "b701c63bb79d103221eb3a5935b4252a508f63c061517e763d26cfb8e460c409",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-reed-observatory.png",
+      "sha256": "242e711d002b31c030ef433ee49799a7b046f798441057611da1b1ec04312a60",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    },
+    {
+      "artifact_path": "reports/local/atlas-gallery/atlas-basalt-archive.png",
+      "sha256": "e4ecabd063947670c7219c84486b82125ec86f85de16321fb51da954f44431bc",
+      "reviewed_actual_png": true,
+      "graphics": {
+        "msaa": 2,
+        "preset": "quality",
+        "requested_shadow_size": 4096,
+        "scale": 1.0,
+        "shadow_16_bits": false,
+        "sun_shadows_enabled": true
+      }
+    }
+  ],
+  "normal_image_count": 13,
+  "quality_confirmation": {
+    "all_normal_captures_use_quality": true,
+    "all_normal_captures_sun_shadows_enabled": true,
+    "all_normal_captures_scale": 1.0,
+    "all_normal_captures_msaa_enum": 2,
+    "all_normal_captures_requested_shadow_size": 4096,
+    "all_normal_captures_shadow_16_bits": false,
+    "expedition_temporary_shadow_diagnostic_restored_sun_shadows_enabled": true
+  },
+  "review_observations": [
+    "Directly viewed all 13 unmodified normal PNGs: opening daylight, map, dusk, night, rain, ridge, atlas overview, damaged refuge, repaired refuge, Ash Crown, Glasswash Spire, Tidal Observatory and Basalt Archive.",
+    "HUD text, nearby interaction hints and quick-use slots are readable and within the native viewport. Both map views retain visible headings, destination selection and action buttons.",
+    "The repaired refuge visibly has its completed roof, objective progress and rest interaction; outer landmarks and surrounding terrain render.",
+    "The preserved dark terrain bands and ridge-arrival camera limitation remain; neither is a newly observed regression from the Minimum-shadow change."
+  ],
+  "separate_diagnostics_reviewed": [
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-opening-shadows-disabled-diagnostic.png",
+      "sha256": "be1e883864066a5e1ec3237c7dad485255d36070ee3a6f86d91076ca133d4752",
+      "reviewed_actual_png": true,
+      "purpose": "shadow_isolation",
+      "normal_build_appearance": false,
+      "treatment": {
+        "sun_shadows_enabled": false
+      }
+    },
+    {
+      "artifact_path": "reports/local/expedition-render/expedition-ridge-arrival-obstruction-diagnostic.png",
+      "sha256": "d1acde13d9554ccdef7411b40f5c6152e5e75f24fcfb8aab81a96bebb775b720",
+      "reviewed_actual_png": true,
+      "purpose": "ridge_arrival_camera_obstruction",
+      "normal_build_appearance": true,
+      "treatment": {}
+    }
+  ],
+  "limitations": [
+    "Broad dark terrain bands remain visible in normal opening and the shadow-off diagnostic. This review does not establish their cause or claim that this change fixes them.",
+    "The original ridge-arrival camera obstruction remains in its separately retained diagnostic. The normal ridge overlook follows the reported 36 public movement steps back to the preceding waypoint with the requested camera unchanged.",
+    "Expedition scenarios use accelerated fixed steps, not the automatic frame driver or a human playtest. Atlas locations use declared save-position fixtures; only the refuge repair is an ordinary timed task in that gallery.",
+    "These are runner-specific native visual and behavioral regression captures, not target-hardware performance or production-art acceptance. No publication or live-site verification is established by this record."
+  ],
+  "recorded_timing": {
+    "scope": "Runner-specific awaited rendered-frame wall time, including rendering and streaming; excludes synchronous scenario work between awaits. Not a target GPU or isolated CPU benchmark.",
+    "awaited_frame_p50_ms": 2126.406,
+    "awaited_frame_p95_ms": 5400.35,
+    "expedition_launcher_seconds": 554.0065625179999,
+    "atlas_launcher_seconds": 303.711639421
+  },
+  "preservation_scope": "Only the two byte-exact raw reports and this provenance JSON were added. No PNGs were copied into the repository, no additional tests were run, and no runtime source or remote reference was changed."
+}

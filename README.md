@@ -10,9 +10,11 @@ This is a substantial playable systems increment toward the requested production
 
 **[Current release verification](docs/REALTIME_RELEASE_VALIDATION.md)** · **[Basin expansion](docs/BASIN_EXPANSION.md)** · **[Actual capture gallery](docs/BASIN_GALLERY.md)** · **[Expansion validation](docs/BASIN_EXPANSION_VALIDATION.md)** · **[Production plan](docs/OPEN_WORLD_PRODUCTION_PLAN.md)** · **[Architecture](docs/ARCHITECTURE.md)**
 
-![Ashbound Refuge after its roof and rain catchment have been restored](docs/media/basin-189da83a/atlas-refuge-restored.png)
+![The ordinary Witness Nine opening with the revised exploration HUD and lower follow camera](docs/media/realtime-opening.png)
 
-Ashbound Refuge after a completed 1,200-tick repair: an actual native engine capture from expansion source `189da83a`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The gallery uses declared distant-position fixtures; the separate complete journey verifies travel from the ordinary opening. [Compare the damaged refuge and visit the four outer landmarks](docs/BASIN_GALLERY.md). The [evidence manifest](reports/basin-minimum-ci.json) binds the original reports and image hashes to their exact runs.
+Witness Nine at the normal new-game opening: an actual native engine capture from clean source `9b2adf8c2e5ea20430c6672ef677cac23bf1c788`, at 1600 × 1000 in default Quality, Godot 4.5.1 Compatibility, llvmpipe, seed 81733. The [capture report](reports/realtime-hud.json) and [before/after provenance](reports/realtime-hud-provenance.json) record its runtime fingerprint and image hash. This native frame documents the revised interface and camera; the [live build record](docs/REALTIME_RELEASE_VALIDATION.md) separately identifies the published browser revision and its acceptance.
+
+The [earlier expansion gallery](docs/BASIN_GALLERY.md) retains the damaged/restored refuge and four outer landmarks. Its declared distant-position fixtures and [original evidence manifest](reports/basin-minimum-ci.json) remain bound to their own source and runs.
 
 ![Coordinate-accurate plan of the expanded Rill Basin](docs/media/expanded-basin-plan.svg)
 
@@ -20,7 +22,7 @@ The plot is generated from the same atlas used by the game. It places all 20 sit
 
 ## Play the expedition
 
-Play the [browser edition](https://dovvnloading.github.io/Endless-Survival/), or run the current expedition from `main` using the commands below. The browser edition is an explicit, verified release. Its launch screen displays the source revision, and `build-info.json` identifies the exact game payload. [Current release verification](docs/REALTIME_RELEASE_VALIDATION.md) records what is actually published; a merged PR alone does not update the site.
+Play the [browser edition](https://dovvnloading.github.io/Endless-Survival/), or run the current expedition from `main` using the commands below. The public site was verified serving source `4b8818037d8fcfd162b024a3c68a06eb96215ff4` after [deployment run 48222609816](https://github.com/dovvnloading/Endless-Survival/actions/runs/48222609816). Its launch screen displays the source revision, and `build-info.json` identifies the exact game payload. The [live build record](docs/REALTIME_RELEASE_VALIDATION.md) separates verified HTTP identity, public-URL CI interaction and the local/cloud limitations; a merged PR alone does not update the site.
 
 ```bash
 git clone https://github.com/dovvnloading/Endless-Survival.git
@@ -66,7 +68,7 @@ Open the pause menu to choose **Quality**, **Balanced**, **Performance** or **Mi
 | M | Expedition atlas, destination catalog and waypoint; world paused. |
 | Mouse wheel / right-drag while the atlas is open | Zoom around the cursor / pan the chart. |
 | J / H | Journal / field guide; world paused. |
-| Escape | Close site work, pause, or resume. |
+| Escape | Close the site-work panel, pause, or resume; X cancels a task. |
 | G | Open the pause menu from play; cycle graphics presets while paused. |
 | F5 / F9 in native build | Save / restore. In the browser, press Escape or Shift + Tab to reveal Save, Load, Export, Import and Fullscreen. |
 | F10 / F11 | Hide the interface / mute provisional audio. |
@@ -74,7 +76,7 @@ Open the pause menu to choose **Quality**, **Balanced**, **Performance** or **Mi
 
 ## Exploration interface
 
-The world fills the browser window during play. A lower 72° follow camera looks across continuous distant terrain, with the four outer survey landmarks visible up to 1,250 m. The compact HUD keeps survival levels and quick supplies at the edges; nearby work appears only in reach or while a task is running. The live work panel stays to the side. Map, journal, guide and pause panels adapt to the window and pause the world.
+The world fills the browser window during play. A lower follow camera with a 72° field of view looks across continuous distant terrain, with the four outer survey landmarks visible up to 1,250 m. The compact HUD keeps survival levels and quick supplies at the edges; nearby work appears only in reach or while a task is running. The live work panel stays to the side. Map, journal, guide and pause panels adapt to the window and pause the world.
 
 Drinking and eating continue while walking, with exact timed consumption and no extra item spending after a save. Wound treatment and work tied to a place remain stationary. The browser release uses a content-addressed game pack so a new shell cannot silently reuse the old turn-based payload.
 

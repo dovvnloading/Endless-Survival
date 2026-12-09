@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "observed_at_utc": "2026-12-09T03:56:03.359467+00:00",
+  "public_url": "https://dovvnloading.github.io/Endless-Survival/",
+  "accepted_manifest": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  },
+  "responses": {
+    "build-info.json": {
+      "url": "https://dovvnloading.github.io/Endless-Survival/build-info.json?release=4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+      "status": 200,
+      "bytes": 390,
+      "sha256": "c60dfa0b710804201f20b064dd7301cf3609b705b3cf619f6937ee9c978a025c",
+      "etag": "\"6b18d121-186\"",
+      "last_modified": "Wed, 09 Dec 2026 03:55:13 GMT"
+    },
+    "index.html": {
+      "url": "https://dovvnloading.github.io/Endless-Survival/index.html?release=4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+      "status": 200,
+      "bytes": 5090,
+      "sha256": "c8aac505809a5828bcf4f5988eeae66644b6b434292a7be393719b3e92af9286",
+      "etag": "\"6b18d121-13e2\"",
+      "last_modified": "Wed, 09 Dec 2026 03:55:13 GMT"
+    },
+    "game-e8667c5a0f1a.pck": {
+      "url": "https://dovvnloading.github.io/Endless-Survival/game-e8667c5a0f1a.pck?release=4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+      "status": 200,
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e",
+      "etag": "\"6b18d121-129b42c\"",
+      "last_modified": "Wed, 09 Dec 2026 03:55:13 GMT"
+    }
+  },
+  "live_manifest": {
+    "format_version": 1,
+    "runtime_mode": "exploration",
+    "source_revision": "4b8818037d8fcfd162b024a3c68a06eb96215ff4",
+    "dirty": false,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528",
+    "payload": {
+      "path": "game-e8667c5a0f1a.pck",
+      "bytes": 19510316,
+      "sha256": "e8667c5a0f1a49db3d078df3ce6bccdf84c174f38534793cc926fdd1a665b89e"
+    }
+  }
+}
