@@ -1,5 +1,17 @@
 # Endless Survival — Decision Log
 
+## ADR-028: Make Minimum sun shadows an explicit public tradeoff
+
+**Date:** 2026-12-08 · **Status:** implemented public fallback; refreshed browser acceptance and publication remain separate gates.
+
+**Problem and evidence:** The corrected real-time browser candidate passed 47 checks, but two subsequent publication attempts on the same runtime failed when Minimum SwiftShader frame delivery crossed the unchanged 500 ms safeguard. Native headless camera/projection work measured only a few milliseconds, and reducing the shadow atlas from 512 to 256 pixels showed no reliable gain. A matched native **sun shadows on → off → on** diagnostic at 1280 × 800, Minimum scale, constant 512-pixel atlas and full depth precision reduced draw calls **212 → 113 → 212** and rendered primitives **441,051 → 227,539 → 441,051**. Mean awaited-frame times were **115.30 → 76.91 → 96.73 ms** on llvmpipe. Scene, camera, geometry, interface and complete simulation state stayed fixed. The [diagnostic and inspected images](../reports/realtime-shadow-pass-diagnostic/README.md) establish a native rendering-cost reduction, not SwiftShader throughput or smooth-play acceptance. The [release record](REALTIME_RELEASE_VALIDATION.md) retains the actual browser outcomes.
+
+**Decision:** Keep Quality, Balanced and Performance unchanged. Amend only public Minimum to disable the sun's shadow pass, with **“sun shadows off”** in its label and an explicit description of the loss. Retain 25% 3D width/height, no MSAA, the configured 512-pixel atlas and full shadow depth precision. Preserve sunlight, materials, terrain, scenery, collision, sun range/splits/bias, simulation, saves and the 500 ms stall pause. This supersedes only ADR-026's retention of sun shadows in Minimum; its earlier evidence retains its original settings.
+
+**Boundary and restoration:** `Graphics.PRESETS` owns the requested flag; the view applies it when creating the sun and on every ordinary graphics selection. Selecting another preset explicitly restores sun shadows; a fresh session still starts in Quality. Metrics and the browser summary expose the actual `sun.shadow_enabled` property as read-only `sun_shadows_enabled`. There is no new browser command, stored graphics field, private CI mode, automatic preset change or automatic resume.
+
+**Acceptance and limits:** Exercise selection and restoration through the real paused G/GUI controls, with unchanged full-resolution interface, complete midtask snapshot and saved bytes. Verify the actual light flag in native and exported-browser evidence. Retain the full validator, Quality render review and all browser movement, pause/focus/stall, resize, map and persistence checks. Minimum's missing cast shadows are an explicit visual compromise; the native diagnostic does not certify the new browser candidate or a public deployment.
+
 ## ADR-027: Make the real-time expedition visible, usable and identifiable in delivery
 
 **Date:** 2026-12-08 · **Status:** interaction/presentation source implemented; combined visual/browser acceptance and public publication are recorded separately.
@@ -74,7 +86,7 @@ Stamp exported builds with their full source revision and dirty-worktree flag, p
 
 **Consequences:** The reviewed regional runtime can integrate without replacing the public build. This gate makes no claim that browser performance, portable-file interaction or hardware acceptance has passed. It supersedes ADR-017's automatic main-branch publication behavior.
 
-**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–027 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
+**Updated:** 2026-12-08. Entries separate accepted direction, implemented source and observed acceptance. ADR-018–028 establish the current real-time expedition, expanded basin, migration, rendering choices and release boundary. Earlier entries retain their historical rationale and evidence; they do not override the owner’s direction. See the [expanded basin contract](BASIN_EXPANSION.md) and [original production plan](OPEN_WORLD_PRODUCTION_PLAN.md).
 
 ## ADR-001: Native Godot foundation
 

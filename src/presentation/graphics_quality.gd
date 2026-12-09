@@ -10,14 +10,14 @@ const BALANCED := 1
 const PERFORMANCE := 2
 const MINIMUM := 3
 const PRESETS := [
-	{"id": "quality", "label": "Quality", "scale": 1.0, "msaa": Viewport.MSAA_4X, "shadow_size": 4096,
+	{"id": "quality", "label": "Quality", "scale": 1.0, "msaa": Viewport.MSAA_4X, "shadow_size": 4096, "sun_shadows": true,
 		"detail": "Full 3D resolution, smooth edges and detailed shadows."},
-	{"id": "balanced", "label": "Balanced", "scale": 0.75, "msaa": Viewport.MSAA_2X, "shadow_size": 2048,
+	{"id": "balanced", "label": "Balanced", "scale": 0.75, "msaa": Viewport.MSAA_2X, "shadow_size": 2048, "sun_shadows": true,
 		"detail": "75% 3D resolution with lighter edge smoothing and softer shadows."},
-	{"id": "performance", "label": "Performance", "scale": 0.5, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 1024,
+	{"id": "performance", "label": "Performance", "scale": 0.5, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 1024, "sun_shadows": true,
 		"detail": "50% 3D resolution with rougher edges and softer shadows for slower devices."},
-	{"id": "minimum", "label": "Minimum", "scale": 0.25, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 512,
-		"detail": "25% 3D resolution with coarse scene detail and shadows for software renderers or very slow devices."}
+	{"id": "minimum", "label": "Minimum — sun shadows off", "scale": 0.25, "msaa": Viewport.MSAA_DISABLED, "shadow_size": 512, "sun_shadows": false,
+		"detail": "25% 3D resolution, no antialiasing or sun shadows, for software renderers or very slow devices."}
 ]
 
 static func valid(index: int) -> bool:
@@ -33,7 +33,7 @@ static func apply(viewport: Viewport, index: int) -> bool:
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = float(settings.scale)
 	viewport.msaa_3d = int(settings.msaa) as Viewport.MSAA
-	## Preserve the project's full shadow depth precision at every preset. Only
-	## map resolution changes; light range, bias, cascades and casters remain.
+	## Preserve full shadow depth precision and the configured atlas sizes.
+	## The view applies sun_shadows; range, bias, cascades and casters remain.
 	RenderingServer.directional_shadow_atlas_set_size(int(settings.shadow_size), false)
 	return true

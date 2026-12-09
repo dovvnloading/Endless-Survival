@@ -222,11 +222,12 @@ func _verify_graphics_controls() -> void:
 	var viewport_size: Vector2 = viewport.get_visible_rect().size
 	var hud_size: Vector2 = game.hud.root.size
 	var before_metrics: Dictionary = game.view.metrics()
-	var sun_settings := [game.view.sun.shadow_enabled, game.view.sun.directional_shadow_max_distance,
+	var sun_geometry := [game.view.sun.directional_shadow_max_distance,
 		game.view.sun.directional_shadow_mode, game.view.sun.shadow_bias, game.view.sun.shadow_normal_bias]
 	_check(game.view.graphics_quality == Graphics.QUALITY and viewport.scaling_3d_scale == 1.0
 		and viewport.scaling_3d_mode == Viewport.SCALING_3D_MODE_BILINEAR and viewport.msaa_3d == Viewport.MSAA_4X
-		and int(before_metrics.graphics.requested_shadow_size) == 4096 and not before_metrics.graphics.shadow_16_bits,
+		and int(before_metrics.graphics.requested_shadow_size) == 4096 and not before_metrics.graphics.shadow_16_bits
+		and game.view.sun.shadow_enabled and before_metrics.graphics.sun_shadows_enabled,
 		"new sessions preserve reference Quality: native 3D resolution, 4x MSAA, 4096 shadows and full depth precision")
 	await _key(KEY_W, true)
 	_check(game.held.has(KEY_W), "graphics shortcut fixture begins with real held movement input")
@@ -234,37 +235,43 @@ func _verify_graphics_controls() -> void:
 	await _key(KEY_G, false)
 	await _key(KEY_W, false)
 	_check(game.paused and game.pause_kind == "pause" and game.hud.pause_panel.visible
-		and game.view.graphics_quality == Graphics.QUALITY and game.held.is_empty() and not game.looking,
+		and game.view.graphics_quality == Graphics.QUALITY and game.view.sun.shadow_enabled
+		and game.held.is_empty() and not game.looking,
 		"G from play opens graphics without changing Quality and clears held movement")
 	_check(game.simulation.snapshot() == before, "opening graphics preserves the entire midtask expedition")
 	await _key(KEY_G, true)
 	await _key(KEY_G, false)
 	_check(game.view.graphics_quality == Graphics.BALANCED and game.hud.graphics_selector.selected == Graphics.BALANCED
 		and is_equal_approx(viewport.scaling_3d_scale, 0.75) and viewport.msaa_3d == Viewport.MSAA_2X
-		and int(game.view.metrics().graphics.requested_shadow_size) == 2048,
+		and int(game.view.metrics().graphics.requested_shadow_size) == 2048
+		and game.view.sun.shadow_enabled and game.view.metrics().graphics.sun_shadows_enabled,
 		"paused G selects Balanced with 75 percent 3D resolution, 2x MSAA and 2048 shadows")
 	await _key(KEY_G, true)
 	await _key(KEY_G, false)
 	_check(game.view.graphics_quality == Graphics.PERFORMANCE and game.hud.graphics_selector.selected == Graphics.PERFORMANCE
 		and is_equal_approx(viewport.scaling_3d_scale, 0.5) and viewport.msaa_3d == Viewport.MSAA_DISABLED
-		and int(game.view.metrics().graphics.requested_shadow_size) == 1024,
+		and int(game.view.metrics().graphics.requested_shadow_size) == 1024
+		and game.view.sun.shadow_enabled and game.view.metrics().graphics.sun_shadows_enabled,
 		"paused G selects Performance with half-resolution 3D, no MSAA and 1024 shadows")
 	await _key(KEY_G, true)
 	await _key(KEY_G, false)
 	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
 		and is_equal_approx(viewport.scaling_3d_scale, 0.25) and viewport.msaa_3d == Viewport.MSAA_DISABLED
 		and int(game.view.metrics().graphics.requested_shadow_size) == 512
-		and not game.view.metrics().graphics.shadow_16_bits,
-		"paused G selects Minimum with quarter-resolution 3D, no MSAA, 512 shadows and full depth precision")
+		and not game.view.metrics().graphics.shadow_16_bits
+		and not game.view.sun.shadow_enabled and not game.view.metrics().graphics.sun_shadows_enabled,
+		"paused G selects Minimum with quarter-resolution 3D, no MSAA or sun shadows, and the 512 atlas at full depth precision")
 	_check(viewport.get_visible_rect().size == viewport_size and game.hud.root.size == hud_size
 		and "Interface text stays at full resolution" in game.hud.graphics_detail.text
-		and "This session only" in game.hud.graphics_detail.text,
+		and "This session only" in game.hud.graphics_detail.text
+		and "sun shadows off" in game.hud.graphics_selector.get_item_text(Graphics.MINIMUM)
+		and "no antialiasing or sun shadows" in game.hud.graphics_detail.text,
 		"presets keep the interface resolution and communicate their session-only tradeoff")
 	var after_metrics: Dictionary = game.view.metrics()
 	var same_geometry := true
 	for key in ["resident_chunks", "scenery_chunks", "scenery_instances", "terrain_mesh_builds", "water_resource_builds", "horizon_tile_builds"]:
 		same_geometry = same_geometry and before_metrics[key] == after_metrics[key]
-	_check(same_geometry and sun_settings == [game.view.sun.shadow_enabled, game.view.sun.directional_shadow_max_distance,
+	_check(same_geometry and sun_geometry == [game.view.sun.directional_shadow_max_distance,
 		game.view.sun.directional_shadow_mode, game.view.sun.shadow_bias, game.view.sun.shadow_normal_bias],
 		"graphics presets leave terrain, foliage, water residency and the established sun shadow geometry unchanged")
 	for tick in range(20): game._step()
@@ -275,6 +282,7 @@ func _verify_graphics_controls() -> void:
 	game._set_graphics_quality(-1)
 	game._set_graphics_quality(4)
 	_check(game.view.graphics_quality == Graphics.MINIMUM and viewport.scaling_3d_scale == 0.25
+		and not game.view.sun.shadow_enabled
 		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
 		and game.simulation.snapshot() == before, "invalid graphics selections leave presentation and the expedition intact")
 	game.hud.graphics_selector.grab_focus()
@@ -288,7 +296,9 @@ func _verify_graphics_controls() -> void:
 	await _key(KEY_ENTER, false)
 	_check(game.view.graphics_quality == Graphics.QUALITY and game.hud.graphics_selector.selected == Graphics.QUALITY
 		and viewport.scaling_3d_scale == 1.0 and viewport.msaa_3d == Viewport.MSAA_4X
-		and game.view.metrics().graphics == before_metrics.graphics,
+		and game.view.sun.shadow_enabled and game.view.metrics().graphics == before_metrics.graphics
+		and sun_geometry == [game.view.sun.directional_shadow_max_distance, game.view.sun.directional_shadow_mode,
+			game.view.sun.shadow_bias, game.view.sun.shadow_normal_bias],
 		"ordinary GUI arrows and Enter restore the exact reference Quality rendering settings")
 	_check(game.paused and game.held.is_empty() and game.simulation.snapshot() == before,
 		"keyboard graphics navigation cannot resume, latch travel or alter unfinished work")
@@ -303,12 +313,14 @@ func _verify_graphics_controls() -> void:
 	var encoded_gui: Dictionary = Store.encode(game.simulation.snapshot())
 	_check(game.view.graphics_quality == Graphics.MINIMUM and game.hud.graphics_selector.selected == Graphics.MINIMUM
 		and viewport.scaling_3d_scale == 0.25 and viewport.msaa_3d == Viewport.MSAA_DISABLED
+		and not game.view.sun.shadow_enabled
 		and game.view.metrics().graphics == after_metrics.graphics and game.paused and game.held.is_empty()
 		and game.simulation.snapshot() == before and encoded_gui.ok and encoded_gui.text == encoded_before.text,
 		"ordinary GUI arrows and Enter select Minimum without changing paused midtask state or saved bytes")
 	await _key(KEY_G, true)
 	await _key(KEY_G, false)
 	_check(game.view.graphics_quality == Graphics.QUALITY and game.hud.graphics_selector.selected == Graphics.QUALITY
+		and game.view.sun.shadow_enabled
 		and game.view.metrics().graphics == before_metrics.graphics and game.paused and game.held.is_empty()
 		and game.simulation.snapshot() == before,
 		"G cycles Minimum back to exact Quality defaults and leaves explicit resume required")

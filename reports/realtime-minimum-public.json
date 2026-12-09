@@ -1,0 +1,29 @@
+{
+	"checks": 12,
+	"detail_text": "25% 3D resolution, no antialiasing or sun shadows, for software renderers or very slow devices. Interface text stays at full resolution. This session only.",
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"display": "X11",
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"graphics": {
+		"msaa": 0,
+		"preset": "minimum",
+		"requested_shadow_size": 512,
+		"scale": 0.25,
+		"shadow_16_bits": false,
+		"sun_shadows_enabled": false
+	},
+	"pause_panel_rect": "[P: (410.0, 115.0), S: (460.0, 594.0)]",
+	"renderer": "gl_compatibility",
+	"resolution": [
+		1280,
+		800
+	],
+	"scope": "One actual native Minimum selection through ordinary G InputEvents; controlled clock, no simulation steps. Not a performance benchmark or browser acceptance.",
+	"screenshot": "minimum-public.png",
+	"selector_label": "Minimum — sun shadows off",
+	"selector_rect": "[P: (428.0, 469.0), S: (424.0, 50.0)]",
+	"state_unchanged": true,
+	"status": "passed",
+	"sun_shadows_enabled": false
+}

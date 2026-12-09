@@ -1,0 +1,41 @@
+{
+  "source_identity_before": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "source_identity_after": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "command": [
+    "/workspace/scratch/5436fda03ea4/Endless-Survival/tools/.cache/godot-4.5.1/Godot_v4.5.1-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/5436fda03ea4/Endless-Survival",
+    "--resolution",
+    "1280x800",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-method",
+    "gl_compatibility",
+    "--script",
+    "tools/.cache/minimum_public_review.gd",
+    "--",
+    "--integration-test",
+    "--output=/workspace/scratch/5436fda03ea4/Endless-Survival/reports/local/minimum-public-review"
+  ],
+  "wall_seconds": 33.07687211600023,
+  "files": [
+    {
+      "file": "review.json",
+      "bytes": 1001,
+      "sha256": "30675276f723fe4db738769de26b18fe60078df89744c02e244695b040ce8bfd"
+    },
+    {
+      "file": "minimum-public.png",
+      "bytes": 237173,
+      "sha256": "f03322ad234a858d5101ea31cf92acdab11d23f13f31e750a20e25e1beaed4bb"
+    }
+  ]
+}

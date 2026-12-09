@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "scope": "Local pinned-engine full validation of the explicit Minimum sun-shadow setting and its public controls. This working-tree result is not browser, GPU or release acceptance.",
+  "recorded_at_utc": "2026-12-09T03:18:20.288975+00:00",
+  "tested_working_tree": {
+    "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+    "dirty": true,
+    "source_sha256": "7cb74f8b3ed95108b539c5390b8bcdf617c108c0988f25fa97cf29dbefae9528"
+  },
+  "input_identity_observation": "Runtime fingerprint observed during and after full validation. Runtime owners confirmed source stability throughout focused and full validation.",
+  "test_inputs_sha256": {
+    "tests/expedition_integration.gd": "3db0b68be8804e4d7d868a2bda704b9df985e8046ceaf720c3ff06e15d7deee6",
+    "tools/test_expedition_browser.py": "c3720df25b58a66103c82f61ed4d03c6acecbfdb55e15e5bd51a1b3a82be7d7a"
+  },
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "full_validation": {
+    "status": "passed",
+    "command": "python3 tools/validate.py --godot tools/.cache/godot-4.5.1/Godot_v4.5.1-stable_linux.x86_64",
+    "source_report": "reports/local/validation.json",
+    "retained_report": {
+      "path": "reports/realtime-minimum-validation.json",
+      "bytes": 10306,
+      "sha256": "f52ae85a2f64af2e55812f7ae716b19efc61608ae4013c3cd45a5fd7d8782134",
+      "git_blob_sha": "0b0a323c6d466df227d302364e955454c55a2e1d"
+    },
+    "byte_exact": true,
+    "bounded_machine_report": true
+  },
+  "focused_integration": {
+    "status": "passed",
+    "checks": 138,
+    "elapsed_seconds": 15.52,
+    "source_log": "reports/local/minimum-sun-shadow-integration.log",
+    "log_sha256": "eae9ab36048d0fee34f246183e41243bb0122a251542b35387c8ec6111fad57a",
+    "scope": "Real G and OptionButton keyboard selection, actual sun-shadow flag and metric, restoration, invalid selection, fixed geometry parameters, held input, pause and byte-identical midtask saves."
+  },
+  "browser_validation": {
+    "status": "pending",
+    "expected_checks_with_minimum": 55,
+    "previous_checks_preserved": 47,
+    "additional_shadow_checks": 8,
+    "scope": "Ordinary G selection and fresh reload, reading actual sun_shadows_enabled status. No timing, guard or release-gate changes."
+  },
+  "independent_test_review": "UX agent reviewed both test diffs and found no blocker.",
+  "visual_approval": false,
+  "gpu_performance_measured": false,
+  "native_executable_export_tested": false,
+  "stdout_note": "Detailed stdout remains in ignored reports/local/minimum-sun-shadow-validation-output.log; no unbounded stdout copy is retained here."
+}

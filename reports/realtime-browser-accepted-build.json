@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "runtime_mode": "exploration",
+  "source_revision": "d3868e40d196b9c3b9c3194a2162174d447484ad",
+  "dirty": false,
+  "source_sha256": "7381e55e886801266fa35ef4e8e892df93bf42d5e06f605606e20768f32342e2",
+  "payload": {
+    "path": "game-00ca1b1b6fbb.pck",
+    "bytes": 19510108,
+    "sha256": "00ca1b1b6fbb93e27e30ef7b97e8954614e360ffd2170e3c28f238e9febefead"
+  }
+}

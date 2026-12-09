@@ -459,4 +459,5 @@ func _publish_web() -> void:
 		"cell": "%d, %d" % [state.player.cell[0], state.player.cell[1]], "alive": bool(state.player.alive),
 		"busy": false, "paused": paused, "pause_kind": pause_kind, "mode": "exploration", "weather": str(simulation.weather().name),
 		"graphics_quality": str(Graphics.PRESETS[int(view.graphics_quality)].id),
+		"sun_shadows_enabled": bool(view.sun.shadow_enabled),
 		"position": [int(state.exploration.x_mm), int(state.exploration.z_mm)]})
